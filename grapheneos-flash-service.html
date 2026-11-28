@@ -459,13 +459,31 @@
     .warn-box p:last-child { margin: 0; }
     .warn-box strong { color: #ffaa44; }
 
-    .disclaimer {
-      background: rgba(255,80,80,0.03); border: 1px solid rgba(255,80,80,0.15);
-      border-radius: 8px; padding: 16px 18px; margin: 14px 0;
+    /* ===== RECHTLICHES ZUM KAUF ===== */
+    .legal {
+      background: #050505; border: 1px solid #222; border-radius: 8px;
+      padding: 16px 18px; margin: 14px 0; font-size: 0.88em; color: #bbb; line-height: 1.55;
+      overflow-wrap: anywhere;
     }
-    .disclaimer p { margin: 0 0 8px 0; color: #aaa; font-size: 0.86em; }
-    .disclaimer p:last-child { margin: 0; }
-    .disclaimer strong { color: #ff8888; }
+    .legal h4 { color: #ddd; font-size: 1em; margin: 1.1em 0 0.3em 0; }
+    .legal p { margin: 0 0 0.7em 0; }
+    .legal p:last-child { margin: 0; }
+    .legal strong { color: #ddd; }
+    .legal a { color: #00ffcc; }
+    .legal ul { margin: 0 0 0.7em 0; padding-left: 1.2em; }
+    .legal details { margin-top: 1em; border-top: 1px solid #222; padding-top: 0.8em; }
+    .legal details summary { cursor: pointer; color: #00ffcc; font-weight: bold; }
+    .legal .widerruf-btn {
+      display: inline-block; padding: 9px 16px; border: 1px solid #00ffcc; border-radius: 8px;
+      color: #00ffcc; font-weight: bold; text-decoration: none;
+    }
+    .legal .widerruf-btn:hover { background: rgba(0,255,204,0.12); }
+    .eu-mitteilung { margin: 0 0 1em 0; }
+    .eu-mitteilung img { display: block; width: 100%; max-width: 640px; height: auto; border-radius: 4px; background: #fff; }
+    .eu-mitteilung figcaption { color: #999; font-size: 0.92em; margin-top: 6px; }
+    .legal .tonne { vertical-align: -0.35em; margin-right: 4px; }
+    .preis-hinweis { color: #aaa; font-size: 0.88em; margin: 14px 0 0 0; text-align: center; }
+    .preis-hinweis a { color: #00ffcc; }
 
     /* ===== CONTACT ===== */
     .contact-box {
@@ -685,7 +703,7 @@
         <div class="tier-tagline">Sauberes System, du konfigurierst selbst</div>
         <div class="tier-price">
           <span class="amount"><span class="base">179 €</span></span>
-          <span class="sub">+ Gerätepreis (auf Anfrage) · Versand inklusive</span>
+          <span class="sub">+ Gerätepreis (Gesamtpreis im Angebot) · Versand inklusive</span>
         </div>
         <ul class="tier-feats">
           <li><span class="chk">✓</span> GrapheneOS (aktuell, stabil)</li>
@@ -713,7 +731,7 @@
         <div class="tier-tagline">Apps &amp; Einstellungen für sofortigen Datenschutz</div>
         <div class="tier-price">
           <span class="amount"><span class="base">249 €</span></span>
-          <span class="sub">+ Gerätepreis (auf Anfrage) · Versand inklusive</span>
+          <span class="sub">+ Gerätepreis (Gesamtpreis im Angebot) · Versand inklusive</span>
         </div>
         <ul class="tier-feats">
           <li><span class="chk">✓</span> Alles aus Standard</li>
@@ -756,7 +774,7 @@
         <div class="tier-tagline">Digital Bunker + Handbuch + Premium-Support</div>
         <div class="tier-price">
           <span class="amount"><span class="base">299 €</span></span>
-          <span class="sub">+ Gerätepreis (auf Anfrage) · Versand inklusive</span>
+          <span class="sub">+ Gerätepreis (Gesamtpreis im Angebot) · Versand inklusive</span>
           <span class="sub" style="color:#00ffcc;opacity:0.75;margin-top:3px;">50 € mehr als Digital Bunker: Ebook + Premium-Support inklusive</span>
         </div>
         <ul class="tier-feats">
@@ -787,7 +805,7 @@
         <div class="tier-tagline">Alien Phone + Termux &amp; eigene Skripte</div>
         <div class="tier-price">
           <span class="amount"><span class="base">349 €</span></span>
-          <span class="sub">+ Gerätepreis (auf Anfrage) · Versand inklusive</span>
+          <span class="sub">+ Gerätepreis (Gesamtpreis im Angebot) · Versand inklusive</span>
         </div>
         <ul class="tier-feats">
           <li><span class="chk">✓</span> Alles aus Alien Phone</li>
@@ -800,6 +818,10 @@
       </div>
 
     </div>
+
+    <p class="preis-hinweis">
+      Der Gesamtpreis besteht aus dem Preis der Stufe und dem Preis des Geräts. Zur Orientierung, unverbindlich: Neugeräte kosten derzeit je nach Modell und Speicher etwa 400 bis 1.100 €, gebrauchte Geräte ab etwa 250 € (Stand November 2026). Gerätepreise ändern sich, verbindlich ist allein der Gesamtpreis, den ich dir als festen Endbetrag im Angebot nenne, bevor du bestellst. Alle Preise sind Endpreise, gemäß § 19 UStG wird keine Umsatzsteuer berechnet. <a href="#rechtliches">Rechtliches zum Kauf und Widerrufsbelehrung</a>
+    </p>
 
     <div class="info-box" style="text-align:center; margin-top:18px;">
       <p>
@@ -1036,21 +1058,21 @@
         <div class="step-num">1</div>
         <div class="step-body">
           <strong>E-Mail mit Tier und Modell</strong>
-          <span>Betreff: <code>GrapheneOS-Service</code> — gewünschtes Tier + Modell oder Budget, und ob es neu oder gebraucht sein soll. Ich antworte mit Gesamtpreis.</span>
+          <span>Betreff: <code>GrapheneOS-Service</code>. Schreib mir das gewünschte Tier, das Modell oder dein Budget und ob es neu oder gebraucht sein soll. Das ist eine unverbindliche Anfrage.</span>
         </div>
       </li>
       <li class="step">
         <div class="step-num">2</div>
         <div class="step-body">
-          <strong>Angebot — du zahlst erst nach Zusage</strong>
-          <span>Gerätepreis + Tier-Aufschlag, transparenter Gesamtbetrag. Keine Verpflichtung vor deiner Bestätigung.</span>
+          <strong>Verbindliches Angebot per E-Mail</strong>
+          <span>Du bekommst ein Angebot mit Gerät, Zustand, Gesamtpreis als festem Endbetrag und Lieferfrist, dazu alle Angaben zum Kauf mit Widerrufsbelehrung. Es gilt 7 Tage. Vorher bist du zu nichts verpflichtet.</span>
         </div>
       </li>
       <li class="step">
         <div class="step-num">3</div>
         <div class="step-body">
-          <strong>Zahlung per Bitcoin oder Fiat</strong>
-          <span>Lightning, Onchain, SEPA-Überweisung oder Karte über Ko-fi. Memo-Format: <code>GrapheneOS [Tier] [Modell]</code> — z.B. <em>GrapheneOS Alien Phone Pixel 9a</em>. QR-Codes und Details auf der <a href="/grapheneos-zahlung.html">Zahlungsseite</a>.</span>
+          <strong>Zusage und Zahlung per Bitcoin oder Fiat</strong>
+          <span>Du sagst per E-Mail zu und zahlst per Lightning, Onchain, SEPA-Überweisung oder Karte über Ko-fi. Sobald beides bei mir ist, steht der Vertrag und du bekommst eine Bestätigung. Memo-Format: <code>GrapheneOS [Tier] [Modell]</code>, z.&nbsp;B. <em>GrapheneOS Alien Phone Pixel 9a</em>. QR-Codes und Details auf der <a href="/grapheneos-zahlung.html">Zahlungsseite</a>.</span>
         </div>
       </li>
       <li class="step">
@@ -1071,7 +1093,7 @@
         <div class="step-num">6</div>
         <div class="step-body">
           <strong>Versand + Ebook-Link (ab Alien Phone)</strong>
-          <span>DHL, Versand inklusive — Lieferzeit ca. 2 Wochen. Packstation ausdrücklich möglich. Ab Alien Phone: persönlicher Download-Link fürs Ebook-Bundle per E-Mail. Bei Ausnahmen (z.B. kein Gerät verfügbar) melde ich mich vorab. <strong>Versand derzeit nur innerhalb Deutschlands.</strong> Anfragen aus dem Ausland gerne per E-Mail — ich schaue was sich machen lässt.</span>
+          <span>DHL, Versand inklusive. Lieferung spätestens 21 Tage nach Vertragsschluss, meist nach etwa zwei Wochen. Packstation ausdrücklich möglich. Ab Alien Phone: persönlicher Download-Link fürs Ebook-Bundle per E-Mail. <strong>Versand derzeit nur innerhalb Deutschlands.</strong> Anfragen aus dem Ausland gerne per E-Mail, ich schaue, was sich machen lässt.</span>
         </div>
       </li>
     </ol>
@@ -1110,17 +1132,62 @@
       Zur Zahlungsseite →
     </a>
 
-    <!-- ===== RECHTLICHES ===== -->
-    <details class="acc-section">
-    <summary><h2><svg style="width:1em;height:0.9em;vertical-align:-0.1em;filter:drop-shadow(0 0 3px rgba(255,170,68,0.6));" viewBox="0 0 36 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18 1 L34 31 L2 31 Z" fill="#1a0d00" stroke="#ffaa44" stroke-width="0.9" stroke-linejoin="round"/><line x1="18" y1="11" x2="18" y2="21" stroke="#ffaa44" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="26" r="1.6" fill="#ffaa44"/></svg> Rechtliches &amp; Haftungsausschluss</h2><span class="acc-arrow">▶</span></summary>
+    <!-- ===== RECHTLICHES ZUM KAUF (seit 28.11.2026, Grundlage ~/.claude/skills/_recht/fernabsatz.md Abschnitt 5; die Mail-Vorlagen im Skill alien-phone werden aus diesem Abschnitt gebaut) ===== -->
+    <details class="acc-section" id="rechtliches" open>
+    <summary><h2><svg style="width:1em;height:0.9em;vertical-align:-0.1em;filter:drop-shadow(0 0 3px rgba(255,170,68,0.6));" viewBox="0 0 36 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18 1 L34 31 L2 31 Z" fill="#1a0d00" stroke="#ffaa44" stroke-width="0.9" stroke-linejoin="round"/><line x1="18" y1="11" x2="18" y2="21" stroke="#ffaa44" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="26" r="1.6" fill="#ffaa44"/></svg> Rechtliches zum Kauf</h2><span class="acc-arrow">▶</span></summary>
 
-    <div class="disclaimer" style="margin-top:14px;">
-      <p><strong>Kein Reparaturservice.</strong> Ich richte ausschließlich Geräte ein, die ich selbst beschaffe — fabrikneu aus dem Handel oder gebraucht bzw. generalüberholt in geprüftem Zustand. Eingesandte oder defekte Geräte werden nicht angenommen.</p>
-      <p><strong>Software „as is".</strong> Offizielle, unmodifizierte GrapheneOS-Version von grapheneos.org. Keine Garantie für Kompatibilität mit bestimmten Apps oder Banking-Diensten.</p>
-      <p><strong>Support je nach Stufe, kein dauerhafter Support-Vertrag.</strong> Bei Standard endet der Service mit der Lieferung. Ab Digital Bunker beantworte ich Einrichtungsfragen per E-Mail ohne feste Antwortzeit, ab Alien Phone mit Antwort innerhalb von 48 Stunden (werktags).</p>
-      <p><strong>Garantie &amp; Reversibilität.</strong> Beim Neugerät wichtig zu trennen: Googles Hardware-Garantie bezieht sich ohnehin nur auf Hardware-Komponenten — reine Hardwaredefekte (Akku, Display, Mikrofon) bleiben in der Regel gedeckt, da Google nur Schäden ausschließt, die <em>durch die Modifikation selbst</em> verursacht wurden. Der Wechsel auf GrapheneOS ist zudem <strong>vollständig reversibel</strong>: Mit deinem Geräte-Passwort lässt sich jederzeit das originale Android zurückflashen und der Bootloader wieder sperren — Auslieferungszustand, ohne permanente Spur (anders als bei Samsung Knox hat Pixel keinen dauerhaften Hardware-Fuse).</p>
-      <p><strong>Kaufbeleg liegt bei (Neugerät).</strong> Beim Neugerät lege ich den Original-Kaufbeleg bei — bar im Handel gekauft, der Bon trägt also keinen Namen. Damit lässt sich ein Hardware-Defekt direkt über Händler bzw. Hersteller abwickeln. Beim Gebrauchtgerät gibt es keinen Händlerbon und je nach Alter keine Restgarantie mehr — dafür liegt der Preis deutlich niedriger. Zustand und Garantielage nenne ich vorab ehrlich im Angebot. Tipp: vor einer Einsendung auf Stock-Android zurückflashen und den Bootloader sperren.</p>
-      <p><strong>Datenschutz.</strong> Ich speichere nur Lieferadresse und Modellwunsch. Keine Weitergabe.</p>
+    <div class="legal">
+      <p><a class="widerruf-btn" href="https://api.alien-investor.org/books/widerruf">Vertrag widerrufen &rarr;</a></p>
+      <!-- RECHTSBLOCK-ANFANG -->
+      <p><strong>Anbieter:</strong> Alien Investor – Patrik Pietruschka, c/o Online-Impressum 1385, Europaring 90, 53757 Sankt Augustin, Deutschland. E-Mail (am schnellsten): kontakt@alien-investor.org, Telefon: +49 175 2886377</p>
+      <p><strong>Was du kaufst:</strong> ein Google-Pixel-Smartphone, das ich für dich beschaffe (neu aus dem Handel oder gebraucht, wie im Angebot festgelegt), mit installiertem GrapheneOS und der Einrichtung der gebuchten Stufe. Modell, Speicher, Farbe, Zustand und die Leistungen der Stufe stehen in meinem Angebot. Ab der Stufe Alien Phone gehört das GrapheneOS-Handbuch als Ebook dazu (deutsche und englische Ausgabe, je ein ZIP mit EPUB, MOBI, AZW3 und PDF, ohne DRM, persönlicher Download-Link, 30 Tage gültig, höchstens 3 Downloads je Ausgabe). Eingesandte Geräte richte ich nicht ein.</p>
+      <p><strong>Preis:</strong> Der Gesamtpreis besteht aus dem Preis der Stufe (Standard 179 €, Digital Bunker 249 €, Alien Phone 299 €, Alien Phone Pro 349 €) und dem Preis des Geräts. Der Gerätepreis richtet sich nach dem aktuellen Ladenpreis des gewählten Modells (Neugerät) oder nach dem Marktpreis für ein geprüftes Gebrauchtgerät. Den Gesamtpreis nenne ich dir als festen Endbetrag in meinem Angebot, bevor du bestellst. Der Versand innerhalb Deutschlands ist enthalten, weitere Kosten kommen nicht hinzu. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Bei Zahlung in Bitcoin gilt der Gegenwert des Gesamtpreises zum Kurs in dem Moment, in dem du die Zahlung absendest. Auf Wunsch bekommst du eine Lightning-Rechnung über den genauen Betrag.</p>
+      <p><strong>Zahlung:</strong> im Voraus per Lightning, Bitcoin Onchain, SEPA-Überweisung oder Karte über Ko-fi. Nach einem Widerruf zahle ich über dasselbe Zahlungsmittel zurück, bei Bitcoin den Bitcoin-Betrag, den ich von dir erhalten habe. Gebühren der Rückzahlung trage ich.</p>
+      <p><strong>Vertrag:</strong> Die Angaben auf der Website sind noch kein verbindliches Angebot. Du schreibst mir, welche Stufe und welches Modell du möchtest. Ich schicke dir per E-Mail ein verbindliches Angebot mit Gerät, Zustand, Gesamtpreis und Lieferfrist. Es gilt 7 Tage. Du nimmst es an, indem du mir per E-Mail zusagst und den Gesamtpreis zahlst. Der Vertrag kommt zustande, sobald Zusage und Zahlung innerhalb dieser 7 Tage bei mir eingegangen sind. Vorher bist du zu nichts verpflichtet. Geht deine Zusage oder deine Zahlung später ein, kommt der Vertrag nur zustande, wenn ich ihn dir per E-Mail bestätige; sonst zahle ich sofort zurück. Nach dem Vertragsschluss bekommst du eine Vertragsbestätigung per E-Mail.</p>
+      <p><strong>Lieferung:</strong> per DHL, nur innerhalb Deutschlands, auch an eine Packstation. Die Lieferfrist ist verbindlich: spätestens 21 Tage nach Vertragsschluss. Sehe ich, dass ich sie nicht halten kann, melde ich mich vorher bei dir. Du kannst dann sofort vom Vertrag zurücktreten und bekommst dein Geld zurück, oder warten. Deine gesetzlichen Rechte bei Verzug bleiben unberührt. Den Download-Link für das Ebook (ab Stufe Alien Phone) schicke ich dir per E-Mail, wenn das Gerät in den Versand geht.</p>
+      <p><strong>Gewährleistung:</strong> Es gilt das gesetzliche Gewährleistungsrecht (Mängelhaftung). Hat das Gerät oder meine Einrichtung einen Mangel, schreib mir. Dein Ansprechpartner bin ich, nicht der Händler, bei dem ich das Gerät gekauft habe. Ansprüche wegen Mängeln verjähren grundsätzlich zwei Jahre nach der Lieferung, in bestimmten Fällen später, etwa nach einer Reparatur (§ 475e BGB). Bei einem Gebrauchtgerät verjähren sie grundsätzlich ein Jahr nach der Lieferung, wenn wir das vor dem Kauf ausdrücklich und gesondert vereinbaren. Diese Vereinbarung und jede Abweichung vom Zustand eines neuen Geräts (zum Beispiel Akkukapazität, Gebrauchsspuren, Lieferumfang, Ende der Sicherheitsupdates) stehen als eigener Abschnitt in meinem Angebot, und du bestätigst sie mit einem eigenen Satz in deiner Zusage. Gebrauchtgeräte verkaufe ich nur mit dieser Vereinbarung. Für das Ebook gilt das gesetzliche Gewährleistungsrecht für digitale Inhalte (§§ 327 ff. BGB). Die harmonisierte Mitteilung der EU zur gesetzlichen Gewährleistung steht direkt hier darunter, weitere Informationen: <a href="https://europa.eu/youreurope/garantien" target="_blank" rel="noopener">https://europa.eu/youreurope/garantien</a></p>
+      <figure class="eu-mitteilung">
+        <a href="/gewaehrleistung-mitteilung-de.svg" target="_blank" rel="noopener"><img src="/gewaehrleistung-mitteilung-de.svg" width="595" height="842" loading="lazy" alt="Harmonisierte Mitteilung der EU: Mindestens zwei Jahre gesetzliche Gewährleistung der Vertragsmäßigkeit für Waren, die in der Europäischen Union verkauft werden. Verkäufer haften für jede Vertragswidrigkeit, die bei der Lieferung bestand und innerhalb der Gewährleistungszeit erkennbar wird. Für gebrauchte Waren kann ein kürzerer Zeitraum gelten, jedoch nicht weniger als ein Jahr."></a>
+        <figcaption>Harmonisierte Mitteilung der EU zur gesetzlichen Gewährleistung (amtliche Fassung, unverändert). Ein Klick öffnet sie in voller Größe.</figcaption>
+      </figure>
+      <p><strong>Herstellergarantie:</strong> Ich gebe keine eigene Garantie. Google gewährt für Pixel-Geräte eine freiwillige Herstellergarantie nach eigenen Bedingungen (zwei Jahre ab dem ersten Kauf, nur für die Hardware). Nach diesen Bedingungen gilt sie für Verbraucher, die das Gerät bei Google oder einem von Google autorisierten Händler gekauft haben, und Google schließt Geräte mit nicht autorisierten Änderungen durch Dritte aus. Du kaufst das Gerät bei mir, mit GrapheneOS statt des originalen Android. Ob Google die Garantie in deinem Fall gewährt, richtet sich nach Googles Bedingungen. Zusagen kann ich das nicht. Beim Neugerät lege ich den Kaufbeleg des Händlers bei (bar bezahlt, ohne Namen). Beim Gebrauchtgerät gibt es keinen Händlerbeleg. Deine gesetzlichen Gewährleistungsrechte gegen mich bestehen unabhängig davon.</p>
+      <p><strong>Software und Updates:</strong> Auf dem Gerät läuft die offizielle, unveränderte Fassung von GrapheneOS. Der Bootloader ist gesperrt, die OEM-Entsperrung ausgeschaltet. Aktualisierungen des Betriebssystems stellt das GrapheneOS-Projekt bereit, sie kommen über das Internet direkt aufs Gerät. Bis wann das Projekt ein Modell mit Sicherheitsupdates versorgt, steht in seiner Geräteliste auf grapheneos.org. Das hängt davon ab, wie lange Google das Modell unterstützt. Das Datum für dein Gerät steht im Angebot. Meine eigenen Apps aktualisiert Obtainium aus meinen Veröffentlichungen. Der Wechsel auf GrapheneOS lässt sich rückgängig machen: Du kannst das originale Android von Google wieder aufspielen und den Bootloader sperren (Anleitung auf grapheneos.org).</p>
+      <p><strong>Kompatibilität:</strong> GrapheneOS ist kein von Google zertifiziertes Android. Einzelne Apps laufen deshalb nicht oder nur eingeschränkt, vor allem manche Banking-Apps und das kontaktlose Bezahlen mit Google Wallet. Apps, die Google-Dienste brauchen, laufen nur mit den Google-Play-Diensten in der Sandbox, die du selbst installieren kannst. Bist du auf eine bestimmte App angewiesen, frag vor der Bestellung nach.</p>
+      <p><strong>Support:</strong> Bei Standard gibt es keinen Einrichtungs-Support. Ab Digital Bunker beantworte ich Einrichtungsfragen per E-Mail ohne feste Antwortzeit, ab Alien Phone innerhalb von 48 Stunden an Werktagen, jeweils bis 6 Monate nach der Lieferung. Deine Gewährleistungsrechte hängen nicht von der Stufe ab.</p>
+      <p><strong>Widerrufsrecht:</strong> Du kannst den Vertrag bis 14 Tage nach Erhalt des Geräts widerrufen, auch wenn es schon eingerichtet ist. Die Widerrufsbelehrung und das Muster-Widerrufsformular stehen unten. Schick das Gerät bitte nicht an die Anschrift in Sankt Augustin, dort werden nur Briefe angenommen. Die Rücksendeadresse nenne ich dir sofort nach Eingang deines Widerrufs. Nach einem Widerruf deaktiviere ich den Download-Link des Ebooks; das Ebook darfst du dann nicht weiter nutzen und nicht an andere weitergeben (§ 357 Abs. 8, § 327p Abs. 1 BGB).</p>
+      <p><strong>Energielabel und Reparatur:</strong> Für neue Geräte, die seit dem 20.06.2025 in der EU in Verkehr gebracht wurden, gibt es ein EU-Energielabel mit Energieeffizienzklasse (Skala A bis G) und Reparierbarkeitsklasse (Skala A bis E). Beide Klassen nenne ich dir im Angebot direkt beim Preis, mit Link auf das Etikett und das Produktdatenblatt in der EU-Produktdatenbank EPREL. Für Gebrauchtgeräte gilt die Label-Pflicht nicht. Ersatzteile und Reparatur über Google (Reparaturservice, Kostenrechner, Originalteile über iFixit): <a href="https://g.co/pixelrepair" target="_blank" rel="noopener">https://g.co/pixelrepair</a></p>
+      <p><strong>Akku und Entsorgung:</strong> <svg class="tonne" viewBox="0 0 24 24" width="22" height="22" role="img" aria-label="Symbol: durchgestrichene Mülltonne"><path d="M8 7h8l-1 11H9z" fill="none" stroke="#ccc" stroke-width="1.4" stroke-linejoin="round"/><path d="M7 7h10M10 5h4" stroke="#ccc" stroke-width="1.4" stroke-linecap="round"/><circle cx="9.5" cy="19.5" r="1" fill="#ccc"/><path d="M4 4l16 16M20 4L4 20" stroke="#ff6666" stroke-width="1.4" stroke-linecap="round"/></svg>Im Gerät ist ein Lithium-Ionen-Akku fest eingebaut. Das Symbol der durchgestrichenen Mülltonne bedeutet: Gerät und Akku gehören nicht in den Hausmüll. Du bist gesetzlich verpflichtet, Altgeräte und Altbatterien getrennt vom Hausmüll zurückzugeben. Gib ein ausgedientes Gerät samt Akku bei einer kommunalen Sammelstelle (Wertstoffhof) oder bei einer Rücknahmestelle des Handels ab, die Abgabe ist kostenlos. Lösche vorher deine Daten. Akkus enthalten Stoffe, die Umwelt und Gesundheit schaden können, wenn sie falsch entsorgt werden. Lithium-Akkus können brennen, wenn sie beschädigt, kurzgeschlossen oder stark erhitzt werden: Ein beschädigtes oder aufgeblähtes Gerät nicht mehr laden, nicht öffnen und zur Sammelstelle bringen. Wer ein Gerät lange verwendet oder weitergibt, vermeidet Abfall.</p>
+      <p><strong>Streitbeilegung:</strong> Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+      <p><strong>Datenschutz:</strong> Für Angebot, Vertrag, Versand und meine gesetzlichen Pflichten verarbeite ich deinen Namen, deine Lieferadresse, deine E-Mail-Adresse, deine Bestellung und die Zahlung (Art. 6 Abs. 1 lit. b und c DSGVO). Empfänger sind DHL (Lieferadresse), mein E-Mail-Anbieter, bei Briefpost der Dienst hinter meiner c/o-Anschrift und je nach Zahlungsweg meine Bank oder Ko-fi mit dem dort gewählten Zahlungsdienst (PayPal oder Stripe). Unterlagen zum Kauf bewahre ich nach § 147 AO sechs bis acht Jahre auf. Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Beschwerde bei einer Datenschutz-Aufsichtsbehörde. Verantwortlich ist der oben genannte Anbieter.</p>
+      <details>
+        <summary>Widerrufsbelehrung und Muster-Widerrufsformular</summary>
+        <h4>Widerrufsbelehrung</h4>
+        <p><strong>Widerrufsrecht</strong></p>
+        <p>Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen.</p>
+        <p>Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag, an dem Sie oder ein von Ihnen benannter Dritter, der nicht der Beförderer ist, die Waren in Besitz genommen haben bzw. hat.</p>
+        <p>Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (Alien Investor – Patrik Pietruschka, c/o Online-Impressum 1385, Europaring 90, 53757 Sankt Augustin, Telefon: +49 175 2886377, E-Mail: kontakt@alien-investor.org) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.</p>
+        <p>Sie können das Muster-Widerrufsformular oder eine andere eindeutige Erklärung auch auf unserer Webseite <a href="https://api.alien-investor.org/books/widerruf">https://api.alien-investor.org/books/widerruf</a> elektronisch ausfüllen und übermitteln. Machen Sie von dieser Möglichkeit Gebrauch, so werden wir Ihnen unverzüglich (z. B. per E-Mail) eine Bestätigung über den Eingang eines solchen Widerrufs übermitteln.</p>
+        <p>Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.</p>
+        <p><strong>Folgen des Widerrufs</strong></p>
+        <p>Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben, einschließlich der Lieferkosten (mit Ausnahme der zusätzlichen Kosten, die sich daraus ergeben, dass Sie eine andere Art der Lieferung als die von uns angebotene, günstigste Standardlieferung gewählt haben), unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben, es sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden Ihnen wegen dieser Rückzahlung Entgelte berechnet. Wir können die Rückzahlung verweigern, bis wir die Waren wieder zurückerhalten haben oder bis Sie den Nachweis erbracht haben, dass Sie die Waren zurückgesandt haben, je nachdem, welches der frühere Zeitpunkt ist.</p>
+        <p>Sie haben die Waren unverzüglich und in jedem Fall spätestens binnen vierzehn Tagen ab dem Tag, an dem Sie uns über den Widerruf dieses Vertrags unterrichten, an die Rücksendeadresse, die wir Ihnen unverzüglich nach Eingang Ihres Widerrufs mitteilen, zurückzusenden oder zu übergeben. Die Frist ist gewahrt, wenn Sie die Waren vor Ablauf der Frist von vierzehn Tagen absenden.</p>
+        <p>Sie tragen die unmittelbaren Kosten der Rücksendung der Waren.</p>
+        <p>Sie müssen für einen etwaigen Wertverlust der Waren nur aufkommen, wenn dieser Wertverlust auf einen zur Prüfung der Beschaffenheit, Eigenschaften und Funktionsweise der Waren nicht notwendigen Umgang mit ihnen zurückzuführen ist.</p>
+        <p><em>Ende der Widerrufsbelehrung</em></p>
+        <h4>Muster-Widerrufsformular</h4>
+        <p>(Wenn Sie den Vertrag widerrufen wollen, dann füllen Sie bitte dieses Formular aus und senden Sie es zurück.)</p>
+        <ul>
+          <li>An Alien Investor – Patrik Pietruschka, c/o Online-Impressum 1385, Europaring 90, 53757 Sankt Augustin, kontakt@alien-investor.org:</li>
+          <li>Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden Waren (*)/die Erbringung der folgenden Dienstleistung (*)</li>
+          <li>Bestellt am (*)/erhalten am (*)</li>
+          <li>Name des/der Verbraucher(s)</li>
+          <li>Anschrift des/der Verbraucher(s)</li>
+          <li>Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier)</li>
+          <li>Datum</li>
+        </ul>
+        <p>(*) Unzutreffendes streichen.</p>
+      </details>
+      <!-- RECHTSBLOCK-ENDE -->
     </div>
 
     <div class="warn-box">
@@ -1135,7 +1202,7 @@
       <h3>Schreib mir — ich antworte mit Angebot</h3>
       <p>
         Tier wählen · Modell nennen (oder Budget) · E-Mail abschicken.<br>
-        Ich antworte mit Gesamtpreis und Details. Erst dann zahlst du.
+        Ich antworte mit einem verbindlichen Angebot samt Gesamtpreis. Erst danach entscheidest du und zahlst.
       </p>
       <a class="mail-link" href="mailto:kontakt@alien-investor.org?subject=GrapheneOS-Service">
         E-Mail schreiben →
@@ -1147,14 +1214,15 @@
 
     <div class="info-box">
       <p>
-        <strong>Was in die E-Mail gehört:</strong> Gewünschtes Tier (Standard / Digital Bunker / Alien Phone / Pro) · Modell oder Budget · Lieferadresse oder Packstation · offene Fragen. Das reicht.
+        <strong>Was in die E-Mail gehört:</strong> Gewünschtes Tier (Standard / Digital Bunker / Alien Phone / Pro) · Modell oder Budget · neu oder gebraucht · offene Fragen. Das reicht. Die Lieferadresse brauche ich erst mit deiner Zusage.
       </p>
     </div>
 
     <!-- FOOTER -->
     <footer>
+      <p class="widerruf-link" style="margin:0 0 12px 0;"><a href="https://api.alien-investor.org/books/widerruf" style="color:#00ffcc; font-weight:bold; text-decoration:underline;">Vertrag widerrufen</a> <span style="color:#666;">·</span> <a href="https://api.alien-investor.org/books/widerruf?lang=en" style="color:#00ffcc; font-weight:bold; text-decoration:underline;">Withdraw from contract</a></p>
       <p>
-        Alien Investor · <a href="https://mein.online-impressum.de/alien-investor/" target="_blank" rel="noopener">Impressum</a> · <a href="/lizenzen.html" class="lizenzen-link" style="color:#555; text-decoration:none;">Lizenzen</a> · <a href="mailto:kontakt@alien-investor.org">Kontakt</a> · <a href="/grapheneos-zahlung.html">Zahlung</a>
+        Alien Investor · <a href="https://mein.online-impressum.de/alien-investor/" target="_blank" rel="noopener">Impressum</a> · <a href="/lizenzen.html" class="lizenzen-link" style="color:#555; text-decoration:none;">Lizenzen</a> · <a href="mailto:kontakt@alien-investor.org">Kontakt</a> · <a href="/grapheneos-zahlung.html">Zahlung</a> · <a href="#rechtliches">Rechtliches zum Kauf</a>
       </p>
       <p>
         GrapheneOS ist ein Open-Source-Projekt unter <a href="https://grapheneos.org" target="_blank" rel="noopener">grapheneos.org</a>. Keine Finanz- oder Rechtsberatung. Alle Entscheidungen triffst du auf eigene Verantwortung.

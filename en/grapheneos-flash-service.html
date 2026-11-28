@@ -434,13 +434,31 @@
     .warn-box p:last-child { margin: 0; }
     .warn-box strong { color: #ffaa44; }
 
-    .disclaimer {
-      background: rgba(255,80,80,0.03); border: 1px solid rgba(255,80,80,0.15);
-      border-radius: 8px; padding: 16px 18px; margin: 14px 0;
+    /* ===== LEGAL INFORMATION ON THE PURCHASE ===== */
+    .legal {
+      background: #050505; border: 1px solid #222; border-radius: 8px;
+      padding: 16px 18px; margin: 14px 0; font-size: 0.88em; color: #bbb; line-height: 1.55;
+      overflow-wrap: anywhere;
     }
-    .disclaimer p { margin: 0 0 8px 0; color: #aaa; font-size: 0.86em; }
-    .disclaimer p:last-child { margin: 0; }
-    .disclaimer strong { color: #ff8888; }
+    .legal h4 { color: #ddd; font-size: 1em; margin: 1.1em 0 0.3em 0; }
+    .legal p { margin: 0 0 0.7em 0; }
+    .legal p:last-child { margin: 0; }
+    .legal strong { color: #ddd; }
+    .legal a { color: #00ffcc; }
+    .legal ul { margin: 0 0 0.7em 0; padding-left: 1.2em; }
+    .legal details { margin-top: 1em; border-top: 1px solid #222; padding-top: 0.8em; }
+    .legal details summary { cursor: pointer; color: #00ffcc; font-weight: bold; }
+    .legal .widerruf-btn {
+      display: inline-block; padding: 9px 16px; border: 1px solid #00ffcc; border-radius: 8px;
+      color: #00ffcc; font-weight: bold; text-decoration: none;
+    }
+    .legal .widerruf-btn:hover { background: rgba(0,255,204,0.12); }
+    .eu-mitteilung { margin: 0 0 1em 0; }
+    .eu-mitteilung img { display: block; width: 100%; max-width: 640px; height: auto; border-radius: 4px; background: #fff; }
+    .eu-mitteilung figcaption { color: #999; font-size: 0.92em; margin-top: 6px; }
+    .legal .tonne { vertical-align: -0.35em; margin-right: 4px; }
+    .preis-hinweis { color: #aaa; font-size: 0.88em; margin: 14px 0 0 0; text-align: center; }
+    .preis-hinweis a { color: #00ffcc; }
 
     /* ===== CONTACT ===== */
     .contact-box {
@@ -635,7 +653,7 @@
         <div class="tier-tagline">Clean system, you configure yourself</div>
         <div class="tier-price">
           <span class="amount"><span class="base">179 €</span></span>
-          <span class="sub">+ device price (on request) · shipping included</span>
+          <span class="sub">+ device price (total price in the offer) · shipping included</span>
         </div>
         <ul class="tier-feats">
           <li><span class="chk">✓</span> GrapheneOS (current, stable)</li>
@@ -662,7 +680,7 @@
         <div class="tier-tagline">Apps &amp; settings for instant privacy</div>
         <div class="tier-price">
           <span class="amount"><span class="base">249 €</span></span>
-          <span class="sub">+ device price (on request) · shipping included</span>
+          <span class="sub">+ device price (total price in the offer) · shipping included</span>
         </div>
         <ul class="tier-feats">
           <li><span class="chk">✓</span> Everything from Standard</li>
@@ -704,7 +722,7 @@
         <div class="tier-tagline">Digital Bunker + Handbook + Premium Support</div>
         <div class="tier-price">
           <span class="amount"><span class="base">299 €</span></span>
-          <span class="sub">+ device price (on request) · shipping included</span>
+          <span class="sub">+ device price (total price in the offer) · shipping included</span>
           <span class="sub" style="color:#00ffcc;opacity:0.75;margin-top:3px;">€50 more than Digital Bunker: ebook + premium support included</span>
         </div>
         <ul class="tier-feats">
@@ -734,7 +752,7 @@
         <div class="tier-tagline">Alien Phone + Termux &amp; Scripts Package</div>
         <div class="tier-price">
           <span class="amount"><span class="base">349 €</span></span>
-          <span class="sub">+ device price (on request) · shipping included</span>
+          <span class="sub">+ device price (total price in the offer) · shipping included</span>
         </div>
         <ul class="tier-feats">
           <li><span class="chk">✓</span> Everything from Alien Phone</li>
@@ -747,6 +765,10 @@
       </div>
 
     </div>
+
+    <p class="preis-hinweis">
+      The total price consists of the price of the tier and the price of the device. For orientation, non-binding: new devices currently cost roughly €400 to €1,100 depending on model and storage, used devices from about €250 (as of November 2026). Device prices change; only the total price that I state as a fixed final amount in the offer before you order is binding. All prices are final prices; as a small business under § 19 of the German VAT Act (UStG), no VAT is charged. <a href="#legal">Legal information on the purchase and withdrawal instructions</a>
+    </p>
 
     <div class="info-box" style="text-align:center; margin-top:18px;">
       <p>
@@ -984,21 +1006,21 @@
         <div class="step-num">1</div>
         <div class="step-body">
           <strong>Email with your tier and model</strong>
-          <span>Subject: <code>GrapheneOS-Service</code> — desired tier + model or budget, and whether you want it new or used. I reply with the total price.</span>
+          <span>Subject: <code>GrapheneOS-Service</code>. Tell me the desired tier, the model or your budget, and whether you want it new or used. This is a non-binding inquiry.</span>
         </div>
       </li>
       <li class="step">
         <div class="step-num">2</div>
         <div class="step-body">
-          <strong>Offer — you pay only after confirming</strong>
-          <span>Device price + tier fee, transparent total. No commitment before your confirmation.</span>
+          <strong>Binding offer by email</strong>
+          <span>You receive an offer stating the device, its condition, the total price as a fixed final amount and the delivery period, plus all information on the purchase including the withdrawal instructions. It is valid for 7 days. Before that you are not committed to anything.</span>
         </div>
       </li>
       <li class="step">
         <div class="step-num">3</div>
         <div class="step-body">
-          <strong>Payment via Bitcoin or fiat</strong>
-          <span>Lightning, onchain, SEPA bank transfer or card via Ko-fi. Memo format: <code>GrapheneOS [Tier] [Model]</code> — e.g. <em>GrapheneOS Alien Phone Pixel 9a</em>. QR codes and details on the <a href="/grapheneos-zahlung.html">payment page</a>.</span>
+          <strong>Confirmation and payment via Bitcoin or fiat</strong>
+          <span>You confirm by email and pay via Lightning, onchain, SEPA bank transfer or card via Ko-fi. As soon as I have received both, the contract is concluded and you get a confirmation. Memo format: <code>GrapheneOS [Tier] [Model]</code>, e.g. <em>GrapheneOS Alien Phone Pixel 9a</em>. QR codes and details on the <a href="/en/grapheneos-zahlung.html">payment page</a>.</span>
         </div>
       </li>
       <li class="step">
@@ -1019,7 +1041,7 @@
         <div class="step-num">6</div>
         <div class="step-body">
           <strong>Shipping + ebook link (from Alien Phone)</strong>
-          <span>DHL, shipping included — delivery approx. 2 weeks. Packstation explicitly possible. From Alien Phone: personal download link for the ebook bundle via email. If anything comes up (e.g. device out of stock) I'll reach out beforehand. <strong>Currently shipping within Germany only.</strong> For international inquiries, feel free to email — I'll see what I can do.</span>
+          <span>DHL, shipping included. Delivery at the latest 21 days after conclusion of the contract, usually after about two weeks. Packstation explicitly possible. From Alien Phone: personal download link for the ebook bundle via email. <strong>Currently shipping within Germany only.</strong> For international inquiries, feel free to email and I'll see what I can do.</span>
         </div>
       </li>
     </ol>
@@ -1054,21 +1076,66 @@
     <p style="color:#888;font-size:0.9em;margin:0 0 18px 0;">
       ⚡ Lightning &nbsp;·&nbsp; ₿ Onchain &nbsp;·&nbsp; 🏦 Bank transfer &nbsp;·&nbsp; 💳 Card
     </p>
-    <a href="/grapheneos-zahlung.html" style="display:block;text-align:center;padding:14px 0;border-radius:10px;border:1px solid rgba(0,255,204,0.5);color:#00ffcc;background:rgba(0,255,204,0.06);font-weight:bold;font-size:1em;text-decoration:none;transition:background 0.2s,border-color 0.2s;" onmouseover="this.style.background='rgba(0,255,204,0.14)';this.style.borderColor='#00ffcc';" onmouseout="this.style.background='rgba(0,255,204,0.06)';this.style.borderColor='rgba(0,255,204,0.5)';">
+    <a href="/en/grapheneos-zahlung.html" style="display:block;text-align:center;padding:14px 0;border-radius:10px;border:1px solid rgba(0,255,204,0.5);color:#00ffcc;background:rgba(0,255,204,0.06);font-weight:bold;font-size:1em;text-decoration:none;transition:background 0.2s,border-color 0.2s;" onmouseover="this.style.background='rgba(0,255,204,0.14)';this.style.borderColor='#00ffcc';" onmouseout="this.style.background='rgba(0,255,204,0.06)';this.style.borderColor='rgba(0,255,204,0.5)';">
       Payment page →
     </a>
 
-    <!-- ===== LEGAL ===== -->
-    <details class="acc-section">
-    <summary><h2><svg style="width:1em;height:0.9em;vertical-align:-0.1em;filter:drop-shadow(0 0 3px rgba(255,170,68,0.6));" viewBox="0 0 36 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18 1 L34 31 L2 31 Z" fill="#1a0d00" stroke="#ffaa44" stroke-width="0.9" stroke-linejoin="round"/><line x1="18" y1="11" x2="18" y2="21" stroke="#ffaa44" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="26" r="1.6" fill="#ffaa44"/></svg> Legal &amp; Disclaimer</h2><span class="acc-arrow">▶</span></summary>
+    <!-- ===== LEGAL INFORMATION ON THE PURCHASE (since 28.11.2026, translation of the German page) ===== -->
+    <details class="acc-section" id="legal" open>
+    <summary><h2><svg style="width:1em;height:0.9em;vertical-align:-0.1em;filter:drop-shadow(0 0 3px rgba(255,170,68,0.6));" viewBox="0 0 36 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18 1 L34 31 L2 31 Z" fill="#1a0d00" stroke="#ffaa44" stroke-width="0.9" stroke-linejoin="round"/><line x1="18" y1="11" x2="18" y2="21" stroke="#ffaa44" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="26" r="1.6" fill="#ffaa44"/></svg> Legal information on the purchase</h2><span class="acc-arrow">▶</span></summary>
 
-    <div class="disclaimer">
-      <p><strong>No repair service.</strong> I only set up devices I source myself — brand new from retail or used/refurbished in verified condition. Devices sent in by customers, and defective devices, are not accepted.</p>
-      <p><strong>Software "as is".</strong> Official, unmodified GrapheneOS from grapheneos.org. No warranty for compatibility with specific apps or banking services.</p>
-      <p><strong>Support depends on tier, no ongoing support contract.</strong> With Standard, the service ends at delivery. From Digital Bunker I answer setup questions by email with no fixed response time; from Alien Phone with a response within 48 hours (weekdays).</p>
-      <p><strong>Warranty &amp; reversibility.</strong> For brand-new devices, an important distinction: Google's hardware warranty only ever covers hardware components anyway — genuine hardware defects (battery, display, microphone) generally remain covered, since Google only excludes damage caused <em>by the modification itself</em>. The switch to GrapheneOS is also <strong>fully reversible</strong>: with your device passphrase you can re-flash stock Android at any time and re-lock the bootloader — back to factory state, with no permanent trace (unlike Samsung Knox, Pixel has no permanent hardware fuse).</p>
-      <p><strong>Proof of purchase included (new devices).</strong> For a brand-new device I include the original receipt — bought with cash in retail, so the receipt carries no name. This lets you handle a hardware defect directly through the retailer or manufacturer. A used device comes without a retail receipt and, depending on its age, may have no remaining warranty — in return the price is considerably lower. Condition and warranty status are stated honestly in the offer. Tip: before sending a device in, flash back to stock Android and re-lock the bootloader.</p>
-      <p><strong>Privacy.</strong> I store only your delivery address and model request. No sharing with third parties.</p>
+    <div class="legal">
+      <p><a class="widerruf-btn" href="https://api.alien-investor.org/books/widerruf?lang=en">Withdraw from contract &rarr;</a></p>
+      <!-- RECHTSBLOCK-ANFANG -->
+      <p><strong>Seller:</strong> Alien Investor – Patrik Pietruschka, c/o Online-Impressum 1385, Europaring 90, 53757 Sankt Augustin, Germany. Email (fastest): kontakt@alien-investor.org, phone: +49 175 2886377</p>
+      <p><strong>What you buy:</strong> a Google Pixel smartphone that I source for you (new from retail or used, as agreed in the offer), with GrapheneOS installed and set up according to the tier you booked. Model, storage, colour, condition and the services of the tier are stated in my offer. From the Alien Phone tier upwards, the GrapheneOS handbook is included as an ebook (German and English edition, each a ZIP with EPUB, MOBI, AZW3 and PDF, without DRM, personal download link, valid for 30 days, max. 3 downloads per edition). I do not set up devices sent in by customers.</p>
+      <p><strong>Price:</strong> The total price consists of the price of the tier (Standard €179, Digital Bunker €249, Alien Phone €299, Alien Phone Pro €349) and the price of the device. The device price is based on the current retail price of the chosen model (new device) or on the market price for a checked used device. I state the total price as a fixed final amount in my offer before you order. Shipping within Germany is included, no further costs are added. As a small business under § 19 of the German VAT Act (UStG), no VAT is charged. For payment in Bitcoin, the equivalent of the total price at the exchange rate at the moment you send the payment applies. On request you get a Lightning invoice for the exact amount.</p>
+      <p><strong>Payment:</strong> in advance via Lightning, Bitcoin Onchain, SEPA transfer or card via Ko-fi. After a withdrawal I reimburse you using the same means of payment; for Bitcoin, the Bitcoin amount I received from you. I bear the fees of the reimbursement.</p>
+      <p><strong>Contract:</strong> The information on the website is not yet a binding offer. You tell me which tier and which model you want. I send you a binding offer by email stating the device, its condition, the total price and the delivery period. It is valid for 7 days. You accept it by confirming by email and paying the total price. The contract is concluded as soon as I have received both your confirmation and your payment within these 7 days. Before that you are not committed to anything. If your confirmation or your payment arrives later, the contract is only concluded if I confirm it to you by email; otherwise I refund the payment immediately. After the contract is concluded you receive a confirmation of the contract by email.</p>
+      <p><strong>Delivery:</strong> by DHL, within Germany only, also to a Packstation. The delivery period is binding: at the latest 21 days after conclusion of the contract. If I see that I cannot meet it, I will contact you beforehand. You can then rescind the contract immediately and get your money back, or wait. Your statutory rights in the event of late delivery remain unaffected. I send the download link for the ebook (from the Alien Phone tier upwards) by email when the device is shipped.</p>
+      <p><strong>Legal guarantee:</strong> The statutory legal guarantee of conformity applies. If the device or my setup is defective, write to me. Your contact is me, not the retailer I bought the device from. Claims for defects generally become time-barred two years after delivery, in certain cases later, for example after a repair (§ 475e German Civil Code). For a used device they generally become time-barred one year after delivery if we expressly and separately agree on this before the purchase. This agreement and every deviation from the condition of a new device (for example battery capacity, signs of use, scope of delivery, end of security updates) are set out in a separate section of my offer, and you confirm them with a separate sentence in your confirmation. I sell used devices only with this agreement. For the ebook, the statutory legal guarantee for digital content applies (§§ 327 et seq. German Civil Code). The EU harmonised notice on the legal guarantee is shown directly below, more information: <a href="https://europa.eu/youreurope/guarantees" target="_blank" rel="noopener">https://europa.eu/youreurope/guarantees</a></p>
+      <figure class="eu-mitteilung">
+        <a href="/gewaehrleistung-mitteilung-en.svg" target="_blank" rel="noopener"><img src="/gewaehrleistung-mitteilung-en.svg" width="595" height="842" loading="lazy" alt="EU harmonised notice: Minimum two-year legal guarantee protection for goods sold in the European Union. Sellers are liable for any lack of conformity which existed when the goods were delivered and which becomes apparent within the legal guarantee period. For second-hand goods, a shorter period may apply, but not less than one year."></a>
+        <figcaption>EU harmonised notice on the legal guarantee (official version, unchanged). Click to open it in full size.</figcaption>
+      </figure>
+      <p><strong>Manufacturer's warranty:</strong> I do not give a warranty of my own. Google grants a voluntary manufacturer's warranty for Pixel devices under its own terms (two years from the first purchase, hardware only). Under these terms it applies to consumers who bought the device from Google or from a retailer authorised by Google, and Google excludes devices with unauthorised modifications by third parties. You buy the device from me, with GrapheneOS instead of the original Android. Whether Google grants the warranty in your case depends on Google's terms. I cannot promise it. For a new device I enclose the retailer's receipt (paid in cash, no name on it). A used device comes without a retailer's receipt. Your statutory rights against me under the legal guarantee exist independently of this.</p>
+      <p><strong>Software and updates:</strong> The device runs the official, unmodified version of GrapheneOS. The bootloader is locked and OEM unlocking is switched off. Operating system updates are provided by the GrapheneOS project and reach the device directly over the internet. Until when the project supplies a model with security updates is stated in its device list on grapheneos.org. This depends on how long Google supports the model. The date for your device is stated in the offer. My own apps are updated by Obtainium from my releases. The switch to GrapheneOS can be reversed: you can reinstall Google's original Android and lock the bootloader (instructions on grapheneos.org).</p>
+      <p><strong>Compatibility:</strong> GrapheneOS is not a Google-certified Android. Some apps therefore do not work or work only with restrictions, in particular some banking apps and contactless payment with Google Wallet. Apps that need Google services only run with sandboxed Google Play services, which you can install yourself. If you depend on a specific app, ask before ordering.</p>
+      <p><strong>Support:</strong> Standard comes without setup support. From Digital Bunker I answer setup questions by email with no fixed response time, from Alien Phone within 48 hours on working days, in each case until 6 months after delivery. Your rights under the legal guarantee do not depend on the tier.</p>
+      <p><strong>Right of withdrawal:</strong> You can withdraw from the contract until 14 days after receiving the device, even if it has already been set up. The withdrawal instructions and the model withdrawal form are below. Please do not send the device to the address in Sankt Augustin, only letters are accepted there. I will tell you the return address immediately after receiving your withdrawal. After a withdrawal I deactivate the download link of the ebook; you may then no longer use the ebook or pass it on to others (§ 357(8), § 327p(1) German Civil Code).</p>
+      <p><strong>Energy label and repair:</strong> New devices placed on the EU market since 20 June 2025 have an EU energy label with an energy efficiency class (scale A to G) and a repairability class (scale A to E). I state both classes for your model in the offer, right next to the price, with links to the label and the product information sheet in the EU product database EPREL. The labelling obligation does not apply to used devices. Spare parts and repair via Google (repair service, cost calculator, genuine parts via iFixit): <a href="https://g.co/pixelrepair" target="_blank" rel="noopener">https://g.co/pixelrepair</a></p>
+      <p><strong>Battery and disposal:</strong> <svg class="tonne" viewBox="0 0 24 24" width="22" height="22" role="img" aria-label="Symbol: crossed-out wheeled bin"><path d="M8 7h8l-1 11H9z" fill="none" stroke="#ccc" stroke-width="1.4" stroke-linejoin="round"/><path d="M7 7h10M10 5h4" stroke="#ccc" stroke-width="1.4" stroke-linecap="round"/><circle cx="9.5" cy="19.5" r="1" fill="#ccc"/><path d="M4 4l16 16M20 4L4 20" stroke="#ff6666" stroke-width="1.4" stroke-linecap="round"/></svg>The device has a built-in lithium-ion battery. The crossed-out wheeled bin symbol means: device and battery must not be disposed of with household waste. You are legally obliged to hand in old devices and waste batteries separately from household waste. Hand in a device you no longer use, including its battery, at a municipal collection point or at a retailer's take-back point; this is free of charge. Delete your data first. Batteries contain substances that can harm the environment and health if disposed of incorrectly. Lithium batteries can catch fire if they are damaged, short-circuited or strongly heated: do not charge or open a damaged or swollen device, and take it to a collection point. Using a device for a long time or passing it on avoids waste.</p>
+      <p><strong>Dispute resolution:</strong> I am neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.</p>
+      <p><strong>Privacy:</strong> For the offer, the contract, shipping and my legal obligations I process your name, your delivery address, your email address, your order and the payment (Art. 6(1)(b) and (c) GDPR). Recipients are DHL (delivery address), my email provider, for letters the service behind my c/o address and, depending on the payment method, my bank or Ko-fi with the payment service chosen there (PayPal or Stripe). I keep documents on the purchase for six to eight years as required by § 147 of the German Fiscal Code (AO). You have the right to access, rectification, erasure, restriction of processing and to lodge a complaint with a data protection supervisory authority. The controller is the seller named above.</p>
+      <details>
+        <summary>Withdrawal instructions and model withdrawal form</summary>
+        <h4>Withdrawal instructions</h4>
+        <p><strong>Right of withdrawal</strong></p>
+        <p>You have the right to withdraw from this contract within 14 days without giving any reason.</p>
+        <p>The withdrawal period will expire after 14 days from the day on which you acquire, or a third party other than the carrier and indicated by you acquires, physical possession of the goods.</p>
+        <p>To exercise the right of withdrawal, you must inform us (Alien Investor – Patrik Pietruschka, c/o Online-Impressum 1385, Europaring 90, 53757 Sankt Augustin, Germany, phone: +49 175 2886377, email: kontakt@alien-investor.org) of your decision to withdraw from this contract by an unequivocal statement (e.g. a letter sent by post or email). You may use the attached model withdrawal form, but it is not obligatory.</p>
+        <p>You can also electronically fill in and submit the model withdrawal form or any other unequivocal statement on our website <a href="https://api.alien-investor.org/books/widerruf?lang=en">https://api.alien-investor.org/books/widerruf?lang=en</a>. If you use this option, we will communicate to you an acknowledgement of receipt of such a withdrawal on a durable medium (e.g. by email) without delay.</p>
+        <p>To meet the withdrawal deadline, it is sufficient for you to send your communication concerning your exercise of the right of withdrawal before the withdrawal period has expired.</p>
+        <p><strong>Effects of withdrawal</strong></p>
+        <p>If you withdraw from this contract, we shall reimburse to you all payments received from you, including the costs of delivery (with the exception of the supplementary costs resulting from your choice of a type of delivery other than the least expensive type of standard delivery offered by us), without undue delay and in any event not later than 14 days from the day on which we are informed about your decision to withdraw from this contract. We will carry out such reimbursement using the same means of payment as you used for the initial transaction, unless you have expressly agreed otherwise; in any event, you will not incur any fees as a result of such reimbursement. We may withhold reimbursement until we have received the goods back or you have supplied evidence of having sent back the goods, whichever is the earliest.</p>
+        <p>You shall send back the goods or hand them over to the return address that we will communicate to you without undue delay after receiving your withdrawal, without undue delay and in any event not later than 14 days from the day on which you communicate your withdrawal from this contract to us. The deadline is met if you send back the goods before the period of 14 days has expired.</p>
+        <p>You will have to bear the direct cost of returning the goods.</p>
+        <p>You are only liable for any diminished value of the goods resulting from the handling other than what is necessary to establish the nature, characteristics and functioning of the goods.</p>
+        <p><em>End of withdrawal instructions</em></p>
+        <h4>Model withdrawal form</h4>
+        <p>(complete and return this form only if you wish to withdraw from the contract)</p>
+        <ul>
+          <li>To Alien Investor – Patrik Pietruschka, c/o Online-Impressum 1385, Europaring 90, 53757 Sankt Augustin, Germany, kontakt@alien-investor.org:</li>
+          <li>I/We (*) hereby give notice that I/We (*) withdraw from my/our (*) contract of sale of the following goods (*)/for the provision of the following service (*),</li>
+          <li>Ordered on (*)/received on (*),</li>
+          <li>Name of consumer(s),</li>
+          <li>Address of consumer(s),</li>
+          <li>Signature of consumer(s) (only if this form is notified on paper),</li>
+          <li>Date</li>
+        </ul>
+        <p>(*) Delete as appropriate.</p>
+      </details>
+      <!-- RECHTSBLOCK-ENDE -->
     </div>
 
     <div class="warn-box">
@@ -1083,7 +1150,7 @@
       <h3>Write to me — I'll reply with an offer</h3>
       <p>
         Choose your tier · Name your model (or budget) · Send an email.<br>
-        I'll reply with the total price and details. You only pay after confirming.
+        I'll reply with a binding offer including the total price. Only then do you decide and pay.
       </p>
       <a class="mail-link" href="mailto:kontakt@alien-investor.org?subject=GrapheneOS-Service">
         Send Email →
@@ -1095,14 +1162,15 @@
 
     <div class="info-box">
       <p>
-        <strong>What to include:</strong> Desired tier (Standard / Digital Bunker / Alien Phone / Pro) · Model or budget · Delivery address or Packstation · any questions. That's all.
+        <strong>What to include:</strong> Desired tier (Standard / Digital Bunker / Alien Phone / Pro) · Model or budget · new or used · any questions. That's all. I only need the delivery address with your confirmation.
       </p>
     </div>
 
     <!-- FOOTER -->
     <footer>
+      <p class="widerruf-link" style="margin:0 0 12px 0;"><a href="https://api.alien-investor.org/books/widerruf?lang=en" style="color:#00ffcc; font-weight:bold; text-decoration:underline;">Withdraw from contract</a> <span style="color:#666;">·</span> <a href="https://api.alien-investor.org/books/widerruf" style="color:#00ffcc; font-weight:bold; text-decoration:underline;">Vertrag widerrufen</a></p>
       <p>
-        Alien Investor · <a href="https://mein.online-impressum.de/alien-investor/" target="_blank" rel="noopener">Imprint</a> · <a href="/en/lizenzen.html" class="lizenzen-link" style="color:#555; text-decoration:none;">Licenses</a> · <a href="mailto:kontakt@alien-investor.org">Contact</a> · <a href="/grapheneos-zahlung.html">Payment</a>
+        Alien Investor · <a href="https://mein.online-impressum.de/alien-investor/" target="_blank" rel="noopener">Legal Notice</a> · <a href="/en/lizenzen.html" class="lizenzen-link" style="color:#555; text-decoration:none;">Licenses</a> · <a href="mailto:kontakt@alien-investor.org">Contact</a> · <a href="/en/grapheneos-zahlung.html">Payment</a> · <a href="#legal">Legal information on the purchase</a>
       </p>
       <p>
         GrapheneOS is an open source project at <a href="https://grapheneos.org" target="_blank" rel="noopener">grapheneos.org</a>. Not financial or legal advice. All decisions are your own responsibility.
