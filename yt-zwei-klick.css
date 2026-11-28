@@ -1,0 +1,21 @@
+/* yt-zwei-klick.css — Zwei-Klick-Lösung für YouTube (seit 29.11.2026), gehört zu /yt-zwei-klick.js.
+   Die Box füllt das vorhandene 16:9-Feld (.video-container bzw. Feld mit padding-bottom:56.25%). */
+.yt2 { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
+.yt2-start { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; cursor: pointer; text-decoration: none; }
+.yt2-start img { width: 100%; height: 100%; object-fit: cover; display: block; border: 0; }
+.yt2-play { position: absolute; top: 50%; left: 50%; width: 68px; height: 48px; margin: -30px 0 0 -34px; border-radius: 12px;
+  background: rgba(0, 0, 0, 0.78); border: 2px solid #00ffcc; box-shadow: 0 0 14px rgba(0, 255, 204, 0.55); transition: background 0.2s ease; }
+.yt2-play::after { content: ""; position: absolute; top: 50%; left: 50%; margin: -10px 0 0 -6px; border-style: solid;
+  border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #00ffcc; }
+.yt2-start:hover .yt2-play, .yt2-start:focus-visible .yt2-play { background: #00ffcc; }
+.yt2-start:hover .yt2-play::after, .yt2-start:focus-visible .yt2-play::after { border-left-color: #000; }
+.yt2-start:focus-visible { outline: 2px solid #00ffcc; outline-offset: -2px; }
+.yt2-hinweis { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 6px 10px; font-size: 12px; line-height: 1.35;
+  font-family: Arial, sans-serif; font-style: normal; color: #ddd; background: rgba(0, 0, 0, 0.8); text-align: left; }
+.yt2-hinweis a { color: #00ffcc; text-decoration: underline; }
+.yt2-player { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+@media (max-width: 480px) {
+  .yt2-hinweis { font-size: 10.5px; padding: 3px 7px; line-height: 1.3; }
+  .yt2-play { width: 56px; height: 40px; margin: -26px 0 0 -28px; }
+  .yt2-play::after { margin: -8px 0 0 -5px; border-width: 8px 0 8px 14px; }
+}
