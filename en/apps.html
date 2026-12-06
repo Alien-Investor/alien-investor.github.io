@@ -758,13 +758,16 @@
           <li>Breakdown by category, search and filter, your own categories</li>
           <li>Settings: selectable auto-lock, colour theme; built-in manual, German/English following the system language</li>
           <li>CSV export for your own analysis, encrypted .vault backup</li>
-          <li>AES-256-GCM encryption with master password, not a single system permission, not even internet</li>
+          <li>AES-256-GCM encryption, key derived from your master password with Argon2id – makes brute-forcing costly</li>
+          <li>Optional fingerprint unlock – after every restart the master password first (by default; can be turned off when enabling), and it switches itself off when a new fingerprint is enrolled</li>
+          <li>No internet permission (fingerprint only), FLAG_SECURE, no cloud backup and no device transfer</li>
           <li>Open source, no independent audit so far</li>
         </ul>
 
         <details class="more">
           <summary>New in recent versions</summary>
           <ul>
+            <li>Since v2.0: fingerprint unlock (optional) and Argon2id instead of PBKDF2 – the app converts your vault and older backups itself when it opens them, older versions cannot open backups made with v2.0; failed-attempt brake; auto-lock measures the time in the background with the clock since boot, changing the clock no longer helps; excluded from cloud backup and device transfer; an internal security audit before the release</li>
             <li>Since v1.13: maintenance release after an internal security audit – paused fixed costs keep their pause when resumed (before, the paused months counted again retroactively), a typed password no longer stays on the lock screen, "Cancel" during a restore really cancels, deleting asks more safely; the share module no longer registers a receiver that other apps can reach</li>
             <li>Since v1.12: income as single entries (e.g. salary, refunds) with its own categories – from the first income on, the overview and the year view show a balance with income, expenses, net and savings rate; without income both stay as before; CSV column "Art" (expense/income); new app icon</li>
             <li>Since v1.11: if the app locks while the file picker for a backup is open, the chosen file is not lost – if you unlock within five minutes, the restore continues with that file; read errors are reported</li>
