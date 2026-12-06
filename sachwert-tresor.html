@@ -195,7 +195,7 @@
   </svg>
 
   <div class="top-nav">
-    <a href="index.html">← Zurück zur Zentrale</a>
+    <a href="index.html"><svg class="ai-i ai-i-links" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Zurück zur Zentrale</a>
   </div>
 
   <h1>Sachwert-Tresor</h1>
@@ -214,14 +214,14 @@
     <div class="cta">
       <h3 style="margin-top:0;">Als App, nicht als Website</h3>
       <p>Für Android / GrapheneOS als signierte APK, für den Linux-Desktop als Flatpak — beide ohne Netz, beide mit demselben Tresor-Format.</p>
-      <a class="btn" href="#bekommen">→ So bekommst du ihn</a>
+      <a class="btn" href="#bekommen"><svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> So bekommst du ihn</a>
     </div>
 
     <h2>Was er kann</h2>
     <div class="box">
       <ul>
         <li><strong>Bitcoin, Gold & Silber</strong> — Käufe, Verkäufe und Entnahmen erfassen. Edelmetalle nach Stückzahl × Stückelung (Münze/Barren, Feinheit, Händler).</li>
-        <li><strong>Netto-Bestand & Wert</strong> — was du wirklich hältst, plus investierter Einstand. Aktuelle Preise trägst du selbst ein (bewusst keine Netz-Abfrage) oder fügst seit v3.9 die Kurszeile aus <a href="https://api.alien-investor.org/mission-control-v2.html">Mission Control</a> ein → daraus Wert und Gewinn/Verlust.</li>
+        <li><strong>Netto-Bestand & Wert</strong> — was du wirklich hältst, plus investierter Einstand. Aktuelle Preise trägst du selbst ein (bewusst keine Netz-Abfrage) oder fügst seit v3.9 die Kurszeile aus <a href="https://api.alien-investor.org/mission-control-v2.html">Mission Control</a> ein <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> daraus Wert und Gewinn/Verlust.</li>
         <li><strong>EUR, USD oder CHF</strong> — jede Buchung in ihrer Währung erfassen (seit v2.1). Summen bleiben je Währung getrennt, umgerechnet wird nichts — die App fragt keine Kurse ab. Optional mit EUR-Gegenwert vom Buchungstag, damit der Steuertool-Export vollständig bleibt.</li>
         <li><strong>KYC-Trennung</strong> — Käufe über Broker (KYC) und privat/P2P (noKYC) bleiben sauber getrennt.</li>
         <li><strong>Steuertool-Export</strong> — exportiert <code>manual_buys.csv</code> / <code>manual_sales.csv</code> direkt im Format des <a href="btc-steuertool.html">BTC-Steuertools</a>.</li>
@@ -347,7 +347,7 @@
         Der Client-Code ist quelloffen (MIT-Lizenz) und kostenlos. Build-, Signatur- und Server-Interna
         bleiben privat, der prüfbare Teil — die App selbst — ist offen. Keine Konten, keine Server-Abhängigkeit.
       </p>
-      <p>🔗 <a href="https://github.com/Alien-Investor/sachwert-tresor" target="_blank" rel="noopener">github.com/Alien-Investor/sachwert-tresor</a></p>
+      <p><svg class="ai-i ai-i-link" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em;color:#00ffcc;filter:drop-shadow(0 0 3px #00ffcc88)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L11.8 5.8"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.4-1.4"/></svg> <a href="https://github.com/Alien-Investor/sachwert-tresor" target="_blank" rel="noopener">github.com/Alien-Investor/sachwert-tresor</a></p>
     </div>
 
     <p style="color:#ccc;">
@@ -367,15 +367,15 @@
       const key = 'liked_' + window.location.pathname.replace(/[^a-z0-9]/gi, '_');
       const btn = document.getElementById('likeButton');
       const msg = document.getElementById('likeMsg');
-      function done(){ btn.disabled = true; btn.textContent = '✓ Danke!'; msg.textContent = 'Freut mich, dass dir das Tool gefällt.'; }
+      function done(){ btn.disabled = true; btn.innerHTML = '<span style="white-space:nowrap"><svg class="ai-i ai-i-haken" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg> Danke!</span>'; msg.textContent = 'Freut mich, dass dir das Tool gefällt.'; }
       if (localStorage.getItem(key)) done();
       btn.addEventListener('click', function(){ localStorage.setItem(key, '1'); done(); });
     })();
   </script>
 
   <div class="back-links">
-    <a href="blog.html" style="font-size:1.1em;">← Zurück zur Blog-Übersicht</a>
-    <a href="index.html" style="font-size:1.1em;">← Zurück zur Zentrale</a>
+    <a href="blog.html" style="font-size:1.1em;"><svg class="ai-i ai-i-links" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Zurück zur Blog-Übersicht</a>
+    <a href="index.html" style="font-size:1.1em;"><svg class="ai-i ai-i-links" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Zurück zur Zentrale</a>
   </div>
 
   <hr style="border-color:#222; margin:3em 0;">
