@@ -208,8 +208,14 @@
       <li><strong>Fair-Value-Indikator:</strong> Formel wie oben. Der aktuelle Gewinn je Aktie ist der Gewinn der
         letzten zwölf Monate laut Yahoo Finance. Nennt Yahoo Finance ihn bei den Kursdaten nicht, nimmt der Analyzer den
         Zwölfmonatswert aus Yahoos Gewinnrechnung und rechnet ihn, falls nötig, mit dem aktuellen Devisenkurs in die
-        Kurswährung um. Nach dem letzten Jahresabschluss rechnet der Analyzer nicht mit einer Wachstumsrate weiter, sondern
-        verbindet ihn mit diesem Zwölfmonatswert. Fehlt ein verwertbarer Zwölfmonatswert, endet der Gewinnverlauf beim letzten Jahresabschluss:
+        Kurswährung um. Berichtet das Unternehmen in einer anderen Währung als der Kurs, nimmt der Analyzer seit dem
+        11. Dezember 2026 diesen Zwölfmonatswert auch dann, wenn Yahoo Finance bei den Kursdaten einen Gewinn nennt:
+        Yahoos Wert beruht offenbar auf älteren Devisenkursen. In einem Test mit den Daten vom 10. Dezember 2026 lagen die
+        beiden Werte bei über 50 der 66 Listings, bei denen der Analyzer umstellt, mehr als 3 % auseinander, bei TotalEnergies
+        in Paris über 8 %. Der Zwölfmonatswert ersetzt Yahoos Wert nur, wenn er zum letzten Quartal laut Yahoo Finance gehört,
+        dasselbe Vorzeichen hat und höchstens 20 % abweicht; das aktuelle KGV ist dann der Kurs geteilt durch diesen Wert.
+        Nach dem letzten Jahresabschluss rechnet der Analyzer nicht mit einer Wachstumsrate weiter, sondern
+        verbindet ihn mit dem verwendeten Zwölfmonatswert. Fehlt ein verwertbarer Zwölfmonatswert, endet der Gewinnverlauf beim letzten Jahresabschluss:
         Der KGV-Median läuft dann nur bis dorthin, ein aktuelles KGV und einen aktuellen Fair Value zeigt der Analyzer
         nicht. Bis zum 6. November 2026 lief in beiden Fällen der Gewinn des letzten Geschäftsjahres flach weiter (Samsung
         Electronics: KGV-Median 17,4 statt 13,9 und „79 % über“ statt „35 % unter Fair Value“, Stand 5. November 2026). Liegt der Kurs mehr als 15 % über oder

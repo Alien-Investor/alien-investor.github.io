@@ -208,8 +208,14 @@
       <li><strong>Fair value indicator:</strong> formula as above. Current earnings per share are the earnings of the
         last twelve months according to Yahoo Finance. If Yahoo Finance does not give them with the price data, the
         analyzer takes the twelve-month figure from Yahoo's income statement and, if needed, converts it into the price
-        currency at the current exchange rate. After the last annual report, the analyzer does not extrapolate with a growth
-        rate but connects it to this twelve-month figure. If there is no usable twelve-month figure, the earnings history ends at the
+        currency at the current exchange rate. If the company reports in a different currency from the share price, the
+        analyzer has used this twelve-month figure since 11 December 2026 even when Yahoo Finance gives earnings with the
+        price data: Yahoo's figure appears to be based on older exchange rates. In a test with data from 10 December 2026
+        the two figures differed by more than 3% for over 50 of the 66 listings where the analyzer switches, and by more
+        than 8% for TotalEnergies in Paris. The twelve-month figure only replaces Yahoo's if it belongs to the latest quarter
+        given by Yahoo Finance, has the same sign and differs by no more than 20%; the current P/E is then the share price
+        divided by this figure. After the last annual report, the analyzer does not extrapolate with a growth
+        rate but connects it to the twelve-month figure in use. If there is no usable twelve-month figure, the earnings history ends at the
         last annual report: the P/E median then runs only up to that point, and the analyzer shows no current P/E and no
         current fair value. Until 6 November 2026 the earnings of the last fiscal year were held flat in both cases (Samsung
         Electronics: P/E median 17.4 instead of 13.9 and "79% above" instead of "35% below fair value", as of 5 November
