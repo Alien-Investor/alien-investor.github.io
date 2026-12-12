@@ -38,7 +38,7 @@
   <div class="top-nav"><a href="index.html"><svg class="ai-i ai-i-links" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Zurück zur Zentrale</a></div>
 
   <h1>Privacy Browser im Vergleich</h1>
-  <p class="byline"><em>von Alien Investor · Mai 2026</em></p>
+  <p class="byline"><em>von Alien Investor · Mai 2026 · Stand: 12. Dezember 2026</em></p>
 
   <article id="content">
 
@@ -48,9 +48,9 @@
     </p>
     <p>
       Jede Website, die du besuchst, empfängt deinen <strong>Browser-Fingerprint</strong>: Betriebssystem,
-      Bildschirmauflösung, Schriftarten, GPU, Canvas-Werte, installierte Plugins, Zeitzone, Spracheinstellungen.
-      Diese Kombination ist so einzigartig wie ein Fingerabdruck — und sie funktioniert ohne Cookies,
-      ohne JavaScript-Tracking und ohne dass du irgendetwas speicherst.
+      Bildschirmauflösung, Schriftarten, GPU, Canvas-Werte, Zeitzone, Spracheinstellungen.
+      Diese Kombination ist so einzigartig wie ein Fingerabdruck — und sie funktioniert ohne Cookies
+      und ohne dass du irgendetwas speicherst.
     </p>
     <p>
       Ein normaler Inkognito-Modus hilft dagegen kaum: Er vergisst Cookies und Verlauf, die meisten dieser Merkmale bleiben gleich. Ein VPN auch nicht.
@@ -75,14 +75,13 @@
       <strong>Uniformität (Firefox-Basis):</strong> Alle Nutzer sehen für Tracker exakt identisch aus.
       Gleiche Canvas-Werte, gleiche Schriftarten, gleiche Fenstergröße durch Letterboxing, Zeitzone immer UTC.
       Die Logik: Wenn alle gleich aussehen, kann niemand erkannt werden. Dieses Konzept stammt aus dem Tor-Projekt
-      und steckt in <code>privacy.resistFingerprinting</code> (RFP) — dem Anti-Fingerprinting-Kern von Firefox.
+      und steckt in der Firefox-Einstellung <code>privacy.resistFingerprinting</code> (RFP), die ab Werk ausgeschaltet ist.
     </p>
     <p>
-      <strong>Randomisierung (Chromium-Basis):</strong> Der Fingerprint wird bei jedem Seitenaufruf leicht verändert.
-      Canvas-Werte, Audio-Ausgaben und Schriftmessungen bekommen zufälliges Rauschen injiziert.
-      Braves Implementierung heißt <strong>"Farbling"</strong>. Das Problem: Chromium legt Hardware-Details
-      (GPU-Modell, CPU-Kerne) präzise offen — fortgeschrittene Tracker können Nutzer trotz Randomisierung
-      anhand dieser stabilen "Hardware-Anker" re-identifizieren.
+      <strong>Randomisierung (Chromium-Basis):</strong> Der Fingerprint wird je Website und Sitzung leicht verändert.
+      Canvas- und Audio-Werte bekommen zufälliges Rauschen injiziert.
+      Braves Implementierung heißt <strong>"Farbling"</strong>. Das Problem: Nicht jedes Merkmal wird verrauscht.
+      Was stabil bleibt, kann fortgeschrittenen Trackern trotz Randomisierung zur Wiedererkennung dienen.
     </p>
     <p>
       Aus reiner Privacy-Sicht ist die Firefox-Basis mit Uniformität überlegen.
@@ -101,7 +100,7 @@
     <p>
       Der Ad-Blocker ist in Rust direkt in den Browser-Kern integriert.
       Das macht ihn immun gegen Googles <strong>Manifest V3</strong> — die Schnittstelle,
-      die in Chrome den mächtigen uBlock Origin faktisch entkernt hat.
+      unter der in Chrome der vollwertige uBlock Origin nicht mehr läuft.
       Brave-Nutzer bekommen weiterhin vollständiges Blocking.
     </p>
 
@@ -113,8 +112,8 @@
         <li><svg class="ai-i ai-i-ok" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="#00ffcc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ja"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg> Nativer Ad-Blocker (Rust), MV3-immun</li>
         <li><svg class="ai-i ai-i-ok" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="#00ffcc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ja"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg> Schnell, Chromium-Sandboxing</li>
         <li><svg class="ai-i ai-i-warnung" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="#ffaa00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Achtung"><path d="M12 3.5 21.5 20H2.5z"/><path d="M12 9.5v4.5M12 17v.1"/></svg> Farbling-Randomisierung schwächer als Firefox-Uniformität</li>
-        <li><svg class="ai-i ai-i-warnung" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="#ffaa00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Achtung"><path d="M12 3.5 21.5 20H2.5z"/><path d="M12 9.5v4.5M12 17v.1"/></svg> Crypto-Bloat: Brave Wallet, Rewards, KI-Assistent ab Werk aktiv — alles deaktivierbar</li>
-        <li><svg class="ai-i ai-i-nein" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="#ff3b3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Nein"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg> 2020: Brave fügte ungefragt Affiliate-Codes bei Binance, Coinbase, Ledger und Trezor ein — CEO entschuldigte sich, Feature wurde deaktiviert</li>
+        <li><svg class="ai-i ai-i-warnung" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="#ffaa00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Achtung"><path d="M12 3.5 21.5 20H2.5z"/><path d="M12 9.5v4.5M12 17v.1"/></svg> Krypto- und KI-Ballast: Brave Wallet, Rewards und KI-Assistent Leo sind eingebaut und ab Werk sichtbar — nutzbar erst nach Zustimmung, Symbole ausblendbar</li>
+        <li><svg class="ai-i ai-i-nein" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="#ff3b3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Nein"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg> 2020: Brave ergänzte in Adressleisten-Vorschlägen ungefragt einen Affiliate-Code, etwa bei Binance — der CEO entschuldigte sich, die Vorschläge wurden ab Werk abgeschaltet</li>
       </ul>
     </div>
 
@@ -123,21 +122,21 @@
       Wer Windows oder macOS nutzt und keinen Firefox-Fork will.
     </p>
     <p>
-      <strong>Nach der Installation:</strong> Brave Rewards deaktivieren, Shields auf "Aggressiv" stellen,
-      eigene Telemetrie-Pings in den Einstellungen ausschalten.
+      <strong>Nach der Installation:</strong> Shields auf "Aggressiv" stellen, in den Einstellungen
+      die Produktanalyse (P3A) und Absturzberichte ausschalten, nicht genutzte Symbole wie Rewards, Wallet und Leo ausblenden.
     </p>
 
     <h3>2. LibreWolf — gehärtetes Firefox</h3>
 
     <p>
       LibreWolf ist ein Firefox-Fork mit einem klaren Ziel: alles entfernen, was nicht sein muss,
-      und alles härten, was bleibt. Mozilla-Telemetrie, Pocket, Firefox Sync, Fehlerberichte —
-      alles raus. <code>privacy.resistFingerprinting</code> ist ab Werk aktiv.
+      und alles härten, was bleibt. Mozilla-Telemetrie und Absturzberichte — raus.
+      Firefox Sync ist ab Werk aus. <code>privacy.resistFingerprinting</code> ist ab Werk aktiv.
       uBlock Origin ist vorinstalliert. Cookies werden beim Schließen gelöscht.
     </p>
     <p>
       Du bekommst starke Privacy ohne stundenlange Konfiguration.
-      Updates erscheinen laut Entwicklern innerhalb von drei Tagen nach dem Firefox-Release —
+      Updates erscheinen laut Entwicklern meist innerhalb von drei Tagen nach dem Firefox-Release —
       manchmal noch am selben Tag.
     </p>
 
@@ -148,7 +147,7 @@
         <li><svg class="ai-i ai-i-ok" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="#00ffcc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ja"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg> uBlock Origin vorinstalliert, volle MV3-freie Wirkung</li>
         <li><svg class="ai-i ai-i-ok" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="#00ffcc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ja"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg> Keine Telemetrie, keine Mozilla-Dienste</li>
         <li><svg class="ai-i ai-i-ok" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="#00ffcc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ja"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg> Gute Web-Kompatibilität (Firefox-Basis)</li>
-        <li><svg class="ai-i ai-i-warnung" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="#ffaa00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Achtung"><path d="M12 3.5 21.5 20H2.5z"/><path d="M12 9.5v4.5M12 17v.1"/></svg> Updates bis zu 3 Tage nach Firefox — kleines Sicherheitsfenster</li>
+        <li><svg class="ai-i ai-i-warnung" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="#ffaa00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Achtung"><path d="M12 3.5 21.5 20H2.5z"/><path d="M12 9.5v4.5M12 17v.1"/></svg> Updates meist bis zu 3 Tage nach Firefox — kleines Sicherheitsfenster</li>
         <li><svg class="ai-i ai-i-warnung" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="#ffaa00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Achtung"><path d="M12 3.5 21.5 20H2.5z"/><path d="M12 9.5v4.5M12 17v.1"/></svg> DRM (Netflix, Spotify) ab Werk deaktiviert — manuell aktivierbar</li>
         <li><svg class="ai-i ai-i-warnung" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="#ffaa00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Achtung"><path d="M12 3.5 21.5 20H2.5z"/><path d="M12 9.5v4.5M12 17v.1"/></svg> Firefox Sync standardmäßig aus — Login-Daten nicht automatisch synchronisiert</li>
       </ul>
@@ -195,14 +194,16 @@
     <h3>4. Firefox + arkenfox — volle Kontrolle</h3>
 
     <p>
-      Firefox ist der einzige unabhängige Browser-Motor jenseits von Chromium mit relevantem Marktanteil.
+      Firefox läuft auf Gecko, Mozillas eigener Engine, und basiert weder auf Chromium noch auf Apples WebKit.
       Allein schon deshalb ist seine Existenz wichtig.
     </p>
     <p>
-      <strong>arkenfox</strong> ist kein Browser, sondern eine <code>user.js</code>-Konfigurationsdatei —
-      ein Skript, das direkt in das Firefox-Profilverzeichnis kopiert wird und hunderte
-      Privacy-Einstellungen auf einmal härtet: RFP aktivieren, Telemetrie abschalten,
-      Tracking-Schutz auf Maximum, Speicher-Isolation aktivieren.
+      <strong>arkenfox</strong> ist kein Browser, sondern eine <code>user.js</code>-Konfigurationsdatei,
+      die direkt in das Firefox-Profilverzeichnis kopiert wird und über hundert
+      Privacy-Einstellungen auf einmal härtet: Telemetrie abschalten, Tracking-Schutz auf „Streng“,
+      Fingerprinting-Schutz verstärken. Dabei setzt arkenfox ab Werk auf den in Firefox eingebauten
+      Fingerprinting-Schutz (FPP). Das strengere Uniformitäts-Modell RFP ist optional und muss bewusst
+      zugeschaltet werden.
     </p>
     <p>
       Der Vorteil gegenüber LibreWolf: Mozilla-Updates kommen direkt und ohne Verzögerung.
@@ -233,9 +234,9 @@
       Keine Hintergrundverbindungen zu Google-Servern — null. Das ist die Stärke.
     </p>
     <p>
-      Die Schwäche: <strong>Es gibt keinen Tracking-Schutz und keinen Fingerprinting-Schutz ab Werk.</strong>
-      Erweiterungen müssen manuell installiert werden — es gibt keinen Web Store.
-      Updates erscheinen nicht automatisch und müssen manuell heruntergeladen werden.
+      Die Schwäche: <strong>Ab Werk gibt es keinen Werbe- und Tracking-Blocker, und viele zusätzliche Schutzfunktionen müssen von Hand eingeschaltet werden.</strong>
+      Erweiterungen lassen sich nicht über die Oberfläche des Chrome Web Store installieren, nur auf Umwegen von Hand.
+      Ein eingebautes Auto-Update gibt es nicht, neue Versionen müssen manuell heruntergeladen werden.
       Wer zu lange wartet, nutzt einen Browser mit bekannten, ungepatchten Sicherheitslücken.
     </p>
     <p>
@@ -245,18 +246,26 @@
     <h2>Manifest V3 — warum das alle betrifft</h2>
 
     <p>
-      Google hat die Transition zu <strong>Manifest V3</strong> in Chrome Ende 2024 abgeschlossen.
-      Die <code>webRequest</code>-API — die Grundlage für effektives Blocking — wurde durch
+      Google hat den Wechsel zu <strong>Manifest V3</strong> in Chrome 2025 abgeschlossen.
+      Seit Juli 2025 sind alte Manifest-V2-Erweiterungen mit Chrome 138 für alle Nutzer abgeschaltet,
+      Chrome 139 hat die Unterstützung im August 2025 ganz entfernt. Ende August 2026 hat Google
+      die letzten Manifest-V2-Erweiterungen auch aus dem Chrome Web Store genommen.
+      Die blockierende <code>webRequest</code>-API — die Grundlage für effektives Blocking — wurde durch
       die eingeschränkte <code>declarativeNetRequest</code>-API ersetzt.
     </p>
     <p>
       Konsequenz: <strong>uBlock Origin (Vollversion) läuft nicht mehr in Chrome.</strong>
-      uBlock Origin Lite ist MV3-kompatibel, verliert dabei aber entscheidende Fähigkeiten:
-      kein cosmetic filtering, keine eigenen Filterlisten, keine Anti-Circumvention-Techniken.
+      uBlock Origin Lite vom selben Entwickler arbeitet mit der neuen Schnittstelle und kann mehr als zu Beginn:
+      In den Filtermodi „Optimal“ (Standard) und „Complete“ blendet er auch Werbeflächen im Seitenaufbau aus
+      (kosmetisches Filtern), eigene Filter lassen sich anlegen und externe Filterlisten abonnieren.
+      Die Grenzen bleiben: Viele Filterregeln lassen sich nicht in die neue Schnittstelle übertragen,
+      gegen Seiten mit Werbeblocker-Erkennung wirkt er schwächer, und die mitgelieferten Filterlisten
+      werden nur mit einem Update der Erweiterung aktualisiert.
     </p>
     <p>
-      <strong>Nicht betroffen:</strong> Brave (nativer Rust-Blocker, außerhalb des Extension-Systems),
-      Firefox, LibreWolf, Mullvad Browser — alle bieten weiterhin uBlock Origin in voller Stärke.
+      <strong>Nicht betroffen:</strong> Brave (nativer Rust-Blocker, außerhalb des Extension-Systems).
+      Firefox, LibreWolf und Mullvad Browser führen uBlock Origin weiterhin in voller Stärke aus,
+      denn Mozilla unterstützt Manifest V2 und die blockierende <code>webRequest</code>-API weiter.
     </p>
 
     <h2>Empfehlung auf einen Blick</h2>
@@ -294,7 +303,7 @@
         <tr>
           <td>Besser vermeiden</td>
           <td><strong>Ungoogled Chromium</strong></td>
-          <td>Kein Schutz ab Werk, kein Auto-Update</td>
+          <td>Kaum Schutz ab Werk, kein Auto-Update</td>
         </tr>
       </tbody>
     </table>
@@ -307,7 +316,7 @@
     </p>
     <ul>
       <li><strong>uBlock Origin nur auf einem blanken Firefox nachinstallieren.</strong> LibreWolf und Mullvad Browser bringen ihn mit, Brave braucht ihn nicht, im Tor Browser nichts hinzufügen.</li>
-      <li><strong>DNS-over-HTTPS aktivieren</strong> — verhindert, dass dein Internetanbieter deine Domains mitliest. NextDNS oder Quad9, in Brave und Firefox als eigener Anbieter mit <code>https://dns.quad9.net/dns-query</code>. Mullvads öffentlicher DNS-Dienst endet am 2. November 2026.</li>
+      <li><strong>DNS-over-HTTPS aktivieren</strong> — verhindert, dass dein Internetanbieter deine DNS-Anfragen mitliest. NextDNS oder Quad9, in Brave und Firefox als eigener Anbieter mit <code>https://dns.quad9.net/dns-query</code>. Mullvad hat seinen öffentlichen verschlüsselten DNS-Dienst zum 2. November 2026 eingestellt und unterstützt stattdessen Quad9 finanziell. In Frankreich beantwortet Quad9 seit dem 24. November 2026 keine Anfragen mehr, dort nimm NextDNS.</li>
       <li><strong>Fingerprint testen:</strong> <a href="https://coveryourtracks.eff.org" target="_blank" rel="noopener">coveryourtracks.eff.org</a> der EFF zeigt, wie einzigartig dein Browser für Tracker wirkt.</li>
     </ul>
 
