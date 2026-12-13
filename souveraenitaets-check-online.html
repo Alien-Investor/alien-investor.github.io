@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="de" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- CSP: kein Netz, kein fremder Code. Stil und Skript nur per Hash (build_quiz.py), Schriften vom eigenen Server. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XNmM1H04/p7DRreOzsDego0PqjOfddHVvk7vYwdFlxk='; style-src 'self' 'sha256-1AbmXyeibMcs0r4O4fTozevWGelHjmQCO4Bu1yWKkzg='; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Souveränitäts-Check online: 35 Fragen, deine Ampel | Alien Investor</title>
+<meta name="description" content="Was gehört dir? Der Souveränitäts-Check im Browser: 35 Fragen in sieben Bereichen, eine Ampel je Bereich und der erste Schritt dazu. Läuft nur in deinem Browser.">
+<link rel="canonical" href="https://alien-investor.org/souveraenitaets-check-online.html">
+<link rel="alternate" hreflang="de" href="https://alien-investor.org/souveraenitaets-check-online.html">
+<link rel="alternate" hreflang="en" href="https://alien-investor.org/en/souveraenitaets-check-online.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>/* quiz.css — Quiz zu den Büchern im App-Look der Alien-Investor-Apps.
+   Farben und Bausteine aus dem App-Design-Kit (~/.claude/skills/app-design/kit/app-theme.css, Stand 15.10.2026),
+   auf das Nötige gekürzt. Farben nur über Variablen, damit „Neon“ und „Soft“ mitziehen.
+   build_quiz.py setzt diese Datei als <style> in die Seite und trägt ihren Hash in die CSP ein. */
+
+:root{
+  --neon:#00ffcc; --neon-dim:rgba(0,255,204,.15); --neon-mid:rgba(0,255,204,.4);
+  --red:#ff4466; --red-dim:rgba(255,68,102,.12);
+  --orange:#ff8844;
+  --bg:#000; --card-bg:#050f0d; --border:rgba(0,255,204,.2);
+  --text:#cfeee6; --text-dim:#4a7a6d; --text-mid:#7ab8a8;
+}
+[data-theme="soft"]{
+  --neon:#00c8a0; --neon-dim:rgba(0,200,160,.15); --neon-mid:rgba(0,200,160,.35);
+  --bg:#0d1a2b; --card-bg:#0f2535; --border:rgba(0,200,160,.18);
+  --text:#d2ebe5; --text-dim:#5d8f82; --text-mid:#8ac8b8; --red:#e03355; --red-dim:rgba(224,51,85,.14);
+}
+[data-theme="soft"] body::after{opacity:.35;}
+
+/* ===== Grundlage: Sternenhimmel + Scanlines ===== */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{background:var(--bg);color:var(--text);font-family:'Share Tech Mono',monospace;min-height:100vh;overflow-x:hidden;position:relative;line-height:1.55;}
+body::before{content:'';position:fixed;inset:0;background-image:
+ radial-gradient(1px 1px at 10% 15%,rgba(0,255,204,.4) 0%,transparent 100%),
+ radial-gradient(1px 1px at 30% 40%,rgba(0,255,204,.25) 0%,transparent 100%),
+ radial-gradient(1px 1px at 55% 20%,rgba(0,255,204,.35) 0%,transparent 100%),
+ radial-gradient(1px 1px at 70% 60%,rgba(0,255,204,.2) 0%,transparent 100%),
+ radial-gradient(1px 1px at 85% 30%,rgba(0,255,204,.3) 0%,transparent 100%),
+ radial-gradient(1px 1px at 20% 75%,rgba(0,255,204,.2) 0%,transparent 100%),
+ radial-gradient(1px 1px at 45% 85%,rgba(0,255,204,.3) 0%,transparent 100%),
+ radial-gradient(1px 1px at 90% 80%,rgba(0,255,204,.25) 0%,transparent 100%);
+ pointer-events:none;z-index:0;}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.15) 2px,rgba(0,0,0,.15) 4px);pointer-events:none;z-index:1;}
+@media (hover:hover) and (pointer:fine){
+::-webkit-scrollbar{width:10px;height:10px;}
+::-webkit-scrollbar-track{background:rgba(0,255,204,.04);}
+::-webkit-scrollbar-thumb{background:var(--neon-mid);border:2px solid transparent;background-clip:padding-box;border-radius:6px;}
+::-webkit-scrollbar-thumb:hover{background:var(--neon);background-clip:padding-box;}
+::-webkit-scrollbar-button{display:none;}
+}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:var(--neon-mid) transparent;scrollbar-width:thin;}}
+.container{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:14px 16px 48px;}
+a{color:var(--neon);text-decoration:none;}
+a:hover{text-shadow:0 0 8px var(--neon-mid);}
+.hidden{display:none!important;}
+.center{text-align:center;}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.nojs .needs-js{display:none!important;}
+.sperre a,.sperre button{pointer-events:none;}   /* kurz nach Ansichtswechsel, siehe sperren() in quiz.js */
+:focus-visible{outline:2px solid var(--neon);outline-offset:2px;}
+
+/* ===== Leiste oben ===== */
+.topbar{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.78rem;letter-spacing:1px;margin-bottom:22px;}
+.topbar a{color:var(--text-mid);}
+.topbar a:hover{color:var(--neon);}
+.ai-i{vertical-align:-.125em;}
+
+/* ===== Kopf: Logo, Tagline, Sprach- und Darstellungs-Knopf ===== */
+.app-head{text-align:center;position:relative;margin-bottom:24px;}
+.header-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(400px,100%);height:100px;background:radial-gradient(ellipse,rgba(0,255,204,.08) 0%,transparent 70%);pointer-events:none;}
+.logo{font-family:'Orbitron',sans-serif;font-size:clamp(1.3rem,4vw,1.9rem);font-weight:900;letter-spacing:4px;text-transform:uppercase;color:var(--neon);text-shadow:0 0 20px rgba(0,255,204,.7),0 0 40px rgba(0,255,204,.3);
+ padding:0 52px;min-height:36px;display:flex;align-items:center;justify-content:center;}
+@media(max-width:520px){.logo{letter-spacing:2px;font-size:clamp(1rem,5vw,1.5rem);}}
+.tagline{font-size:.72rem;letter-spacing:3px;color:var(--text-dim);text-transform:uppercase;margin-top:6px;}
+.lang-btn,.theme-btn{position:absolute;top:0;height:36px;border:1px solid var(--neon-mid);background:var(--neon-dim);color:var(--neon);font-family:'Orbitron',sans-serif;font-weight:700;cursor:pointer;z-index:5;display:flex;align-items:center;justify-content:center;}
+.lang-btn{left:0;padding:0 10px;border-radius:18px;font-size:.7rem;letter-spacing:1px;}
+.theme-btn{right:0;width:36px;border-radius:50%;}
+.theme-btn .ic{width:18px;height:18px;}
+.lang-btn:hover,.theme-btn:hover{box-shadow:0 0 12px rgba(0,255,204,.45);text-shadow:none;}
+
+/* ===== Karten, Hinweise ===== */
+.card{background:var(--card-bg);border:1px solid var(--border);border-radius:4px;padding:18px;margin-bottom:16px;}
+.card p+p{margin-top:10px;}
+.card h2{font-family:'Orbitron',sans-serif;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;color:var(--neon);margin-bottom:12px;font-weight:700;}
+.card p,.card li{overflow-wrap:break-word;}
+.muted{color:var(--text-dim);font-size:.8rem;line-height:1.5;}
+.warn{border:1px solid rgba(255,136,68,.4);border-radius:4px;background:rgba(255,136,68,.06);padding:12px;color:var(--orange);font-size:.85rem;line-height:1.5;margin-bottom:16px;}
+.ok{border:1px solid var(--neon-mid);border-radius:4px;background:var(--neon-dim);padding:12px;color:var(--neon);font-size:.85rem;line-height:1.5;}
+.ok .ic{margin-right:6px;}
+.ic{width:1.1em;height:1.1em;vertical-align:-0.18em;display:inline-block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(0,255,204,.45));}
+
+/* ===== Knöpfe ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--neon-dim);border:1px solid var(--neon-mid);border-radius:4px;color:var(--neon);font-family:'Orbitron',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:2px;padding:11px 18px;cursor:pointer;text-transform:uppercase;transition:all .2s;text-decoration:none;}
+.btn:hover{background:rgba(0,255,204,.2);box-shadow:0 0 14px rgba(0,255,204,.4);text-shadow:none;}
+.btn.ghost{background:none;border-color:var(--border);color:var(--text-mid);}
+.btn.ghost:hover{border-color:var(--neon-mid);color:var(--neon);box-shadow:none;}
+.btn.sm{padding:7px 12px;font-size:.66rem;}
+.btn .ic{stroke-width:1.9;flex-shrink:0;}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+.actions.center{justify-content:center;}
+
+/* ===== Startseite: Runden ===== */
+.rounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 14px;}
+.round{display:flex;flex-direction:column;}
+.round .count{font-family:'Orbitron',sans-serif;font-size:1.6rem;font-weight:900;color:var(--neon);text-shadow:0 0 14px rgba(0,255,204,.5);line-height:1.1;}
+.round .count small{font-size:.7rem;letter-spacing:2px;color:var(--text-mid);font-weight:700;margin-left:6px;text-transform:uppercase;text-shadow:none;}
+.round p{flex:1;margin:8px 0 14px;font-size:.85rem;color:var(--text-mid);}
+.book{display:flex;gap:16px;align-items:center;}
+.book img{width:84px;height:auto;border:1px solid var(--border);border-radius:3px;flex:none;}
+.book p{font-size:.85rem;}
+
+/* ===== Frage ===== */
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-mid);margin-bottom:8px;}
+.qhead #q-runde{color:var(--neon);}
+.bar{height:4px;background:var(--neon-dim);border-radius:2px;overflow:hidden;margin-bottom:16px;}
+.bar>div{height:100%;width:0;background:var(--neon);box-shadow:0 0 10px var(--neon-mid);transition:width .3s;}
+.card .qtext{font-family:'Share Tech Mono',monospace;font-size:1.08rem;letter-spacing:0;text-transform:none;color:var(--text);line-height:1.5;margin-bottom:16px;font-weight:400;}
+.qtext:focus{outline:none;}
+.answers{display:grid;gap:10px;}
+.ans{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:'Share Tech Mono',monospace;font-size:.95rem;line-height:1.45;padding:12px 14px;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;}
+.ans:hover:not(:disabled){border-color:var(--neon-mid);background:var(--neon-dim);}
+.ans:disabled{cursor:default;}
+.ans-key{flex:none;width:26px;height:26px;border:1px solid var(--neon-mid);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-weight:700;font-size:.72rem;color:var(--neon);margin-top:-2px;}
+.ans-text{flex:1;min-width:0;overflow-wrap:break-word;}
+.ans.right{border-color:var(--neon);background:var(--neon-dim);box-shadow:0 0 12px var(--neon-mid);}
+.ans.right .ans-key{background:var(--neon);color:var(--bg);border-color:var(--neon);}
+.ans.wrong{border-color:var(--red);background:var(--red-dim);}
+.ans.wrong .ans-key{background:var(--red);color:var(--bg);border-color:var(--red);}
+.ans.dim{opacity:.45;}
+.feedback{margin-top:16px;border-radius:4px;padding:14px;font-size:.9rem;line-height:1.55;}
+.feedback.is-right{border:1px solid var(--neon-mid);background:var(--neon-dim);}
+.feedback.is-wrong{border:1px solid rgba(255,68,102,.45);background:var(--red-dim);}
+.fb-head{font-family:'Orbitron',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+.is-right .fb-head{color:var(--neon);}
+.is-wrong .fb-head{color:var(--red);}
+.fb-where{margin-top:8px;color:var(--text-mid);font-size:.82rem;}
+.fb-where b{color:var(--neon);font-weight:400;letter-spacing:1px;}
+.keys{margin-top:14px;}
+
+/* ===== Auswertung ===== */
+.score{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(2rem,9vw,3rem);color:var(--neon);text-shadow:0 0 20px rgba(0,255,204,.6);text-align:center;margin:6px 0 10px;}
+.result p#e-text{text-align:center;}
+.misses{padding-left:1.4em;display:grid;gap:12px;font-size:.88rem;}
+.misses li::marker{color:var(--neon);}
+.misses span{display:block;color:var(--text-mid);font-size:.8rem;margin-top:2px;}
+
+/* ===== Fuß ===== */
+.foot{text-align:center;color:var(--text-dim);font-size:.72rem;letter-spacing:.5px;margin-top:34px;line-height:1.8;}
+.foot a{color:var(--text-mid);}
+.foot a:hover{color:var(--neon);}
+.foot p+p{margin-top:8px;}
+
+/* ===== Übersicht aller Bände ===== */
+.bands{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 14px;}
+.band{display:flex;gap:14px;align-items:flex-start;}
+.band img{width:72px;height:auto;border:1px solid var(--border);border-radius:3px;flex:none;}
+.band .vol{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-mid);}
+.band>div{min-width:0;}
+.band h2{margin:4px 0 8px;font-size:.8rem;line-height:1.4;overflow-wrap:break-word;hyphens:manual;}
+.band.soon img{opacity:.45;filter:grayscale(.6);}
+.band.soon h2{color:var(--text-mid);}
+
+@media(max-width:420px){
+  .card{padding:15px;}
+  .ans{padding:11px 12px;font-size:.92rem;}
+  .book{flex-direction:column;align-items:flex-start;}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+
+/* check.css — Ergänzungen für den Souveränitäts-Check online. Grundlage ist quiz.css aus dem Quiz-Kit
+   (~/.claude/skills/ebook/quiz-kit/), check_online_bauen.py hängt diese Datei dahinter. Farben nur über Variablen. */
+:root{--yellow:#ffd23f;--yellow-dim:rgba(255,210,63,.12);}
+[data-theme="soft"]{--yellow:#e8b923;--yellow-dim:rgba(232,185,35,.14);}
+
+/* ===== Startseite ===== */
+.regeln{padding-left:1.3em;display:grid;gap:8px;font-size:.9rem;}
+.regeln li::marker{color:var(--neon);}
+.pdfhinweis{font-size:.85rem;color:var(--text-mid);}
+.mt14{margin-top:14px;}
+.mt8{margin-top:8px;}
+.start-actions{justify-content:center;margin:6px 0 18px;}
+
+/* ===== Bereich ===== */
+.bkopf{font-family:'Orbitron',sans-serif;font-size:1.05rem;letter-spacing:2px;text-transform:uppercase;color:var(--neon);margin:4px 0 10px;font-weight:700;}
+.bkopf:focus{outline:none;}
+.lead{color:var(--text-mid);font-size:.9rem;margin-bottom:6px;}
+.fragen{list-style:none;display:grid;gap:12px;margin-top:14px;}
+.fragen.aus{opacity:.4;}
+.frage{border:1px solid var(--border);border-radius:4px;padding:12px 14px;background:rgba(0,0,0,.3);}
+.ftext{font-size:.95rem;line-height:1.5;margin-bottom:10px;overflow-wrap:break-word;}
+.wahl{display:flex;gap:10px;}
+.jn{flex:1;min-height:42px;border:1px solid var(--border);border-radius:4px;background:none;color:var(--text-mid);font-family:'Orbitron',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;}
+.jn:hover:not(:disabled){border-color:var(--neon-mid);color:var(--neon);}
+.jn:disabled{cursor:default;}
+.jn.ja.an{border-color:var(--neon);background:var(--neon-dim);color:var(--neon);box-shadow:0 0 10px var(--neon-mid);}
+.jn.nein.an{border-color:var(--red);background:var(--red-dim);color:var(--red);}
+.skipzeile{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+#b-skip.an{border-color:var(--orange);color:var(--orange);}
+.skiptext{font-size:.8rem;color:var(--orange);flex-basis:100%;}
+.bnav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:18px;}
+.bnav .btn[disabled]{opacity:.5;cursor:default;box-shadow:none;}
+.bnav .spacer{flex:1;}
+
+/* ===== Auswertung ===== */
+.zusammen{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(1.1rem,5vw,1.6rem);color:var(--neon);text-shadow:0 0 16px rgba(0,255,204,.5);text-align:center;margin:4px 0 4px;letter-spacing:1px;}
+.zusammen:focus{outline:none;}
+.aus-text{text-align:center;color:var(--text-mid);font-size:.82rem;}
+.ampel{list-style:none;display:grid;gap:8px;margin-top:14px;}
+.zeile{width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:4px 0;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"p n w" "p s s";align-items:center;gap:4px 10px;font-size:.9rem;}
+.zeile .punkt{grid-area:p;}
+.zname{grid-area:n;}
+.zwert{grid-area:w;color:var(--text-mid);font-size:.8rem;text-align:right;}
+.segmente{grid-area:s;display:flex;gap:3px;}
+.seg{flex:1;height:5px;border-radius:2px;background:var(--neon-dim);}
+.punkt{display:inline-block;width:14px;height:14px;border-radius:50%;flex:none;border:2px solid var(--text-dim);}
+.z-rot .punkt,.k-rot .punkt{background:var(--red);border-color:var(--red);box-shadow:0 0 8px var(--red-dim);}
+.z-gelb .punkt,.k-gelb .punkt{background:var(--yellow);border-color:var(--yellow);box-shadow:0 0 8px var(--yellow-dim);}
+.z-gruen .punkt,.k-gruen .punkt{background:var(--neon);border-color:var(--neon);box-shadow:0 0 8px var(--neon-mid);}
+.z-rot .seg.voll{background:var(--red);}
+.z-gelb .seg.voll{background:var(--yellow);}
+.z-gruen .seg.voll{background:var(--neon);}
+.z-aus{color:var(--text-dim);}
+button.zeile{cursor:pointer;border-radius:3px;}
+button.zeile:hover .zname{color:var(--neon);}
+/* Zugeklappte Bereiche: eigenes <details>, Pfeil aus CSS statt Dreieck-Zeichen (alte Samsung-Geräte) */
+details.karte>summary{list-style:none;cursor:pointer;font-family:'Orbitron',sans-serif;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;color:var(--neon);font-weight:700;}
+details.karte>summary::-webkit-details-marker{display:none;}
+details.karte>summary::after{content:'';margin-left:auto;width:8px;height:8px;border-right:2px solid var(--neon-mid);border-bottom:2px solid var(--neon-mid);transform:rotate(45deg);transition:transform .2s;flex:none;}
+details.karte[open]>summary::after{transform:rotate(-135deg);}
+details.karte[open]>summary{margin-bottom:4px;}
+.karte{scroll-margin-top:12px;}
+.ktitel{min-width:0;overflow-wrap:break-word;}
+.startpunkt{font-size:1rem;color:var(--text);}
+.karte h3{font-family:'Orbitron',sans-serif;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-mid);margin:14px 0 6px;font-weight:700;}
+.khead{display:flex;align-items:center;gap:10px;}
+.k-rot{border-color:rgba(255,68,102,.45);}
+.k-gelb{border-color:rgba(255,210,63,.4);}
+.offenliste{padding-left:1.2em;display:grid;gap:6px;font-size:.88rem;color:var(--text-mid);}
+.offenliste li::marker{color:var(--red);}
+.k-gelb .offenliste li::marker{color:var(--yellow);}
+.empfliste{display:grid;gap:8px;}
+.empf{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;border:1px solid var(--border);border-radius:4px;padding:10px 12px;background:rgba(0,0,0,.3);color:var(--text);}
+.empf:hover{border-color:var(--neon-mid);background:var(--neon-dim);text-shadow:none;}
+.art{grid-row:span 2;align-self:start;font-family:'Orbitron',sans-serif;font-size:.58rem;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--neon-mid);border-radius:3px;padding:3px 6px;color:var(--neon);white-space:nowrap;margin-top:2px;}
+.art-buch{border-color:var(--border);color:var(--text-mid);}
+.art-angebot{border-color:rgba(255,136,68,.5);color:var(--orange);}
+.etitel{color:var(--neon);font-size:.92rem;overflow-wrap:break-word;}
+.etext{color:var(--text-mid);font-size:.82rem;overflow-wrap:break-word;}
+.gruen a{overflow-wrap:break-word;}
+.linkfeld{width:100%;margin-top:10px;background:rgba(0,0,0,.4);border:1px solid var(--neon-mid);border-radius:4px;color:var(--text);font-family:'Share Tech Mono',monospace;font-size:.8rem;padding:9px 10px;}
+.hinweis{font-size:.78rem;color:var(--text-dim);text-align:center;margin-top:18px;}
+@media(max-width:420px){
+  .zwert{font-size:.74rem;}
+  .art{grid-row:auto;justify-self:start;}
+  .empf{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <nav class="topbar"><a href="/index.html"><svg class="ai-i ai-i-links" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Zentrale</a><a href="/kostenlose-guides.html">Kostenlose Guides</a><a href="/souveraenitaets-check.html">Check als PDF</a></nav>
+  <header class="app-head">
+    <div class="header-glow"></div>
+    <a class="lang-btn" href="/en/souveraenitaets-check-online.html" hreflang="en" lang="en" title="English version">EN</a>
+    <button class="theme-btn needs-js" id="theme-btn" type="button" data-action="theme" aria-pressed="false" title="Darstellung wechseln (Neon oder Soft)" aria-label="Darstellung wechseln (Neon oder Soft)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+    <h1 class="logo">Souveränitäts-Check</h1>
+    <p class="tagline">Online · 35 Fragen · 7 Bereiche</p>
+  </header>
+  <main>
+    <section id="v-start">
+      <div class="card">
+        <h2>Was gehört dir?</h2>
+        <p>Souveränität heißt nicht, alles selbst zu machen. Sie heißt, dass dein Geld, deine Daten und deine Geräte nicht davon abhängen, ob ein Konzern oder eine Behörde mitspielt. Dieser Check zeigt dir in zehn Minuten, wo du schon gut aufgestellt bist und wo die größte Lücke liegt. Du musst nicht alles auf einmal ändern. Ein Bereich, ein Schritt, dann der nächste.</p>
+      </div>
+      <div class="card">
+        <h2>So funktioniert es</h2>
+        <ol class="regeln">
+        <li>Antworte bei jeder Frage mit Ja oder Nein. Ja nur, wenn es erledigt ist. Was du erst planst, zählt noch als Nein.</li>
+        <li>Betrifft dich ein Bereich nicht, etwa weil du keine Aktien oder keine Bitcoin besitzt, wähle „Betrifft mich nicht“.</li>
+        <li>Am Ende bekommst du eine Ampel je Bereich: 5 Ja sind grün, 3 oder 4 gelb, 0 bis 2 rot. Dazu den ersten Schritt und passende Empfehlungen, darunter kostenlose Guides, Artikel und Werkzeuge.</li>
+        </ol>
+        <p class="ok mt14"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 9.5-4-1.2-7-5-7-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg>Der Check läuft nur in deinem Browser. Er sendet deine Antworten nicht und speichert nichts.</p>
+      </div>
+      <noscript><p class="warn">Der Online-Check braucht JavaScript. Ohne JavaScript nimm die PDF-Fassung zum Ausdrucken.</p></noscript>
+      <div class="actions start-actions"><button class="btn needs-js" type="button" data-action="start">Check starten</button></div>
+      <p class="pdfhinweis center">Lieber auf Papier? Den Check gibt es auch als PDF zum Ausdrucken. <a href="/souveraenitaets-check.html">Zum PDF</a></p>
+    </section>
+
+    <section id="v-bereich" class="hidden" aria-labelledby="b-name">
+      <div class="qhead"><span id="b-pos"></span></div>
+      <div class="bar" id="b-bar-wrap" role="progressbar" aria-valuemin="0" aria-valuenow="0" aria-valuemax="7"><div id="b-bar"></div></div>
+      <div class="card">
+        <h2 id="b-name" class="bkopf" tabindex="-1"></h2>
+        <p id="b-lead" class="lead"></p>
+        <ol id="b-fragen" class="fragen"></ol>
+        <div class="skipzeile">
+          <button id="b-skip" class="btn ghost sm" type="button" data-action="skip" aria-pressed="false">Betrifft mich nicht</button>
+          <p id="b-skip-text" class="skiptext hidden">Dieser Bereich zählt nicht mit. Tippe noch einmal, um ihn doch zu beantworten.</p>
+        </div>
+        <div class="bnav">
+          <button id="b-zurueck" class="btn ghost" type="button" data-action="zurueck">Zurück</button>
+          <span class="spacer"></span>
+          <button id="b-weiter" class="btn" type="button" data-action="weiter"></button>
+        </div>
+      </div>
+      <p class="center"><button class="btn ghost sm" type="button" data-action="abbrechen">Abbrechen</button></p>
+    </section>
+
+    <section id="v-ende" class="hidden">
+      <div class="card result">
+        <h2>Dein Ergebnis</h2>
+        <p id="e-geladen" class="ok hidden">Dieses Ergebnis stammt aus einem Link. Mit „Antworten ändern“ siehst du die Antworten dahinter.</p>
+        <p id="e-zusammen" class="zusammen" tabindex="-1"></p>
+        <p id="e-aus" class="aus-text"></p>
+        <ol id="e-ampel" class="ampel"></ol>
+      </div>
+      <div class="card">
+        <h2>Womit anfangen?</h2>
+        <p id="e-start" class="startpunkt"></p>
+        <p id="e-regel" class="muted mt8">Fang mit einem Bereich an, nicht mit allen: zuerst die roten, dann die gelben. Haben mehrere dieselbe Farbe, beginne dort, wo ein Fehler endgültig ist: bei Bitcoin und beim Nachlass. Danach kommen Handy und Kommunikation, weil dort jeden Tag Daten abfließen. Mach den Check in drei Monaten noch einmal und vergleiche.</p>
+      </div>
+      <div id="e-karten"></div>
+      <div class="card">
+        <h2>Ergebnis aufheben</h2>
+        <p class="muted">Der Link enthält deine Antworten als Kürzel. Speicherst du ihn als Lesezeichen, kannst du in drei Monaten vergleichen. Wer den Link hat, sieht dein Ergebnis. Der Teil hinter dem # geht beim Öffnen nicht an den Server.</p>
+        <div class="actions"><button id="e-link-zeigen" class="btn sm" type="button" data-action="link">Link anzeigen</button></div>
+        <div id="e-link-box" class="hidden">
+          <input id="e-link" class="linkfeld" type="text" readonly aria-label="Ergebnis aufheben">
+          <div class="actions"><button id="e-kopieren" class="btn sm" type="button" data-action="kopieren">Link kopieren</button></div>
+        </div>
+      </div>
+      <div class="actions center">
+        <button class="btn" type="button" data-action="aendern">Antworten ändern</button>
+        <button class="btn ghost" type="button" data-action="neu">Neu starten</button>
+      </div>
+      <p class="hinweis">Keine Anlage-, Steuer- oder Rechtsberatung. Der Check ersetzt keine Beratung. Er zeigt dir, wo du nachfassen solltest.</p>
+    </section>
+  </main>
+  <footer class="foot">
+    <p>Souveränitäts-Check, Guide Nr. 00 der kostenlosen Guides von Alien Investor, Ausgabe Dezember 2026. Texte unter CC BY-SA 4.0. Fehler gefunden? Schreib an kontakt@alien-investor.org.</p>
+    <p class="impressum-link"><a href="/kostenlose-guides.html">Kostenlose Guides</a> · <a href="https://www.mein.online-impressum.de/alien-investor/" target="_blank" rel="noopener noreferrer">Impressum</a> · <a href="/datenschutz.html" class="datenschutz-link">Datenschutz</a> · <a href="/lizenzen.html" class="lizenzen-link">Lizenzen</a></p>
+  </footer>
+</div>
+<script type="application/json" id="check-daten">{"ui":{"pos":"Bereich {n} von {total}","ja":"Ja","nein":"Nein","offen":"Noch {n} offen","weiter":"Weiter","auswerten":"Zur Auswertung","zusammen":"{g} grün · {y} gelb · {r} rot","zusammen_skip":"{n} Bereich ausgelassen","zusammen_skip_n":"{n} Bereiche ausgelassen","von5":"{n} von 5","ausgelassen":"ausgelassen","ampel":["rot","gelb","grün"],"anfangen_bereich":"Dein Startpunkt: {b}","alles_gruen":"Alle beantworteten Bereiche sind grün. Mach den Check in drei Monaten noch einmal und vergleiche.","nichts":"Du hast alle Bereiche ausgelassen. Beantworte mindestens einen Bereich, dann zeigt dir der Check deinen Stand.","schritt_h":"Dein erster Schritt","empf_h":"Passt dazu","offen_h":"Bei dir noch offen","art":{"frei":"Kostenlos","app":"Kostenlose App","buch":"Buch","angebot":"Angebot"},"schon_gruen":"Schon grün. Zum Vertiefen: {t}","kopieren":"Link kopieren","kopiert":"Kopiert"},"bereiche":[{"name":"Geld","lead":"Dein Kontostand ist eine Forderung gegen die Bank, kein Geld in deiner Hand. Bargeld funktioniert ohne Bank, ohne Strom und ohne Erlaubnis.","fragen":["Hast du Bargeld zu Hause, das für mindestens zwei Wochen Einkäufe reicht?","Hast du Konten bei mindestens zwei Banken, die nicht zur selben Gruppe gehören?","Liegt ein Teil deines Vermögens außerhalb des Bankensystems, etwa als Bitcoin in eigener Verwahrung oder als Edelmetall in deinem Besitz?","Bezahlst du im Alltag regelmäßig bar?","Liegen bei jeder Bank höchstens 100.000 Euro, die Grenze der gesetzlichen Einlagensicherung (in der Schweiz 100.000 Franken)?"],"schritt":"Leg eine Bargeldreserve für zwei Wochen an und bewahre sie sicher zu Hause auf. Warum Bargeld als Ausweg zählt, zeigt der Artikel zum digitalen Euro.","schritt_fragen":[0],"gruen":"Band 3, Kapitel 1 (Papier-Eigentum) und Kapitel 17 (Edelmetalle und Sachwerte)","gruen_url":"/buecher.html#band3","empf":[{"art":"frei","titel":"Artikel: Der digitale Euro","text":"Warum Bargeld als Ausweg zählt.","url":"/digitaler-euro-cbdc-kontrolle.html"},{"art":"app","titel":"Sachwert-Tresor","text":"Bitcoin, Gold und Silber im Blick, offline und verschlüsselt, ohne Konto.","url":"/sachwert-tresor.html"},{"art":"buch","titel":"Band 3: Das dezentrale System","text":"Kapitel 1 (Papier-Eigentum) und Kapitel 17 (Edelmetalle und Sachwerte).","url":"/buecher.html#band3"}]},{"name":"Bitcoin","lead":"Bitcoin auf einer Börse sind ein Guthaben in deren Datenbank. Dir gehören sie erst, wenn nur du die Schlüssel hast.","fragen":["Hältst nur du die Schlüssel zu deinen Bitcoin, statt sie einer Börse zu überlassen?","Liegen diese Schlüssel auf einem Hardware Wallet, das du direkt beim Hersteller gekauft hast?","Steht deine Seed Phrase nur auf Papier oder Metall, ohne Foto, Cloud oder Passwort-Manager?","Hast du dein Seed-Backup einmal geprüft, zum Beispiel mit der Backup-Prüfung deines Hardware Wallets?","Liegt deine Seed Phrase an einem anderen Ort als dein Hardware Wallet?"],"schritt":"Hol dir den kostenlosen Bitcoin-Einsteiger-Guide (Nr. 01). Er führt vom ersten Kauf bis zur eigenen Verwahrung, Schritt für Schritt.","schritt_fragen":[0],"gruen":"Band 4 „Die eigene Bank“: Passphrase, Multisig, Vererben","gruen_url":"/buecher.html#band4","empf":[{"art":"frei","titel":"Guide Nr. 01: Bitcoin-Einsteiger-Guide","text":"Vom ersten Kauf bis zur eigenen Verwahrung, Schritt für Schritt.","url":"/bitcoin-einsteiger-guide.html"},{"art":"app","titel":"BTC Steuertool","text":"Gewinne und Haltefristen nach deutschem Steuerrecht lokal aus deinen CSV-Exporten berechnen.","url":"/btc-steuertool.html"},{"art":"buch","titel":"Band 4: Die eigene Bank","text":"Passphrase, Multisig, Vererben.","url":"/buecher.html#band4"}]},{"name":"Aktien","lead":"Im Depot liegen deine Aktien am Ende einer Kette von Verwahrstellen. Je kürzer die Kette, desto weniger musst du anderen vertrauen.","fragen":["Weißt du, wie dein Broker deine Aktien verwahrt und was bei seiner Pleite mit ihnen passiert?","Besitzt du echte Aktien und keine Zertifikate, CFDs oder Token, die eine Aktie nur nachbilden?","Hast du Depots bei mindestens zwei Brokern?","Besitzt du Einzelaktien mit Stimmrecht und nicht nur Fondsanteile?","Steht mindestens eine deiner Aktien mit deinem Namen im Aktienregister des Unternehmens (eingetragene Namensaktie oder Direktregistrierung, DRS)?"],"schritt":"Frag deinen Broker, wie er deine Aktien verwahrt. Was dir im Depot gehört und wie dein Name ins Register kommt, zeigt der kostenlose Guide Nr. 03.","schritt_fragen":[0,4],"gruen":"Band 3, Kapitel 12 bis 16 (DRS, Schweizer Namensaktien, Auslandsbroker)","gruen_url":"/buecher.html#band3","empf":[{"art":"frei","titel":"Guide Nr. 03: Echtes Eigentum","text":"Was dir im Depot gehört und wie dein Name ins Register kommt.","url":"/echtes-eigentum-guide.html"},{"art":"buch","titel":"Band 3: Das dezentrale System","text":"Kapitel 12 bis 16 (DRS, Schweizer Namensaktien, Auslandsbroker).","url":"/buecher.html#band3"}]},{"name":"Handy","lead":"Das Smartphone weiß mehr über dich als jedes andere Gerät: wo du warst, mit wem du sprichst, wonach du suchst.","fragen":["Nutzt du dein Handy ohne Google- oder Apple-Konto, zum Beispiel mit GrapheneOS?","Ist es mit einer zufälligen PIN aus mindestens sechs Ziffern oder einem Passwort gesperrt, nicht mit einem Muster?","Bekommt dein Gerät noch Sicherheitsupdates, und installierst du sie zeitnah?","Hast du die Berechtigungen deiner Apps geprüft, vor allem Standort, Mikrofon, Kamera und Kontakte?","Laufen Apps, denen du wenig vertraust, in einem getrennten Profil?"],"schritt":"Geh heute die App-Berechtigungen durch und entzieh Standort und Mikrofon überall, wo sie nicht nötig sind. Der nächste große Schritt ist ein Handy mit GrapheneOS, der kostenlose Guide Nr. 02 führt dich hin.","schritt_fragen":[3,0],"gruen":"Band 1 „GrapheneOS“: Einrichtung, Apps, Profile, Reisen","gruen_url":"/buecher.html#band1","empf":[{"art":"frei","titel":"Guide Nr. 02: GrapheneOS-Einstieg","text":"Der Weg zum Handy ohne Google, Schritt für Schritt.","url":"/grapheneos-einstieg-guide.html"},{"art":"app","titel":"Die Apps von Alien Investor","text":"Offline, ohne Konto, installierbar ohne Google Play.","url":"/apps.html"},{"art":"buch","titel":"Band 1: GrapheneOS","text":"Einrichtung, Apps, Profile, Reisen.","url":"/buecher.html#band1"},{"art":"angebot","titel":"Alien Phone","text":"Ein Pixel mit vorinstalliertem GrapheneOS, wenn du nicht selbst installieren willst. Versand derzeit nur innerhalb Deutschlands.","url":"/grapheneos-flash-service.html"}]},{"name":"Computer","lead":"Auf dem Computer liegen Dokumente, Passwörter und oft auch Wallets. Was dort unverschlüsselt liegt, kann jeder lesen, der das Gerät in die Hand bekommt.","fragen":["Ist die Festplatte deines Computers verschlüsselt (Linux: LUKS, Mac: FileVault, Windows: BitLocker oder Geräteverschlüsselung)?","Läuft er mit einem Betriebssystem, das kein Konto beim Hersteller verlangt, zum Beispiel Linux?","Nutzt du einen Passwort-Manager und für jeden Dienst ein eigenes Passwort?","Gibt es ein verschlüsseltes Backup deiner wichtigen Daten, davon eine Kopie außer Haus?","Surfst du mit einem Browser, der Tracker blockiert, ohne dort bei Google angemeldet zu sein?"],"schritt":"Mach ein Backup, schalte dann die Festplattenverschlüsselung ein (unter Linux meist mit einer Neuinstallation) und bewahre den Wiederherstellungsschlüssel oder die Passphrase auf Papier auf. Welcher Browser Tracker blockiert, zeigt der Vergleich.","schritt_fragen":[0,4],"gruen":"Band 2 „Digitale Souveränität“: Linux, Netzwerk, DNS, Tails","gruen_url":"/buecher.html#band2","empf":[{"art":"frei","titel":"Browser-Vergleich","text":"Welcher Browser Tracker blockiert.","url":"/privacy-browser-desktop-vergleich.html"},{"art":"app","titel":"Alien Pass","text":"Passwort-Manager für Android und Linux, offline und verschlüsselt.","url":"/alien-pass.html"},{"art":"buch","titel":"Band 2: Digitale Souveränität","text":"Linux, Netzwerk, DNS, Tails.","url":"/buecher.html#band2"}]},{"name":"Kommunikation","lead":"Wer deine Nachrichten und Mails lesen kann, kennt dein Leben. Ende-zu-Ende-Verschlüsselung entscheidet, ob der Anbieter mitlesen kann.","fragen":["Führst du private Gespräche über einen Messenger mit Ende-zu-Ende-Verschlüsselung als Standard, etwa Signal, Threema, SimpleX oder White Noise?","Liegt dein Postfach bei einem Anbieter, der gespeicherte Mails mit deinem eigenen Schlüssel verschlüsselt, etwa Proton Mail oder Tuta?","Meldest du dich bei Shops und Newslettern mit Alias-Adressen an statt mit deiner Hauptadresse?","Sicherst du wichtige Konten mit einer Authenticator-App oder einem Sicherheitsschlüssel statt mit SMS-Codes?","Gibst du deine Handynummer nur dort an, wo es nicht anders geht?"],"schritt":"Stell E-Mail und Börse von SMS-Codes auf eine Authenticator-App um und notiere die Wiederherstellungscodes auf Papier. Hol deine engsten Kontakte in einen verschlüsselten Messenger. Warum auch Metadaten zählen, erklärt der Artikel.","schritt_fragen":[3,0],"gruen":"Band 2, Kapitel 7 bis 9 (Telefonie, Identität, Nostr)","gruen_url":"/buecher.html#band2","empf":[{"art":"frei","titel":"Artikel: White Noise","text":"Warum auch Metadaten zählen.","url":"/white-noise-messenger-warum-signal-nicht-reicht-und-nostr-die-zukunft-ist.html"},{"art":"buch","titel":"Band 2: Digitale Souveränität","text":"Kapitel 7 bis 9 (Telefonie, Identität, Nostr).","url":"/buecher.html#band2"}]},{"name":"Nachlass","lead":"Ohne Plan finden deine Erben deine Bitcoin nicht, oder sie wissen nicht, was sie damit tun sollen. Auch Konten, Depots und Geräte brauchen jemanden, der im Ernstfall Bescheid weiß.","fragen":["Weiß eine Vertrauensperson, dass es Bitcoin oder andere digitale Werte gibt?","Gibt es eine schriftliche Notfall-Anleitung, die ohne dich funktioniert und keine Seed Phrase im Klartext enthält?","Hast du ein Testament, das deinem heutigen Willen entspricht?","Hast du eine Vorsorgevollmacht (in der Schweiz Vorsorgeauftrag), die auch Konten, Geräte und digitale Zugänge abdeckt?","Hast du deine Notfall-Unterlagen in den letzten zwölf Monaten geprüft?"],"schritt":"Erstelle deine Notfall-Unterlagen mit dem kostenlosen Nachlassplaner. Er läuft offline im Browser und speichert nichts auf einem Server.","schritt_fragen":[1],"gruen":"Band 4, Kapitel 9 (Erbpfad mit Zeitschloss) und Band 3, Kapitel 11 (Bitcoin vererben)","gruen_url":"/buecher.html#band4","empf":[{"art":"frei","titel":"Nachlassplaner","text":"Notfall-Unterlagen erstellen, offline im Browser.","url":"/nachlassplaner.html"},{"art":"buch","titel":"Band 4: Die eigene Bank","text":"Kapitel 9 (Erbpfad mit Zeitschloss).","url":"/buecher.html#band4"},{"art":"buch","titel":"Band 3: Das dezentrale System","text":"Kapitel 11 (Bitcoin vererben).","url":"/buecher.html#band3"}]}],"vorrang":[1,6,3,5,0,2,4]}</script>
+<script>/* Souveränitäts-Check online: läuft vollständig im Browser, sendet nichts und speichert nichts
+   (kein Cookie, kein localStorage, kein Netz). Fragen und Texte stehen im JSON-Block #check-daten.
+   check_online_bauen.py setzt dieses Skript in die Seite und trägt seinen Hash in die CSP ein.
+   Ergebnis-Link: #r1= und sieben Zeichen, je Bereich „x“ (ausgelassen) oder 0-9a-v (fünf Ja/Nein als Bits).
+   Er wird nur angezeigt, wenn man ihn anfordert, und beim Laden nur bei genau diesem Muster gelesen. */
+(function () {
+  'use strict';
+  var D = JSON.parse(document.getElementById('check-daten').textContent);
+  var T = D.ui, B = D.bereiche, N = B.length;
+  var ZEICHEN = '0123456789abcdefghijklmnopqrstuv';
+  var S = neu();   // {a: Antworten je Bereich [true|false|null x5], skip: [bool], i: aktueller Bereich}
+
+  function neu() {
+    return { a: B.map(function (b) { return b.fragen.map(function () { return null; }); }),
+             skip: B.map(function () { return false; }), i: 0, geladen: false };
+  }
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function fill(tpl, p) {
+    return tpl.replace(/\{(\w+)\}/g, function (m, k) { return p[k] != null ? String(p[k]) : m; });
+  }
+  function view(name) {
+    ['start', 'bereich', 'ende'].forEach(function (v) { $('v-' + v).classList.toggle('hidden', v !== name); });
+    window.scrollTo(0, 0);
+  }
+  // Nach einem Wechsel der Ansicht kurz keine Klicks (Doppelklick landet sonst auf dem neuen Element), wie im Quiz.
+  function sperren() {
+    var r = document.documentElement;
+    r.classList.add('sperre');
+    setTimeout(function () { r.classList.remove('sperre'); }, 350);
+  }
+
+  function offen(i) {
+    if (S.skip[i]) return 0;
+    return S.a[i].filter(function (x) { return x === null; }).length;
+  }
+  function jaZahl(i) { return S.a[i].filter(function (x) { return x === true; }).length; }
+  function stufe(i) {            // 0 rot, 1 gelb, 2 grün, -1 ausgelassen
+    if (S.skip[i]) return -1;
+    var n = jaZahl(i);
+    return n === 5 ? 2 : (n >= 3 ? 1 : 0);
+  }
+
+  // ===== Bereich beantworten =====
+  function zeigeBereich() {
+    var i = S.i, b = B[i];
+    $('b-pos').textContent = fill(T.pos, { n: i + 1, total: N });
+    $('b-name').textContent = b.name;
+    $('b-bar').style.width = (i / N * 100) + '%';
+    $('b-bar-wrap').setAttribute('aria-valuenow', String(i));
+    $('b-lead').textContent = b.lead;
+    var box = $('b-fragen');
+    box.textContent = '';
+    b.fragen.forEach(function (f, k) {
+      var li = el('li', 'frage');
+      li.appendChild(el('p', 'ftext', f));
+      var wahl = el('div', 'wahl');
+      wahl.setAttribute('role', 'group');
+      wahl.setAttribute('aria-label', f);
+      [[true, T.ja], [false, T.nein]].forEach(function (o) {
+        var btn = el('button', 'jn', o[1]);
+        btn.type = 'button';
+        btn.setAttribute('data-action', 'antwort');
+        btn.setAttribute('data-q', String(k));
+        btn.setAttribute('data-v', o[0] ? '1' : '0');
+        wahl.appendChild(btn);
+      });
+      li.appendChild(wahl);
+      box.appendChild(li);
+    });
+    aktualisieren();
+    $('b-name').focus({ preventScroll: true });
+  }
+
+  function aktualisieren() {
+    var i = S.i, skip = S.skip[i];
+    var knoepfe = $('b-fragen').querySelectorAll('.jn');
+    for (var k = 0; k < knoepfe.length; k++) {
+      var btn = knoepfe[k], q = +btn.getAttribute('data-q'), v = btn.getAttribute('data-v') === '1';
+      var an = S.a[i][q] === v;
+      btn.setAttribute('aria-pressed', an ? 'true' : 'false');
+      btn.classList.toggle('an', an);
+      btn.classList.toggle(v ? 'ja' : 'nein', true);
+      btn.disabled = skip;
+    }
+    $('b-fragen').classList.toggle('aus', skip);
+    var s = $('b-skip');
+    s.setAttribute('aria-pressed', skip ? 'true' : 'false');
+    s.classList.toggle('an', skip);
+    $('b-skip-text').classList.toggle('hidden', !skip);
+    var rest = offen(i), w = $('b-weiter');
+    w.disabled = rest > 0;
+    w.textContent = rest > 0 ? fill(T.offen, { n: rest }) : (i + 1 < N ? T.weiter : T.auswerten);
+    $('b-zurueck').classList.toggle('hidden', i === 0);
+  }
+
+  function antwort(btn) {
+    var q = +btn.getAttribute('data-q');
+    if (S.skip[S.i] || !(q >= 0 && q < 5)) return;
+    S.a[S.i][q] = btn.getAttribute('data-v') === '1';
+    aktualisieren();
+  }
+  function skip() { S.skip[S.i] = !S.skip[S.i]; aktualisieren(); }
+  function weiter() {
+    if (offen(S.i) > 0) return;
+    sperren();
+    if (S.i + 1 < N) { S.i++; zeigeBereich(); } else ende();
+  }
+  function zurueck() {
+    if (S.i === 0) return;
+    sperren();
+    S.i--;
+    zeigeBereich();
+  }
+
+  // ===== Auswertung =====
+  function link(item) {
+    var a = el('a', 'empf');
+    a.href = item.url;
+    a.appendChild(el('span', 'art art-' + item.art, T.art[item.art]));
+    a.appendChild(el('span', 'etitel', item.titel));
+    a.appendChild(el('span', 'etext', item.text));
+    return a;
+  }
+
+  function ende() {
+    view('ende');
+    var zahl = [0, 0, 0], aus = 0;
+    for (var i = 0; i < N; i++) { var s = stufe(i); if (s < 0) aus++; else zahl[s]++; }
+    $('e-geladen').classList.toggle('hidden', !S.geladen);
+    $('e-zusammen').textContent = fill(T.zusammen, { g: zahl[2], y: zahl[1], r: zahl[0] });
+    $('e-aus').textContent = aus ? fill(aus === 1 ? T.zusammen_skip : T.zusammen_skip_n, { n: aus }) : '';
+
+    // Ampel je Bereich
+    var liste = $('e-ampel');
+    liste.textContent = '';
+    B.forEach(function (b, i) {
+      var s = stufe(i), li = el('li');
+      var z = el(s < 0 ? 'div' : 'button', 'zeile ' + (s < 0 ? 'z-aus' : ['z-rot', 'z-gelb', 'z-gruen'][s]));
+      if (s >= 0) { z.type = 'button'; z.setAttribute('data-action', 'zeige'); z.setAttribute('data-i', String(i)); }
+      z.appendChild(el('span', 'punkt'));
+      z.appendChild(el('span', 'zname', b.name));
+      var balken = el('span', 'segmente');
+      for (var k = 0; k < 5; k++) balken.appendChild(el('span', k < jaZahl(i) && s >= 0 ? 'seg voll' : 'seg'));
+      balken.setAttribute('aria-hidden', 'true');
+      z.appendChild(balken);
+      z.appendChild(el('span', 'zwert', s < 0 ? T.ausgelassen : fill(T.von5, { n: jaZahl(i) }) + ', ' + T.ampel[s]));
+      li.appendChild(z);
+      liste.appendChild(li);
+    });
+
+    // Womit anfangen: schlechteste Stufe, bei Gleichstand nach Vorrang
+    var start = -1;
+    [0, 1].forEach(function (ziel) {
+      if (start >= 0) return;
+      for (var v = 0; v < D.vorrang.length; v++) { var j = D.vorrang[v]; if (stufe(j) === ziel) { start = j; return; } }
+    });
+    var beantwortet = N - aus;
+    $('e-start').textContent = !beantwortet ? T.nichts
+      : (start < 0 ? T.alles_gruen : fill(T.anfangen_bereich, { b: B[start].name }));
+    $('e-regel').classList.toggle('hidden', start < 0);
+
+    // Karten: erst der Startbereich, dann die übrigen roten und gelben nach Vorrang, dann die grünen
+    var reihe = [];
+    if (start >= 0) reihe.push(start);
+    [0, 1, 2].forEach(function (ziel) {
+      D.vorrang.forEach(function (j) { if (stufe(j) === ziel && reihe.indexOf(j) < 0) reihe.push(j); });
+    });
+    var karten = $('e-karten');
+    karten.textContent = '';
+    reihe.forEach(function (i) {
+      var b = B[i], s = stufe(i), zu = s < 2 && i !== start;
+      var k = el(zu ? 'details' : 'section', 'card karte ' + ['k-rot', 'k-gelb', 'k-gruen'][s]);
+      k.id = 'k-' + i;
+      var kopf = el(zu ? 'summary' : 'h2', 'khead');
+      kopf.appendChild(el('span', 'punkt'));
+      kopf.appendChild(el('span', 'ktitel', b.name + ' · ' + fill(T.von5, { n: jaZahl(i) })));
+      k.appendChild(kopf);
+      if (s === 2) {
+        var p = el('p', 'gruen');
+        var a = el('a', null, b.gruen);
+        a.href = b.gruen_url;
+        p.appendChild(document.createTextNode(fill(T.schon_gruen, { t: '' })));
+        p.appendChild(a);
+        k.appendChild(p);
+      } else {
+        // Den ersten Schritt nur zeigen, wenn er noch etwas Offenes anpackt (sonst wirkt der feste Text wie eine falsche
+        // persönliche Auswertung). Darunter immer die Fragen, die noch mit Nein beantwortet sind.
+        var offenNr = [];
+        for (var q = 0; q < 5; q++) if (S.a[i][q] === false) offenNr.push(q);
+        if (b.schritt_fragen.some(function (q) { return S.a[i][q] === false; })) {
+          k.appendChild(el('h3', null, T.schritt_h));
+          k.appendChild(el('p', null, b.schritt));
+        }
+        k.appendChild(el('h3', null, T.offen_h));
+        var ol = el('ul', 'offenliste');
+        offenNr.forEach(function (q) { ol.appendChild(el('li', null, b.fragen[q])); });
+        k.appendChild(ol);
+        k.appendChild(el('h3', null, T.empf_h));
+        var box = el('div', 'empfliste');
+        b.empf.forEach(function (item) { box.appendChild(link(item)); });
+        k.appendChild(box);
+      }
+      karten.appendChild(k);
+    });
+
+    $('e-link-box').classList.add('hidden');
+    $('e-link-zeigen').classList.toggle('hidden', !beantwortet);
+    $('e-zusammen').focus({ preventScroll: true });
+  }
+
+  // ===== Ergebnis-Link =====
+  function kodieren() {
+    return B.map(function (b, i) {
+      if (S.skip[i]) return 'x';
+      var v = 0;
+      for (var k = 0; k < 5; k++) if (S.a[i][k] === true) v |= (1 << k);
+      return ZEICHEN.charAt(v);
+    }).join('');
+  }
+  function laden() {
+    var m = /^#r1=([0-9a-vx]{7})$/.exec(location.hash);
+    if (!m || N !== 7) return false;
+    var code = m[1];
+    for (var i = 0; i < N; i++) {
+      var c = code.charAt(i);
+      if (c === 'x') { S.skip[i] = true; continue; }
+      var v = ZEICHEN.indexOf(c);
+      if (v < 0) return false;
+      for (var k = 0; k < 5; k++) S.a[i][k] = (v & (1 << k)) !== 0;
+    }
+    S.geladen = true;
+    return true;
+  }
+  function linkZeigen() {
+    var url = location.origin + location.pathname + '#r1=' + kodieren();
+    $('e-link').value = url;
+    $('e-link-box').classList.remove('hidden');
+    $('e-kopieren').textContent = T.kopieren;
+    $('e-link').focus();
+    $('e-link').select();
+  }
+  function kopieren() {
+    var f = $('e-link'), b = $('e-kopieren');
+    function fertig() { b.textContent = T.kopiert; }
+    f.select();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(f.value).then(fertig, function () {});
+    }
+  }
+
+  function zeige(btn) {
+    var i = +btn.getAttribute('data-i'), k = $('k-' + i);
+    if (!(i >= 0 && i < N) || !k) return;
+    if (k.tagName === 'DETAILS') k.open = true;
+    k.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    var f = k.querySelector('summary, h2');
+    if (f) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); }
+  }
+
+  // Ein geladener Ergebnis-Link bleibt sonst in der Adresszeile: Neuladen oder Teilen gäbe die alten Antworten weiter.
+  function ohneHash() {
+    if (location.hash && window.history && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+  }
+  function starten() { sperren(); ohneHash(); S = neu(); view('bereich'); zeigeBereich(); }
+  function aendern() { sperren(); ohneHash(); S.geladen = false; S.i = 0; view('bereich'); zeigeBereich(); }
+  function abbrechen() { sperren(); ohneHash(); S = neu(); view('start'); }
+
+  function theme() {
+    var r = document.documentElement, soft = r.getAttribute('data-theme') === 'soft';
+    if (soft) r.removeAttribute('data-theme'); else r.setAttribute('data-theme', 'soft');
+    $('theme-btn').setAttribute('aria-pressed', soft ? 'false' : 'true');
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest('[data-action]');
+    if (!t || t.disabled) return;
+    var a = t.getAttribute('data-action');
+    if (a === 'start') starten();
+    else if (a === 'antwort') antwort(t);
+    else if (a === 'skip') skip();
+    else if (a === 'weiter') weiter();
+    else if (a === 'zurueck') zurueck();
+    else if (a === 'link') linkZeigen();
+    else if (a === 'kopieren') kopieren();
+    else if (a === 'aendern') aendern();
+    else if (a === 'neu') abbrechen();
+    else if (a === 'abbrechen') abbrechen();
+    else if (a === 'zeige') zeige(t);
+    else if (a === 'theme') theme();
+  });
+
+  document.documentElement.classList.remove('nojs');
+  // Anderen Ergebnis-Link in dieselbe Adresszeile eingefügt: Der Browser lädt nicht neu, also selbst neu laden.
+  window.addEventListener('hashchange', function () { location.reload(); });
+  if (laden()) ende();
+})();
+</script>
+</body>
+</html>
