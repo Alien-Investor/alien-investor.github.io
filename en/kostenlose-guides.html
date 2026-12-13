@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<!-- Erzeugt von ~/projekte/kostenlose-guides/website/seiten_bauen.py, nicht von Hand ändern. Gegenstück in der anderen Sprache über hreflang. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Free Guides | Alien Investor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free PDF guides by Alien Investor: Sovereignty Check, Bitcoin Beginner Guide, Getting Started with GrapheneOS and True Ownership. English and German, no sign-up, to print and pass on.">
+  <link rel="canonical" href="/en/kostenlose-guides.html">
+  <link rel="alternate" hreflang="de" href="/kostenlose-guides.html">
+  <link rel="alternate" hreflang="en" href="/en/kostenlose-guides.html">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Space Background */
+    .stars-bg {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(ellipse at top, #0a0f1e 0%, #000 60%);
+      z-index: -2;
+    }
+    .stars-bg::before {
+      content: "";
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-image:
+        radial-gradient(1px 1px at 12% 18%, #fff, transparent),
+        radial-gradient(1px 1px at 28% 42%, #fff, transparent),
+        radial-gradient(2px 2px at 50% 25%, #00ffcc, transparent),
+        radial-gradient(1px 1px at 72% 60%, #fff, transparent),
+        radial-gradient(1px 1px at 88% 30%, #fff, transparent),
+        radial-gradient(1px 1px at 18% 75%, #fff, transparent),
+        radial-gradient(1px 1px at 62% 85%, #fff, transparent),
+        radial-gradient(2px 2px at 40% 55%, #00ffcc, transparent);
+      animation: twinkle 6s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle { 0% { opacity: 0.4; } 100% { opacity: 0.9; } }
+
+    .nebula {
+      position: fixed; top: -10%; left: -10%;
+      width: 120%; height: 120%;
+      z-index: -2; pointer-events: none;
+      background:
+        radial-gradient(ellipse 800px 240px at 25% 40%, rgba(40,0,100,0.2), transparent 60%),
+        radial-gradient(ellipse 1000px 200px at 75% 50%, rgba(0,100,120,0.18), transparent 60%);
+      filter: blur(30px); opacity: 0.8;
+      animation: nebula-pulse 16s ease-in-out infinite alternate;
+    }
+    @keyframes nebula-pulse {
+      0%   { opacity: 0.5; transform: scale(1); }
+      100% { opacity: 0.8; transform: scale(1.05); }
+    }
+
+    /* Layout */
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 15px 80px 15px;
+    }
+    .top-nav { padding: 10px 0; font-size: 0.9em; }
+    a { color: #00ffcc; text-decoration: none; transition: all 0.2s ease; }
+    a:hover { color: #fff; text-shadow: 0 0 8px #00ffcc; }
+
+    h1 {
+      color: #00ffcc;
+      margin-top: 30px;
+      text-align: center;
+      font-size: 2em;
+      text-shadow: 0 0 14px rgba(0,255,204,0.4);
+      line-height: 1.2;
+    }
+    h2 {
+      color: #00ffcc;
+      margin-top: 2.2em;
+      border-bottom: 1px solid #1a3a3a;
+      padding-bottom: 8px;
+      font-size: 1.15em;
+    }
+
+    .lead {
+      text-align: center;
+      color: #ccc;
+      margin: 14px auto 30px auto;
+      max-width: 580px;
+      font-size: 1.05em;
+    }
+
+    /* Coming Soon Badge */
+    .coming-soon-wrap {
+      text-align: center;
+      margin: 30px 0 40px 0;
+    }
+    .coming-soon-badge {
+      display: inline-block;
+      background: rgba(0,255,204,0.07);
+      border: 1px solid rgba(0,255,204,0.45);
+      color: #00ffcc;
+      padding: 10px 28px;
+      border-radius: 30px;
+      font-size: 0.9em;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: bold;
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 8px rgba(0,255,204,0.2); }
+      50%       { box-shadow: 0 0 22px rgba(0,255,204,0.5); }
+    }
+    .coming-soon-sub { margin-top: 10px; color: #666; font-size: 0.85em; }
+
+    /* Chapter list */
+    .chapters {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 30px 0;
+      counter-reset: ch-counter;
+    }
+    .chapters li {
+      counter-increment: ch-counter;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid #111;
+    }
+    .chapters li:last-child { border-bottom: none; }
+    .chapters li.extra { counter-increment: none; }
+    .chapters li.extra::before { content: "+"; }
+    .chapters li::before {
+      content: counter(ch-counter, decimal-leading-zero);
+      flex: 0 0 28px;
+      color: #00ffcc;
+      font-weight: bold;
+      font-size: 0.85em;
+      opacity: 0.7;
+      padding-top: 2px;
+    }
+    .chapters li strong { display: block; color: #ddd; }
+    .chapters li span { color: #777; font-size: 0.88em; }
+
+    /* For whom */
+    .for-whom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 10px 0 30px 0;
+    }
+    .for-item {
+      background: rgba(0,255,204,0.03);
+      border: 1px solid #1a3a3a;
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: #888;
+      font-size: 0.9em;
+    }
+    .for-item::before { content: ""; display: inline-block; width: 1em; height: 1em; margin-right: 0.35em; vertical-align: -0.15em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300ffcc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5L19.5 7'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+    /* Price box */
+    .price-box {
+      border: 1px solid rgba(0,255,204,0.3);
+      background: rgba(0,255,204,0.04);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      margin: 10px 0 30px 0;
+    }
+    .price-box .price { font-size: 2.2em; font-weight: bold; color: #00ffcc; }
+    .price-box .price-sub { color: #888; font-size: 0.85em; margin-top: 6px; }
+
+    /* CTA */
+    .cta-wrap { text-align: center; margin: 36px 0; }
+    .cta-btn {
+      display: inline-block;
+      background: rgba(0,255,204,0.1);
+      border: 1.5px solid #00ffcc;
+      color: #00ffcc;
+      padding: 14px 36px;
+      border-radius: 8px;
+      font-size: 1.05em;
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+    .cta-btn:hover {
+      background: rgba(0,255,204,0.2);
+      box-shadow: 0 0 20px rgba(0,255,204,0.3);
+      color: #fff;
+    }
+    .cta-sub { color: #555; font-size: 0.82em; margin-top: 10px; }
+
+    footer {
+      margin-top: 60px;
+      padding: 20px;
+      font-size: 0.82em;
+      color: #555;
+      border-top: 1px solid #1a1a1a;
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      .for-whom { grid-template-columns: 1fr; }
+      h1 { font-size: 1.6em; }
+    }
+  
+    .guide-list { list-style: none; padding: 0; margin: 1em 0 2em; }
+    .guide-list li { border: 1px solid rgba(0,255,204,0.25); border-radius: 10px; padding: 16px 20px; margin-bottom: 14px;
+      background: rgba(0,255,204,0.03); }
+    .guide-list .nr { color: #00ffcc; font-size: 0.8em; letter-spacing: 0.08em; text-transform: uppercase; }
+    .guide-list a.titel { display: block; color: #00ffcc; font-size: 1.15em; font-weight: bold; text-decoration: none; margin: 4px 0; }
+    .guide-list p { color: #aaa; font-size: 0.92em; margin: 4px 0 0; }
+    .guide-list .meta { color: #777; font-size: 0.82em; margin-top: 6px; }
+
+    .stars-bg::before {
+      background-image:
+        radial-gradient(1px 1px at 10% 15%, #fff, transparent), radial-gradient(1px 1px at 25% 40%, #fff, transparent),
+        radial-gradient(1px 1px at 40% 20%, #fff, transparent), radial-gradient(2px 2px at 55% 60%, #00ffcc, transparent),
+        radial-gradient(1px 1px at 70% 35%, #fff, transparent), radial-gradient(1px 1px at 85% 75%, #fff, transparent),
+        radial-gradient(1px 1px at 15% 80%, #fff, transparent), radial-gradient(1px 1px at 35% 90%, #fff, transparent),
+        radial-gradient(1px 1px at 60% 10%, #fff, transparent), radial-gradient(1px 1px at 90% 50%, #fff, transparent),
+        radial-gradient(1px 1px at 5% 55%, #fff, transparent), radial-gradient(2px 2px at 75% 25%, #00ffcc, transparent),
+        radial-gradient(1px 1px at 48% 72%, #fff, transparent), radial-gradient(1px 1px at 93% 12%, #fff, transparent),
+        radial-gradient(2px 2px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 66% 48%, #fff, transparent);
+    }
+    .stars-bg::after {
+      content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background-image:
+        radial-gradient(1px 1px at 8% 35%, #fff, transparent), radial-gradient(1px 1px at 32% 8%, #fff, transparent),
+        radial-gradient(2px 2px at 44% 38%, #00ffcc, transparent), radial-gradient(1px 1px at 58% 82%, #fff, transparent),
+        radial-gradient(1px 1px at 78% 62%, #fff, transparent), radial-gradient(1px 1px at 96% 88%, #fff, transparent),
+        radial-gradient(1px 1px at 22% 62%, #fff, transparent), radial-gradient(2px 2px at 82% 8%, #fff, transparent);
+      animation: twinkle 9s ease-in-out infinite alternate-reverse;
+    }
+    .nebula {
+      background:
+        radial-gradient(ellipse 900px 260px at 30% 35%, rgba(90, 30, 140, 0.22), transparent 60%),
+        radial-gradient(ellipse 1100px 200px at 70% 55%, rgba(0, 140, 180, 0.18), transparent 60%),
+        radial-gradient(ellipse 500px 180px at 50% 45%, rgba(180, 60, 140, 0.10), transparent 60%),
+        radial-gradient(circle 140px at 32% 36%, rgba(255, 255, 255, 0.10), transparent 70%),
+        radial-gradient(circle 120px at 68% 56%, rgba(0, 255, 204, 0.08), transparent 70%);
+      transform: rotate(-18deg); mix-blend-mode: screen;
+      animation: nebel-ueb 14s ease-in-out infinite alternate;
+    }
+    @keyframes nebel-ueb {
+      0%   { opacity: 0.55; transform: rotate(-18deg) scale(1); }
+      50%  { opacity: 0.85; transform: rotate(-17deg) scale(1.04); }
+      100% { opacity: 0.65; transform: rotate(-19deg) scale(1.02); }
+    }
+    .shooting-star { position: fixed; width: 2px; height: 2px; background: #fff; border-radius: 50%;
+      box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.7); z-index: -1; opacity: 0; pointer-events: none; }
+    .shooting-star::before { content: ""; position: absolute; top: 0; left: 0; width: 120px; height: 1px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.8), rgba(0,255,204,0.4), transparent); transform: translateX(-120px); }
+    .shooting-star.s1 { top: 12%; left: -5%; animation: shoot1 11s linear infinite; animation-delay: 2s; }
+    .shooting-star.s2 { top: 30%; left: -5%; animation: shoot2 17s linear infinite; animation-delay: 7s; }
+    @keyframes shoot1 { 0% { transform: translate(0, 0) rotate(15deg); opacity: 0; } 6% { opacity: 1; }
+      16% { transform: translate(110vw, 20vh) rotate(15deg); opacity: 0; } 100% { transform: translate(110vw, 20vh) rotate(15deg); opacity: 0; } }
+    @keyframes shoot2 { 0% { transform: translate(0, 0) rotate(22deg); opacity: 0; } 4% { opacity: 1; }
+      14% { transform: translate(115vw, 30vh) rotate(22deg); opacity: 0; } 100% { transform: translate(115vw, 30vh) rotate(22deg); opacity: 0; } }
+    .hero-ufo { display: block; width: 150px; height: auto; margin: 0.6em auto -0.4em;
+      filter: drop-shadow(0 0 12px rgba(0, 255, 204, 0.5)); animation: ufo-schweben 6s ease-in-out infinite; }
+    @keyframes ufo-schweben { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
+    .hero-ufo .licht { animation: ufo-blink 1.2s infinite; }
+    @keyframes ufo-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+    .hero-ufo .strahl { animation: strahl 4s ease-in-out infinite; }
+    @keyframes strahl { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.75; } }
+    h1.ueb { text-align: center; }
+    p.lead.ueb { text-align: center; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-ufo, .hero-ufo .licht, .hero-ufo .strahl, .nebula, .stars-bg::before, .stars-bg::after { animation: none; }
+      .shooting-star { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars-bg"></div>
+  <div class="nebula"></div>
+  <div class="shooting-star s1"></div>
+  <div class="shooting-star s2"></div>
+
+  <div class="wrap">
+    <div class="top-nav">
+      <a href="/en/index.html"><svg class="ai-i ai-i-links" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Back to Blog</a>
+    </div>
+
+    <svg class="hero-ufo" viewBox="0 0 72 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <radialGradient id="kg-ufo-kuppel" cx="50%" cy="80%" r="60%">
+          <stop offset="0%" stop-color="#5fffe0"/><stop offset="60%" stop-color="#1a3a38"/><stop offset="100%" stop-color="#0a1a1e"/>
+        </radialGradient>
+        <linearGradient id="kg-ufo-koerper" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4a5a5a"/><stop offset="50%" stop-color="#2a3638"/><stop offset="100%" stop-color="#101818"/>
+        </linearGradient>
+        <linearGradient id="kg-ufo-strahl" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#00ffcc" stop-opacity="0.55"/><stop offset="100%" stop-color="#00ffcc" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path class="strahl" d="M 28 24 L 44 24 L 56 52 L 16 52 Z" fill="url(#kg-ufo-strahl)"/>
+      <path d="M 22 16 A 14 10 0 0 1 50 16 Z" fill="url(#kg-ufo-kuppel)" stroke="#00ffcc" stroke-width="0.4" opacity="0.9"/>
+      <ellipse cx="36" cy="18" rx="34" ry="5" fill="url(#kg-ufo-koerper)" stroke="#00ffcc" stroke-width="0.4"/>
+      <ellipse cx="36" cy="20.5" rx="26" ry="2.2" fill="#0c1416"/>
+      <ellipse cx="36" cy="22" rx="20" ry="3" fill="#1a2628" stroke="#00ffcc" stroke-width="0.3" opacity="0.8"/>
+      <circle class="licht" cx="20" cy="20.5" r="1.3" fill="#fff"/>
+      <circle class="licht" cx="27" cy="21.2" r="1.3" fill="#fff" style="animation-delay:0.15s"/>
+      <circle class="licht" cx="34" cy="21.6" r="1.3" fill="#fff" style="animation-delay:0.3s"/>
+      <circle class="licht" cx="41" cy="21.6" r="1.3" fill="#fff" style="animation-delay:0.45s"/>
+      <circle class="licht" cx="48" cy="21.2" r="1.3" fill="#fff" style="animation-delay:0.6s"/>
+      <circle class="licht" cx="55" cy="20.5" r="1.3" fill="#fff" style="animation-delay:0.75s"/>
+    </svg>
+    <h1 class="ueb">Free Guides</h1>
+
+    <p class="lead ueb">
+      PDFs to read, print and pass on.<br>
+      No account, no sign-up, no email address. <strong style="color:#00ffcc;">Free.</strong>
+    </p>
+
+    <p style="color:#aaa;">
+      Each guide is an introduction to one topic, with clear steps and sources you can check. If you do not know where
+      to begin, start with the Sovereignty Check. In ten minutes it shows you where your biggest gap is.
+      All guides are available in English and in German.
+    </p>
+
+    <ul class="guide-list">
+      <li>
+        <div class="nr">Guide No. 00</div>
+        <a class="titel" href="/en/souveraenitaets-check.html">Sovereignty Check</a>
+        <p>The self-test: 35 questions in seven areas, traffic-light scoring and a first step for each area.</p>
+        <div class="meta">4 pages · English and German · December 2026 edition</div>
+      </li>
+      <li>
+        <div class="nr">Guide No. 01</div>
+        <a class="titel" href="/en/bitcoin-einsteiger-guide.html">Bitcoin Beginner Guide</a>
+        <p>From zero to self-custody: buy Bitcoin, set up a hardware wallet, secure your seed phrase.</p>
+        <div class="meta">English (54 pages) and German (56 pages) · October 2026 edition</div>
+      </li>
+      <li>
+        <div class="nr">Guide No. 02</div>
+        <a class="titel" href="/en/grapheneos-einstieg-guide.html">Getting Started with GrapheneOS</a>
+        <p>From the right Pixel to a phone that is set up for daily life: installation, settings, apps without Google, banking and backups.</p>
+        <div class="meta">23 pages · English and German · December 2026 edition</div>
+      </li>
+      <li>
+        <div class="nr">Guide No. 03</div>
+        <a class="titel" href="/en/echtes-eigentum-guide.html">True Ownership</a>
+        <p>Shares in your own name: what you own in a brokerage account, DRS, Swiss registered shares and the tax consequences in Germany, Austria and Switzerland.</p>
+        <div class="meta">21 pages · English and German · December 2026 edition</div>
+      </li>
+    </ul>
+
+    <p style="color:#aaa;">
+      <strong style="color:#ccc;">Sharing is explicitly welcome:</strong> pass the guides on, ideally unchanged, so everyone
+      knows where they come from. Every guide page lists the checksum of the file. If you want to go deeper, you will find
+      each topic in detail in the <a href="/en/buecher.html" style="color:#00ffcc;">four books of the series</a>.
+    </p>
+
+    <p style="color:#aaa;">
+      What Alien Investor is about is shown in the intro video on the <a href="/en/mission.html" style="color:#00ffcc;">mission
+      page</a> (video in German, English subtitles available): Bitcoin, GrapheneOS and true ownership.
+    </p>
+
+    <hr style="border-color:#1a1a1a; margin: 2em 0;">
+
+    <div style="text-align:center; color:#555; font-size:0.85em; margin: 20px 0;">
+      Where to go next:
+      <a href="/en/kostenlose-guides.html" style="color:#555;">all free guides</a> ·
+      <a href="/en/buecher.html" style="color:#555;">the books in the series</a> ·
+      <a href="/en/apps.html" style="color:#555;">our apps (free)</a> ·
+      <a href="/en/grapheneos-flash-service.html" style="color:#555;">Alien Phone Service</a>
+    </div>
+
+    <footer>
+      <p>
+        <strong style="color:#444;">Disclaimer:</strong>
+        This is not financial, legal or tax advice. All content is for informational and educational purposes. You act at your own risk.
+      </p>
+      <p style="margin-top:15px;">
+        Contact: <a href="mailto:kontakt@alien-investor.org" style="color:#555;">kontakt@alien-investor.org</a>
+      </p>
+      <p class="impressum-link" style="font-size:0.8em; margin-top:10px;"><a href="https://www.mein.online-impressum.de/alien-investor/" target="_blank" rel="noopener" style="color:#555; text-decoration:none;">Legal Notice</a> · <a href="/en/datenschutz.html" class="datenschutz-link" style="color:#555; text-decoration:none;">Privacy</a> · <a href="/en/lizenzen.html" class="lizenzen-link" style="color:#555; text-decoration:none;">Licenses</a></p>
+    </footer>
+  </div>
+
+  <script src="/lang-switcher.js"></script>
+</body>
+</html>
