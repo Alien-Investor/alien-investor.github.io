@@ -180,25 +180,35 @@
     .cta-sub { color: #555; font-size: 0.82em; margin-top: 10px; }
 
     /* Coming Soon Badge */
-    .coming-soon-wrap { text-align: center; margin: 30px 0 40px 0; }
-    .coming-soon-badge {
-      display: inline-block;
-      background: rgba(0,255,204,0.07);
-      border: 1px solid rgba(0,255,204,0.45);
-      color: #00ffcc;
-      padding: 10px 28px;
-      border-radius: 30px;
-      font-size: 0.9em;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      font-weight: bold;
-      animation: pulse-glow 3s ease-in-out infinite;
+
+    /* Legal information on the order (as on grapheneos-flash-service.html) */
+    .legal {
+      background: #050505; border: 1px solid #222; border-radius: 8px;
+      padding: 16px 18px; margin: 14px 0; font-size: 0.88em; color: #bbb; line-height: 1.55;
+      overflow-wrap: anywhere;
     }
-    @keyframes pulse-glow {
-      0%, 100% { box-shadow: 0 0 8px rgba(0,255,204,0.2); }
-      50%       { box-shadow: 0 0 22px rgba(0,255,204,0.5); }
+    .legal h4 { color: #ddd; font-size: 1em; margin: 1.1em 0 0.3em 0; }
+    .legal p { margin: 0 0 0.7em 0; }
+    .legal p:last-child { margin: 0; }
+    .legal strong { color: #ddd; }
+    .legal a { color: #00ffcc; }
+    .legal ul { margin: 0 0 0.7em 0; padding-left: 1.2em; }
+    .legal details { margin-top: 1em; border-top: 1px solid #222; padding-top: 0.8em; }
+    .legal details summary { cursor: pointer; color: #00ffcc; font-weight: bold; }
+    .legal .widerruf-btn {
+      display: inline-block; padding: 9px 16px; border: 1px solid #00ffcc; border-radius: 8px;
+      color: #00ffcc; font-weight: bold; text-decoration: none;
     }
-    .coming-soon-sub { margin-top: 10px; color: #666; font-size: 0.85em; }
+    .legal .widerruf-btn:hover { background: rgba(0,255,204,0.12); }
+    .acc-section { margin-top: 2.2em; }
+    .acc-section > summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 8px; border-bottom: 1px solid #1a3a3a; user-select: none;
+    }
+    .acc-section > summary::-webkit-details-marker { display: none; }
+    .acc-section > summary > h2 { margin: 0; border-bottom: none; padding-bottom: 0; flex: 1; }
+    .acc-arrow { color: #00ffcc; font-size: 0.9em; opacity: 0.65; transition: transform 0.22s ease; flex: 0 0 auto; }
+    .acc-section[open] > summary .acc-arrow { transform: rotate(90deg); }
 
     footer {
       margin-top: 60px;
@@ -235,9 +245,9 @@
       I take an honest look at it and tell you where its weak points are.
     </p>
 
-    <div class="coming-soon-wrap">
-      <div class="coming-soon-badge"><svg class="ai-i ai-i-blitz" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em;color:#00ffcc;filter:drop-shadow(0 0 3px #00ffcc88)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2.5 5 13.5h6.5l-1 8 8.5-11H12.5z"/></svg> In preparation</div>
-      <p class="coming-soon-sub">The Setup Review is getting a new process. Interested already? Write to me and I'll get back to you when it starts.</p>
+    <div class="cta-wrap" style="margin:24px 0 36px 0;">
+      <a href="#enquiry" class="cta-btn">Send an enquiry</a>
+      <p class="cta-sub" style="color:#888;">Price depends on scope · binding offer by email first · feedback no later than 14 days after I start work</p>
     </div>
 
     <h2>What do I look at?</h2>
@@ -281,44 +291,52 @@
     </div>
 
     <p style="color:#888; font-size:0.88em; margin-top:18px;">
-      <strong style="color:#aaa;">What the review is not:</strong> no recommendation on whether, when or where you buy or
-      sell Bitcoin, no recommendation of providers that exchange, hold or transfer Bitcoin for you, and no legal or tax
-      advice. It is about the technology of your own setup. If I mention a product I earn from (BitBox, Proton, my own
-      book, Alien Phone), I say so.
+      <strong style="color:#aaa;">What the review is not:</strong> no recommendation on whether, when or how much Bitcoin you buy,
+      sell or hold, no recommendation on whether or which providers to use that exchange, hold or transfer Bitcoin for you, and
+      no legal or tax advice. It is about the technology of the setup you hold yourself. Holdings with exchanges and other
+      custodians are not part of the review. The feedback contains no affiliate links, and if I mention a product I otherwise
+      earn from (BitBox, Proton, my own book, Alien Phone), it is marked as advertising.
     </p>
 
     <div class="warn">
       <h3><svg class="ai-i ai-i-warnung" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="#ffaa00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Warning"><path d="M12 3.5 21.5 20H2.5z"/><path d="M12 9.5v4.5M12 17v.1"/></svg> I will never ask for your seed</h3>
       <p>For the review I need neither seed words nor passphrase, private keys or your xpub. Never send them to anyone.
-        I don't need to know how much Bitcoin you hold either.
+        I don't need to know where you keep anything or how much Bitcoin you hold either.
+        Send the detailed description of your setup only with or after your acceptance of my offer, ideally encrypted with my <a href="/kontakt@alien-investor.org/pubkey.asc.key" download="kontakt-alien-investor-pubkey.asc">PGP key</a>.
         Anyone pretending to be Alien Investor in comments or direct messages and asking for them is a scammer.
         Requests only go through <a href="mailto:kontakt@alien-investor.org">kontakt@alien-investor.org</a>.</p>
     </div>
 
-    <h2>How is it going to work?</h2>
+    <h2>How it works</h2>
     <ul class="steps">
       <li>
         <div>
-          <strong>You describe your setup</strong>
-          <span>By email: wallet, backups, multisig, node, devices. As much or as little as you like.</span>
+          <strong>You tell me what to look at</strong>
+          <span>By email, keywords only: for example hardware wallet, passphrase, multisig, inheritance path, node, Lightning, devices. No details yet.</span>
         </div>
       </li>
       <li>
         <div>
-          <strong>You get a quote</strong>
-          <span>Scope and price, depending on the effort. Work only starts once you accept.</span>
+          <strong>You get a binding offer</strong>
+          <span>By email with scope, fixed price and deadline. It is valid for 7 days, until then you are not committed to anything.</span>
         </div>
       </li>
       <li>
         <div>
-          <strong>I review it</strong>
-          <span>I read your setup and check it for weak points, through the eyes of a Bitcoiner.</span>
+          <strong>You accept and pay</strong>
+          <span>That concludes the contract, and you get a confirmation by email. In your acceptance you decide whether I start immediately or only after the 14-day withdrawal period. With your acceptance or afterwards you send me the detailed description in a separate email, ideally PGP-encrypted.</span>
         </div>
       </li>
       <li>
         <div>
           <strong>You get written feedback</strong>
-          <span>Clearly structured: what works, what you should improve, concrete next steps. Short follow-up questions by email are included.</span>
+          <span>No later than 14 days after I start work, clearly structured: what is good, where I see weaknesses, what you can improve and in which order.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Follow-up questions by email</strong>
+          <span>I answer your questions about it until 30 days after the feedback, at no extra charge.</span>
         </div>
       </li>
     </ul>
@@ -326,18 +344,74 @@
     <h2>Price</h2>
     <div class="price-box">
       <div class="price" style="font-size:1.5em;">depends on scope</div>
-      <div class="price-sub">A look at one hardware wallet is different from multisig with an inheritance plan and your own node.<br>I quote the price beforehand. No subscription, no recurring costs.</div>
+      <div class="price-sub">A look at one hardware wallet is different from multisig with an inheritance path and your own node.<br>I state the fixed final price in the offer beforehand. No subscription, no recurring costs. As a small business under § 19 UStG, no VAT is charged.<br>Payment in advance via Lightning, Bitcoin Onchain, bank transfer (SEPA or Wise) or card via Ko-fi.</div>
     </div>
 
-    <div class="cta-wrap">
-      <a href="mailto:kontakt@alien-investor.org?subject=Setup%20Review%20%E2%80%94%20Interest" class="cta-btn">
-        Register your interest <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    <h2 id="enquiry">Send an enquiry</h2>
+    <div class="cta-wrap" style="margin-top:20px;">
+      <a href="mailto:kontakt@alien-investor.org?subject=Setup%20Review%3A%20Enquiry&amp;body=Hello%2C%0A%0AI%20am%20interested%20in%20a%20Setup%20Review.%0A%0AWhat%20you%20should%20look%20at%2C%20in%20keywords%20%28e.g.%20hardware%20wallet%2C%20passphrase%2C%20multisig%2C%20inheritance%20path%2C%20node%2C%20Lightning%2C%20privacy%2C%20devices%29%3A%0A%0A%0AWhat%20matters%20most%20to%20me%20%28one%20sentence%29%3A%0A%0A%0AFeedback%20in%20German%20or%20English%3A%0A%0A%28No%20setup%20details%20yet%2C%20no%20seed%20words%2C%20no%20amounts%2C%20no%20storage%20locations.%29%0A" class="cta-btn">
+        Send an enquiry <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       <p class="cta-sub">
-        No obligation. I'll get back to you as soon as the new process starts.<br>
+        No obligation. You get a binding offer, the contract is only concluded with your acceptance and payment.<br>
         <a href="/kontakt@alien-investor.org/pubkey.asc.key" download="kontakt-alien-investor-pubkey.asc" style="color:#444;font-size:0.9em;">PGP Key</a> · <a href="https://www.mein.online-impressum.de/alien-investor/" target="_blank" rel="noopener" style="color:#555; font-size:0.8em; text-decoration:none;">Legal Notice</a>
       </p>
     </div>
+
+    <!-- ===== LEGAL INFORMATION ON THE ORDER (since 13.12.2026, basis ~/.claude/skills/_recht/fernabsatz.md section 10; the mail templates in the setup-review skill are built from this section) ===== -->
+    <details class="acc-section" id="legal" open>
+    <summary><h2><svg style="width:1em;height:0.9em;vertical-align:-0.1em;filter:drop-shadow(0 0 3px rgba(255,170,68,0.6));" viewBox="0 0 36 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18 1 L34 31 L2 31 Z" fill="#1a0d00" stroke="#ffaa44" stroke-width="0.9" stroke-linejoin="round"/><line x1="18" y1="11" x2="18" y2="21" stroke="#ffaa44" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="26" r="1.6" fill="#ffaa44"/></svg> Legal information on the order</h2><span class="acc-arrow"><svg class="ai-i ai-i-play" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 5v14l11.5-7z"/></svg></span></summary>
+
+    <div class="legal">
+      <p><a class="widerruf-btn" href="https://api.alien-investor.org/books/widerruf?lang=en">Withdraw from contract <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      <!-- RECHTSBLOCK-ANFANG -->
+      <p><strong>Provider:</strong> Alien Investor – Patrik Pietruschka, c/o Online-Impressum 1385, Europaring 90, 53757 Sankt Augustin, Germany. Email (fastest): kontakt@alien-investor.org, phone: +49 175 2886377</p>
+      <p><strong>What you get:</strong> a technical assessment of the Bitcoin setup that you hold yourself and describe to me, according to the state of the art on the day of delivery. You get it as written feedback, as a file attached to an email, in German or English: what is good, where I see weaknesses, what you should address first and which technical steps you can take. Which areas are included (for example custody and backups, multisig and inheritance path, node and Lightning, privacy, devices) is stated in my offer.</p>
+      <p><strong>What the feedback is based on:</strong> It is based solely on the information you give me. I have no access to your devices, software, backups or coins and do not check them myself. I cannot assess what you do not describe. You carry out any changes yourself. The feedback is an assessment, not a promise that your setup will be secure afterwards. I never need seed words, passphrase, private keys or xpub, and I do not need amounts or storage locations either. So test every change with a small amount first and do a test restore of new backups before you move larger amounts.</p>
+      <p><strong>What is not included:</strong> no recommendation on whether, when or how much to buy, sell or hold, and no recommendation on whether or which providers to use that exchange, hold or transfer Bitcoin. Holdings with such providers and securities (including ETPs and ETFs) are not part of the review. No legal or tax advice: I look at your inheritance path from a technical point of view only, wills and powers of attorney belong with a notary or lawyer. The feedback contains no affiliate links. If I mention a product I otherwise earn from through affiliate links (BitBox, Proton) or one of my own products (book, Alien Phone), it is marked as “advertising”.</p>
+      <p><strong>Price:</strong> depends on scope. I state the total price as a fixed final amount in euros in my offer before you accept. I add no further costs, you bear the network fee of a Bitcoin payment. As a small business under § 19 of the German VAT Act (UStG), no VAT is charged. For payment in Bitcoin, the equivalent of the total price at the exchange rate at the moment you send the payment applies. On request you get a Lightning invoice for the exact amount.</p>
+      <p><strong>Payment:</strong> in advance via Lightning, Bitcoin Onchain, bank transfer (SEPA or Wise) or card via Ko-fi. The payment details are on the payment page <a href="/en/zahlung.html">https://alien-investor.org/en/zahlung.html</a>. Please only pay once you have my offer. After a withdrawal I reimburse you using the same means of payment, and for Bitcoin the Bitcoin amount I received from you. I bear the fees of the reimbursement.</p>
+      <p><strong>Contract:</strong> The information on the website is not yet a binding offer. First you tell me, in keywords only, which areas I should look at. I send you a binding offer by email stating the scope, the total price and the deadline. It is valid for 7 days. You accept it by confirming by email and paying the total price. The contract is concluded as soon as I have received both your confirmation and your payment within these 7 days. Before that you are not committed to anything. If your confirmation or your payment arrives later, the contract is only concluded if I confirm it to you by email. Otherwise I refund the payment immediately. After the contract is concluded you receive a confirmation of the contract by email. You send me the detailed description of your setup with or after your acceptance in a separate email, ideally encrypted with my PGP key.</p>
+      <p><strong>Start and deadline:</strong> In your acceptance you choose when I start. Option A: immediately after the contract is concluded. Option B: only after your withdrawal period has expired (14 days from conclusion of the contract). If you write neither of the two sentences from the offer, option B applies. I send you the feedback no later than 14 days after the start, so with option A no later than 14 days after conclusion of the contract, with option B no later than 14 days after your withdrawal period has expired. If your detailed description has not reached me by the start, the 14 days only begin when it arrives. So it is best to send it together with your acceptance, in a separate email. If the deadline ends on a Saturday, Sunday or public holiday, it ends on the next working day. If I need your answer to a comprehension question for the feedback, the deadline is extended by the days your answer takes. If I see that I cannot meet the deadline, I will contact you beforehand. You can then rescind the contract immediately and get your money back, or wait. Your statutory rights in the event of delay remain unaffected.</p>
+      <p><strong>Follow-up questions:</strong> I answer questions about the feedback by email until 30 days after the feedback. They are part of the service and included in the price. Areas not stated in the offer are not included. On request I make you a new offer for them.</p>
+      <p><strong>Defects:</strong> The statutory provisions apply to defects in my service. If the feedback has a defect, write to me. I give no guarantee.</p>
+      <p><strong>Liability:</strong> (1) I am liable without limitation for intent and gross negligence, for damage resulting from injury to life, body or health, under the German Product Liability Act, for defects I have fraudulently concealed and where I have given a guarantee. This also applies to my legal representatives and vicarious agents. (2) In cases of slight negligence I am liable only if I breach an essential contractual obligation. Essential obligations are those that characterise the contract and on which you may rely, here above all the careful assessment of your setup. In that case my liability is limited to the damage that was foreseeable and typical for this type of contract when the contract was concluded. (3) Your rights in respect of defects in the feedback (for example subsequent performance, withdrawal, price reduction) remain unaffected. Paragraph 2 applies only to damages and reimbursement of wasted expenditure.</p>
+      <p><strong>Right of withdrawal:</strong> You can withdraw from the contract until 14 days after conclusion of the contract. The withdrawal instructions and the model withdrawal form are below. If you requested that I start immediately (option A) and then withdraw, you pay an amount in proportion to the part of the service I have provided up to your withdrawal. How the scope is divided is stated in the offer. I deduct this amount from the reimbursement and show you the calculation. If you paid in Bitcoin, I convert it into Bitcoin at the exchange rate on the day of the reimbursement, unless you prefer otherwise. On request you get the full Bitcoin amount back instead and pay me the amount in euros. With option B I only start after the withdrawal period has expired, so a withdrawal costs you nothing. The circumstances under which your right of withdrawal expires early are stated directly after the withdrawal instructions.</p>
+      <p><strong>Complaints:</strong> Send them to me by email at kontakt@alien-investor.org. I review every complaint and reply to you by email.</p>
+      <p><strong>Dispute resolution:</strong> I am neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.</p>
+      <p><strong>Privacy:</strong> For the offer, the contract and my legal obligations I process your name, your email address, the scope of the order and the payment (Art. 6(1)(b) and (c) GDPR). I read your setup description and your follow-up questions and write my feedback myself. I do not pass them on to anyone, do not have them processed by any AI service and delete them 90 days after the feedback, earlier if you ask me to, and in case of a dispute about the review only once it has been resolved. Recipients are mainly my email provider (Proton), for letters the service behind my c/o address and, depending on the payment method, my bank, Wise or Ko-fi with the payment service chosen there (PayPal or Stripe), as well as my server at Hetzner (Lightning payments, withdrawal form) and my tax adviser and the tax office. The offer, your acceptance and the payment records contain only the scope, not the details of your setup. I keep them for six to eight years from the end of the calendar year (§ 147 of the German Fiscal Code, § 14b of the German VAT Act), my income records for ten years. You have the right to access, rectification, erasure, restriction of processing, data portability and to lodge a complaint with a data protection supervisory authority. The controller is the provider named above. More in the privacy policy: <a href="/en/datenschutz.html#orders">https://alien-investor.org/en/datenschutz.html#orders</a></p>
+      <p><strong>Right to object:</strong> Where I process data on the basis of my legitimate interest (Art. 6(1)(f) GDPR, for example the checksum or proof of a withdrawal), you can object at any time on grounds relating to your particular situation.</p>
+      <details>
+        <summary>Withdrawal instructions and model withdrawal form</summary>
+        <h4>Withdrawal instructions</h4>
+        <p><strong>Right of withdrawal</strong></p>
+        <p>You have the right to withdraw from this contract within 14 days without giving any reason.</p>
+        <p>The withdrawal period will expire after 14 days from the day of the conclusion of the contract.</p>
+        <p>To exercise the right of withdrawal, you must inform us (Alien Investor – Patrik Pietruschka, c/o Online-Impressum 1385, Europaring 90, 53757 Sankt Augustin, Germany, phone: +49 175 2886377, email: kontakt@alien-investor.org) of your decision to withdraw from this contract by an unequivocal statement (e.g. a letter sent by post or email). You may use the attached model withdrawal form, but it is not obligatory.</p>
+        <p>You can also electronically fill in and submit the model withdrawal form or any other unequivocal statement on our website <a href="https://api.alien-investor.org/books/widerruf?lang=en">https://api.alien-investor.org/books/widerruf?lang=en</a>. If you use this option, we will communicate to you an acknowledgement of receipt of such a withdrawal on a durable medium (e.g. by email) without delay.</p>
+        <p>To meet the withdrawal deadline, it is sufficient for you to send your communication concerning your exercise of the right of withdrawal before the withdrawal period has expired.</p>
+        <p><strong>Effects of withdrawal</strong></p>
+        <p>If you withdraw from this contract, we shall reimburse to you all payments received from you, including the costs of delivery (with the exception of the supplementary costs resulting from your choice of a type of delivery other than the least expensive type of standard delivery offered by us), without undue delay and in any event not later than 14 days from the day on which we are informed about your decision to withdraw from this contract. We will carry out such reimbursement using the same means of payment as you used for the initial transaction, unless you have expressly agreed otherwise; in any event, you will not incur any fees as a result of such reimbursement.</p>
+        <p>If you requested to begin the performance of services during the withdrawal period, you shall pay us an amount which is in proportion to what has been provided until you have communicated us your withdrawal from this contract, in comparison with the full coverage of the contract.</p>
+        <p><em>End of withdrawal instructions</em></p>
+        <h4>Early expiry of the right of withdrawal</h4>
+        <p>Your right of withdrawal expires early if I have fully provided the service and, before I started, you expressly agreed that I begin before the withdrawal period expires and acknowledged that you will lose your right of withdrawal once the contract has been fully performed (§ 356(5) no. 2 German Civil Code). The service is fully provided when I have sent you the feedback and the period for follow-up questions (30 days after the feedback) has ended or you tell me that you have no further questions.</p>
+        <h4>Model withdrawal form</h4>
+        <p>(complete and return this form only if you wish to withdraw from the contract)</p>
+        <ul>
+          <li>To Alien Investor – Patrik Pietruschka, c/o Online-Impressum 1385, Europaring 90, 53757 Sankt Augustin, Germany, kontakt@alien-investor.org:</li>
+          <li>I/We (*) hereby give notice that I/We (*) withdraw from my/our (*) contract of sale of the following goods (*)/for the provision of the following service (*),</li>
+          <li>Ordered on (*)/received on (*),</li>
+          <li>Name of consumer(s),</li>
+          <li>Address of consumer(s),</li>
+          <li>Signature of consumer(s) (only if this form is notified on paper),</li>
+          <li>Date</li>
+        </ul>
+        <p>(*) Delete as appropriate.</p>
+      </details>
+      <!-- RECHTSBLOCK-ENDE -->
+    </div>
+    </details>
 
     <hr style="border-color:#1a1a1a; margin: 2em 0;">
 
@@ -355,6 +429,7 @@
       <p style="margin-top:15px;">
         Contact: <a href="mailto:kontakt@alien-investor.org" style="color:#555;">kontakt@alien-investor.org</a>
       </p>
+      <p class="widerruf-link" style="margin:0 0 12px 0;"><a href="https://api.alien-investor.org/books/widerruf?lang=en" style="color:#00ffcc; font-weight:bold; text-decoration:underline;">Withdraw from contract</a> <span style="color:#666;">·</span> <a href="https://api.alien-investor.org/books/widerruf" style="color:#00ffcc; font-weight:bold; text-decoration:underline;">Vertrag widerrufen</a></p>
       <p class="lizenzen-zeile" style="font-size:0.8em; margin-top:10px;"><a href="https://www.mein.online-impressum.de/alien-investor/" target="_blank" rel="noopener" style="color:#555; text-decoration:none;">Legal Notice</a> · <a href="/en/datenschutz.html" class="datenschutz-link" style="color:#555; text-decoration:none;">Privacy</a> · <a href="/en/lizenzen.html" class="lizenzen-link" style="color:#555; text-decoration:none;">Licenses</a></p>
     </footer>
   </div>

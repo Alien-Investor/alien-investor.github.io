@@ -96,32 +96,6 @@
     }
 
     /* Coming Soon Badge */
-    .coming-soon-wrap {
-      text-align: center;
-      margin: 30px 0 40px 0;
-    }
-    .coming-soon-badge {
-      display: inline-block;
-      background: rgba(0,255,204,0.07);
-      border: 1px solid rgba(0,255,204,0.45);
-      color: #00ffcc;
-      padding: 10px 28px;
-      border-radius: 30px;
-      font-size: 0.9em;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      font-weight: bold;
-      animation: pulse-glow 3s ease-in-out infinite;
-    }
-    @keyframes pulse-glow {
-      0%, 100% { box-shadow: 0 0 8px rgba(0,255,204,0.2); }
-      50%       { box-shadow: 0 0 22px rgba(0,255,204,0.5); }
-    }
-    .coming-soon-sub {
-      margin-top: 10px;
-      color: #666;
-      font-size: 0.85em;
-    }
 
     /* Checklist */
     .check-grid {
@@ -224,6 +198,35 @@
     }
     .cta-sub { color: #555; font-size: 0.82em; margin-top: 10px; }
 
+    /* Rechtliches zum Auftrag (wie grapheneos-flash-service.html) */
+    .legal {
+      background: #050505; border: 1px solid #222; border-radius: 8px;
+      padding: 16px 18px; margin: 14px 0; font-size: 0.88em; color: #bbb; line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+    .legal h4 { color: #ddd; font-size: 1em; margin: 1.1em 0 0.3em 0; }
+    .legal p { margin: 0 0 0.7em 0; }
+    .legal p:last-child { margin: 0; }
+    .legal strong { color: #ddd; }
+    .legal a { color: #00ffcc; }
+    .legal ul { margin: 0 0 0.7em 0; padding-left: 1.2em; }
+    .legal details { margin-top: 1em; border-top: 1px solid #222; padding-top: 0.8em; }
+    .legal details summary { cursor: pointer; color: #00ffcc; font-weight: bold; }
+    .legal .widerruf-btn {
+      display: inline-block; padding: 9px 16px; border: 1px solid #00ffcc; border-radius: 8px;
+      color: #00ffcc; font-weight: bold; text-decoration: none;
+    }
+    .legal .widerruf-btn:hover { background: rgba(0,255,204,0.12); }
+    .acc-section { margin-top: 2.2em; }
+    .acc-section > summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 8px; border-bottom: 1px solid #1a3a3a; user-select: none;
+    }
+    .acc-section > summary::-webkit-details-marker { display: none; }
+    .acc-section > summary > h2 { margin: 0; border-bottom: none; padding-bottom: 0; flex: 1; }
+    .acc-arrow { color: #00ffcc; font-size: 0.9em; opacity: 0.65; transition: transform 0.22s ease; flex: 0 0 auto; }
+    .acc-section[open] > summary .acc-arrow { transform: rotate(90deg); }
+
     /* Disclaimer */
     footer {
       margin-top: 60px;
@@ -260,9 +263,9 @@
       Ich schaue es mir ehrlich an und sage dir, wo es Schwachstellen hat.
     </p>
 
-    <div class="coming-soon-wrap">
-      <div class="coming-soon-badge"><svg class="ai-i ai-i-blitz" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em;color:#00ffcc;filter:drop-shadow(0 0 3px #00ffcc88)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2.5 5 13.5h6.5l-1 8 8.5-11H12.5z"/></svg> In Vorbereitung</div>
-      <p class="coming-soon-sub">Das Setup Review bekommt gerade einen neuen Ablauf. Schon Interesse? Schreib mir, ich melde mich, wenn es losgeht.</p>
+    <div class="cta-wrap" style="margin:24px 0 36px 0;">
+      <a href="#anfrage" class="cta-btn">Anfrage senden</a>
+      <p class="cta-sub" style="color:#888;">Preis je nach Umfang · vorher ein verbindliches Angebot per Mail · Feedback spätestens 14 Tage nach Beginn der Arbeit</p>
     </div>
 
     <!-- Was wird geprüft -->
@@ -307,45 +310,53 @@
     </div>
 
     <p style="color:#888; font-size:0.88em; margin-top:18px;">
-      <strong style="color:#aaa;">Was das Review nicht ist:</strong> keine Empfehlung, ob, wann oder wo du Bitcoin kaufst
-      oder verkaufst, keine Empfehlung für Anbieter, die Bitcoin für dich tauschen, verwahren oder übertragen, und keine
-      Rechts- oder Steuerberatung. Es geht um die Technik deines eigenen Setups. Nenne ich ein Produkt, an dem ich verdiene
-      (BitBox, Proton, eigenes Buch, Alien Phone), sage ich das dazu.
+      <strong style="color:#aaa;">Was das Review nicht ist:</strong> keine Empfehlung, ob, wann oder wie viel Bitcoin du kaufst,
+      verkaufst oder hältst, keine Empfehlung, ob oder welche Anbieter du nutzt, die Bitcoin für dich tauschen, verwahren oder
+      übertragen, und keine Rechts- oder Steuerberatung. Es geht um die Technik des Setups, das du selbst verwahrst. Bestände bei
+      Börsen und anderen Verwahrern sind nicht Teil des Reviews. Im Feedback stehen keine Partnerlinks, und nenne ich ein Produkt,
+      an dem ich sonst verdiene (BitBox, Proton, eigenes Buch, Alien Phone), steht „Werbung“ dabei.
     </p>
 
     <div class="warn">
       <h3><svg class="ai-i ai-i-warnung" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="#ffaa00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Achtung"><path d="M12 3.5 21.5 20H2.5z"/><path d="M12 9.5v4.5M12 17v.1"/></svg> Ich frage nie nach deinem Seed</h3>
       <p>Für das Review brauche ich weder Seed-Wörter noch Passphrase, private Schlüssel oder deine xpub. Schick sie niemandem.
-        Wie viel Bitcoin du hast, muss ich auch nicht wissen.
+        Wo du etwas aufbewahrst und wie viel Bitcoin du hast, muss ich auch nicht wissen.
+        Die ausführliche Beschreibung deines Setups schickst du erst mit oder nach deiner Zusage, am besten verschlüsselt mit meinem <a href="/kontakt@alien-investor.org/pubkey.asc.key" download="kontakt-alien-investor-pubkey.asc">PGP-Schlüssel</a>.
         Wer sich in Kommentaren oder per Direktnachricht als Alien Investor ausgibt und danach fragt, ist ein Betrüger.
         Anfragen laufen nur über <a href="mailto:kontakt@alien-investor.org">kontakt@alien-investor.org</a>.</p>
     </div>
 
     <!-- Wie es funktioniert -->
-    <h2>Wie soll es ablaufen?</h2>
+    <h2>So läuft es ab</h2>
     <ul class="steps">
       <li>
         <div>
-          <strong>Du beschreibst dein Setup</strong>
-          <span>Per Mail: Wallet, Backups, Multisig, Node, Geräte. So viel oder wenig, wie du möchtest.</span>
+          <strong>Du sagst mir, was ich mir ansehen soll</strong>
+          <span>Per Mail, nur in Stichworten: zum Beispiel Hardware Wallet, Passphrase, Multisig, Erbpfad, Node, Lightning, Geräte. Einzelheiten noch nicht.</span>
         </div>
       </li>
       <li>
         <div>
-          <strong>Du bekommst ein Angebot</strong>
-          <span>Umfang und Preis, je nach Aufwand. Erst wenn du zusagst, geht es los.</span>
+          <strong>Du bekommst ein verbindliches Angebot</strong>
+          <span>Per Mail mit Umfang, festem Preis und Frist. Es gilt 7 Tage, vorher bist du zu nichts verpflichtet.</span>
         </div>
       </li>
       <li>
         <div>
-          <strong>Ich schaue drüber</strong>
-          <span>Ich lese dein Setup und prüfe es auf Schwachstellen, mit dem Blick eines Bitcoiners.</span>
+          <strong>Du sagst zu und zahlst</strong>
+          <span>Damit steht der Vertrag, du bekommst eine Bestätigung per Mail. In deiner Zusage entscheidest du, ob ich sofort anfange oder erst nach Ablauf der 14-tägigen Widerrufsfrist. Mit der Zusage oder danach schickst du mir in einer eigenen Mail die ausführliche Beschreibung, am besten mit PGP verschlüsselt.</span>
         </div>
       </li>
       <li>
         <div>
           <strong>Du bekommst schriftliches Feedback</strong>
-          <span>Klar strukturiert: was gut ist, was du verbessern solltest, konkrete nächste Schritte. Kurze Rückfragen per Mail sind dabei.</span>
+          <span>Spätestens 14 Tage nach Beginn der Arbeit, klar strukturiert: was gut ist, wo ich Schwachstellen sehe, was du in welcher Reihenfolge verbessern kannst.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Rückfragen per Mail</strong>
+          <span>Bis 30 Tage nach dem Feedback beantworte ich deine Fragen dazu, ohne Aufpreis.</span>
         </div>
       </li>
     </ul>
@@ -354,19 +365,75 @@
     <h2>Preis</h2>
     <div class="price-box">
       <div class="price" style="font-size:1.5em;">je nach Umfang</div>
-      <div class="price-sub">Ein Blick auf eine Hardware Wallet ist etwas anderes als Multisig mit Erbplan und eigener Node.<br>Den Preis nenne ich dir vorher im Angebot. Kein Abo, keine Folgekosten.</div>
+      <div class="price-sub">Ein Blick auf eine Hardware Wallet ist etwas anderes als Multisig mit Erbpfad und eigener Node.<br>Den festen Endpreis nenne ich dir vorher im Angebot. Kein Abo, keine Folgekosten. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.<br>Zahlung im Voraus per Lightning, Bitcoin Onchain, Überweisung (SEPA oder Wise) oder Karte über Ko-fi.</div>
     </div>
 
     <!-- CTA -->
-    <div class="cta-wrap">
-      <a href="mailto:kontakt@alien-investor.org?subject=Setup%20Review%20%E2%80%94%20Interesse" class="cta-btn">
-        Interesse vormerken <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    <h2 id="anfrage">Anfrage senden</h2>
+    <div class="cta-wrap" style="margin-top:20px;">
+      <a href="mailto:kontakt@alien-investor.org?subject=Setup%20Review%3A%20Anfrage&amp;body=Hallo%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20ein%20Setup%20Review.%0A%0AWas%20du%20dir%20ansehen%20sollst%2C%20in%20Stichworten%20%28z.%20B.%20Hardware%20Wallet%2C%20Passphrase%2C%20Multisig%2C%20Erbpfad%2C%20Node%2C%20Lightning%2C%20Privatsph%C3%A4re%2C%20Ger%C3%A4te%29%3A%0A%0A%0AWas%20mir%20besonders%20wichtig%20ist%20%28ein%20Satz%29%3A%0A%0A%0AFeedback%20auf%20Deutsch%20oder%20Englisch%3A%0A%0A%28Noch%20keine%20Einzelheiten%20zum%20Setup%2C%20keine%20Seed-W%C3%B6rter%2C%20keine%20Betr%C3%A4ge%2C%20keine%20Ablageorte.%29%0A" class="cta-btn">
+        Anfrage senden <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       <p class="cta-sub">
-        Unverbindlich. Ich melde mich, sobald der neue Ablauf startet.<br>
+        Unverbindlich. Du bekommst ein verbindliches Angebot, der Vertrag kommt erst mit deiner Zusage und Zahlung zustande.<br>
         <a href="/kontakt@alien-investor.org/pubkey.asc.key" download="kontakt-alien-investor-pubkey.asc" style="color:#444;font-size:0.9em;">PGP Key</a> · <a href="https://www.mein.online-impressum.de/alien-investor/" target="_blank" rel="noopener" style="color:#555; font-size:0.8em; text-decoration:none;">Impressum</a>
       </p>
     </div>
+
+    <!-- ===== RECHTLICHES ZUM AUFTRAG (seit 13.12.2026, Grundlage ~/.claude/skills/_recht/fernabsatz.md Abschnitt 10; die Mail-Vorlagen im Skill setup-review werden aus diesem Abschnitt gebaut) ===== -->
+    <details class="acc-section" id="rechtliches" open>
+    <summary><h2><svg style="width:1em;height:0.9em;vertical-align:-0.1em;filter:drop-shadow(0 0 3px rgba(255,170,68,0.6));" viewBox="0 0 36 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18 1 L34 31 L2 31 Z" fill="#1a0d00" stroke="#ffaa44" stroke-width="0.9" stroke-linejoin="round"/><line x1="18" y1="11" x2="18" y2="21" stroke="#ffaa44" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="26" r="1.6" fill="#ffaa44"/></svg> Rechtliches zum Auftrag</h2><span class="acc-arrow"><svg class="ai-i ai-i-play" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 5v14l11.5-7z"/></svg></span></summary>
+
+    <div class="legal">
+      <p><a class="widerruf-btn" href="https://api.alien-investor.org/books/widerruf">Vertrag widerrufen <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      <!-- RECHTSBLOCK-ANFANG -->
+      <p><strong>Anbieter:</strong> Alien Investor – Patrik Pietruschka, c/o Online-Impressum 1385, Europaring 90, 53757 Sankt Augustin, Deutschland. E-Mail (am schnellsten): kontakt@alien-investor.org, Telefon: +49 175 2886377</p>
+      <p><strong>Was du bekommst:</strong> eine technische Einschätzung des Bitcoin-Setups, das du selbst verwahrst und mir beschreibst, nach dem Stand der Technik am Tag der Lieferung. Du bekommst sie als schriftliches Feedback, als Datei im Anhang einer E-Mail, auf Deutsch oder Englisch: was gut ist, wo ich Schwachstellen sehe, was du zuerst angehen solltest und welche technischen Schritte du dafür gehen kannst. Welche Bereiche dazugehören (zum Beispiel Verwahrung und Backups, Multisig und Erbpfad, Node und Lightning, Privatsphäre, Geräte), steht in meinem Angebot.</p>
+      <p><strong>Worauf das Feedback beruht:</strong> Grundlage sind allein deine Angaben. Ich habe keinen Zugriff auf deine Geräte, Programme, Backups oder Coins und prüfe sie nicht selbst. Was du nicht beschreibst, kann ich nicht bewerten. Die Umsetzung machst du selbst. Das Feedback ist eine Einschätzung, kein Versprechen, dass dein Setup danach sicher ist. Seed-Wörter, Passphrase, private Schlüssel und xpub brauche ich nie, Beträge und Ablageorte auch nicht. Prüfe deshalb jede Änderung zuerst mit einem kleinen Betrag und stelle neue Backups testweise wieder her, bevor du größere Beträge bewegst.</p>
+      <p><strong>Was nicht dazugehört:</strong> keine Empfehlung, ob, wann oder wie viel du kaufst, verkaufst oder hältst, und keine Empfehlung, ob oder welche Anbieter du nutzt, die Bitcoin tauschen, verwahren oder übertragen. Bestände bei solchen Anbietern und Wertpapiere (auch ETP und ETF) sind nicht Gegenstand des Reviews. Keine Rechts- und keine Steuerberatung: Den Erbpfad sehe ich mir nur technisch an, Testament und Vollmacht gehören zu Notar oder Anwalt. Im Feedback stehen keine Partnerlinks. Nenne ich ein Produkt, an dem ich sonst über Partnerlinks verdiene (BitBox, Proton), oder ein eigenes Produkt (Buch, Alien Phone), steht „Werbung“ dabei.</p>
+      <p><strong>Preis:</strong> je nach Umfang. Den Gesamtpreis nenne ich dir als festen Endbetrag in Euro in meinem Angebot, bevor du zusagst. Von mir kommen keine weiteren Kosten hinzu, die Netzwerkgebühr einer Bitcoin-Zahlung trägst du. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Bei Zahlung in Bitcoin gilt der Gegenwert des Gesamtpreises zum Kurs in dem Moment, in dem du die Zahlung absendest. Auf Wunsch bekommst du eine Lightning-Rechnung über den genauen Betrag.</p>
+      <p><strong>Zahlung:</strong> im Voraus per Lightning, Bitcoin Onchain, Überweisung (SEPA oder Wise) oder Karte über Ko-fi. Die Zahlungsdaten stehen auf der Zahlungsseite <a href="/zahlung.html">https://alien-investor.org/zahlung.html</a>. Zahle bitte erst, wenn du mein Angebot hast. Nach einem Widerruf zahle ich über dasselbe Zahlungsmittel zurück, bei Bitcoin den Bitcoin-Betrag, den ich von dir erhalten habe. Gebühren der Rückzahlung trage ich.</p>
+      <p><strong>Vertrag:</strong> Die Angaben auf der Website sind noch kein verbindliches Angebot. Du schreibst mir zuerst nur in Stichworten, welche Bereiche ich mir ansehen soll. Ich schicke dir per E-Mail ein verbindliches Angebot mit Umfang, Gesamtpreis und Frist. Es gilt 7 Tage. Du nimmst es an, indem du mir per E-Mail zusagst und den Gesamtpreis zahlst. Der Vertrag kommt zustande, sobald Zusage und Zahlung innerhalb dieser 7 Tage bei mir eingegangen sind. Vorher bist du zu nichts verpflichtet. Geht deine Zusage oder deine Zahlung später ein, kommt der Vertrag nur zustande, wenn ich ihn dir per E-Mail bestätige. Sonst zahle ich sofort zurück. Nach dem Vertragsschluss bekommst du eine Vertragsbestätigung per E-Mail. Die ausführliche Beschreibung deines Setups schickst du mir mit oder nach deiner Zusage in einer eigenen Mail, am besten mit meinem PGP-Schlüssel verschlüsselt.</p>
+      <p><strong>Beginn und Frist:</strong> In deiner Zusage wählst du, wann ich beginne. Variante A: sofort nach Vertragsschluss. Variante B: erst nach Ablauf deiner Widerrufsfrist (14 Tage ab Vertragsschluss). Schreibst du keinen der beiden Sätze aus dem Angebot, gilt Variante B. Das Feedback schicke ich dir spätestens 14 Tage nach Beginn, bei Variante A also spätestens 14 Tage nach Vertragsschluss, bei Variante B spätestens 14 Tage nach Ablauf der Widerrufsfrist. Liegt deine ausführliche Beschreibung zu Beginn noch nicht bei mir, beginnen die 14 Tage erst mit ihrem Eingang. Schick sie mir deshalb am besten gleich mit deiner Zusage, in einer eigenen Mail. Fällt das Fristende auf einen Samstag, Sonntag oder Feiertag, endet die Frist am nächsten Werktag. Brauche ich für das Feedback die Antwort auf eine Verständnisfrage, verlängert sich die Frist um die Tage, die deine Antwort dauert. Sehe ich, dass ich die Frist nicht halten kann, melde ich mich vorher bei dir. Du kannst dann sofort vom Vertrag zurücktreten und bekommst dein Geld zurück, oder warten. Deine gesetzlichen Rechte bei Verzug bleiben unberührt.</p>
+      <p><strong>Rückfragen:</strong> Fragen zum Feedback beantworte ich bis 30 Tage nach dem Feedback per E-Mail. Sie gehören zur Leistung und sind im Preis enthalten. Bereiche, die nicht im Angebot stehen, gehören nicht dazu, dafür mache ich dir auf Wunsch ein neues Angebot.</p>
+      <p><strong>Mängel:</strong> Für Mängel meiner Leistung gelten die gesetzlichen Vorschriften. Hat das Feedback einen Mangel, schreib mir. Eine Garantie gebe ich nicht.</p>
+      <p><strong>Haftung:</strong> (1) Ich hafte unbeschränkt bei Vorsatz und grober Fahrlässigkeit, für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit, nach dem Produkthaftungsgesetz, bei arglistig verschwiegenen Mängeln und soweit ich eine Garantie übernommen habe. Das gilt auch für meine gesetzlichen Vertreter und Erfüllungsgehilfen. (2) Bei leichter Fahrlässigkeit hafte ich nur, wenn ich eine wesentliche Vertragspflicht verletze. Wesentlich sind Pflichten, deren Erfüllung den Vertrag prägt und auf die du vertrauen darfst, hier vor allem die sorgfältige Bewertung deines Setups. In diesem Fall ist meine Haftung auf den bei Vertragsschluss vorhersehbaren, vertragstypischen Schaden begrenzt. (3) Deine Rechte wegen Mängeln des Feedbacks (zum Beispiel Nacherfüllung, Rücktritt, Minderung) bleiben unberührt. Absatz 2 betrifft nur Schadensersatz und den Ersatz vergeblicher Aufwendungen.</p>
+      <p><strong>Widerrufsrecht:</strong> Du kannst den Vertrag bis 14 Tage nach Vertragsschluss widerrufen. Die Widerrufsbelehrung und das Muster-Widerrufsformular stehen unten. Hast du verlangt, dass ich sofort beginne (Variante A), zahlst du bei einem Widerruf einen angemessenen Betrag für den Teil der Leistung, den ich bis dahin erbracht habe. Wie sich der Umfang aufteilt, steht im Angebot. Den Betrag ziehe ich von der Rückzahlung ab und zeige dir die Rechnung. Hast du in Bitcoin gezahlt, rechne ich ihn zum Kurs am Tag der Rückzahlung in Bitcoin um, wenn du nichts anderes möchtest. Auf Wunsch bekommst du stattdessen den vollen Bitcoin-Betrag zurück und zahlst mir den Betrag in Euro. Bei Variante B beginne ich erst nach Ablauf der Widerrufsfrist, ein Widerruf kostet dich dann nichts. Unter welchen Umständen dein Widerrufsrecht vorzeitig erlischt, steht direkt nach der Widerrufsbelehrung.</p>
+      <p><strong>Beschwerden:</strong> Schick sie mir per E-Mail an kontakt@alien-investor.org. Ich prüfe jede Beschwerde und antworte dir per E-Mail.</p>
+      <p><strong>Streitbeilegung:</strong> Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+      <p><strong>Datenschutz:</strong> Für Angebot, Vertrag und meine gesetzlichen Pflichten verarbeite ich deinen Namen, deine E-Mail-Adresse, den Umfang des Auftrags und die Zahlung (Art. 6 Abs. 1 lit. b und c DSGVO). Deine Setup-Beschreibung, deine Rückfragen und mein Feedback lese und schreibe ich selbst. Ich gebe sie an niemanden weiter, lasse sie von keinem KI-Dienst verarbeiten und lösche sie 90 Tage nach dem Feedback, auf deinen Wunsch früher, bei einem Streit über das Review erst, wenn er erledigt ist. Empfänger sind vor allem mein E-Mail-Anbieter (Proton), bei Briefpost der Dienst hinter meiner c/o-Anschrift und je nach Zahlungsweg meine Bank, Wise oder Ko-fi mit dem dort gewählten Zahlungsdienst (PayPal oder Stripe), außerdem mein Server bei Hetzner (Lightning-Zahlungen, Widerrufsformular) sowie Steuerberater und Finanzamt. Angebot, Zusage und Zahlungsbelege enthalten nur den Umfang, nicht die Einzelheiten deines Setups. Ich bewahre sie sechs bis acht Jahre ab Ende des Kalenderjahres auf (§ 147 AO, § 14b UStG), meine Einnahmen-Übersicht zehn Jahre. Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Beschwerde bei einer Datenschutz-Aufsichtsbehörde. Verantwortlich ist der oben genannte Anbieter. Mehr in der Datenschutzerklärung: <a href="/datenschutz.html#bestellungen">https://alien-investor.org/datenschutz.html#bestellungen</a></p>
+      <p><strong>Widerspruchsrecht:</strong> Verarbeite ich Daten auf Grundlage meines berechtigten Interesses (Art. 6 Abs. 1 lit. f DSGVO, etwa Prüfsumme oder Nachweis eines Widerrufs), kannst du jederzeit widersprechen, wenn sich dafür Gründe aus deiner besonderen Situation ergeben.</p>
+      <details>
+        <summary>Widerrufsbelehrung und Muster-Widerrufsformular</summary>
+        <h4>Widerrufsbelehrung</h4>
+        <p><strong>Widerrufsrecht</strong></p>
+        <p>Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen.</p>
+        <p>Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses.</p>
+        <p>Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (Alien Investor – Patrik Pietruschka, c/o Online-Impressum 1385, Europaring 90, 53757 Sankt Augustin, Telefon: +49 175 2886377, E-Mail: kontakt@alien-investor.org) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.</p>
+        <p>Sie können das Muster-Widerrufsformular oder eine andere eindeutige Erklärung auch auf unserer Webseite <a href="https://api.alien-investor.org/books/widerruf">https://api.alien-investor.org/books/widerruf</a> elektronisch ausfüllen und übermitteln. Machen Sie von dieser Möglichkeit Gebrauch, so werden wir Ihnen unverzüglich (z. B. per E-Mail) eine Bestätigung über den Eingang eines solchen Widerrufs übermitteln.</p>
+        <p>Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.</p>
+        <p><strong>Folgen des Widerrufs</strong></p>
+        <p>Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben, einschließlich der Lieferkosten (mit Ausnahme der zusätzlichen Kosten, die sich daraus ergeben, dass Sie eine andere Art der Lieferung als die von uns angebotene, günstigste Standardlieferung gewählt haben), unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben, es sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden Ihnen wegen dieser Rückzahlung Entgelte berechnet.</p>
+        <p>Haben Sie verlangt, dass die Dienstleistungen während der Widerrufsfrist beginnen soll, so haben Sie uns einen angemessenen Betrag zu zahlen, der dem Anteil der bis zu dem Zeitpunkt, zu dem Sie uns von der Ausübung des Widerrufsrechts hinsichtlich dieses Vertrags unterrichten, bereits erbrachten Dienstleistungen im Vergleich zum Gesamtumfang der im Vertrag vorgesehenen Dienstleistungen entspricht.</p>
+        <p><em>Ende der Widerrufsbelehrung</em></p>
+        <h4>Vorzeitiges Erlöschen des Widerrufsrechts</h4>
+        <p>Dein Widerrufsrecht erlischt vorzeitig, wenn ich die Dienstleistung vollständig erbracht habe und du vor Beginn ausdrücklich zugestimmt hast, dass ich vor Ablauf der Widerrufsfrist beginne, und bestätigt hast, dass du weißt, dass dein Widerrufsrecht mit vollständiger Vertragserfüllung erlischt (§ 356 Abs. 5 Nr. 2 BGB). Vollständig erbracht ist die Dienstleistung, wenn ich dir das Feedback geschickt habe und die Zeit für Rückfragen (30 Tage nach dem Feedback) abgelaufen ist oder du mir schreibst, dass du keine Rückfragen mehr hast.</p>
+        <h4>Muster-Widerrufsformular</h4>
+        <p>(Wenn Sie den Vertrag widerrufen wollen, dann füllen Sie bitte dieses Formular aus und senden Sie es zurück.)</p>
+        <ul>
+          <li>An Alien Investor – Patrik Pietruschka, c/o Online-Impressum 1385, Europaring 90, 53757 Sankt Augustin, kontakt@alien-investor.org:</li>
+          <li>Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden Waren (*)/die Erbringung der folgenden Dienstleistung (*)</li>
+          <li>Bestellt am (*)/erhalten am (*)</li>
+          <li>Name des/der Verbraucher(s)</li>
+          <li>Anschrift des/der Verbraucher(s)</li>
+          <li>Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier)</li>
+          <li>Datum</li>
+        </ul>
+        <p>(*) Unzutreffendes streichen.</p>
+      </details>
+      <!-- RECHTSBLOCK-ENDE -->
+    </div>
+    </details>
 
     <hr style="border-color:#1a1a1a; margin: 2em 0;">
 
@@ -397,6 +464,7 @@
       <p style="margin-top:15px;">
         Kontakt: <a href="mailto:kontakt@alien-investor.org" style="color:#555;">kontakt@alien-investor.org</a>
       </p>
+      <p class="widerruf-link" style="margin:0 0 12px 0;"><a href="https://api.alien-investor.org/books/widerruf" style="color:#00ffcc; font-weight:bold; text-decoration:underline;">Vertrag widerrufen</a> <span style="color:#666;">·</span> <a href="https://api.alien-investor.org/books/widerruf?lang=en" style="color:#00ffcc; font-weight:bold; text-decoration:underline;">Withdraw from contract</a></p>
       <p class="lizenzen-zeile" style="font-size:0.8em; margin-top:10px;"><a href="https://www.mein.online-impressum.de/alien-investor/" target="_blank" rel="noopener" style="color:#555; text-decoration:none;">Impressum</a> · <a href="/datenschutz.html" class="datenschutz-link" style="color:#555; text-decoration:none;">Datenschutz</a> · <a href="/lizenzen.html" class="lizenzen-link" style="color:#555; text-decoration:none;">Lizenzen</a></p>
     </footer>
   </div>
