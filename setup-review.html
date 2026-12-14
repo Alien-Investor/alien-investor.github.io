@@ -236,6 +236,74 @@
       border-top: 1px solid #1a1a1a;
       text-align: center;
     }
+    /* SETUP-SCAN-CSS-ANFANG (erzeugt von ~/Skripte/website-grafik/setup_scan.py, nicht von Hand ändern) */
+    .ss-hero { display:block; width:100%; max-width:640px; height:auto; margin:0 auto; overflow:visible; }
+    .ss-linien { filter:drop-shadow(0 0 3px rgba(0,255,204,0.45)); }
+    .ss-linien path { fill:none; stroke:#00ffcc; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .ss-linien .ss-fenster { stroke-width:1.2; stroke-opacity:.55; fill:rgba(0,255,204,0.05); }
+    .ss-linien .ss-netz { stroke-width:1.6; stroke-dasharray:3 5; stroke-opacity:.7; }
+    .ss-linien .ss-kabel { stroke-width:1.6; stroke-opacity:.8; }
+    .ss-notiz path { stroke:#ffaa44; }
+    .ss-ring { fill:rgba(255,170,68,0.04); stroke:#ffaa44; stroke-width:1.6; stroke-dasharray:5 6; }
+    .ss-lupe-in { filter:drop-shadow(0 0 6px rgba(0,255,204,0.55)); }
+    .ss-lupe { transform:translate(458px,160px); }
+    @media (prefers-reduced-motion: no-preference) {
+      .ss-teil path { stroke-dasharray:1 2; animation:ss-zeichnen 1.3s ease-out both; }
+      .ss-linien .ss-fenster { animation:ss-zeichnen 1.3s ease-out both, ss-fuellen .6s ease-out both; }
+      .ss-t0 path { animation-delay:0s; }
+      .ss-t1 path { animation-delay:.3s; }
+      .ss-t2 path { animation-delay:.6s; }
+      .ss-t3 path { animation-delay:.9s; }
+      .ss-t4 path { animation-delay:1.2s; }
+      .ss-linien .ss-fenster { animation-delay:.3s, 1.6s; }
+      .ss-notiz path { animation:ss-zeichnen 1.3s ease-out .9s both, ss-orange .4s ease-out 6.3s both; }
+      .ss-kabel { stroke-dasharray:1 2; animation:ss-zeichnen 1s ease-out 1.9s both; }
+      .ss-netz { animation:ss-einblenden .8s ease-out 1.9s both; }
+      .ss-marke { transform-box:fill-box; transform-origin:center; animation:ss-marke .45s ease-out both; }
+      .ss-m0 { animation-delay:3.2s; }
+      .ss-m1 { animation-delay:4.2s; }
+      .ss-m2 { animation-delay:5.2s; }
+      .ss-m3 { animation-delay:6.3s; }
+      .ss-m4 { animation-delay:7.4s; }
+      .ss-ring { animation:ss-einblenden .5s ease-out 6.3s both, ss-puls 1.2s ease-in-out 8.4s 3; }
+      .ss-lupe { animation:ss-lupe 5.6s ease-in-out 2.6s both; }
+      @keyframes ss-zeichnen { 0% { stroke-dashoffset:1.02; opacity:0; } 8% { opacity:1; } 100% { stroke-dashoffset:0; opacity:1; } }
+      @keyframes ss-fuellen { from { fill:rgba(0,255,204,0); } to { fill:rgba(0,255,204,0.05); } }
+      @keyframes ss-orange { from { stroke:#00ffcc; } to { stroke:#ffaa44; } }
+      @keyframes ss-einblenden { from { opacity:0; } to { opacity:1; } }
+      @keyframes ss-puls { 0%,100% { opacity:1; } 50% { opacity:.35; } }
+      @keyframes ss-marke { 0% { transform:scale(0); opacity:0; } 70% { transform:scale(1.25); opacity:1; } 100% { transform:scale(1); opacity:1; } }
+      @keyframes ss-lupe {
+      0.0% { opacity:0;transform:translate(76px,158px); }
+      5% { opacity:1; transform:translate(76px,158px); }
+      10.7% { opacity:1;transform:translate(76px,158px); }
+      21.4% { opacity:1;transform:translate(225px,138px); }
+      28.6% { opacity:1;transform:translate(225px,138px); }
+      39.3% { opacity:1;transform:translate(357px,156px); }
+      46.4% { opacity:1;transform:translate(357px,156px); }
+      57.1% { opacity:1;transform:translate(462px,162px); }
+      67.9% { opacity:1;transform:translate(462px,162px); }
+      78.6% { opacity:1;transform:translate(585px,172px); }
+      85.7% { opacity:1;transform:translate(585px,172px); }
+      100.0% { opacity:1;transform:translate(458px,160px); }
+      }
+    }
+
+    /* Beispiel-Feedback */
+    .sample { position:relative; border:1px solid #1a3a3a; background:rgba(0,20,20,0.55); border-radius:10px; padding:22px 20px 16px; margin:22px 0 30px; box-shadow:0 0 18px rgba(0,255,204,0.06); }
+    .sample-badge { position:absolute; top:-11px; right:16px; background:#000; border:1px solid #555; color:#bbb; font-size:0.75em; padding:1px 10px; border-radius:20px; }
+    .sample-head { color:#888; font-size:0.85em; border-bottom:1px dashed #1a3a3a; padding-bottom:10px; }
+    .sample h4 { color:#00ffcc; font-size:0.95em; margin:16px 0 6px 0; }
+    .sample p { color:#ccc; font-size:0.92em; margin:0; }
+    .finding { border-left:3px solid #ffaa44; background:rgba(255,170,68,0.05); border-radius:0 6px 6px 0; padding:10px 12px; margin:10px 0; }
+    .finding.soon { border-left-color:#e8d26a; background:rgba(232,210,106,0.04); }
+    .finding .tag { display:inline-block; color:#000; background:#ffaa44; border-radius:3px; padding:0 7px; margin-right:8px; font-size:0.72em; font-weight:bold; text-transform:uppercase; letter-spacing:0.06em; vertical-align:1px; }
+    .finding.soon .tag { background:#e8d26a; }
+    .finding > strong { color:#eee; }
+    .finding p { margin-top:6px; }
+    .finding p b { color:#ddd; }
+    .sample-more { color:#777 !important; font-size:0.85em !important; margin-top:14px !important; }
+    /* SETUP-SCAN-CSS-ENDE */
   </style>
 </head>
 <body>
@@ -262,6 +330,27 @@
       Du zeigst mir dein Bitcoin-Setup.<br>
       Ich schaue es mir ehrlich an und sage dir, wo es Schwachstellen hat.
     </p>
+    <!-- SETUP-SCAN-ANFANG -->
+    <div style="margin:0 0 6px 0;">
+    <svg class="ss-hero" viewBox="0 74 640 142" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animierte Grafik: Eine Lupe prüft ein Bitcoin-Setup aus Node, Laptop, Hardware Wallet, Seed-Backup auf Stahl und Umschlag mit der Notfall-Anleitung. Die Lupe bleibt an einer Stelle hängen: Die Passphrase liegt direkt beim Seed.">
+      <defs>
+        <linearGradient id="ss-tisch" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#00ffcc" stop-opacity="0"/><stop offset=".5" stop-color="#00ffcc" stop-opacity=".35"/><stop offset="1" stop-color="#00ffcc" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="ss-glas"><stop offset="0" stop-color="#00ffcc" stop-opacity=".10"/><stop offset="1" stop-color="#00ffcc" stop-opacity=".02"/></radialGradient>
+      </defs>
+      <path d="M20 198H620" stroke="url(#ss-tisch)" stroke-width="1"/>
+      <ellipse class="ss-ring" cx="467" cy="163" rx="70" ry="46"/>
+      <g class="ss-linien"><path class="ss-netz" d="M118 150C134 150 146 140 164 140"/><path class="ss-kabel" pathLength="1" d="M300 188C316 190 318 168 334 166"/><g class="ss-teil ss-t0"><path pathLength="1" d="M42 118H110A8 8 0 0 1 118 126V190A8 8 0 0 1 110 198H42A8 8 0 0 1 34 190V126A8 8 0 0 1 42 118Z"/><path pathLength="1" d="M46 136h14v14h-14zM69 136h14v14h-14zM92 136h14v14h-14zM60 143h9M83 143h9"/><path pathLength="1" d="M46 172h34M46 181h26"/></g><g class="ss-teil ss-t1"><path pathLength="1" d="M170 96H280A6 6 0 0 1 286 102V174A6 6 0 0 1 280 180H170A6 6 0 0 1 164 174V102A6 6 0 0 1 170 96Z"/><path pathLength="1" d="M156 180H294L306 196H144Z"/><path class="ss-fenster" pathLength="1" d="M177 106H273A3 3 0 0 1 276 109V167A3 3 0 0 1 273 170H177A3 3 0 0 1 174 167V109A3 3 0 0 1 177 106Z"/><g transform="translate(180 115) scale(1.55)"><path pathLength="1" d="M8 5h5.5a3.5 3.5 0 0 1 0 7H8zM8 12h6.5a3.5 3.5 0 0 1 0 7H8zM6 5h2M6 19h2M10 2.8V5M13 2.8V5M10 19v2.2M13 19v2.2"/></g><path pathLength="1" d="M226 126h38M226 138h28M226 150h34"/></g><g class="ss-teil ss-t2"><path pathLength="1" d="M344 118H370A10 10 0 0 1 380 128V186A10 10 0 0 1 370 196H344A10 10 0 0 1 334 186V128A10 10 0 0 1 344 118Z"/><path pathLength="1" d="M344 127H370A3 3 0 0 1 373 130V148A3 3 0 0 1 370 151H344A3 3 0 0 1 341 148V130A3 3 0 0 1 344 127Z"/><path pathLength="1" d="M347 135h20M347 143h13"/><path pathLength="1" d="M342 174A5 5 0 1 0 352 174A5 5 0 1 0 342 174Z"/><path pathLength="1" d="M362 174A5 5 0 1 0 372 174A5 5 0 1 0 362 174Z"/></g><g class="ss-teil ss-t3"><path pathLength="1" d="M418 128H486A4 4 0 0 1 490 132V192A4 4 0 0 1 486 196H418A4 4 0 0 1 414 192V132A4 4 0 0 1 418 128Z"/><path pathLength="1" d="M418.8 135A2.2 2.2 0 1 0 423.2 135A2.2 2.2 0 1 0 418.8 135ZM480.8 135A2.2 2.2 0 1 0 485.2 135A2.2 2.2 0 1 0 480.8 135ZM418.8 189A2.2 2.2 0 1 0 423.2 189A2.2 2.2 0 1 0 418.8 189ZM480.8 189A2.2 2.2 0 1 0 485.2 189A2.2 2.2 0 1 0 480.8 189Z"/><path pathLength="1" d="M428 148h18M454 148h18M428 159h18M454 159h18M428 170h18M454 170h18M428 181h18M454 181h18"/></g><g class="ss-teil ss-t4"><path pathLength="1" d="M551 150H619A3 3 0 0 1 622 153V193A3 3 0 0 1 619 196H551A3 3 0 0 1 548 193V153A3 3 0 0 1 551 150Z"/><path pathLength="1" d="M550 153L585 178L620 153"/><path pathLength="1" d="M579 178A6 6 0 1 0 591 178A6 6 0 1 0 579 178Z"/></g><g class="ss-teil ss-t3 ss-notiz"><path pathLength="1" d="M472 150H518A2 2 0 0 1 520 152V188A2 2 0 0 1 518 190H472A2 2 0 0 1 470 188V152A2 2 0 0 1 472 150Z"/><path pathLength="1" d="M478 162c4-4 8 4 12 0s8 4 12 0M478 172c4-4 8 4 12 0s8 4 12 0M478 182c4-4 8 4 10 0"/></g></g>
+      <g transform="translate(118 116)"><g class="ss-marke ss-m0"><circle r="9.5" fill="#000" stroke="#00ffcc" stroke-width="1.8"/><path d="M-4 0.5L-1.2 3.3L4.2-2.8" fill="none" stroke="#00ffcc" stroke-width="2"/></g></g><g transform="translate(288 92)"><g class="ss-marke ss-m1"><circle r="9.5" fill="#000" stroke="#00ffcc" stroke-width="1.8"/><path d="M-4 0.5L-1.2 3.3L4.2-2.8" fill="none" stroke="#00ffcc" stroke-width="2"/></g></g><g transform="translate(382 114)"><g class="ss-marke ss-m2"><circle r="9.5" fill="#000" stroke="#00ffcc" stroke-width="1.8"/><path d="M-4 0.5L-1.2 3.3L4.2-2.8" fill="none" stroke="#00ffcc" stroke-width="2"/></g></g><g transform="translate(524 142)"><g class="ss-marke ss-m3"><circle r="9.5" fill="#000" stroke="#ffaa44" stroke-width="1.8"/><path d="M0-4.6V1" fill="none" stroke="#ffaa44" stroke-width="2.2"/><circle cx="0" cy="4.2" r="1.3" fill="#ffaa44"/></g></g><g transform="translate(624 146)"><g class="ss-marke ss-m4"><circle r="9.5" fill="#000" stroke="#00ffcc" stroke-width="1.8"/><path d="M-4 0.5L-1.2 3.3L4.2-2.8" fill="none" stroke="#00ffcc" stroke-width="2"/></g></g>
+      <g class="ss-lupe" transform="translate(458 160)"><g class="ss-lupe-in">
+        <circle r="25" fill="url(#ss-glas)" stroke="#00ffcc" stroke-width="2.6"/>
+        <path d="M-13-8A15 15 0 0 1-4-15" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+        <path d="M18 18L34 34" stroke="#00ffcc" stroke-width="6" stroke-linecap="round"/>
+      </g></g>
+    </svg>
+    </div>
+    <!-- SETUP-SCAN-ENDE -->
 
     <div class="cta-wrap" style="margin:24px 0 36px 0;">
       <a href="#anfrage" class="cta-btn">Anfrage senden</a>
@@ -361,6 +450,33 @@
       </li>
     </ul>
 
+    <!-- FEEDBACK-BEISPIEL-ANFANG -->
+    <h2>So sieht dein Feedback aus</h2>
+    <p style="color:#888; font-size:0.88em; margin:10px 0 0 0;">Ein gekürzter Ausschnitt zu einem erfundenen Setup. Dein Feedback hat denselben Aufbau, nur eben zu deinem Setup.</p>
+    <div class="sample">
+      <span class="sample-badge">Erfundenes Beispiel</span>
+      <div class="sample-head">Setup Review für X. Y. · Umfang laut Angebot: Hardware Wallet, Passphrase, Erbpfad (nur technisch)</div>
+      <h4>1. Kurzfassung</h4>
+      <p>Deine Hardware Wallet ist sauber eingerichtet, das Backup ist robust. Die größte Lücke: Seed und Passphrase liegen am selben Ort. Danach: Niemand in deiner Familie weiß, dass es die Coins und eine Anleitung gibt.</p>
+      <h4>2. Was gut ist</h4>
+      <p>Der Seed steht auf Stahl, war nie auf einem Computer oder Handy, und du hast die Wiederherstellung mit Seed und Passphrase einmal auf einem zweiten Gerät geprobt.</p>
+      <h4>3. Schwachstellen, nach Dringlichkeit</h4>
+      <div class="finding">
+        <span class="tag">Sofort</span><strong>Seed und Passphrase liegen im selben Tresor.</strong>
+        <p><b>Was ich sehe:</b> Die Stahlplatte und der Zettel mit der Passphrase liegen zusammen im Tresor.</p>
+        <p><b>Warum es ein Risiko ist:</b> Wer beides findet, hat die Coins. Gegen einen Finder schützt eine aufgeschriebene Passphrase nur, wenn sie an einem anderen Ort liegt als der Seed.</p>
+        <p><b>Welcher Schritt das Risiko senkt:</b> Die Passphrase an einem zweiten Ort lagern, getrennt vom Seed. Beim Seed im Tresor bleibt keine Kopie.</p>
+      </div>
+      <div class="finding soon">
+        <span class="tag">Bald</span><strong>Niemand weiß von den Coins.</strong>
+        <p><b>Was ich sehe:</b> In deiner Familie weiß niemand, dass es Bitcoin und eine Anleitung dafür gibt.</p>
+        <p><b>Warum es ein Risiko ist:</b> Fällst du aus, weiß niemand, dass es etwas zu suchen gibt. Findet niemand die Anleitung, sind die Coins für deine Erben verloren.</p>
+        <p><b>Welcher Schritt das Risiko senkt:</b> Eine Vertrauensperson erfährt, dass es Coins und eine Anleitung gibt, ohne selbst Zugang zu bekommen.</p>
+      </div>
+      <p class="sample-more">Im echten Feedback folgen danach die Reihenfolge der Schritte, was du vor jeder Änderung prüfst, was nicht zum Review gehört, und ein Hinweis in eigener Sache.</p>
+    </div>
+
+    <!-- FEEDBACK-BEISPIEL-ENDE -->
     <!-- Preis -->
     <h2>Preis</h2>
     <div class="price-box">
