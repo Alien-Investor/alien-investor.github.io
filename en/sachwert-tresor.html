@@ -30,6 +30,68 @@
     .top-nav { padding:10px 0; font-size:0.9em; }
     .back-links { margin-top:40px; text-align:center; display:flex; flex-direction:column; gap:10px; }
     footer { margin-top:60px; padding:20px; font-size:0.85em; color:#666; border-top:1px solid #222; text-align:center; }
+    /* TRESOR-GRAFIK-CSS-ANFANG (erzeugt von ~/Skripte/website-grafik, nicht von Hand ändern) */
+    .tr-hero { display:block; width:100%; max-width:640px; height:auto; margin:0 auto 1.6em; overflow:visible; }
+    .tr-szene { transform:translateX(-60px); }
+    .tr-linien { filter:drop-shadow(0 0 3px rgba(0,255,204,0.4)); }
+    .tr-linien path { fill:none; stroke:#00ffcc; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .tr-linien .tr-voll { fill:#04110f; }
+    .tr-linien .tr-fein { stroke-width:1.3; stroke-opacity:.6; }
+    .tr-innen { fill:#000; stroke:#00ffcc; stroke-width:1.4; stroke-opacity:.6; }
+    .tr-ding path { fill:#050b0a; stroke-width:2.2; }
+    .tr-btc path { stroke:#ff8844; } .tr-btc g path { fill:none; }
+    .tr-gold path { stroke:#ffcc44; }
+    .tr-silber path { stroke:#c8d4dc; }
+    .tr-btc { transform:translate(262px,106px) scale(0.74); }
+    .tr-gold { transform:translate(236px,154px) scale(0.66); }
+    .tr-silber { transform:translate(287px,154px) scale(0.66); }
+    .tr-blatt { fill:url(#tr-blatt); stroke:#00ffcc; stroke-width:4.2; }
+    .tr-tuer { transform-origin:336px 107px; filter:drop-shadow(0 0 6px rgba(0,255,204,0.45)); }
+    .tr-rad { transform-origin:512px 512px; }
+    .tr-punkt { transform-box:fill-box; transform-origin:center; }
+    .tr-netz { transform:translateX(34px); }
+    .tr-linien .tr-netz path { stroke:#5c7772; }
+    .tr-linien .tr-netz .tr-strich { stroke:#ff6b6b; stroke-width:2.6; }
+    .tr-funke, .tr-welle { opacity:0; }
+    .tr-welle { fill:none; stroke:#00ffcc; stroke-width:2; transform-box:fill-box; transform-origin:center; }
+    @media (prefers-reduced-motion: no-preference) {
+      .tr-linien path[pathLength] { stroke-dasharray:1 2; animation:tr-zeichnen 1.2s ease-out both; }
+      .tr-ding path[pathLength] { animation-delay:.35s !important; }
+      .tr-linien .tr-netz path[pathLength] { animation:tr-zeichnen 1.1s ease-out .3s both, tr-grau .5s ease-out 2.05s both; }
+      .tr-linien .tr-netz .tr-strich { animation:tr-zeichnen .3s ease-out 2.30s both !important; }
+      .tr-szene { animation:tr-schwenk 1.5s ease-in-out 4.65s both; }
+      .tr-innen { animation:tr-ein .6s ease-out .5s both; }
+      .tr-netz { animation:tr-ziehen .5s cubic-bezier(.5,-.5,.4,1.2) 1.80s both; }
+      .tr-funke { animation:tr-funke .4s ease-out 1.98s both; }
+      .tr-btc { animation:tr-flug-btc 0.95s ease-in-out 2.80s both; }
+      @keyframes tr-flug-btc { 0% { transform:translate(84px,178px) scale(1); } 55% { transform:translate(195px,52px) scale(0.87); } 100% { transform:translate(262px,106px) scale(0.74); } }
+      .tr-gold { animation:tr-flug-gold 0.95s ease-in-out 3.25s both; }
+      @keyframes tr-flug-gold { 0% { transform:translate(46px,207px) scale(1); } 55% { transform:translate(163px,92px) scale(0.83); } 100% { transform:translate(236px,154px) scale(0.66); } }
+      .tr-silber { animation:tr-flug-silber 0.95s ease-in-out 3.70s both; }
+      @keyframes tr-flug-silber { 0% { transform:translate(122px,207px) scale(1); } 55% { transform:translate(226px,92px) scale(0.83); } 100% { transform:translate(287px,154px) scale(0.66); } }
+      .tr-tuer { animation:tr-ein .6s ease-out .7s both, tr-zu 0.85s cubic-bezier(.55,0,.7,1) 4.75s both; }
+      .tr-gesicht { animation:tr-gesicht 0.85s linear 4.75s both; }
+      .tr-rad { animation:tr-drehen 1.35s ease-in-out 5.55s both; }
+      .tr-welle { animation:tr-welle .9s ease-out 6.85s both; }
+      .tr-p0 { animation:tr-punkt .55s ease-out 6.95s both; }
+      .tr-p1 { animation:tr-punkt .55s ease-out 7.20s both; }
+      .tr-p2 { animation:tr-punkt .55s ease-out 7.45s both; }
+      @keyframes tr-zeichnen { 0% { stroke-dashoffset:1.02; opacity:0; } 8% { opacity:1; } 100% { stroke-dashoffset:0; opacity:1; } }
+      @keyframes tr-schwenk { from { transform:translateX(0); } to { transform:translateX(-60px); } }
+      @keyframes tr-ein { from { opacity:0; } to { opacity:1; } }
+      @keyframes tr-grau { from { stroke:#00ffcc; } to { stroke:#5c7772; } }
+      @keyframes tr-ziehen { from { transform:translateX(0); } to { transform:translateX(34px); } }
+      @keyframes tr-funke { 0% { opacity:0; } 30% { opacity:1; } 100% { opacity:0; } }
+      @keyframes tr-zu { 0% { transform:scaleX(-.36); } 88% { transform:scaleX(1); } 94% { transform:scaleX(.975); } 100% { transform:scaleX(1); } }
+      @keyframes tr-gesicht { 0%, 34% { opacity:0; } 46%, 100% { opacity:1; } }
+      @keyframes tr-drehen { 0% { transform:rotate(0deg); } 45% { transform:rotate(-200deg); } 55% { transform:rotate(-200deg); } 100% { transform:rotate(45deg); } }
+      @keyframes tr-welle { 0% { opacity:0; transform:scale(.98); } 25% { opacity:.8; } 100% { opacity:0; transform:scale(1.35); } }
+      @keyframes tr-punkt { 0% { opacity:.18; transform:scale(.6); } 45% { opacity:1; transform:scale(1.9); } 100% { opacity:1; transform:scale(1); } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stars-bg::before, .nebula, .shooting-star, .ufo, .ufo-light { animation:none !important; }
+    }
+    /* TRESOR-GRAFIK-CSS-ENDE */
   </style>
 </head>
 <body>
@@ -40,6 +102,46 @@
 
   <h1>Sachwert-Tresor</h1>
   <p class="byline"><em>Your Bitcoin, gold and silver holdings — offline, encrypted, in your hands.</em></p>
+  <!-- TRESOR-GRAFIK-ANFANG -->
+  <svg class="tr-hero" viewBox="0 0 640 222" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated graphic: the network plug to the cloud is pulled. A bitcoin coin, a gold bar and a silver bar move into a vault. The door closes, the dial turns, three dots light up in orange, gold and silver.">
+    <defs>
+      <radialGradient id="tr-haut" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#3db86a"/><stop offset=".7" stop-color="#1a6635"/><stop offset="1" stop-color="#0a2016"/></radialGradient>
+      <radialGradient id="tr-blatt" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#0b201a"/><stop offset="1" stop-color="#020806"/></radialGradient>
+      <linearGradient id="tr-tisch" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#00ffcc" stop-opacity="0"/><stop offset=".5" stop-color="#00ffcc" stop-opacity=".35"/><stop offset="1" stop-color="#00ffcc" stop-opacity="0"/></linearGradient>
+    </defs>
+    <path d="M10 208H630" stroke="url(#tr-tisch)" stroke-width="1"/>
+    <g class="tr-szene">
+    <g class="tr-linien">
+      <g class="tr-netz">
+        <g class="tr-kabel"><path pathLength="1" d="M396 188H452C496 188 521 172 521 138V102"/><path class="tr-voll" pathLength="1" d="M379 180H392A4 4 0 0 1 396 184V192A4 4 0 0 1 392 196H379A4 4 0 0 1 375 192V184A4 4 0 0 1 379 180Z"/><path pathLength="1" d="M375 184H367M375 192H367"/></g>
+        <path class="tr-wolke tr-voll" pathLength="1" d="M486 100A21 21 0 0 1 489 58A31 31 0 0 1 548 50A25 25 0 0 1 556 100Z"/>
+        <path class="tr-strich" pathLength="1" d="M482 112L562 36"/>
+      </g>
+      <path class="tr-funke" d="M380 172L386 163M391 176L400 170M380 204L386 212"/>
+      <path class="tr-voll" pathLength="1" d="M181 14H343A16 16 0 0 1 359 30V184A16 16 0 0 1 343 200H181A16 16 0 0 1 165 184V30A16 16 0 0 1 181 14Z"/><path pathLength="1" d="M186 200V208H212V200M312 200V208H338V200"/>
+      <path class="tr-voll" pathLength="1" d="M358 180H362A3 3 0 0 1 365 183V193A3 3 0 0 1 362 196H358A3 3 0 0 1 355 193V183A3 3 0 0 1 358 180Z"/>
+      <circle class="tr-innen" cx="262" cy="107" r="74"/>
+      <path class="tr-fein" pathLength="1" d="M188.500 107H335.500M206 155H318"/>
+      <g class="tr-ding tr-btc"><path pathLength="1" d="M-24 -24A24 24 0 1 0 24 -24A24 24 0 1 0 -24 -24Z"/><path class="tr-fein" pathLength="1" d="M-19 -24A19 19 0 1 0 19 -24A19 19 0 1 0 -19 -24Z"/><g transform="translate(-13.500 -37) scale(1.1)"><path pathLength="1" d="M8 5h5.5a3.5 3.5 0 0 1 0 7H8zM8 12h6.5a3.5 3.5 0 0 1 0 7H8zM6 5h2M6 19h2M10 2.8V5M13 2.8V5M10 19v2.2M13 19v2.2"/></g></g><g class="tr-ding tr-gold"><path pathLength="1" d="M-33 0L-26-21H19L26 0Z"/><path pathLength="1" d="M-26-21L-15-31H28L19-21Z"/><path pathLength="1" d="M26 0L35-11L28-31"/></g><g class="tr-ding tr-silber"><path pathLength="1" d="M-33 0L-26-21H19L26 0Z"/><path pathLength="1" d="M-26-21L-15-31H28L19-21Z"/><path pathLength="1" d="M26 0L35-11L28-31"/></g>
+    </g>
+    <circle class="tr-welle" cx="262" cy="107" r="78"/>
+    <g class="tr-tuer">
+      <circle class="tr-blatt" cx="262" cy="107" r="74"/>
+      <g class="tr-gesicht" transform="translate(262 107) scale(0.1859) translate(-512 -512)">
+      <g class="tr-rad"><circle cx="512" cy="512" r="326" fill="none" stroke="#00ffcc" stroke-width="16" stroke-dasharray="10 75.330" opacity=".75"/>
+      <g fill="#00ffcc" opacity=".8"><circle cx="512" cy="142" r="12"/><circle cx="512" cy="882" r="12"/><circle cx="142" cy="512" r="12"/><circle cx="882" cy="512" r="12"/><circle cx="253" cy="253" r="10"/><circle cx="771" cy="253" r="10"/><circle cx="253" cy="771" r="10"/><circle cx="771" cy="771" r="10"/></g></g>
+      <g class="tr-kopf" transform="translate(368 372) scale(8)" stroke="#00ffcc" stroke-linecap="round">
+        <path d="M10.320 2.980L.6-5.200M25.680 2.980L35.400-5.200" stroke-width="1.5"/><circle cx=".6" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/><circle cx="35.400" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/>
+        <path fill="url(#tr-haut)" stroke-width=".9" d="M1.640 16.040A16.360 16.040 0 0 1 34.360 16.040C34.360 22.240 23.250 36 18 36C12.750 36 1.640 22.240 1.640 16.040Z"/>
+        <path fill="#001a0e" stroke-width=".6" d="M5.410 15.840A6.550 3.520 32 0 0 9.100 22.290A6.550 3.520 32 0 0 16.510 22.780A6.550 3.520 32 0 0 12.830 16.330A6.550 3.520 32 0 0 5.410 15.840ZM19.490 22.780A6.550 3.520-32 0 0 26.900 22.290A6.550 3.520-32 0 0 30.590 15.840A6.550 3.520-32 0 0 23.170 16.330A6.550 3.520-32 0 0 19.490 22.780Z"/>
+        <circle cx="9.490" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/><circle cx="26.510" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/>
+      </g>
+      <circle class="tr-punkt tr-p0" cx="512" cy="114" r="35" fill="#ff8844" style="filter:drop-shadow(0 0 22px #ff8844)"/><circle class="tr-punkt tr-p1" cx="857" cy="711" r="35" fill="#ffcc44" style="filter:drop-shadow(0 0 22px #ffcc44)"/><circle class="tr-punkt tr-p2" cx="167" cy="711" r="35" fill="#c8d4dc" style="filter:drop-shadow(0 0 22px #c8d4dc)"/>
+      </g>
+    </g>
+    </g>
+  </svg>
+  <!-- TRESOR-GRAFIK-ENDE -->
 
   <article id="content">
 
