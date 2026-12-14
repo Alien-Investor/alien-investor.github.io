@@ -161,6 +161,68 @@
       0%, 100% { opacity: 1; }
       50%      { opacity: 0.25; }
     }
+    /* NOTES-GRAFIK-CSS-ANFANG (erzeugt von ~/Skripte/website-grafik, nicht von Hand ändern) */
+    .an-hero { display:block; width:100%; max-width:640px; height:auto; margin:0 auto 1.6em; overflow:visible; }
+    .an-linien { filter:drop-shadow(0 0 3px rgba(0,255,204,0.4)); }
+    .an-linien path { fill:none; stroke:#00ffcc; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .an-linien .an-voll { fill:#04110f; }
+    .an-netz { transform:translateX(22px); }
+    .an-linien .an-netz path { stroke:#5c7772; }
+    .an-linien .an-netz .an-strich { stroke:#ff6b6b; stroke-width:2.6; }
+    .an-funke { opacity:0; }
+    .an-schloss { filter:drop-shadow(0 0 6px rgba(0,255,204,0.7)); }
+    .an-schloss circle { fill:#04231d; stroke:#00ffcc; stroke-width:2; }
+    .an-schloss path { fill:none; stroke:#00ffcc; stroke-width:2; stroke-linecap:round; }
+    .an-schloss .an-koerper { fill:#00ffcc; }
+    .an-welle { fill:none; stroke:#00ffcc; stroke-width:2; opacity:0; transform-box:fill-box; transform-origin:center; }
+    .an-blatt { filter:drop-shadow(0 0 5px rgba(0,255,204,0.45)); }
+    .an-blatt > g > path { fill:none; stroke:#00ffcc; stroke-linecap:round; stroke-linejoin:round; }
+    .an-blatt > g > .an-papier { fill:#04110f; }
+    .an-kopf { transform-origin:457px 500px; }
+    .an-linien .an-skizze { stroke-width:2.4; }
+    .an-geheim rect { fill:#00ffcc; }
+    .an-kopie path { fill:none; stroke:#d8fff6; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+    .an-kopie path:first-child { fill:rgba(0,255,204,0.10); }
+    .an-stift path { fill:#0b1412; stroke:#c8d4dc; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .an-kopie, .an-stift { opacity:0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .an-linien path[pathLength] { stroke-dasharray:1 2; animation:an-zeichnen 1s ease-out both; }
+      @keyframes an-zeichnen { 0% { stroke-dashoffset:1.02; opacity:0; } 8% { opacity:1; } 100% { stroke-dashoffset:0; opacity:1; } }
+      @keyframes an-ein { from { opacity:0; } to { opacity:1; } }
+      @keyframes an-aus { from { opacity:1; } to { opacity:0; } }
+      @keyframes an-flirren { 0% { opacity:0; } 20% { opacity:.9; } 40% { opacity:.25; } 60% { opacity:1; } 80% { opacity:.45; } 100% { opacity:.8; } }
+      .an-linien .an-netz path[pathLength] { animation:an-zeichnen .9s ease-out .2s both, an-grau .5s ease-out 1.35s both; }
+      .an-linien .an-netz .an-strich { animation:an-zeichnen .3s ease-out 1.60s both !important; }
+      .an-netz { animation:an-ziehen .5s cubic-bezier(.5,-.5,.4,1.2) 1.10s both; }
+      .an-funke { animation:an-funke .4s ease-out 1.28s both; }
+      @keyframes an-grau { from { stroke:#00ffcc; } to { stroke:#5c7772; } }
+      @keyframes an-ziehen { from { transform:translateX(0); } to { transform:translateX(22px); } }
+      @keyframes an-funke { 0% { opacity:0; } 30% { opacity:1; } 100% { opacity:0; } }
+      .an-schloss { animation:an-auf .4s ease-out 6.35s both; }
+      .an-buegel { animation:an-zu .2s ease-in 6.80s both; }
+      .an-welle { animation:an-welle .9s ease-out 6.95s both; }
+      @keyframes an-auf { 0% { opacity:0; transform:scale(.2); } 65% { opacity:1; transform:scale(1.2); } 100% { opacity:1; transform:scale(1); } }
+      @keyframes an-zu { from { transform:translateY(-3.500px); } to { transform:translateY(0); } }
+      @keyframes an-welle { 0% { opacity:0; transform:scale(.9); } 25% { opacity:.9; } 100% { opacity:0; transform:scale(2.400); } }
+      .an-blatt > g > path { stroke-dasharray:1 2; animation:an-zeichnen 1s ease-out .15s both; }
+      .an-blatt > g > path.an-kasten { animation:an-zeichnen .4s ease-out 1.2s both; }
+      .an-blatt > g > path.an-strich-0 { animation:an-zeichnen 0.50s linear 2.00s both; }
+      .an-blatt > g > path.an-strich-1 { animation:an-zeichnen 0.42s linear 2.75s both; }
+      .an-blatt > g > path.an-strich-2 { animation:an-zeichnen 0.34s linear 3.40s both; }
+      .an-blatt > g > path.an-strich-3 { animation:an-zeichnen 0.28s linear 4.05s both; }
+      .an-linien path.an-skizze[pathLength] { animation-duration:.55s; }
+      .an-stift { animation:an-stift 3.00s linear 1.75s both; }
+      .an-kopie { animation:an-kopie .85s ease-in-out 4.65s both; }
+      .an-geheim rect { animation:an-flirren .32s steps(1) 2 backwards; }
+      .an-kopf { animation:an-hoch .6s ease-out 6.95s both; }
+      @keyframes an-stift { 0.0% { opacity:0; transform:translate(213.1px,95.3px); } 8.3% { opacity:1; transform:translate(224.0px,126.2px); } 25.0% { opacity:1; transform:translate(282.8px,126.2px); } 33.3% { opacity:1; transform:translate(224.0px,149.4px); } 47.3% { opacity:1; transform:translate(272.5px,149.4px); } 55.0% { opacity:1; transform:translate(241.5px,172.7px); } 66.3% { opacity:1; transform:translate(272.5px,172.7px); } 76.7% { opacity:1; transform:translate(222.9px,171.6px); } 86.0% { opacity:1; transform:translate(233.8px,167.0px); } 100.0% { opacity:0; transform:translate(324.1px,118.5px); } }
+      @keyframes an-kopie { 0% { opacity:0; transform:translate(0,0) scale(1); transform-origin:247px 150px; } 20% { opacity:1; transform:translate(0,-4px) scale(1.03); } 80% { opacity:1; } 100% { opacity:0; transform:translate(176px,-8px) scale(.82); transform-origin:247px 150px; } }
+      @keyframes an-hoch { 0% { opacity:0; transform:translateY(120px) scale(.5); } 60% { opacity:1; transform:translateY(-22px) scale(1.04); } 100% { opacity:1; transform:translateY(0) scale(1); } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stars-bg::before, .nebula, .shooting-star, .ufo, .ufo-light { animation:none !important; }
+    }
+    /* NOTES-GRAFIK-CSS-ENDE */
   </style>
 </head>
 <body>
@@ -202,6 +264,29 @@
 
   <h1>Alien Notes</h1>
   <p class="byline"><em>Deine Notizen, Checklisten und Skizzen — offline, verschlüsselt, ohne Internet-Berechtigung.</em></p>
+  <!-- NOTES-GRAFIK-ANFANG -->
+  <svg class="an-hero" viewBox="0 0 640 214" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animierte Grafik: Der Netzstecker zur Cloud wird gezogen. Ein Stift schreibt eine Notiz und hakt ein Kästchen ab, daneben entsteht eine Skizze. Eine Kopie wandert in eine Datei, wird verschlüsselt und bekommt ein Schloss. Zum Schluss schaut ein Alien über das Blatt.">
+    <defs><radialGradient id="an-haut" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#3db86a"/><stop offset=".7" stop-color="#1a6635"/><stop offset="1" stop-color="#0a2016"/></radialGradient><linearGradient id="an-tisch" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#00ffcc" stop-opacity="0"/><stop offset=".5" stop-color="#00ffcc" stop-opacity=".35"/><stop offset="1" stop-color="#00ffcc" stop-opacity="0"/></linearGradient></defs>
+    <path d="M10 208H630" stroke="url(#an-tisch)" stroke-width="1"/>
+    <g class="an-linien">
+      <g class="an-netz"><path pathLength="1" d="M497 160C562 160 566 152 566 125.0V99.0"/><path class="an-voll" pathLength="1" d="M482 152H493A4 4 0 0 1 497 156V164A4 4 0 0 1 493 168H482A4 4 0 0 1 478 164V156A4 4 0 0 1 482 152Z"/><path pathLength="1" d="M478 156h-8M478 164h-8"/><path class="an-voll" pathLength="1" d="M534.5 98.0A18.9 18.9 0 0 1 537.2 60.2A27.9 27.9 0 0 1 590.3 53.0A22.5 22.5 0 0 1 597.5 98.0Z"/><path class="an-strich" pathLength="1" d="M530.9 108.8L602.9 40.4"/></g>
+      <path class="an-funke" d="M482 145l5-9M492 148l8-6M482 175l5 8"/>
+      <path class="an-voll" pathLength="1" d="M461 152H465A3 3 0 0 1 468 155V165A3 3 0 0 1 465 168H461A3 3 0 0 1 458 165V155A3 3 0 0 1 461 152Z"/>
+      <g transform="translate(86 146) rotate(-6)"><path class="an-voll" pathLength="1" d="M-41 -52H41A9 9 0 0 1 50 -43V51A9 9 0 0 1 41 60H-41A9 9 0 0 1 -50 51V-43A9 9 0 0 1 -41 -52Z"/><g transform="translate(0 -4)"><path class="an-skizze" pathLength="1" d="M-34 3C-30-9 30-9 34 3C28 13-28 13-34 3Z" style="stroke:#00ffcc;animation-delay:2.10s"/><path class="an-skizze" pathLength="1" d="M-17-5C-15-25 15-25 17-5" style="stroke:#c8d4dc;animation-delay:2.60s"/><path class="an-skizze" pathLength="1" d="M-14 13L-29 42M14 13L29 42" style="stroke:#ffcc44;animation-delay:3.00s"/><path class="an-skizze" pathLength="1" d="M-6 33C-8 27 0 25 0 31C0 25 8 27 6 33L0 40Z" style="stroke:#ff6b6b;animation-delay:3.50s"/></g></g>
+      <path class="an-voll" pathLength="1" d="M392 86h62a8 8 0 0 1 8 8v86l-18 18h-52a8 8 0 0 1-8-8v-96a8 8 0 0 1 8-8z"/><path pathLength="1" d="M462 180h-12a6 6 0 0 0-6 6v12"/>
+    </g>
+    <g class="an-geheim"><rect x="391.0" y="98.0" width="10.500" height="11.500" rx="2" fill-opacity="0.46" style="animation-delay:5.35s"/><rect x="404.4" y="98.0" width="10.500" height="11.500" rx="2" fill-opacity="0.32" style="animation-delay:5.47s"/><rect x="417.8" y="98.0" width="10.500" height="11.500" rx="2" fill-opacity="0.72" style="animation-delay:5.59s"/><rect x="431.2" y="98.0" width="10.500" height="11.500" rx="2" fill-opacity="0.26" style="animation-delay:5.71s"/><rect x="444.6" y="98.0" width="10.500" height="11.500" rx="2" fill-opacity="0.63" style="animation-delay:5.83s"/><rect x="391.0" y="113.5" width="10.500" height="11.500" rx="2" fill-opacity="0.49" style="animation-delay:5.43s"/><rect x="404.4" y="113.5" width="10.500" height="11.500" rx="2" fill-opacity="0.25" style="animation-delay:5.55s"/><rect x="417.8" y="113.5" width="10.500" height="11.500" rx="2" fill-opacity="0.61" style="animation-delay:5.67s"/><rect x="431.2" y="113.5" width="10.500" height="11.500" rx="2" fill-opacity="0.23" style="animation-delay:5.79s"/><rect x="444.6" y="113.5" width="10.500" height="11.500" rx="2" fill-opacity="0.55" style="animation-delay:5.40s"/><rect x="391.0" y="129.0" width="10.500" height="11.500" rx="2" fill-opacity="0.26" style="animation-delay:5.52s"/><rect x="404.4" y="129.0" width="10.500" height="11.500" rx="2" fill-opacity="0.27" style="animation-delay:5.64s"/><rect x="417.8" y="129.0" width="10.500" height="11.500" rx="2" fill-opacity="0.54" style="animation-delay:5.76s"/><rect x="431.2" y="129.0" width="10.500" height="11.500" rx="2" fill-opacity="0.86" style="animation-delay:5.37s"/><rect x="444.6" y="129.0" width="10.500" height="11.500" rx="2" fill-opacity="0.30" style="animation-delay:5.49s"/><rect x="391.0" y="144.5" width="10.500" height="11.500" rx="2" fill-opacity="0.38" style="animation-delay:5.60s"/><rect x="404.4" y="144.5" width="10.500" height="11.500" rx="2" fill-opacity="0.70" style="animation-delay:5.72s"/><rect x="417.8" y="144.5" width="10.500" height="11.500" rx="2" fill-opacity="0.96" style="animation-delay:5.84s"/><rect x="431.2" y="144.5" width="10.500" height="11.500" rx="2" fill-opacity="0.66" style="animation-delay:5.45s"/><rect x="444.6" y="144.5" width="10.500" height="11.500" rx="2" fill-opacity="0.52" style="animation-delay:5.57s"/><rect x="391.0" y="160.0" width="10.500" height="11.500" rx="2" fill-opacity="0.98" style="animation-delay:5.69s"/><rect x="404.4" y="160.0" width="10.500" height="11.500" rx="2" fill-opacity="0.24" style="animation-delay:5.81s"/><rect x="417.8" y="160.0" width="10.500" height="11.500" rx="2" fill-opacity="0.89" style="animation-delay:5.42s"/><rect x="431.2" y="160.0" width="10.500" height="11.500" rx="2" fill-opacity="0.43" style="animation-delay:5.54s"/><rect x="444.6" y="160.0" width="10.500" height="11.500" rx="2" fill-opacity="0.32" style="animation-delay:5.66s"/><rect x="391.0" y="175.5" width="10.500" height="11.500" rx="2" fill-opacity="0.29" style="animation-delay:5.77s"/><rect x="404.4" y="175.5" width="10.500" height="11.500" rx="2" fill-opacity="0.45" style="animation-delay:5.38s"/><rect x="417.8" y="175.5" width="10.500" height="11.500" rx="2" fill-opacity="0.85" style="animation-delay:5.50s"/></g>
+    <g class="an-kopie"><path d="M204 95h85a10 10 0 0 1 10 10v78l-23 23h-72a10 10 0 0 1-10-10v-91a10 10 0 0 1 10-10z"/><path d="M224 126h59M224 149h48M241 172h31"/></g>
+    <g class="an-blatt"><g transform="translate(128 -26) scale(0.258)">
+      <path class="an-papier" pathLength="1" d="M292 470h330a40 40 0 0 1 40 40v300l-90 90h-280a40 40 0 0 1-40-40v-350a40 40 0 0 1 40-40z" stroke-width="15"/><path pathLength="1" d="M662 810h-70a20 20 0 0 0-20 20v70" stroke-width="11" stroke-opacity=".8"/>
+      <path class="an-kasten" pathLength="1" d="M368 745H398A8 8 0 0 1 406 753V783A8 8 0 0 1 398 791H368A8 8 0 0 1 360 783V753A8 8 0 0 1 368 745Z" stroke-width="12"/>
+      <path class="an-strich-0" pathLength="1" d="M372 590H600" stroke-width="20" stroke-opacity="0.9"/><path class="an-strich-1" pathLength="1" d="M372 680H560" stroke-width="20" stroke-opacity="0.75"/><path class="an-strich-2" pathLength="1" d="M440 770H560" stroke-width="20" stroke-opacity="0.6"/><path class="an-strich-3" pathLength="1" d="M368 766l14 14 28-32" stroke-width="14" stroke-opacity="1"/>
+      <g class="an-kopf"><g transform="translate(313 250) scale(8)"><g stroke="#00ffcc" stroke-linecap="round" fill="none"><path d="M10.320 2.980L.6-5.200M25.680 2.980L35.400-5.200" stroke-width="1.5"/><circle cx=".6" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/><circle cx="35.400" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/><path fill="url(#an-haut)" stroke-width=".9" d="M1.640 16.040A16.360 16.040 0 0 1 34.360 16.040C34.360 22.240 23.250 36 18 36C12.750 36 1.640 22.240 1.640 16.040Z"/><path fill="#001a0e" stroke-width=".6" d="M5.410 15.840A6.550 3.520 32 0 0 9.100 22.290A6.550 3.520 32 0 0 16.510 22.780A6.550 3.520 32 0 0 12.830 16.330A6.550 3.520 32 0 0 5.410 15.840ZM19.490 22.780A6.550 3.520-32 0 0 26.900 22.290A6.550 3.520-32 0 0 30.590 15.840A6.550 3.520-32 0 0 23.170 16.330A6.550 3.520-32 0 0 19.490 22.780Z"/><circle cx="9.490" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/><circle cx="26.510" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/></g></g></g>
+    </g></g>
+    <g class="an-stift"><path d="M0 0L3.500-10L27-33.500L34-26.500L10.500-3Z"/><path d="M3.500-10L10.500-3M22.500-29L29.500-22"/></g>
+    <g transform="translate(464 88)"><circle class="an-welle" r="15"/><g class="an-schloss"><circle r="15"/><path class="an-buegel" d="M-4.500-1V-5a4.500 4.500 0 0 1 9 0V-1"/><path class="an-koerper" d="M-4.5 -1.5H4.5A2.5 2.5 0 0 1 7 1.0V6.0A2.5 2.5 0 0 1 4.5 8.5H-4.5A2.5 2.5 0 0 1 -7 6.0V1.0A2.5 2.5 0 0 1 -4.5 -1.5Z"/></g></g>
+  </svg>
+  <!-- NOTES-GRAFIK-ENDE -->
 
   <article id="content">
 
