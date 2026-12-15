@@ -21,11 +21,10 @@
       transition: color .2s, text-shadow .2s;
     }
     a:hover { color: #fff; text-shadow: 0 0 8px #00ffcc; }
-    .hint {
-      margin-top: 2em;
-      color: #888;
-      font-size: 0.9em;
-    }
+    .satz { font-size: 1.15em; }
+    .hint { color: #aaa; line-height: 1.6; }
+    .wege a { display: inline-block; margin: .4em .8em; }
+    .wege a[hidden] { display: none; }
     /* PIXEL-404-CSS-ANFANG (erzeugt von ~/Skripte/website-grafik, nicht von Hand ändern) */
     .vv-hero { display:block; width:100%; max-width:480px; height:auto; margin:0 auto 1.6em; border-radius:8px; box-shadow:0 0 18px rgba(0,255,204,0.18); }
     .vv-auge { opacity:0; }
@@ -64,23 +63,32 @@
     <rect x="1" y="1" width="478" height="190" rx="8" fill="none" stroke="#00ffcc" stroke-width="2" stroke-opacity=".5"/>
   </svg>
   <!-- PIXEL-404-ENDE -->
-  <p>Diese Seite existiert nicht (noch nicht).</p>
-  <p id="en-hint" style="color:#888;">
-    English version of this article is not available yet.
-  </p>
-  <p>
-    <a id="de-link" href="/"><svg class="ai-i ai-i-links" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Zurück zur Startseite</a>
-  </p>
-  <p class="hint">Die englischen Versionen werden schrittweise veröffentlicht.</p>
+  <div id="text-de">
+    <p class="satz">Diese Seite gibt es nicht.</p>
+    <p class="hint">Vielleicht steckt ein Tippfehler in der Adresse, oder der Link ist veraltet.<br>Gefunden haben wir nur Katze Miu, und die schläft.</p>
+    <p class="wege"><a href="/"><svg class="ai-i ai-i-links" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Zur Startseite</a> <a href="/blog.html">Zum Blog</a></p>
+  </div>
+  <div id="text-en" lang="en">
+    <p class="satz">This page does not exist.</p>
+    <p class="hint">There may be a typo in the address, or the link is out of date.<br>All we found was Miu the cat, fast asleep.</p>
+    <p class="wege"><a href="/en/index.html"><svg class="ai-i ai-i-links" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Go to the homepage</a> <a href="/en/blog.html">Go to the blog</a> <a id="de-link" href="/" hidden>Read this page in German</a></p>
+  </div>
   <script>
-    // Fix the DE link after page load
+    // Nur die Sprache der aufgerufenen Adresse zeigen (ohne JavaScript stehen beide da)
     (function () {
-      var p = window.location.pathname;
-      if (p.indexOf('/en/') === 0) {
-        var file = p.slice(4).split('/').pop() || 'index.html';
-        document.getElementById('de-link').href = '/' + file;
-        document.getElementById('de-link').innerHTML = '<svg class="ai-i ai-i-links" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Read in German';
-      }
+      var p = window.location.pathname, en = p.indexOf('/en/') === 0;
+      document.getElementById(en ? 'text-de' : 'text-en').style.display = 'none';
+      if (!en) return;
+      document.documentElement.lang = 'en';
+      document.title = 'Page not found | Alien Investor';
+      // Link auf die deutsche Fassung nur, wenn es sie gibt
+      var ziel = '/' + (p.split('/').pop() || 'index.html');
+      fetch(ziel, { method: 'HEAD' }).then(function (r) {
+        if (!r.ok) return;
+        var a = document.getElementById('de-link');
+        a.href = ziel;
+        a.hidden = false;
+      }).catch(function () {});
     })();
   </script>
   <script src="/lang-switcher.js"></script>
