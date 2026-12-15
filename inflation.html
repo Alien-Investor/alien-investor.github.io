@@ -142,6 +142,72 @@
       border-top: 1px solid #222;
       text-align: center;
     }
+    /* INFLATION-REGLER-CSS-ANFANG (erzeugt von ~/Skripte/website-grafik, nicht von Hand ändern) */
+    .if-rechner { border:1px solid rgba(0,255,204,0.35); background:#050505; border-radius:12px; padding:1.3em 1.3em 1.1em; margin:2em 0; box-shadow:0 0 14px rgba(0,255,204,0.1); }
+    .if-rechner h2 { margin:0 0 .2em; font-size:1.35em; text-align:center; }
+    .if-rechner p { margin:0; text-wrap:balance; }
+    .if-intro { color:#bbb; text-align:center; }
+    .if-bild { display:block; width:100%; height:auto; margin:.7em 0 .3em; overflow:visible; }
+    .if-bild path { stroke-linecap:round; stroke-linejoin:round; }
+    .if-leer { fill:none; stroke:#3b4a4a; stroke-width:1.500; stroke-dasharray:5 7; }
+    .if-schein { fill:url(#if-papier); stroke:#00ffcc; stroke-width:3; }
+    .if-muster path { fill:none; stroke:#00ffcc; stroke-width:1.200; opacity:.28; }
+    .if-oval { fill:#04110f; stroke:#00ffcc; stroke-width:1.800; }
+    .if-uhr path, .if-uhr circle { fill:none; stroke:#00ffcc; stroke-width:2.400; }
+    .if-uhr .if-sand { fill:#ffd54a; stroke:none; }
+    .if-kante { fill:none; stroke:#00ffcc; stroke-width:2; }
+    .if-schweiss { fill:#8fdcff; stroke:#04110f; stroke-width:1.500; opacity:0; transition:opacity .3s; }
+    .if-angst .if-schweiss { opacity:1; }
+    .if-glied circle, .if-rund { fill:url(#if-fell); stroke:#7d1733; stroke-width:1.500; }
+    .if-glied .if-punkt { fill:#ffd0da; stroke:none; opacity:.55; }
+    .if-glied path { fill:none; stroke:#b02a4c; stroke-width:5; }
+    .if-fuehler { fill:none; stroke:#ff5577; stroke-width:3.500; }
+    .if-kugel { fill:#ffd54a; }
+    .if-augen ellipse { fill:#fff; }
+    .if-maul { fill:#3a0715; transform-origin:-16px 13px; }
+    .if-zahn { fill:#fff; }
+    .if-hungrig .if-kante, .if-hungrig .if-kruemel, .if-hungrig .if-zahn { display:none; }
+    .if-hungrig .if-maul { transform:scaleY(.22); }
+    .if-backe { fill:#ff9db0; opacity:.6; }
+    .if-kruemel { fill:#00ffcc; opacity:.75; }
+    .if-anteile { display:flex; justify-content:space-between; gap:1em; font-size:.95em; color:#bbb; }
+    .if-anteile b { font-size:1.15em; white-space:nowrap; }
+    .if-anteile .if-rot { text-align:right; }
+    .if-rechner .if-da b, .if-wert strong { color:#00ffcc; }
+    .if-rechner .if-rot b, .if-std b { color:#ff7a93; }
+    .if-regler { display:none; }
+    .if-an .if-regler { display:grid; gap:.9em 1.6em; grid-template-columns:1fr 1fr; margin:1.3em 0 0; }
+    .if-feld { min-width:0; }
+    .if-feld label { display:flex; justify-content:space-between; align-items:baseline; gap:.6em; color:#ddd; }
+    .if-feld output { color:#fff; font-weight:bold; font-size:1.15em; white-space:nowrap; }
+    .if-betrag { grid-column:1 / -1; display:flex; justify-content:center; align-items:center; gap:.8em; }
+    .if-betrag input { width:8.5em; box-sizing:border-box; min-height:44px; padding:.3em .7em; border:1px solid rgba(0,255,204,0.5); border-radius:8px; background:#000; color:#fff; font:bold 1.1em Arial,sans-serif; text-align:right; }
+    .if-betrag input:focus-visible { outline:2px solid #00ffcc; outline-offset:2px; }
+    .if-feld input[type=range] { -webkit-appearance:none; appearance:none; display:block; width:100%; height:44px; margin:0; background:none; cursor:pointer; --f:#00ffcc; }
+    .if-feld #if-rate { --f:#ff5577; }
+    .if-feld input[type=range]::-webkit-slider-runnable-track { height:8px; border-radius:4px; background:linear-gradient(var(--f),var(--f)) no-repeat left / var(--p,50%) 100% #26302f; }
+    .if-feld input[type=range]::-moz-range-track { height:8px; border-radius:4px; background:#26302f; }
+    .if-feld input[type=range]::-moz-range-progress { height:8px; border-radius:4px; background:var(--f); }
+    .if-feld input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:28px; height:28px; margin-top:-10px; border:3px solid #050505; border-radius:50%; background:var(--f); box-shadow:0 0 10px -1px var(--f); }
+    .if-feld input[type=range]::-moz-range-thumb { width:22px; height:22px; border:3px solid #050505; border-radius:50%; background:var(--f); box-shadow:0 0 10px -1px var(--f); }
+    .if-feld input[type=range]:focus-visible { outline:2px solid var(--f); outline-offset:-4px; border-radius:10px; }
+    .if-ergebnis { margin-top:1.1em; padding-top:1.1em; border-top:1px solid #1d2b2a; text-align:center; }
+    .if-wert strong { display:block; font-size:2.1em; line-height:1.25; text-shadow:0 0 14px rgba(0,255,204,0.35); overflow-wrap:anywhere; }
+    .if-ergebnis .if-std { margin-top:.5em; font-size:1.05em; }
+    .if-ergebnis .if-preis { margin-top:.5em; color:#bbb; font-size:.95em; }
+    .if-ergebnis .if-halb { color:#bbb; font-size:.95em; min-height:1.6em; }
+    .if-ergebnis .if-fuss { margin-top:.7em; color:#888; font-size:.8em; line-height:1.5; }
+    .if-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+    @media (max-width:560px) { .if-rechner { padding:1.1em .9em 1em; } .if-an .if-regler { grid-template-columns:1fr; gap:.5em; } .if-wert strong { font-size:1.8em; } .if-ergebnis .if-halb { min-height:3.2em; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .if-frisst .if-maul { animation:if-maul .24s ease-in-out infinite alternate; }
+      .if-frisst .if-nick { animation:if-nick .24s ease-in-out infinite alternate; }
+      .if-frisst .if-glied:nth-child(odd) > g { animation:if-buckel .24s ease-in-out infinite alternate; }
+      @keyframes if-maul { to { transform:scaleY(.25); } }
+      @keyframes if-nick { to { transform:translate(-3px,3px) rotate(-4deg); } }
+      @keyframes if-buckel { to { transform:translateY(-5px); } }
+    }
+    /* INFLATION-REGLER-CSS-ENDE */
   </style>
   <link rel="stylesheet" href="/tank-knopf.css?v=5a7d9687">
 </head>
@@ -160,6 +226,126 @@
     <p>Du bekommst es für deine Zeit, deine Kreativität, deine Leistung. Wenn Inflation diese Kaufkraft mindert,
       bedeutet das: <strong>Der Staat stiehlt dir nicht nur Geld – er stiehlt dir Lebenszeit.</strong>
     </p>
+    <!-- INFLATION-REGLER-ANFANG -->
+    <section class="if-rechner" id="if-rechner" aria-labelledby="if-titel">
+      <h2 id="if-titel">Was bleibt von deinem Geld?</h2>
+      <svg class="if-bild" viewBox="0 18 640 168" aria-hidden="true" focusable="false">
+        <defs><radialGradient id="if-haut" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#3db86a"/><stop offset=".7" stop-color="#1a6635"/><stop offset="1" stop-color="#0a2016"/></radialGradient>
+          <linearGradient id="if-papier" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3a33"/><stop offset=".5" stop-color="#0a2a2c"/><stop offset="1" stop-color="#0c3f36"/></linearGradient>
+          <radialGradient id="if-fell" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#ff8da3"/><stop offset=".55" stop-color="#ff5577"/><stop offset="1" stop-color="#b02a4c"/></radialGradient>
+          <clipPath id="if-rest"><path class="if-schnitt" d="M404.9 26a16 16 0 0 0 0 28a16 16 0 0 0 0 28a16 16 0 0 0 0 28a16 16 0 0 0 0 28a16 16 0 0 0 0 28H-20V26Z"/></clipPath>
+        </defs>
+        <path class="if-leer" d="M24 26H576A10 10 0 0 1 586 36V156A10 10 0 0 1 576 166H24A10 10 0 0 1 14 156V36A10 10 0 0 1 24 26Z"/>
+        <g clip-path="url(#if-rest)">
+          <path class="if-schein" d="M24 26H576A10 10 0 0 1 586 36V156A10 10 0 0 1 576 166H24A10 10 0 0 1 14 156V36A10 10 0 0 1 24 26Z"/>
+          <g class="if-muster"><path d="M24 62q13.800 16 27.600 0t27.600 0q13.800 16 27.600 0t27.600 0q13.800 16 27.600 0t27.600 0q13.800 16 27.600 0t27.600 0q13.800 16 27.600 0t27.600 0q13.800 16 27.600 0t27.600 0q13.800 16 27.600 0t27.600 0q13.800 16 27.600 0t27.600 0q13.800 16 27.600 0t27.600 0q13.800 16 27.600 0t27.600 0"/><path d="M24 96q13.800 -20 27.600 0t27.600 0q13.800 -20 27.600 0t27.600 0q13.800 -20 27.600 0t27.600 0q13.800 -20 27.600 0t27.600 0q13.800 -20 27.600 0t27.600 0q13.800 -20 27.600 0t27.600 0q13.800 -20 27.600 0t27.600 0q13.800 -20 27.600 0t27.600 0q13.800 -20 27.600 0t27.600 0q13.800 -20 27.600 0t27.600 0"/><path d="M24 130q13.800 16 27.600 0t27.600 0q13.800 16 27.600 0t27.600 0q13.800 16 27.600 0t27.600 0q13.800 16 27.600 0t27.600 0q13.800 16 27.600 0t27.600 0q13.800 16 27.600 0t27.600 0q13.800 16 27.600 0t27.600 0q13.800 16 27.600 0t27.600 0q13.800 16 27.600 0t27.600 0q13.800 16 27.600 0t27.600 0"/><path d="M28 35H572A5 5 0 0 1 577 40V152A5 5 0 0 1 572 157H28A5 5 0 0 1 23 152V40A5 5 0 0 1 28 35Z"/></g>
+          <ellipse class="if-oval" cx="118" cy="96" rx="46" ry="54"/>
+          <g transform="translate(82.800 66) scale(1.960)"><g stroke="#00ffcc" stroke-linecap="round" fill="none"><path d="M10.320 2.980L.6-5.200M25.680 2.980L35.400-5.200" stroke-width="1.5"/><circle cx=".6" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/><circle cx="35.400" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/><path fill="url(#if-haut)" stroke-width=".9" d="M1.640 16.040A16.360 16.040 0 0 1 34.360 16.040C34.360 22.240 23.250 36 18 36C12.750 36 1.640 22.240 1.640 16.040Z"/><path fill="#001a0e" stroke-width=".6" d="M5.410 15.840A6.550 3.520 32 0 0 9.100 22.290A6.550 3.520 32 0 0 16.510 22.780A6.550 3.520 32 0 0 12.830 16.330A6.550 3.520 32 0 0 5.410 15.840ZM19.490 22.780A6.550 3.520-32 0 0 26.900 22.290A6.550 3.520-32 0 0 30.590 15.840A6.550 3.520-32 0 0 23.170 16.330A6.550 3.520-32 0 0 19.490 22.780Z"/><circle cx="9.490" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/><circle cx="26.510" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/></g></g>
+          <path class="if-schweiss" d="M99 66c6 9 8 13 8 17a8 8 0 0 1-16 0c0-4 2-8 8-17Z"/>
+          <circle class="if-oval" cx="300" cy="96" r="50"/>
+          <g class="if-uhr" transform="translate(300 96)"><path class="if-sand" d="M-11-22H11C8-12 3-8 0-2C-3-8-8-12-11-22ZM-13 33C-12 22-5 18 0 14C5 18 12 22 13 33Z"/><path d="M-20-34H20M-20 34H20M-15-34C-15-12-4-8-4 0C-4 8-15 12-15 34M15-34C15-12 4-8 4 0C4 8 15 12 15 34"/></g>
+          <g class="if-uhr"><circle cx="470" cy="96" r="34"/><circle cx="470" cy="96" r="25"/><path d="M470 78V96L482 104M470 66V70M470 122V126M440 96H444M496 96H500"/></g>
+        </g>
+        <path class="if-kante" d="M404.9 26a16 16 0 0 0 0 28a16 16 0 0 0 0 28a16 16 0 0 0 0 28a16 16 0 0 0 0 28a16 16 0 0 0 0 28"/>
+        <g class="if-raupe"><g class="if-koerper"><g class="if-glied" style="display:none"><g><path d="M-7 20l-3 10M7 20l3 10"/><circle r="23"/><circle class="if-punkt" cx="-2" cy="-9" r="5"/></g></g><g class="if-glied" style="display:none"><g><path d="M-7 20l-3 10M7 20l3 10"/><circle r="23"/><circle class="if-punkt" cx="-2" cy="-9" r="5"/></g></g><g class="if-glied" style="display:none"><g><path d="M-7 20l-3 10M7 20l3 10"/><circle r="23"/><circle class="if-punkt" cx="-2" cy="-9" r="5"/></g></g><g class="if-glied" style="display:none"><g><path d="M-7 20l-3 10M7 20l3 10"/><circle r="23"/><circle class="if-punkt" cx="-2" cy="-9" r="5"/></g></g><g class="if-glied" style="display:none"><g><path d="M-7 20l-3 10M7 20l3 10"/><circle r="23"/><circle class="if-punkt" cx="-2" cy="-9" r="5"/></g></g><g class="if-glied" style="display:none"><g><path d="M-7 20l-3 10M7 20l3 10"/><circle r="23"/><circle class="if-punkt" cx="-2" cy="-9" r="5"/></g></g><g class="if-glied" style="display:none"><g><path d="M-7 20l-3 10M7 20l3 10"/><circle r="23"/><circle class="if-punkt" cx="-2" cy="-9" r="5"/></g></g><g class="if-glied" style="display:none"><g><path d="M-7 20l-3 10M7 20l3 10"/><circle r="23"/><circle class="if-punkt" cx="-2" cy="-9" r="5"/></g></g><g class="if-glied" style="display:none"><g><path d="M-7 20l-3 10M7 20l3 10"/><circle r="23"/><circle class="if-punkt" cx="-2" cy="-9" r="5"/></g></g><g class="if-glied" style="display:none"><g><path d="M-7 20l-3 10M7 20l3 10"/><circle r="23"/><circle class="if-punkt" cx="-2" cy="-9" r="5"/></g></g><g class="if-glied" style="display:none"><g><path d="M-7 20l-3 10M7 20l3 10"/><circle r="23"/><circle class="if-punkt" cx="-2" cy="-9" r="5"/></g></g><g class="if-glied" style="display:none"><g><path d="M-7 20l-3 10M7 20l3 10"/><circle r="23"/><circle class="if-punkt" cx="-2" cy="-9" r="5"/></g></g><g class="if-glied" style="display:none"><g><path d="M-7 20l-3 10M7 20l3 10"/><circle r="23"/><circle class="if-punkt" cx="-2" cy="-9" r="5"/></g></g><g class="if-glied" style="display:none"><g><path d="M-7 20l-3 10M7 20l3 10"/><circle r="23"/><circle class="if-punkt" cx="-2" cy="-9" r="5"/></g></g><g class="if-glied" style="display:none"><g><path d="M-7 20l-3 10M7 20l3 10"/><circle r="23"/><circle class="if-punkt" cx="-2" cy="-9" r="5"/></g></g><g class="if-glied" transform="translate(604.0 144.0) scale(0.83)"><g><path d="M-7 20l-3 10M7 20l3 10"/><circle r="23"/><circle class="if-punkt" cx="-2" cy="-9" r="5"/></g></g><g class="if-glied" transform="translate(579.0 141.0) scale(0.83)"><g><path d="M-7 20l-3 10M7 20l3 10"/><circle r="23"/><circle class="if-punkt" cx="-2" cy="-9" r="5"/></g></g><g class="if-glied" transform="translate(554.0 144.0) scale(0.83)"><g><path d="M-7 20l-3 10M7 20l3 10"/><circle r="23"/><circle class="if-punkt" cx="-2" cy="-9" r="5"/></g></g><g class="if-glied" transform="translate(529.0 141.0) scale(0.83)"><g><path d="M-7 20l-3 10M7 20l3 10"/><circle r="23"/><circle class="if-punkt" cx="-2" cy="-9" r="5"/></g></g><g class="if-glied" transform="translate(504.0 144.0) scale(0.83)"><g><path d="M-7 20l-3 10M7 20l3 10"/><circle r="23"/><circle class="if-punkt" cx="-2" cy="-9" r="5"/></g></g><g class="if-glied" transform="translate(479.0 135.0) scale(0.83)"><g><path d="M-7 20l-3 10M7 20l3 10"/><circle r="23"/><circle class="if-punkt" cx="-2" cy="-9" r="5"/></g></g><g class="if-glied" transform="translate(453.9 128.0) scale(0.83)"><g><path d="M-7 20l-3 10M7 20l3 10"/><circle r="23"/><circle class="if-punkt" cx="-2" cy="-9" r="5"/></g></g></g>
+          <g class="if-kopf" transform="translate(428.9 106)"><g class="if-nick">
+            <path class="if-fuehler" d="M-6-32C-8-46-16-50-22-50M12-31C14-46 22-50 28-49"/><circle class="if-kugel" cx="-23" cy="-50" r="4.500"/><circle class="if-kugel" cx="29" cy="-49" r="4.500"/>
+            <circle class="if-rund" r="35"/>
+            <g class="if-augen"><ellipse cx="-15" cy="-9" rx="10.500" ry="12.500"/><ellipse cx="9" cy="-11" rx="10" ry="12"/></g><circle cx="-19" cy="-7" r="5"/><circle cx="5" cy="-9" r="5"/>
+            <path class="if-maul" d="M-29 6C-20 3-8 6-2 12C-6 25-17 29-25 21C-28 17-29 12-29 6Z"/><path class="if-zahn" d="M-24 5.200l3 7 4-6.800ZM-15 5.600l3 7 4.500-4.600Z"/>
+            <circle class="if-backe" cx="15" cy="9" r="6"/></g></g>
+        </g>
+        <path class="if-kruemel" d="M0 0l5-2 2 5-5 2ZM-13 5l4-3 3 4-5 2ZM10 6l4-1 1 4-4 1Z" transform="translate(394.9 166)"/>
+      </svg>
+      <div class="if-anteile"><span class="if-da">Das bleibt: <b>67&nbsp;%</b></span><span class="if-rot">Weggefressen: <b>33&nbsp;%</b></span></div>
+      <div class="if-regler">
+        <p class="if-intro" style="grid-column:1 / -1">Stell Jahre und Inflation ein und sieh zu, wie viel die Raupe übrig lässt.</p>
+        <div class="if-feld"><label for="if-jahre">Zeitraum <output id="if-jahre-aus" for="if-jahre">20 Jahre</output></label><input type="range" id="if-jahre" min="1" max="50" step="1" value="20" autocomplete="off"></div>
+        <div class="if-feld"><label for="if-rate">Inflation pro Jahr <output id="if-rate-aus" for="if-rate">2&nbsp;%</output></label><input type="range" id="if-rate" min="0" max="15" step="0.5" value="2" autocomplete="off"></div>
+        <div class="if-betrag"><label for="if-betrag">Betrag in Euro</label><input type="text" id="if-betrag" inputmode="numeric" maxlength="13" value="10.000" autocomplete="off"></div>
+      </div>
+      <div class="if-ergebnis">
+        <p class="if-wert"><span class="if-satz">10.000&nbsp;€ kaufen in 20 Jahren nur noch so viel wie heute</span> <strong>6.730&nbsp;€</strong></p>
+        <p class="if-std">Von 100 Stunden, die du für dieses Geld gearbeitet hast, sind <b>33</b> weg.</p>
+        <p class="if-preis">Was heute 10.000&nbsp;€ kostet, kostet dann 14.859&nbsp;€.</p>
+        <p class="if-halb">2&nbsp;% sind das Ziel der EZB. Auch damit ist nach rund 35 Jahren die halbe Kaufkraft weg.</p>
+        <p class="if-fuss">Rechenbeispiel, keine Prognose: Alle Preise steigen jedes Jahr gleich stark, das Geld liegt ohne Zinsen herum. Gerechnet wird nur in deinem Browser.</p>
+      </div>
+      <div class="if-sr" role="status"></div>
+    </section>
+    <script>
+    (function () {
+      var T = {"wert": "{b} kaufen in {j} nur noch so viel wie heute", "preis": "Was heute {b} kostet, kostet dann {p}.", "jahr1": "1 Jahr", "jahrn": "{n} Jahren", "jahrnk": "{n} Jahre", "std": "Von 100 Stunden, die du für dieses Geld gearbeitet hast, sind <b>{n}</b> weg.", "std1": "Von 100 Stunden, die du für dieses Geld gearbeitet hast, ist <b>eine</b> weg.", "std0": "Von 100 Stunden, die du für dieses Geld gearbeitet hast, ist noch keine ganze weg.", "stdx": "Von 100 Stunden, die du für dieses Geld gearbeitet hast, sind <b>fast alle</b> weg.", "null": "Ohne Inflation bleibt deine Arbeit, was sie wert war.", "wert0": "{b} kaufen in {j} immer noch so viel wie heute", "halb": "Bei {r} Inflation ist nach rund {h} Jahren die halbe Kaufkraft weg.", "ezb": "2&nbsp;% sind das Ziel der EZB. Auch damit ist nach rund 35 Jahren die halbe Kaufkraft weg.", "leer": "Die Raupe geht leer aus."}, DE = true;
+      var box = document.getElementById('if-rechner'), $ = function (s) { return box.querySelector(s); };
+      var feld = $('#if-betrag'), jahre = $('#if-jahre'), rate = $('#if-rate'), glieder = [].slice.call(box.querySelectorAll('.if-glied')).reverse();
+      var ruhig = matchMedia('(prefers-reduced-motion: reduce)'), betrag = 10000, zeigt = 1, ziel = 1, lauf = 0, halt = 0, ansage = 0, bedient = false;
+      var zahl = function (x, n) { return x.toLocaleString(DE ? 'de-DE' : 'en-GB', { minimumFractionDigits: n, maximumFractionDigits: n }); };
+      var geld = function (x) { var s = zahl(x, x < 1000 && x % 1 ? 2 : 0); return DE ? s + '\u00a0€' : '€' + s; };
+      var prozent = function (x, n) { return zahl(x, n) + (DE ? '\u00a0%' : '%'); };
+      var setze = function (t, w) { return t.replace(/\{(\w)\}/g, function (_, k) { return w[k]; }); };
+
+      function bild(a) {
+        var k = 14 + 572 * a, kx = Math.max(k + 30, 52), ende = Math.max(604, kx + 24), s = .74 + .26 * (1 - a);
+        var n = Math.min(glieder.length, Math.max(1, Math.round((ende - kx) / 26))), d = 'M' + (k + 6).toFixed(1) + ' 26' + new Array(6).join('a16 16 0 0 0 0 28');
+        box.classList.toggle('if-hungrig', a > .9995); $('.if-schnitt').setAttribute('d', a > .9995 ? 'M-20 0H640V190H-20Z' : d + 'H-20V26Z'); $('.if-kante').setAttribute('d', d);
+        glieder.forEach(function (g, i) {
+          g.style.display = i < n ? '' : 'none';
+          if (i < n) g.setAttribute('transform', 'translate(' + (kx + (ende - kx) * (i + 1) / n).toFixed(1) + ' ' + (170 - 7 - 23 * s - [16, 6, 0][Math.min(i, 2)] - (i % 2 ? 3 : 0)).toFixed(1) + ') scale(' + s.toFixed(2) + ')');
+        });
+        $('.if-kopf').setAttribute('transform', 'translate(' + kx.toFixed(1) + ' 106)');
+        $('.if-kruemel').setAttribute('transform', 'translate(' + (kx - 34).toFixed(1) + ' 166)');
+        box.classList.toggle('if-angst', a < .55);
+      }
+      function fressen() {
+        cancelAnimationFrame(lauf);
+        if (ruhig.matches) { zeigt = ziel; bild(zeigt); return; }
+        box.classList.add('if-frisst'); clearTimeout(halt);
+        var vorher = 0;
+        (function schritt(t) {
+          var dt = vorher && t ? Math.min(60, t - vorher) : 16; vorher = t || 0;
+          zeigt += (ziel - zeigt) * (1 - Math.exp(-dt / (bedient ? 90 : 700)));
+          if (Math.abs(ziel - zeigt) < .0008) zeigt = ziel;
+          bild(zeigt);
+          if (zeigt !== ziel) lauf = requestAnimationFrame(schritt);
+          else halt = setTimeout(function () { box.classList.remove('if-frisst'); }, 260);
+        })(0);
+      }
+      function rechnen() {
+        var j = +jahre.value, r = +rate.value, a = Math.pow(1 + r / 100, -j), weg = 100 * (1 - a);
+        var jn = j === 1 ? T.jahr1 : setze(T.jahrn, { n: j }), rt = prozent(r, r % 1 ? 1 : 0);
+        var satz = setze(r ? T.wert : T.wert0, { b: geld(betrag), j: DE && j === 1 ? 'einem Jahr' : jn }), p = weg > 99.5 || (r && weg < .5) ? 1 : 0;
+        $('#if-jahre-aus').textContent = j === 1 ? T.jahr1 : setze(T.jahrnk, { n: j }); $('#if-rate-aus').textContent = rt;
+        jahre.setAttribute('aria-valuetext', $('#if-jahre-aus').textContent); rate.setAttribute('aria-valuetext', rt);
+        [jahre, rate].forEach(function (e) { var q = (e.value - e.min) / (e.max - e.min); e.style.setProperty('--p', 'calc(14px + (100% - 28px) * ' + q + ')'); });
+        $('.if-da b').textContent = prozent(p ? 100 * a : Math.round(100 * a), p); $('.if-rot b').textContent = prozent(p ? 100 - Math.round(1000 * a) / 10 : 100 - Math.round(100 * a), p);
+        $('.if-satz').textContent = satz; $('.if-wert strong').textContent = geld(betrag * a);
+        var n = 100 - Math.round(100 * a);
+        $('.if-std').innerHTML = r === 0 ? T.null : n === 0 ? T.std0 : n === 1 ? T.std1 : n === 100 ? T.stdx : setze(T.std, { n: n });
+        $('.if-preis').innerHTML = r ? setze(T.preis, { b: geld(betrag), p: geld(betrag / a) }) : T.leer;
+        $('.if-halb').innerHTML = !r ? '' : r === 2 ? T.ezb : setze(T.halb, { r: rt, h: Math.round(Math.log(2) / Math.log(1 + r / 100)) });
+        ziel = a;
+        if (bedient) { clearTimeout(ansage); ansage = setTimeout(function () { $('.if-sr').textContent = satz + ' ' + geld(betrag * a) + '. ' + $('.if-std').textContent; }, 700); }
+      }
+      function lesen() {   // „1.500,50“ und „1,500.50“: Cent abschneiden, Trennzeichen weg
+        var z = parseInt(feld.value.replace(/\s/g, '').replace(/[.,]\d{1,2}$/, '').replace(/\D/g, ''), 10);
+        if (z > 0) betrag = Math.min(z, 99999999);
+      }
+      feld.addEventListener('input', function () { bedient = true; lesen(); rechnen(); });
+      feld.addEventListener('blur', function () { feld.value = zahl(betrag, 0); });
+      feld.addEventListener('keydown', function (e) { if (e.key === 'Enter') feld.blur(); });
+      [jahre, rate].forEach(function (e) { e.addEventListener('input', function () { bedient = true; rechnen(); fressen(); }); });
+      box.classList.add('if-an'); lesen(); rechnen(); zeigt = ziel; bild(zeigt);
+      // Beim ersten Erscheinen frisst sich die Raupe einmal von rechts an die eingestellte Stelle
+      if (!ruhig.matches && 'IntersectionObserver' in window) {
+        var blick = new IntersectionObserver(function (e) {
+          if (!e[0].isIntersecting) return;
+          blick.disconnect(); if (!bedient) { fressen(); }
+        }, { threshold: .6 });
+        zeigt = 1; bild(1); blick.observe($('.if-bild'));
+      }
+    })();
+    </script>
+    <!-- INFLATION-REGLER-ENDE -->
 
     <p>Inflation ist kein Naturgesetz. Sie ist staatlich gewollt, politisch gesteuert und systemisch eingebaut.
       Und sie trifft immer die Schwächsten zuerst.
