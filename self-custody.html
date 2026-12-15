@@ -31,6 +31,104 @@
     .video-container { position: relative; width: 100%; max-width: 560px; padding-bottom: 31.25%; height: 0; border: 1px solid #00ffcc; border-radius: 8px; overflow: hidden; box-shadow: 0 0 15px rgba(0, 255, 204, 0.1); }
     @media (max-width: 600px) { .video-container { padding-bottom: 56.25%; } }
     .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    /* SELF-CUSTODY-CSS-ANFANG (erzeugt von ~/Skripte/website-grafik, nicht von Hand ändern) */
+    .sc-hero { display:block; width:100%; max-width:700px; height:auto; margin:0 auto 1.6em; overflow:visible; }
+    .sc-hero path, .sc-hero circle { stroke-linecap:round; stroke-linejoin:round; }
+    .sc-innen { fill:#04090b; }
+    .sc-stein { fill:#0c1719; stroke:#c8d4dc; stroke-width:1.8; }
+    .sc-linie { fill:none; stroke:#c8d4dc; stroke-width:1.8; }
+    .sc-brett { stroke:#5d7474; stroke-width:2.4; }
+    .sc-haken { fill:none; stroke:#b08a2c; stroke-width:3.4; }
+    .sc-haken > path { stroke:#5d7474; stroke-width:2; }
+    .sc-fremd circle { fill:#8a4312; stroke:#c9743a; stroke-width:1.4; }
+    .sc-fremd path { fill:none; stroke:#ffd9bd; stroke-width:2; opacity:.75; }
+    .sc-drin { opacity:.6; }
+    .sc-kerzen path { fill:none; stroke:#7f9494; stroke-width:1.5; }
+    .sc-kerzen .sc-k1 { fill:#00ffcc; stroke:none; opacity:.7; }
+    .sc-kerzen .sc-k2 { fill:#ff6b6b; stroke:none; opacity:.85; }
+    .sc-lampe { fill:#ff6b6b; stroke:#ffc2c2; stroke-width:1; }
+    .sc-blink { fill:none; stroke:#ff6b6b; stroke-width:2.4; opacity:0; }
+    .sc-gitter path { fill:none; stroke:#9fb0b8; stroke-width:2.4; }
+    .sc-gitter .sc-balken { stroke:#c8d4dc; stroke-width:6; }
+    .sc-buegel { fill:none; stroke:#c8d4dc; stroke-width:3.4; }
+    .sc-korpus { fill:#ff6b6b; stroke:#4a0d0d; stroke-width:1.4; }
+    .sc-loch { stroke:#4a0d0d; stroke-width:3; }
+    .sc-staub circle { fill:#8ea3a3; opacity:0; transform-box:fill-box; transform-origin:center; }
+    .sc-stahl { fill:#1c2a2f; stroke:#c8d4dc; stroke-width:1.8; }
+    .sc-worte path { stroke:#e6f0f2; stroke-width:2.6; }
+    .sc-huelle { fill:#0b1719; stroke:#c8d4dc; stroke-width:2; }
+    .sc-display { fill:#02100e; stroke:#00ffcc; stroke-width:1.4; }
+    .sc-key { fill:none; stroke:#ffcc44; stroke-width:4; filter:drop-shadow(0 0 5px rgba(255,204,68,0.75)); }
+    .sc-stecker { fill:#4a5c62; stroke:#c8d4dc; stroke-width:1.6; }
+    .sc-touch { stroke:#00ffcc; stroke-width:3; }
+    .sc-ok { opacity:0; transform-box:fill-box; transform-origin:center; }
+    .sc-ok circle { fill:#04231d; stroke:#00ffcc; stroke-width:2; }
+    .sc-ok path { fill:none; stroke:#00ffcc; stroke-width:2.6; }
+    .sc-strahl { opacity:.6; }
+    .sc-zettel { opacity:0; transform-box:fill-box; transform-origin:center; }
+    .sc-zettel path { fill:none; stroke:#7c8b90; stroke-width:2; }
+    .sc-zettel .sc-papier { fill:#dfe7e8; stroke:#fff; stroke-width:1.2; }
+    .sc-zettel circle { fill:#ff6b6b; }
+    .sc-muenze circle { fill:url(#sc-gold); stroke:#ffd2ab; stroke-width:1.8; }
+    .sc-muenze path { fill:none; stroke:#fff; stroke-width:2.2; }
+    .sc-muenze { filter:drop-shadow(0 0 6px rgba(255,136,68,0.6)); }
+    .sc-klein { transform:translate(531px,147px); }
+    .sc-gross { transform:translate(492px,122px); }
+    .sc-flug { transform:translate(502px,58px) scale(0.95); }
+    .sc-ufo { filter:drop-shadow(0 0 7px rgba(0,255,204,0.55)); }
+    @media (prefers-reduced-motion: no-preference) {
+      .sc-haus { animation:sc-ein .7s ease-out backwards, sc-ruck .35s ease-out 6.55s; }
+      .sc-drin { animation:sc-dunkel .4s ease-out 6.55s both; }
+      .sc-flug { animation:sc-flug 1.70s linear 0.20s both, sc-ein .2s linear 0.20s backwards; }
+      .sc-ufo { animation:sc-freude .7s ease-in-out 7.77s 2; }
+      .sc-strahl { animation:sc-ein .4s ease-out 1.90s backwards; }
+      .sc-geraet, .sc-platte { animation:sc-ein .6s ease-out .3s backwards; }
+      .sc-key { animation:sc-flirren .5s steps(1) 2.20s backwards, sc-schein .8s ease-in-out 7.77s 2; }
+      .sc-worte path { animation:sc-schlag .16s ease-out backwards; }
+      .sc-klein, .sc-gross { animation-timing-function:linear; animation-fill-mode:both; }
+      .sc-klein { animation-name:sc-klein; animation-duration:1.98s; animation-delay:3.60s; }
+      .sc-kd { animation:sc-kd 1.98s linear 3.60s both; }
+      .sc-gross { animation-name:sc-gross; animation-duration:2.03s; animation-delay:6.22s; }
+      .sc-gd { animation:sc-gd 2.03s linear 6.22s both; }
+      .sc-ok { animation:sc-ok 1.3s ease-out 5.20s; }
+      .sc-lampe { animation:sc-aus 5.35s steps(1), sc-lampe .3s steps(1) 5.35s 5; }
+      .sc-blink { animation:sc-blink .3s steps(1) 5.35s 5; }
+      .sc-gitter { animation:sc-gitter 1.12s linear 5.60s both; }
+      .sc-schloss { animation:sc-ein .12s linear 6.80s backwards; }
+      .sc-buegel { animation:sc-zu .16s ease-in 6.95s backwards; }
+      .sc-staub circle { animation:sc-staub .9s ease-out 6.55s; }
+      .sc-zettel { animation:sc-zettel 6.85s linear 1.90s; }
+      @keyframes sc-ein { from { opacity:0; } }
+      @keyframes sc-ruck { 0%, 100% { transform:none; } 20% { transform:translateY(4px); } 45% { transform:translateY(-2px); } 70% { transform:translateY(1px); } }
+      @keyframes sc-dunkel { from { opacity:1; } to { opacity:.6; } }
+      @keyframes sc-freude { 50% { transform:translateY(-7px); } }
+      @keyframes sc-flirren { 0% { opacity:0; } 20% { opacity:.9; } 40% { opacity:.2; } 60%, 100% { opacity:1; } }
+      @keyframes sc-schein { 50% { filter:drop-shadow(0 0 11px rgba(255,204,68,1)); } }
+      @keyframes sc-schlag { from { opacity:0; transform:translateY(-6px); } }
+      @keyframes sc-ok { 0% { opacity:0; transform:scale(.3); } 18% { opacity:1; transform:scale(1.25); } 30%, 80% { opacity:1; transform:none; } 100% { opacity:0; transform:none; } }
+      @keyframes sc-aus { 0%, 100% { fill:#3a1518; stroke:#7a5a5c; } }
+      @keyframes sc-lampe { 0% { fill:#ff2b2b; } 50% { fill:#5a1414; } }
+      @keyframes sc-blink { 0% { opacity:1; } 50% { opacity:0; } }
+      @keyframes sc-zu { from { transform:translateY(-6px); } }
+      @keyframes sc-staub { 0% { opacity:.8; transform:scale(.4); } 100% { opacity:0; transform:translateY(-9px) scale(2.2); } }
+      @keyframes sc-zettel { 0% { opacity:0; transform:scale(.3); } 5% { opacity:1; transform:none; } 83.9% { opacity:1; transform:none; }
+        88.3% { opacity:1; transform:translate(52px,-26px) rotate(75deg); } 100% { opacity:0; transform:translate(74px,70px) rotate(250deg); } }
+      @keyframes sc-gitter { 0.00%{transform:translateY(-108px)}16.07%{transform:translateY(-84px)}33.93%{transform:translateY(-84px)}50.00%{transform:translateY(-56px)}60.71%{transform:translateY(-56px)}84.82%{transform:translateY(0px)}91.96%{transform:translateY(-6px)}100.00%{transform:translateY(0px)} }
+      @keyframes sc-klein { 0.00%{transform:translate(171.0px,194.0px) scale(0.90)}3.16%{transform:translate(174.2px,189.6px) scale(0.93)}6.31%{transform:translate(177.5px,190.2px) scale(0.95)}9.47%{transform:translate(180.8px,195.9px) scale(0.97)}12.63%{transform:translate(184.0px,206.5px) scale(1.00)}17.36%{transform:translate(205.9px,206.5px) scale(1.00)}22.10%{transform:translate(226.8px,206.5px) scale(1.00)}26.83%{transform:translate(246.4px,206.5px) scale(1.00)}31.57%{transform:translate(265.0px,206.5px) scale(1.00)}36.30%{transform:translate(282.4px,206.5px) scale(1.00)}41.04%{transform:translate(298.8px,206.5px) scale(1.00)}45.77%{transform:translate(313.9px,206.5px) scale(1.00)}50.51%{transform:translate(328.0px,206.5px) scale(1.00)}53.03%{transform:translate(348.3px,188.3px) scale(1.00)}55.56%{transform:translate(368.6px,172.8px) scale(1.00)}58.08%{transform:translate(388.9px,160.1px) scale(1.00)}60.61%{transform:translate(409.2px,150.1px) scale(1.00)}63.13%{transform:translate(429.5px,142.8px) scale(1.00)}65.66%{transform:translate(449.8px,138.2px) scale(1.00)}68.18%{transform:translate(470.1px,136.3px) scale(1.00)}70.71%{transform:translate(490.4px,137.1px) scale(1.00)}73.23%{transform:translate(510.7px,140.7px) scale(1.00)}75.76%{transform:translate(531.0px,147.0px) scale(1.00)}81.82%{transform:translate(531.0px,154.0px) scale(1.00)}90.91%{transform:translate(531.0px,143.0px) scale(1.00)}100.00%{transform:translate(531.0px,147.0px) scale(1.00)} }
+      @keyframes sc-kd { 0.00%{transform:rotate(0deg)}3.16%{transform:rotate(0deg)}6.31%{transform:rotate(0deg)}9.47%{transform:rotate(0deg)}12.63%{transform:rotate(0deg)}17.36%{transform:rotate(109deg)}22.10%{transform:rotate(213deg)}26.83%{transform:rotate(311deg)}31.57%{transform:rotate(404deg)}36.30%{transform:rotate(490deg)}41.04%{transform:rotate(572deg)}45.77%{transform:rotate(647deg)}50.51%{transform:rotate(717deg)}53.03%{transform:rotate(790deg)}55.56%{transform:rotate(862deg)}58.08%{transform:rotate(934deg)}60.61%{transform:rotate(1006deg)}63.13%{transform:rotate(1079deg)}65.66%{transform:rotate(1151deg)}68.18%{transform:rotate(1223deg)}70.71%{transform:rotate(1295deg)}73.23%{transform:rotate(1368deg)}75.76%{transform:rotate(1440deg)}81.82%{transform:rotate(1440deg)}90.91%{transform:rotate(1440deg)}100.00%{transform:rotate(1440deg)} }
+      @keyframes sc-gross { 0.00%{transform:translate(122.0px,184.0px) scale(0.84)}3.08%{transform:translate(128.0px,179.5px) scale(0.88)}6.16%{transform:translate(134.0px,180.0px) scale(0.92)}9.24%{transform:translate(140.0px,185.5px) scale(0.96)}12.32%{transform:translate(146.0px,196.0px) scale(1.00)}16.93%{transform:translate(172.8px,196.0px) scale(1.00)}21.55%{transform:translate(198.2px,196.0px) scale(1.00)}26.17%{transform:translate(222.3px,196.0px) scale(1.00)}30.79%{transform:translate(245.0px,196.0px) scale(1.00)}35.41%{transform:translate(266.3px,196.0px) scale(1.00)}40.02%{transform:translate(286.2px,196.0px) scale(1.00)}44.64%{transform:translate(304.8px,196.0px) scale(1.00)}49.26%{transform:translate(322.0px,196.0px) scale(1.00)}51.97%{transform:translate(339.0px,174.2px) scale(1.00)}54.68%{transform:translate(356.0px,155.6px) scale(1.00)}57.39%{transform:translate(373.0px,140.2px) scale(1.00)}60.10%{transform:translate(390.0px,128.0px) scale(1.00)}62.81%{transform:translate(407.0px,119.0px) scale(1.00)}65.52%{transform:translate(424.0px,113.2px) scale(1.00)}68.23%{transform:translate(441.0px,110.6px) scale(1.00)}70.94%{transform:translate(458.0px,111.2px) scale(1.00)}73.65%{transform:translate(475.0px,115.0px) scale(1.00)}76.35%{transform:translate(492.0px,122.0px) scale(1.00)}82.27%{transform:translate(492.0px,129.0px) scale(1.00)}91.13%{transform:translate(492.0px,118.0px) scale(1.00)}100.00%{transform:translate(492.0px,122.0px) scale(1.00)} }
+      @keyframes sc-gd { 0.00%{transform:rotate(0deg)}3.08%{transform:rotate(0deg)}6.16%{transform:rotate(0deg)}9.24%{transform:rotate(0deg)}12.32%{transform:rotate(0deg)}16.93%{transform:rotate(70deg)}21.55%{transform:rotate(136deg)}26.17%{transform:rotate(199deg)}30.79%{transform:rotate(258deg)}35.41%{transform:rotate(313deg)}40.02%{transform:rotate(365deg)}44.64%{transform:rotate(414deg)}49.26%{transform:rotate(458deg)}51.97%{transform:rotate(485deg)}54.68%{transform:rotate(511deg)}57.39%{transform:rotate(537deg)}60.10%{transform:rotate(563deg)}62.81%{transform:rotate(589deg)}65.52%{transform:rotate(615deg)}68.23%{transform:rotate(642deg)}70.94%{transform:rotate(668deg)}73.65%{transform:rotate(694deg)}76.35%{transform:rotate(720deg)}82.27%{transform:rotate(720deg)}91.13%{transform:rotate(720deg)}100.00%{transform:rotate(720deg)} }
+      @keyframes sc-flug { 0.0%{transform:translate(-70.0px,22.0px) rotate(0.0deg) scale(0.42)}5.9%{transform:translate(-58.8px,21.5px) rotate(4.3deg) scale(0.43)}11.8%{transform:translate(-28.8px,20.1px) rotate(7.5deg) scale(0.44)}17.6%{transform:translate(14.9px,18.4px) rotate(9.7deg) scale(0.46)}23.5%{transform:translate(67.0px,16.6px) rotate(10.9deg) scale(0.49)}29.4%{transform:translate(122.2px,15.2px) rotate(11.0deg) scale(0.52)}35.3%{transform:translate(175.5px,14.6px) rotate(10.0deg) scale(0.55)}41.2%{transform:translate(221.4px,15.2px) rotate(8.1deg) scale(0.58)}47.1%{transform:translate(257.2px,17.3px) rotate(7.0deg) scale(0.62)}52.9%{transform:translate(293.3px,21.1px) rotate(7.4deg) scale(0.66)}58.8%{transform:translate(330.6px,26.1px) rotate(7.4deg) scale(0.70)}64.7%{transform:translate(367.5px,31.9px) rotate(7.2deg) scale(0.75)}70.6%{transform:translate(402.6px,38.0px) rotate(6.7deg) scale(0.80)}76.5%{transform:translate(434.6px,44.0px) rotate(6.0deg) scale(0.85)}82.4%{transform:translate(461.9px,49.5px) rotate(4.9deg) scale(0.89)}88.2%{transform:translate(483.2px,53.9px) rotate(3.5deg) scale(0.92)}94.1%{transform:translate(497.1px,56.9px) rotate(1.9deg) scale(0.94)}100.0%{transform:translate(502.0px,58.0px) rotate(0.0deg) scale(0.95)} }
+      .sc-lichter circle { animation:sc-blink 1.2s ease-in-out 7; }
+      .sc-lichter circle:nth-child(2) { animation-delay:0.15s; }
+      .sc-lichter circle:nth-child(3) { animation-delay:0.30s; }
+      .sc-lichter circle:nth-child(4) { animation-delay:0.45s; }
+      .sc-lichter circle:nth-child(5) { animation-delay:0.60s; }
+      .sc-lichter circle:nth-child(6) { animation-delay:0.75s; }
+      .sc-lichter circle:nth-child(7) { animation-delay:0.90s; }
+      @keyframes sc-blink { 50% { opacity:.2; } }
+    }
+    /* SELF-CUSTODY-CSS-ENDE */
   </style>
   <link rel="stylesheet" href="/yt-zwei-klick.css">
   <link rel="stylesheet" href="/tank-knopf.css?v=5a7d9687">
@@ -41,6 +139,34 @@
   
   <h1>Self Custody: Warum Bitcoin ohne eigene Schlüssel seinen Sinn verliert</h1>
   <p class="byline"><em>von Alien Investor</em></p>
+  <!-- SELF-CUSTODY-ANFANG -->
+  <svg class="sc-hero" viewBox="0 0 602 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animierte Grafik: In einer Börse liegen Bitcoin-Münzen neben fremden Schlüsseln, ein Alien im UFO hat nur einen Zettel. Seine Hardware-Wallet erzeugt einen eigenen Schlüssel, zwölf Wörter kommen auf eine Metallplatte. Erst rollt eine kleine Münze zur Probe hinüber, dann die große, kurz bevor ein Gitter die Börse verschließt.">
+    <defs><radialGradient id="sc-haut" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#3db86a"/><stop offset=".7" stop-color="#1a6635"/><stop offset="1" stop-color="#0a2016"/></radialGradient><linearGradient id="sc-rumpf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7474"/><stop offset=".5" stop-color="#2a3a3c"/><stop offset="1" stop-color="#0d1616"/></linearGradient><radialGradient id="sc-glas" cx="50%" cy="85%" r="80%"><stop offset="0" stop-color="#5fffe0" stop-opacity=".5"/><stop offset=".6" stop-color="#14413c" stop-opacity=".75"/><stop offset="1" stop-color="#0a1a1e" stop-opacity=".85"/></radialGradient><linearGradient id="sc-licht" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fffe8" stop-opacity=".5"/><stop offset="1" stop-color="#00ffcc" stop-opacity=".1"/></linearGradient>
+      <linearGradient id="sc-boden" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#00ffcc" stop-opacity="0"/><stop offset=".2" stop-color="#00ffcc" stop-opacity=".5"/><stop offset=".8" stop-color="#00ffcc" stop-opacity=".5"/><stop offset="1" stop-color="#00ffcc" stop-opacity="0"/></linearGradient>
+      <radialGradient id="sc-gold" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#ffb37a"/><stop offset=".5" stop-color="#f7822b"/><stop offset="1" stop-color="#a3430c"/></radialGradient>
+      <clipPath id="sc-tuer"><path d="M74 104H200V206H74Z"/></clipPath></defs>
+    <path fill="url(#sc-boden)" d="M0 218H602V219.6H0Z"/>
+    <g class="sc-haus">
+      <path class="sc-innen" d="M71 104H203V206H71Z"/>
+      <g class="sc-drin"><g class="sc-haken"><path d="M82 112H192"/><g transform="translate(89 126) rotate(-90) scale(0.52)"><circle cx="13" r="9"/><path d="M4 0H-23M-21 0V8M-14 0V6.500"/></g><g transform="translate(113 126) rotate(-90) scale(0.52)"><circle cx="13" r="9"/><path d="M4 0H-23M-21 0V8M-14 0V6.500"/></g><g transform="translate(137 126) rotate(-90) scale(0.52)"><circle cx="13" r="9"/><path d="M4 0H-23M-21 0V8M-14 0V6.500"/></g><g transform="translate(161 126) rotate(-90) scale(0.52)"><circle cx="13" r="9"/><path d="M4 0H-23M-21 0V8M-14 0V6.500"/></g><g transform="translate(185 126) rotate(-90) scale(0.52)"><circle cx="13" r="9"/><path d="M4 0H-23M-21 0V8M-14 0V6.500"/></g></g><g class="sc-fremd"><g transform="translate(89 157)"><circle r="8.5"/><path d="M8 5h5.5a3.5 3.5 0 0 1 0 7H8zM8 12h6.5a3.5 3.5 0 0 1 0 7H8zM6 5h2M6 19h2M10 2.8V5M13 2.8V5M10 19v2.2M13 19v2.2" transform="scale(0.55) translate(-12 -12)"/></g><g transform="translate(113 157)"><circle r="8.5"/><path d="M8 5h5.5a3.5 3.5 0 0 1 0 7H8zM8 12h6.5a3.5 3.5 0 0 1 0 7H8zM6 5h2M6 19h2M10 2.8V5M13 2.8V5M10 19v2.2M13 19v2.2" transform="scale(0.55) translate(-12 -12)"/></g><g transform="translate(137 157)"><circle r="8.5"/><path d="M8 5h5.5a3.5 3.5 0 0 1 0 7H8zM8 12h6.5a3.5 3.5 0 0 1 0 7H8zM6 5h2M6 19h2M10 2.8V5M13 2.8V5M10 19v2.2M13 19v2.2" transform="scale(0.55) translate(-12 -12)"/></g><g transform="translate(161 157)"><circle r="8.5"/><path d="M8 5h5.5a3.5 3.5 0 0 1 0 7H8zM8 12h6.5a3.5 3.5 0 0 1 0 7H8zM6 5h2M6 19h2M10 2.8V5M13 2.8V5M10 19v2.2M13 19v2.2" transform="scale(0.55) translate(-12 -12)"/></g><g transform="translate(185 157)"><circle r="8.5"/><path d="M8 5h5.5a3.5 3.5 0 0 1 0 7H8zM8 12h6.5a3.5 3.5 0 0 1 0 7H8zM6 5h2M6 19h2M10 2.8V5M13 2.8V5M10 19v2.2M13 19v2.2" transform="scale(0.55) translate(-12 -12)"/></g></g><path class="sc-brett" d="M77 167H197"/></g>
+      <path class="sc-stein" d="M24 92L137.0 44L250.0 92Z"/><path class="sc-stein" d="M30 92H244.0V104H30Z"/><path class="sc-linie" d="M36 104h13M37.5 104V206M47.5 104V206M36 206h13M56 104h13M57.5 104V206M67.5 104V206M56 206h13M205 104h13M206.5 104V206M216.5 104V206M205 206h13M225 104h13M226.5 104V206M236.5 104V206M225 206h13"/>
+      <path class="sc-stein" d="M26 206H248.0V212H26ZM16 212H258.0V218H16Z"/>
+      <g class="sc-kerzen"><path d="M121.0 70V87M137.0 58V82M153.0 66V86"/><path class="sc-k1" d="M118.0 74h6v9h-6zM150.0 70h6v11h-6z"/><path class="sc-k2" d="M134.0 63h6v13h-6z"/></g>
+      <path class="sc-lampe" d="M130.0 44V39a7 7 0 0 1 14 0V44Z"/><path class="sc-blink" d="M124.0 37l-8-3M150.0 37l8-3M128.0 28l-5-7M146.0 28l5-7M137.0 25v-8"/>
+      <g clip-path="url(#sc-tuer)"><g class="sc-gitter"><path d="M81 100V203M95 100V203M109 100V203M123 100V203M137 100V203M151 100V203M165 100V203M179 100V203M193 100V203M74 116H200M74 135H200M74 154H200M74 173H200M74 192H200"/><path class="sc-balken" d="M74 202H200"/></g></g>
+      <g class="sc-schloss" transform="translate(137.0 180)"><path class="sc-buegel" d="M-7 0V-7a7 7 0 0 1 14 0V0"/><path class="sc-korpus" d="M-8 -1H8A4 4 0 0 1 12 3V14A4 4 0 0 1 8 18H-8A4 4 0 0 1 -12 14V3A4 4 0 0 1 -8 -1Z"/><path class="sc-loch" d="M0 6.500v5"/></g>
+      <g class="sc-staub"><circle cx="68" cy="208" r="8"/><circle cx="206" cy="208" r="8"/><circle cx="107.0" cy="211" r="6"/><circle cx="171.0" cy="211" r="6"/></g></g>
+    <path class="sc-strahl" fill="url(#sc-licht)" d="M480 72L440 175H564L524 72Z"/>
+    <g class="sc-platte"><path class="sc-stahl" d="M350 177H424A4 4 0 0 1 428 181V210A4 4 0 0 1 424 214H350A4 4 0 0 1 346 210V181A4 4 0 0 1 350 177Z"/><path class="sc-stahl" d="M356 214v4M418 214v4"/><g class="sc-worte"><path style="animation-delay:2.60s" d="M357 186.0h15"/><path style="animation-delay:2.66s" d="M357 193.5h11"/><path style="animation-delay:2.72s" d="M357 201.0h17"/><path style="animation-delay:2.78s" d="M357 208.5h13"/><path style="animation-delay:2.84s" d="M381 186.0h16"/><path style="animation-delay:2.90s" d="M381 193.5h12"/><path style="animation-delay:2.96s" d="M381 201.0h15"/><path style="animation-delay:3.02s" d="M381 208.5h11"/><path style="animation-delay:3.08s" d="M405 186.0h17"/><path style="animation-delay:3.14s" d="M405 193.5h13"/><path style="animation-delay:3.20s" d="M405 201.0h16"/><path style="animation-delay:3.26s" d="M405 208.5h12"/></g></g>
+    <g class="sc-geraet"><path class="sc-stecker" d="M552 189H563A3 3 0 0 1 566 192V202A3 3 0 0 1 563 205H552A3 3 0 0 1 549 202V192A3 3 0 0 1 552 189Z"/><path class="sc-huelle" d="M459 176H537A13 13 0 0 1 550 189V205A13 13 0 0 1 537 218H459A13 13 0 0 1 446 205V189A13 13 0 0 1 459 176Z"/>
+      <path class="sc-touch" d="M470 176h16M510 176h16"/><path class="sc-display" d="M463 182H533A5 5 0 0 1 538 187V207A5 5 0 0 1 533 212H463A5 5 0 0 1 458 207V187A5 5 0 0 1 463 182Z"/>
+      <g class="sc-key"><g transform="translate(503 196) rotate(0) scale(1.08)"><circle cx="13" r="9"/><path d="M4 0H-23M-21 0V8M-14 0V6.500"/></g></g><g class="sc-ok"><circle cx="550" cy="176" r="11"/><path d="M544.500 176l4 4.200L556 172"/></g></g>
+    <g class="sc-zettel"><g transform="translate(492 122) rotate(-6)"><path class="sc-papier" d="M-25-17H19L25-11V17H-25Z"/><path d="M-18-9H8M-18-2H16M-18 5H2"/><circle cx="14" cy="8" r="4.500"/></g></g>
+    <g class="sc-klein sc-muenze"><g class="sc-kd"><circle r="11.5"/><path d="M8 5h5.5a3.5 3.5 0 0 1 0 7H8zM8 12h6.5a3.5 3.5 0 0 1 0 7H8zM6 5h2M6 19h2M10 2.8V5M13 2.8V5M10 19v2.2M13 19v2.2" transform="scale(0.74) translate(-12 -12)"/></g></g>
+    <g class="sc-gross sc-muenze"><g class="sc-gd"><circle r="22"/><path d="M8 5h5.5a3.5 3.5 0 0 1 0 7H8zM8 12h6.5a3.5 3.5 0 0 1 0 7H8zM6 5h2M6 19h2M10 2.8V5M13 2.8V5M10 19v2.2M13 19v2.2" transform="scale(1.42) translate(-12 -12)"/></g></g>
+    <g class="sc-flug"><g class="sc-ufo"><path d="M-27-2A27 37 0 0 1 27-2Z" fill="url(#sc-glas)"/><g transform="translate(-13-27.500) scale(.72)"><g stroke="#00ffcc" stroke-linecap="round" fill="none"><path d="M10.320 2.980L.6-5.200M25.680 2.980L35.400-5.200" stroke-width="1.5"/><circle cx=".6" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/><circle cx="35.400" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/><path fill="url(#sc-haut)" stroke-width=".9" d="M1.640 16.040A16.360 16.040 0 0 1 34.360 16.040C34.360 22.240 23.250 36 18 36C12.750 36 1.640 22.240 1.640 16.040Z"/><path fill="#001a0e" stroke-width=".6" d="M5.410 15.840A6.550 3.520 32 0 0 9.100 22.290A6.550 3.520 32 0 0 16.510 22.780A6.550 3.520 32 0 0 12.830 16.330A6.550 3.520 32 0 0 5.410 15.840ZM19.490 22.780A6.550 3.520-32 0 0 26.900 22.290A6.550 3.520-32 0 0 30.590 15.840A6.550 3.520-32 0 0 23.170 16.330A6.550 3.520-32 0 0 19.490 22.780Z"/><circle cx="9.490" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/><circle cx="26.510" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/></g></g><path d="M-27-2A27 37 0 0 1 27-2" fill="none" stroke="#00ffcc" stroke-width="1.400"/><path d="M-19-14Q-16-26-7-31" fill="none" stroke="#d8fff6" stroke-width="1.600" stroke-linecap="round" opacity=".55"/><ellipse cy="10" rx="34" ry="6" fill="#16221f" stroke="#00ffcc" stroke-width=".8"/><ellipse cy="2" rx="62" ry="9.500" fill="url(#sc-rumpf)" stroke="#00ffcc" stroke-width="1.300"/><path d="M-50-1Q0-8 50-1" fill="none" stroke="#d8fff6" stroke-width=".8" opacity=".35"/><g class="sc-lichter" fill="#fff"><circle cx="-45" cy="4.2" r="2.1"/><circle cx="-30" cy="6.4" r="2.1"/><circle cx="-15" cy="7.6" r="2.1"/><circle cx="0" cy="8" r="2.1"/><circle cx="15" cy="7.6" r="2.1"/><circle cx="30" cy="6.4" r="2.1"/><circle cx="45" cy="4.2" r="2.1"/></g></g></g>
+  </svg>
+  <!-- SELF-CUSTODY-ENDE -->
   
   <article id="content">
     <p>
@@ -51,7 +177,7 @@
     </p>
 
     <blockquote>
-      „Self Custody ist Eigentum durch Kryptografie. Fremdverwahrung (Custody) ist lediglich ein Anspruch durch Vertrag – abhängig von der Zahlungsfähigkeit und dem Rechtsrahmen eines Dritten."
+      „Self Custody ist Eigentum durch Kryptografie. Fremdverwahrung (Custody) ist lediglich ein Anspruch durch Vertrag – abhängig von der Zahlungsfähigkeit und dem Rechtsrahmen eines Dritten.“
     </blockquote>
 
     <div class="video-wrapper">
@@ -68,7 +194,7 @@
 
     <h2>1. Warum Bitcoin in Fremdverwahrung seine Kern-Eigenschaften verliert</h2>
     <p>
-      Im klassischen Finanzsystem sind wir es gewohnt, dass eine Bank unser Geld „hält". Bei Bitcoin ist das fundamental anders. Bitcoin gehört funktional demjenigen, der gültige Signaturen erzeugen kann. Gibst du diese Fähigkeit ab, verliert Bitcoin sofort seine wichtigsten Eigenschaften:
+      Im klassischen Finanzsystem sind wir es gewohnt, dass eine Bank unser Geld „hält“. Bei Bitcoin ist das fundamental anders. Bitcoin gehört funktional demjenigen, der gültige Signaturen erzeugen kann. Gibst du diese Fähigkeit ab, verliert Bitcoin sofort seine wichtigsten Eigenschaften:
     </p>
     <ul>
       <li><strong>Verlust der Zensurresistenz:</strong> Eine echte Bitcoin-Transaktion kann von niemandem gestoppt werden. Bei Fremdverwahrung kann der Verwahrer (auf staatlichen Druck oder durch interne Compliance) Auszahlungen jederzeit blockieren oder dein Konto einfrieren.</li>
@@ -78,13 +204,13 @@
 
     <h2>2. Herdenimmunität: Warum fehlende Self Custody ein staatliches Verbot provoziert</h2>
     <p>
-      Kein Staat kann Bitcoin auf Protokollebene zerstören oder echte Self Custody global „verbieten" – das wäre technisch kaum durchsetzbar. Der Angriff erfolgt deshalb immer über die zentralen Schnittstellen (Chokepoints). Und hier liegt die größte Gefahr für das gesamte Netzwerk:
+      Kein Staat kann Bitcoin auf Protokollebene zerstören oder echte Self Custody global „verbieten“ – das wäre technisch kaum durchsetzbar. Der Angriff erfolgt deshalb immer über die zentralen Schnittstellen (Chokepoints). Und hier liegt die größte Gefahr für das gesamte Netzwerk:
     </p>
     <p>
       <strong>Der Staat kann Selbstverwahrung viel einfacher verbieten oder extrem erschweren, wenn ein Großteil der Nutzer keine Selbstverwahrung mehr betreibt.</strong>
     </p>
     <p>
-      Wenn 90 Prozent der Investoren ihre Bitcoin bequem in Wall-Street-ETFs oder bei regulierten Riesen-Börsen halten, ist es für den Gesetzgeber ein Leichtes, den Ausstieg (die Auszahlung auf die eigene Wallet) massiv zu regulieren. Genau das passiert bereits: Behörden wie das US-FinCEN ziehen die Schlinge enger. Transaktionen an sogenannte „unhosted Wallets" werden mit Reporting-Pflichten, Identitätsprüfungen und Limits belegt.
+      Wenn 90 Prozent der Investoren ihre Bitcoin bequem in Wall-Street-ETFs oder bei regulierten Riesen-Börsen halten, ist es für den Gesetzgeber ein Leichtes, den Ausstieg (die Auszahlung auf die eigene Wallet) massiv zu regulieren. Genau das passiert bereits: Behörden wie das US-FinCEN ziehen die Schlinge enger. Transaktionen an sogenannte „unhosted Wallets“ werden mit Reporting-Pflichten, Identitätsprüfungen und Limits belegt.
     </p>
     <p>
       Nutzen hingegen Millionen von Menschen echte Self Custody, entsteht eine <em>regulatorische Herdenimmunität</em>. Ein Verbot wird politisch und praktisch unmöglich. Deine Bequemlichkeit auf der Börse gefährdet also nicht nur deine eigenen Coins, sondern die Freiheit des gesamten Netzwerks.
