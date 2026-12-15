@@ -226,6 +226,49 @@
     .online-box h3 { margin-top: 0; }
     .online-box p { color: #aaa; margin: 0 0 16px; }
     .online-box .cta-btn { display: inline-block; }
+    /* GUIDE-SZENE-CSS-ANFANG (erzeugt von ~/Skripte/website-grafik, nicht von Hand ändern) */
+    .gs-hero { display:block; width:100%; max-width:640px; height:auto; margin:.4em auto 1em; overflow:visible; }
+    .gs-hero path { stroke-linecap:round; stroke-linejoin:round; }
+    .gs-buch { filter:drop-shadow(0 0 8px rgba(0,255,204,0.35)); transform-origin:320px 214px; }
+    .gs-zu { opacity:0; }
+    .gs-pop { transform-origin:0 0; }
+    .gs-laden { text-align:center; margin:0 0 2em; }
+    #download { scroll-margin-top:1em; }
+    @media (prefers-reduced-motion: reduce) { .nebula, .stars-bg::before, .stars-bg::after, .cta-btn { animation:none; } }
+    .gs-k1 { transform:translate(279.0px,208.0px); }
+    .gs-k2 { transform:translate(348.0px,208.0px); }
+    .gs-aktie { transform:translate(431.0px,208.0px); filter:drop-shadow(0 0 7px rgba(0,255,204,0.5)); }
+    .gs-alien { transform:translate(503.0px,208.0px); }
+    .gs-deckel { transform:rotate(-112deg); }
+    .gs-siegel { transform-box:fill-box; transform-origin:center; }
+    @media (prefers-reduced-motion: no-preference) {
+      .gs-buch { animation:gs-auf .42s cubic-bezier(.2,.8,.3,1.15) .95s backwards; }
+      .gs-zu { transform-origin:320px 222px; animation:gs-zu 1.100s linear; }
+      .gs-pop { animation:gs-pop .5s ease-out backwards; }
+      @keyframes gs-ein { from { opacity:0; } }
+      @keyframes gs-zu { 0% { opacity:0; transform:translateY(-150px) rotate(-14deg); } 15% { opacity:1; } 42% { transform:none; } 50% { transform:scale(1.05,.94); } 58%, 80% { opacity:1; transform:none; }
+        99% { opacity:1; transform:scale(1.5,.1); } 100% { opacity:0; transform:scale(1.5,.1); } }
+      @keyframes gs-auf { from { opacity:0; transform:scale(.3,.5); } 25% { opacity:1; } }
+      @keyframes gs-pop { 0% { opacity:0; transform:scaleY(0) skewX(-12deg); } 15% { opacity:1; } 55% { transform:scaleY(1.1) skewX(3deg); } 80% { transform:scaleY(.97); } 100% { transform:none; } }
+      .gs-k1 { animation:gs-kiste1 0.64s linear 2.13s both, gs-ein .05s linear 2.10s backwards; }
+      @keyframes gs-kiste1 { 0.0%{transform:translate(184.0px,202.0px) scale(0.55)}9.8%{transform:translate(195.9px,156.4px) scale(0.61)}19.5%{transform:translate(207.8px,124.0px) scale(0.66)}29.3%{transform:translate(219.6px,104.9px) scale(0.72)}39.1%{transform:translate(231.5px,99.0px) scale(0.78)}48.8%{transform:translate(243.4px,106.4px) scale(0.83)}58.6%{transform:translate(255.2px,127.0px) scale(0.89)}68.4%{transform:translate(267.1px,160.9px) scale(0.94)}78.1%{transform:translate(279.0px,208.0px) scale(1.00)}87.5%{transform:translate(279.0px,208.0px) scale(1.08,.9)}100.0%{transform:translate(279.0px,208.0px)} }
+      .gs-k2 { animation:gs-kiste2 0.64s linear 2.93s both, gs-ein .05s linear 2.90s backwards; }
+      @keyframes gs-kiste2 { 0.0%{transform:translate(279.0px,202.0px) scale(0.55)}9.8%{transform:translate(287.6px,165.1px) scale(0.61)}19.5%{transform:translate(296.2px,139.0px) scale(0.66)}29.3%{transform:translate(304.9px,123.6px) scale(0.72)}39.1%{transform:translate(313.5px,119.0px) scale(0.78)}48.8%{transform:translate(322.1px,125.1px) scale(0.83)}58.6%{transform:translate(330.8px,142.0px) scale(0.89)}68.4%{transform:translate(339.4px,169.6px) scale(0.94)}78.1%{transform:translate(348.0px,208.0px) scale(1.00)}87.5%{transform:translate(348.0px,208.0px) scale(1.08,.9)}100.0%{transform:translate(348.0px,208.0px)} }
+      .gs-deckel { animation:gs-deckel .35s cubic-bezier(.3,.7,.4,1.3) backwards; }
+      .gs-aktie { animation:gs-aktie 0.78s linear 3.73s both, gs-ein .05s linear 3.70s backwards; }
+      .gs-name { stroke-dasharray:1 2; animation:gs-schreiben 1s linear 4.90s backwards; }
+      .gs-siegel { animation:gs-stempel .3s ease-in 6.00s backwards; }
+      .gs-alien { animation:gs-alien 4.85s linear 1.85s both; }
+      .gs-steh { animation:gs-ein .25s ease-out 1.65s backwards; }
+      .gs-feder { animation:gs-kritzeln .25s ease-in-out 4.90s 4; }
+      @keyframes gs-deckel { from { transform:none; } }
+      @keyframes gs-schreiben { 0% { stroke-dashoffset:1.02; opacity:0; } 5% { opacity:1; } 100% { stroke-dashoffset:0; } }
+      @keyframes gs-stempel { 0% { opacity:0; transform:scale(2.600); } 70% { opacity:1; } }
+      @keyframes gs-kritzeln { 50% { transform:translate(-4px,3px); } }
+      @keyframes gs-aktie { 0.0%{transform:translate(348.0px,200.0px) rotate(0deg) scale(0.25)}9.6%{transform:translate(358.4px,170.4px) rotate(45deg) scale(0.34)}19.2%{transform:translate(368.8px,149.5px) rotate(90deg) scale(0.44)}28.8%{transform:translate(379.1px,137.4px) rotate(135deg) scale(0.53)}38.5%{transform:translate(389.5px,134.0px) rotate(180deg) scale(0.62)}48.1%{transform:translate(399.9px,139.4px) rotate(225deg) scale(0.72)}57.7%{transform:translate(410.2px,153.5px) rotate(270deg) scale(0.81)}67.3%{transform:translate(420.6px,176.4px) rotate(315deg) scale(0.91)}76.9%{transform:translate(431.0px,208.0px) rotate(360deg) scale(1.00)}87.2%{transform:translate(431.0px,208.0px) scale(1.06,.92)}100.0%{transform:translate(431.0px,208.0px)} }
+      @keyframes gs-alien { 0.0%{transform:translate(503.0px,208.0px)}12.4%{transform:translate(503.0px,208.0px)}15.1%{transform:translate(503.0px,199.0px)}17.7%{transform:translate(503.0px,208.0px)}28.9%{transform:translate(503.0px,208.0px)}31.5%{transform:translate(503.0px,199.0px)}34.2%{transform:translate(503.0px,208.0px)}47.4%{transform:translate(503.0px,208.0px)}50.1%{transform:translate(503.0px,199.0px)}52.8%{transform:translate(503.0px,208.0px)}87.6%{transform:translate(503.0px,208.0px)}90.7%{transform:translate(503.0px,196.0px)}93.8%{transform:translate(503.0px,208.0px)}96.9%{transform:translate(503.0px,196.0px)}100.0%{transform:translate(503.0px,208.0px)} }
+    }
+    /* GUIDE-SZENE-CSS-ENDE */
   </style>
 </head>
 <body>
@@ -238,10 +281,21 @@
     </div>
 
     <h1>True Ownership</h1>
+    <!-- GUIDE-SZENE-ANFANG -->
+    <svg class="gs-hero" viewBox="0 0 640 246" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated graphic: a box rises from an open booklet. Inside is a smaller box, inside that an even smaller one, and at the very centre a share certificate. The alien writes its name on it.">
+    <defs><radialGradient id="gs-haut" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#3db86a"/><stop offset=".7" stop-color="#1a6635"/><stop offset="1" stop-color="#0a2016"/></radialGradient><linearGradient id="gs-rumpf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7474"/><stop offset=".5" stop-color="#2a3a3c"/><stop offset="1" stop-color="#0d1616"/></linearGradient><radialGradient id="gs-glas" cx="50%" cy="85%" r="80%"><stop offset="0" stop-color="#5fffe0" stop-opacity=".5"/><stop offset=".6" stop-color="#14413c" stop-opacity=".75"/><stop offset="1" stop-color="#0a1a1e" stop-opacity=".85"/></radialGradient><radialGradient id="gs-gold" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#ffb37a"/><stop offset=".5" stop-color="#ff8844"/><stop offset="1" stop-color="#c4540f"/></radialGradient>
+      <radialGradient id="gs-glas2" cx="50%" cy="100%" r="100%"><stop offset="0" stop-color="#00ffcc" stop-opacity=".04"/><stop offset=".7" stop-color="#00ffcc" stop-opacity=".1"/><stop offset="1" stop-color="#00ffcc" stop-opacity=".3"/></radialGradient></defs>
+    <g class="gs-buch"><path d="M88 237Q206 223 320 242Q434 223 552 237L508 187Q414 176 320 190Q226 176 132 187Z" fill="#06201c" stroke="#00ffcc" stroke-width="1.600"/><path d="M320 236Q208 217 98 231L136 191Q228 179 320 193Z" fill="#fbfaf5" stroke="#b9b6a9" stroke-width="1"/><path d="M286 204Q210 195 144 200.0M281 211Q210 203 138 207.5M276 218Q210 211 132 215.0M271 225Q210 219 126 222.5" fill="none" stroke="#dcd9cd" stroke-width="2.400"/><path d="M320 236Q432 217 542 231L504 191Q412 179 320 193Z" fill="#fbfaf5" stroke="#b9b6a9" stroke-width="1"/><path d="M354 204Q430 195 496 200.0M359 211Q430 203 502 207.5M364 218Q430 211 508 215.0M369 225Q430 219 514 222.5" fill="none" stroke="#dcd9cd" stroke-width="2.400"/><path d="M320 193V236" stroke="#a5a296" stroke-width="1.400"/></g>
+    <g class="gs-aktie"><path d="M-44 -88H44A4 4 0 0 1 48 -84V-8A4 4 0 0 1 44 -4H-44A4 4 0 0 1 -48 -8V-84A4 4 0 0 1 -44 -88Z" fill="#fbfaf5" stroke="#008f72" stroke-width="3"/><path d="M-40 -82H40A2 2 0 0 1 42 -80V-12A2 2 0 0 1 40 -10H-40A2 2 0 0 1 -42 -12V-80A2 2 0 0 1 -40 -82Z" fill="none" stroke="#008f72" stroke-width="1" opacity=".6"/><path d="M-24-70H24" stroke="#14302c" stroke-width="5"/><path d="M-32-58H32M-32-49H18" stroke="#9db8af" stroke-width="3"/><path d="M-10-19H38" stroke="#14302c" stroke-width="1.200"/><path class="gs-name" pathLength="1" d="M-8-23c3-14 10-14 8-4c-2 8 5 6 6-2c2 8 7 6 8 0c2 6 7 4 8-3c0 8 6 8 13 1" fill="none" stroke="#1b3fa8" stroke-width="3"/><g class="gs-siegel"><path d="M-32-24V-6l6-4l6 4V-24Z" fill="#b3261e"/><circle cx="-26" cy="-29" r="10.500" fill="#ffcc44" stroke="#9a6a00" stroke-width="1.500"/><circle cx="-26" cy="-29" r="6" fill="none" stroke="#9a6a00" stroke-width="1.200"/></g></g><g class="gs-k2"><path d="M-24.0 -38H24.0V0H-24.0Z" fill="#e2bd8a" stroke="#6d4a20" stroke-width="1.800"/><path d="M-24.0 -31H24.0" stroke="#8a6232" stroke-width="1.500"/><g transform="translate(0 -16.0) scale(0.8)" fill="none" stroke="#5a3b16" stroke-width="2.400"><path d="M-9-5H9M-9 1H9M-9 7H9"/></g><g transform="translate(-24.0 -38)"><path class="gs-deckel" style="animation-delay:3.55s" d="M-1 -9H49A2 2 0 0 1 51 -7V-1A2 2 0 0 1 49 1H-1A2 2 0 0 1 -3 -1V-7A2 2 0 0 1 -1 -9Z" fill="#b3824a" stroke="#6d4a20" stroke-width="1.600"/></g></g><g class="gs-k1"><path d="M-36.0 -56H36.0V0H-36.0Z" fill="#d6ab72" stroke="#6d4a20" stroke-width="1.800"/><path d="M-36.0 -49H36.0" stroke="#8a6232" stroke-width="1.500"/><g transform="translate(0 -25.0) scale(0.95)" fill="none" stroke="#5a3b16" stroke-width="2.400"><circle r="13"/><circle r="4"/><path d="M0-13V-4M0 4V13M-13 0H-4M4 0H13"/></g><g transform="translate(-36.0 -56)"><path class="gs-deckel" style="animation-delay:2.75s" d="M-1 -9H73A2 2 0 0 1 75 -7V-1A2 2 0 0 1 73 1H-1A2 2 0 0 1 -3 -1V-7A2 2 0 0 1 -1 -9Z" fill="#b3824a" stroke="#6d4a20" stroke-width="1.600"/></g></g><g transform="translate(184 208)"><g class="gs-pop" style="animation-delay:1.35s"><path d="M-49.0 -76H49.0V0H-49.0Z" fill="#c99a5f" stroke="#6d4a20" stroke-width="1.800"/><path d="M-49.0 -69H49.0" stroke="#8a6232" stroke-width="1.500"/><g transform="translate(0 -35.0) scale(1.15)" fill="none" stroke="#5a3b16" stroke-width="2.400"><path d="M-17-5L0-16L17-5ZM-13-1V12M-4.500-1V12M4.500-1V12M13-1V12M-17 16H17"/></g><g transform="translate(-49.0 -76)"><path class="gs-deckel" style="animation-delay:1.95s" d="M-1 -9H99A2 2 0 0 1 101 -7V-1A2 2 0 0 1 99 1H-1A2 2 0 0 1 -3 -1V-7A2 2 0 0 1 -1 -9Z" fill="#b3824a" stroke="#6d4a20" stroke-width="1.600"/></g></g></g><g class="gs-alien"><g class="gs-steh"><path d="M-5 0V-13M5 0V-13" stroke="#24344e" stroke-width="6"/><path d="M-8 0h5M3 0h5" stroke="#0b0f16" stroke-width="3"/><path d="M10-28L17-18M-10-28L-20-30" stroke="#24344e" stroke-width="5" fill="none"/><circle cx="17.0" cy="-18.0" r="3" fill="#3db86a"/><circle cx="-20.0" cy="-30.0" r="3" fill="#3db86a"/><path d="M-5 -33H5A6 6 0 0 1 11 -27V-16A6 6 0 0 1 5 -10H-5A6 6 0 0 1 -11 -16V-27A6 6 0 0 1 -5 -33Z" fill="#24344e" stroke="#00ffcc" stroke-width=".8"/><path d="M-5-33H5L0-22Z" fill="#fff"/><path d="M0-31l2.500 3-2.500 10-2.500-10Z" fill="#d42f3a"/><g transform="translate(-16.200 -64) scale(.9)"><g stroke="#00ffcc" stroke-linecap="round" fill="none"><path d="M10.320 2.980L.6-5.200M25.680 2.980L35.400-5.200" stroke-width="1.5"/><circle cx=".6" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/><circle cx="35.400" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/><path fill="url(#gs-haut)" stroke-width=".9" d="M1.640 16.040A16.360 16.040 0 0 1 34.360 16.040C34.360 22.240 23.250 36 18 36C12.750 36 1.640 22.240 1.640 16.040Z"/><path fill="#001a0e" stroke-width=".6" d="M5.410 15.840A6.550 3.520 32 0 0 9.100 22.290A6.550 3.520 32 0 0 16.510 22.780A6.550 3.520 32 0 0 12.830 16.330A6.550 3.520 32 0 0 5.410 15.840ZM19.490 22.780A6.550 3.520-32 0 0 26.900 22.290A6.550 3.520-32 0 0 30.590 15.840A6.550 3.520-32 0 0 23.170 16.330A6.550 3.520-32 0 0 19.490 22.780Z"/><circle cx="9.490" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/><circle cx="26.510" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/></g></g><g class="gs-feder"><path d="M-20-30L-34-18" stroke="#ffcc44" stroke-width="3.500"/><path d="M-34-18l-3 2.600" stroke="#111" stroke-width="2"/></g></g></g>
+    <g class="gs-zu"><g transform="translate(273.0 106.1) scale(1.12)"><path d="M2.5 0H81.5A2.5 2.5 0 0 1 84 2.5V113.5A2.5 2.5 0 0 1 81.5 116H2.5A2.5 2.5 0 0 1 0 113.5V2.5A2.5 2.5 0 0 1 2.5 0Z" fill="#f3f1e8"/><path d="M7 9H77V22H7Z" fill="#050505"/><path d="M11.500 13.500c0-3 6-3 6 0c0 2.500-2 4.500-3 4.500s-3-2-3-4.500Z" fill="#00ffcc"/><path d="M22 15.500h24" stroke="#00ffcc" stroke-width="2"/><path d="M9 38h30" stroke="#b9b7ab" stroke-width="1.8"/><path d="M11 52.0h28" stroke="#111" stroke-width="6"/><path d="M11 61.5h42" stroke="#111" stroke-width="6"/><path d="M9 73.0h11" stroke="#00d9ae" stroke-width="2.200"/><path d="M9 92h44" stroke="#c9ccc4" stroke-width="2.6"/><path d="M9 106h66" stroke="#8d8c84" stroke-width="1"/></g></g>
+  </svg>
+    <!-- GUIDE-SZENE-ENDE -->
     <p class="lead">
       Shares in your own name.<br>What you own in a brokerage account and how your name gets into the register.<br>
       Guide No. 03. <strong style="color:#00ffcc;">Free.</strong>
     </p>
+
+    <div class="gs-laden"><a class="cta-btn" href="#download">Go to the download</a></div>
 
     <h2>Who is it for?</h2>
     <div class="for-whom">
@@ -305,7 +359,7 @@
       Not investment, tax or legal advice. The guide describes the basics as of December 2026 for investors living in Germany, Austria and Switzerland, and names neither stocks to buy nor price targets.
     </p>
 
-    <h2>Download</h2>
+    <h2 id="download">Download</h2>
     <div class="price-box">
       <div class="price">Free</div>
       <div class="price-sub">DRM-free · no sign-up · December 2026 edition<br>Guide No. 03 · English and German</div>
