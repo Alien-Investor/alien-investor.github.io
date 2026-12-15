@@ -164,6 +164,74 @@
     .warn { border:1px solid #ffb300; background:#0a0700; padding:1.2em 1.5em; border-radius:8px; margin:1.5em 0; box-shadow:0 0 10px rgba(255,179,0,0.12); }
     .warn h3 { color:#ffb300; margin-top:0; }
     .cta a.btn { margin-right:0.6em; }
+    /* NACHLASS-GRAFIK-CSS-ANFANG (erzeugt von ~/Skripte/website-grafik, nicht von Hand ändern) */
+    .nl-hero { display:block; width:100%; max-width:640px; height:auto; margin:0 auto 1.6em; overflow:visible; }
+    .nl-linien { filter:drop-shadow(0 0 3px rgba(0,255,204,0.4)); }
+    .nl-linien path { fill:none; stroke:#00ffcc; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .nl-linien .nl-voll { fill:#04110f; }
+    .nl-schloss { filter:drop-shadow(0 0 6px rgba(0,255,204,0.7)); }
+    .nl-schloss circle { fill:#04231d; stroke:#00ffcc; stroke-width:2; }
+    .nl-schloss path { fill:none; stroke:#00ffcc; stroke-width:2; stroke-linecap:round; }
+    .nl-schloss .nl-koerper { fill:#00ffcc; }
+    .nl-welle { fill:none; stroke:#00ffcc; stroke-width:2; opacity:0; transform-box:fill-box; transform-origin:center; }
+    .nl-linien .nl-fein { stroke-opacity:.5; stroke-width:1.6; }
+    .nl-papier { fill:#04110f; stroke-width:2.2; }
+    .nl-hero path { stroke-linecap:round; stroke-linejoin:round; }
+    .nl-karte path { fill:none; }
+    .nl-karte .nl-papier { fill:#04110f; }
+    .nl-text path, path.nl-text { stroke-width:3; stroke-opacity:.7; }
+    .nl-leer { fill:none; stroke:#E0A458; stroke-width:1.5; stroke-dasharray:3 4; stroke-opacity:.6; }
+    .nl-kritzel { fill:none; stroke:#f2f7f6; stroke-width:1.8; }
+    .nl-kasten { fill:none; stroke:#00ffcc; stroke-width:2; }
+    .nl-haken { fill:none; stroke:#00ffcc; stroke-width:2.6; }
+    .nl-welle { fill:none; stroke:#00ffcc; stroke-width:2; opacity:0; transform-box:fill-box; transform-origin:center; }
+    .nl-seed .nl-voll { fill:#0a0f0f; stroke:#c8d4dc; stroke-width:2; stroke-opacity:.6; }
+    .nl-woerter path { stroke:#c8d4dc; stroke-width:3; stroke-opacity:.45; }
+    .nl-nein { fill:none; stroke:#ff6b6b; stroke-width:2.8; }
+    .nl-umschlag-hinten path { fill:#030b09; stroke:#E0A458; stroke-width:2; stroke-opacity:.5; }
+    .nl-tasche { fill:#06140f; stroke:#E0A458; stroke-width:2.2; }
+    .nl-klappe { fill:#081a14; stroke:#E0A458; stroke-width:2.2; transform-origin:320px 118px; }
+    .nl-umschlag, .nl-umschlag-hinten { filter:drop-shadow(0 0 4px rgba(224,164,88,0.35)); }
+    .nl-b-gruppe, .nl-stift { opacity:0; }
+    .nl-stift path { fill:#0b1412; stroke:#c8d4dc; stroke-width:2; }
+    @media (prefers-reduced-motion: no-preference) {
+      .nl-linien path[pathLength] { stroke-dasharray:1 2; animation:nl-zeichnen 1s ease-out both; }
+      @keyframes nl-zeichnen { 0% { stroke-dashoffset:1.02; opacity:0; } 8% { opacity:1; } 100% { stroke-dashoffset:0; opacity:1; } }
+      @keyframes nl-ein { from { opacity:0; } to { opacity:1; } }
+      @keyframes nl-aus { from { opacity:1; } to { opacity:0; } }
+      @keyframes nl-flirren { 0% { opacity:0; } 20% { opacity:.9; } 40% { opacity:.25; } 60% { opacity:1; } 80% { opacity:.45; } 100% { opacity:.8; } }
+      .nl-schloss { animation:nl-auf .4s ease-out 5.55s both; }
+      .nl-buegel { animation:nl-zu .2s ease-in 6.00s both; }
+      .nl-welle { animation:nl-welle .9s ease-out 6.15s both; }
+      @keyframes nl-auf { 0% { opacity:0; transform:scale(.2); } 65% { opacity:1; transform:scale(1.2); } 100% { opacity:1; transform:scale(1); } }
+      @keyframes nl-zu { from { transform:translateY(-3.500px); } to { transform:translateY(0); } }
+      @keyframes nl-welle { 0% { opacity:0; transform:scale(.9); } 25% { opacity:.9; } 100% { opacity:0; transform:scale(2.400); } }
+      .nl-linien path[pathLength] { animation-duration:.8s; }
+      .nl-seed-in { animation:nl-ein .4s ease-out 0.45s both, nl-abprall .55s ease-in-out 1.00s both; }
+      .nl-nein { stroke-dasharray:1 2; animation:nl-zeichnen .3s ease-out 1.55s both; }
+      .nl-karte { animation:nl-faechern .65s cubic-bezier(.3,.7,.4,1) both; }
+      .nl-b-gruppe { animation:nl-b-sicht 5.20s linear both, nl-rein .6s ease-in 4.60s forwards; }
+      .nl-kritzel { stroke-dasharray:1 2; }
+      .nl-k0 { animation:nl-zeichnen 0.55s linear 3.25s both; }
+      .nl-k1 { animation:nl-zeichnen 0.45s linear 3.95s both; }
+      .nl-stift { animation:nl-stift 1.05s linear 3.10s both; }
+      .nl-umschlag, .nl-umschlag-hinten { animation:nl-hoch .45s ease-out 4.25s both; }
+      .nl-klappe { animation:nl-klappe .35s ease-in 5.30s both; }
+      .nl-haken { stroke-dasharray:1 2; animation:nl-zeichnen .3s ease-out 6.15s both; }
+      .nl-welle { animation:nl-welle .8s ease-out 6.35s both; }
+      @keyframes nl-abprall { 0% { transform:translate(0,0); } 45% { transform:translate(0,28px); } 60% { transform:translate(0,20px) rotate(-3deg); } 100% { transform:translate(0,0) rotate(0); } }
+      @keyframes nl-faechern { 0% { opacity:0; transform:translate(var(--dx),var(--dy)) scale(.4); } 25% { opacity:1; } 100% { opacity:1; transform:translate(0,0) scale(1); } }
+      @keyframes nl-b-sicht { 0%, 99% { opacity:1; } 100% { opacity:0; } }
+      @keyframes nl-rein { 0% { transform:translateY(0); opacity:1; } 80% { opacity:1; } 100% { transform:translateY(92px); opacity:0; } }
+      @keyframes nl-stift { 0.0% { opacity:0; transform:translate(360px,60px); } 9.5% { opacity:1; transform:translate(290px,88px); } 66.7% { opacity:1; transform:translate(338px,88px); } 76.2% { opacity:1; transform:translate(290px,104px); } 123.8% { opacity:1; transform:translate(330px,104px); } 100.0% { opacity:0; transform:translate(380px,70px); } }
+      @keyframes nl-hoch { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+      @keyframes nl-klappe { from { transform:scaleY(-1); } to { transform:scaleY(1); } }
+      @keyframes nl-welle { 0% { opacity:0; transform:scale(.9); } 25% { opacity:.9; } 100% { opacity:0; transform:scale(2.600); } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stars-bg::before, .nebula, .shooting-star, .ufo, .ufo-light { animation:none !important; }
+    }
+    /* NACHLASS-GRAFIK-CSS-ENDE */
   </style>
 </head>
 <body>
@@ -205,6 +273,28 @@
 
   <h1>Nachlassplaner</h1>
   <p class="byline"><em>Was passiert mit deinen Bitcoin, wenn du morgen nicht mehr da bist? Vordrucke, die diese Frage beantworten — offline, in deiner Hand.</em></p>
+  <!-- NACHLASS-GRAFIK-ANFANG -->
+  <svg class="nl-hero" viewBox="0 0 640 214" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animierte Grafik: Eine Karte mit Sicherungswörtern prallt an der Datei ab und wird durchgestrichen. Aus der Datei fächern sich Blatt A, ein Stapel B und Blatt P auf. Ein Stift füllt auf B leere Linien von Hand aus, dann verschwindet der Stapel in einem versiegelten Umschlag. Auf Blatt P wird die Trockenübung abgehakt.">
+    <defs><linearGradient id="nl-tisch" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#00ffcc" stop-opacity="0"/><stop offset=".5" stop-color="#00ffcc" stop-opacity=".35"/><stop offset="1" stop-color="#00ffcc" stop-opacity="0"/></linearGradient></defs>
+    <path d="M10 204H630" stroke="url(#nl-tisch)" stroke-width="1"/>
+    <g transform="translate(54 0)">
+    <g class="nl-linien">
+      <path class="nl-voll" pathLength="1" d="M22 102a6 6 0 0 1 6-6h42l16 16v78a6 6 0 0 1-6 6h-52a6 6 0 0 1-6-6z"/><path class="nl-fein" pathLength="1" d="M70 96v10a6 6 0 0 0 6 6h10"/>
+      <path pathLength="1" d="M44 140l-10 10 10 10M70 140l10 10-10 10M61 136l-8 28"/>
+    </g>
+    <g class="nl-seed"><g class="nl-seed-in"><path class="nl-voll" d="M31 26H89A7 7 0 0 1 96 33V65A7 7 0 0 1 89 72H31A7 7 0 0 1 24 65V33A7 7 0 0 1 31 26Z"/><g class="nl-woerter"><path d="M34 36h14"/><path d="M55 36h14"/><path d="M76 36h14"/><path d="M34 45h14"/><path d="M55 45h14"/><path d="M76 45h14"/><path d="M34 54h14"/><path d="M55 54h14"/><path d="M76 54h14"/><path d="M34 63h14"/><path d="M55 63h14"/><path d="M76 63h14"/></g></g>
+      <path class="nl-nein" pathLength="1" d="M20 78L100 20"/></g>
+    <g class="nl-umschlag-hinten"><path d="M268 118H372A6 6 0 0 1 378 124V194A6 6 0 0 1 372 200H268A6 6 0 0 1 262 194V124A6 6 0 0 1 268 118Z"/></g>
+    <g class="nl-b-gruppe"><g class="nl-karte nl-b" style="--dx:-263px;--dy:69px;animation-delay:2.07s"><path class="nl-papier" d="M299 37H367A6 6 0 0 1 373 43V133A6 6 0 0 1 367 139H299A6 6 0 0 1 293 133V43A6 6 0 0 1 299 37Z" style="stroke:#E0A458"/></g><g class="nl-karte nl-b" style="--dx:-258px;--dy:74px;animation-delay:2.17s"><path class="nl-papier" d="M294 32H362A6 6 0 0 1 368 38V128A6 6 0 0 1 362 134H294A6 6 0 0 1 288 128V38A6 6 0 0 1 294 32Z" style="stroke:#E0A458"/></g><g class="nl-karte nl-b" style="--dx:-253px;--dy:79px;animation-delay:2.27s"><path class="nl-papier" d="M289 27H357A6 6 0 0 1 363 33V123A6 6 0 0 1 357 129H289A6 6 0 0 1 283 123V33A6 6 0 0 1 289 27Z" style="stroke:#E0A458"/></g><g class="nl-karte nl-b" style="--dx:-248px;--dy:84px;animation-delay:2.07s"><path class="nl-papier" d="M284 22H352A6 6 0 0 1 358 28V118A6 6 0 0 1 352 124H284A6 6 0 0 1 278 118V28A6 6 0 0 1 284 22Z" style="stroke:#E0A458"/><path d="M278 36h80" style="stroke:#E0A458;stroke-width:4"/><g class="nl-text" style="stroke:#E0A458"><path d="M290 52h52"/><path d="M290 68h38"/></g><path class="nl-leer" d="M290 90h56M290 106h56"/><path class="nl-kritzel nl-k0" pathLength="1" d="M292 88c3-5 6 3 9 0s6 4 9 0 6-5 9-1 6 4 9 0 5-4 8 0"/><path class="nl-kritzel nl-k1" pathLength="1" d="M292 104c3-4 6 4 9 0s6 3 9 0 5-4 8 0 6 4 9 0"/></g></g>
+    <g class="nl-umschlag"><path class="nl-tasche" d="M262 130L320 162L378 130V194a6 6 0 0 1-6 6H268a6 6 0 0 1-6-6Z"/><path class="nl-klappe" d="M262 124a6 6 0 0 1 6-6h104a6 6 0 0 1 6 6L320 160Z"/></g>
+    <g transform="translate(320 160)"><circle class="nl-welle" r="15"/><g class="nl-schloss"><circle r="15"/><path class="nl-buegel" d="M-4.500-1V-5a4.500 4.500 0 0 1 9 0V-1"/><path class="nl-koerper" d="M-4.5 -1.5H4.5A2.5 2.5 0 0 1 7 1.0V6.0A2.5 2.5 0 0 1 4.5 8.5H-4.5A2.5 2.5 0 0 1 -7 6.0V1.0A2.5 2.5 0 0 1 -4.5 -1.5Z"/></g></g>
+    <g class="nl-karte" style="--dx:-126px;--dy:46px;animation-delay:1.95s"><g transform="rotate(-4 193 110)"><path class="nl-papier" d="M162 60H224A6 6 0 0 1 230 66V154A6 6 0 0 1 224 160H162A6 6 0 0 1 156 154V66A6 6 0 0 1 162 60Z" style="stroke:#6FA8DC"/><path d="M156 74h74" style="stroke:#6FA8DC;stroke-width:4"/><g style="stroke:#6FA8DC" class="nl-text"><path d="M168 90h50"/><path d="M168 104h36"/><path d="M168 118h46"/></g></g></g>
+    <g class="nl-karte" style="--dx:-408px;--dy:46px;animation-delay:2.50s"><path class="nl-papier" d="M444 60H506A6 6 0 0 1 512 66V154A6 6 0 0 1 506 160H444A6 6 0 0 1 438 154V66A6 6 0 0 1 444 60Z" style="stroke:#00ffcc"/><path d="M438 74h74" style="stroke:#00ffcc;stroke-width:4"/><g style="stroke:#00ffcc" class="nl-text"><path d="M450 90h50"/><path d="M450 104h34"/></g><path class="nl-kasten" d="M454 126H464A4 4 0 0 1 468 130V140A4 4 0 0 1 464 144H454A4 4 0 0 1 450 140V130A4 4 0 0 1 454 126Z"/><path class="nl-haken" pathLength="1" d="M454 135l4 4 7-8"/><path class="nl-text" style="stroke:#00ffcc" d="M476 135h24"/></g>
+    <g transform="translate(459 135)"><circle class="nl-welle" r="11"/></g>
+    <g class="nl-stift"><path d="M0 0L3.500-10L27-33.500L34-26.500L10.500-3Z"/><path d="M3.500-10L10.500-3M22.500-29L29.500-22"/></g>
+    </g>
+  </svg>
+  <!-- NACHLASS-GRAFIK-ENDE -->
 
   <article id="content">
 
