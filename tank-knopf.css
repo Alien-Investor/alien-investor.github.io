@@ -1,0 +1,35 @@
+/* Spendenknopf, erzeugt von ~/Skripte/website-grafik/tank_knopf.py, nicht von Hand ändern.
+   In Ruhe ein fast leerer Tank, beim Darüberfahren oder Antippen läuft er voll. */
+.tank-knopf {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 13px 22px 13px 15px;
+  border: 1px solid #ff8844;
+  border-radius: 14px;
+  background: rgba(6, 14, 18, 0.72) linear-gradient(90deg, rgba(255, 136, 68, 0.28), rgba(255, 136, 68, 0.6)) no-repeat left center / 56px 100%;
+  color: #fff;
+  font-size: 1.1em;
+  font-weight: bold;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-size 0.6s ease-out, box-shadow 0.3s ease;
+}
+.tank-knopf svg { flex: none; width: 26px; height: 26px; color: #ff8844; transition: color 0.3s ease; }
+.tank-knopf span { text-wrap: balance; }
+.tank-knopf:hover, .tank-knopf:focus-visible, .tank-knopf:active {
+  background-size: 100% 100%;
+  box-shadow: 0 0 18px -3px #ff8844;
+  color: #fff;
+  text-shadow: none;
+  outline: none;
+}
+.tank-knopf:hover svg, .tank-knopf:focus-visible svg, .tank-knopf:active svg { color: #fff; }
+@media (max-width: 480px) {
+  .tank-knopf { gap: 20px; padding: 13px 12px 13px 13px; background-size: 51px 100%; font-size: 1em; }
+}
+@media (prefers-reduced-motion: reduce) { .tank-knopf, .tank-knopf svg { transition: none; } }
