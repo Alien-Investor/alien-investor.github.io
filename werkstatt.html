@@ -169,6 +169,93 @@
     table.dl th { color:#00ffcc; font-weight:bold; }
     table.dl code { font-size:0.8em; }
     .kap { color:#888; white-space:nowrap; }
+    /* WERKSTATT-GRAFIK-CSS-ANFANG (erzeugt von ~/Skripte/website-grafik, nicht von Hand ändern) */
+    .ws-hero { display:block; width:100%; max-width:720px; height:auto; margin:0 auto 1.4em; overflow:visible; }
+    .ws-hero path { stroke-linecap:round; stroke-linejoin:round; }
+    .ws-gestell path { fill:none; stroke:#4f6f6a; stroke-width:2; }
+    .ws-boecke path { stroke:#ffcc44; stroke-opacity:.75; }
+    .ws-kiste path { fill:#2a1408; stroke:#ff8844; stroke-width:1.700; }
+    .ws-kiste path:nth-child(2) { fill:none; }
+    .ws-miu path { fill-rule:nonzero; }
+    .ws-miu path:not([fill]) { fill:none; }
+    .ws-miu { stroke:none; }
+    .ws-brett path { fill:#12211f; stroke:#c8d4dc; stroke-width:1.400; }
+    .ws-brett circle { fill:#0b1518; stroke:#c8d4dc; stroke-width:1.500; }
+    .ws-anzug path { fill:#17263c; stroke:#00ffcc; stroke-width:1.300; }
+    .ws-anzug .ws-schuh { fill:#060b10; }
+    .ws-anzug .ws-hemd { fill:#eef6f6; stroke:none; }
+    .ws-anzug .ws-krawatte { fill:#e5383b; stroke:none; }
+    .ws-anzug path[stroke-width="7.500"], .ws-arm-rand { fill:none; stroke:#00ffcc; stroke-width:9.500; }
+    .ws-anzug .ws-aermel, .ws-aermel { fill:none; stroke:#17263c; stroke-width:7; }
+    .ws-hand { fill:#2f9a58; stroke:#00ffcc; stroke-width:1; }
+    .ws-stahl { fill:#c8d4dc; stroke:#5f7078; stroke-width:1; }
+    .ws-arm { transform:rotate(204deg); }
+    .ws-liegt { opacity:0; }
+    .ws-aus { fill:#0a1214; fill-opacity:.72; stroke:#5a706d; stroke-width:1.700; opacity:0; }
+    .ws-schlitz { stroke:#001a14; stroke-width:3.500; }
+    .ws-funken, .ws-knall { fill:none; stroke:#ffcc44; stroke-width:2.400; opacity:0; }
+    .ws-rauch { fill:#8ea3a3; opacity:0; transform-box:fill-box; transform-origin:center; }
+    .ws-leine path { fill:none; stroke-width:1.500; }
+    .ws-leine .ws-papier { fill:#07161a; stroke-width:1.900; }
+    .ws-leine .ws-k2 { fill:#ffcc44; stroke:none; }
+    .ws-leine .ws-k3 { fill:#b794ff; stroke:none; }
+    .ws-leine .ws-klammer { fill:#c8d4dc; stroke:#5f7078; stroke-width:.8; }
+    .paket::after { content:""; display:block; clear:both; }
+    .paket > a { float:left; margin:0 1.5em 1em 0; }
+    .paket > a img { display:block; width:110px; border:1px solid #333; border-radius:4px; }
+    .paket > div { overflow:hidden; overflow-wrap:break-word; }
+    .paket p { margin:0 0 .6em 0; }
+    .paket .btn { display:inline-block; padding:.5em 1.1em; border:1px solid #00ffcc; border-radius:8px; font-weight:bold; }
+    @media (max-width: 560px) {
+      .paket { padding:1.2em; margin:1.4em 0; }
+      .paket > a { margin:.2em 1em .5em 0; }
+      .paket > a img { width:78px; }
+      .paket > div { overflow:visible; }
+      .paket h3 { margin-bottom:.6em; font-size:1.1em; line-height:1.4; -webkit-hyphens:auto; hyphens:auto; }
+      .paket p { clear:both; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .ws-schwanz { transform-origin:9px -4px; animation:ws-schwanz 2.2s ease-in-out 4; }
+      .ws-miu { animation:ws-schreck .55s ease-out 5.33s; }
+      .ws-augen { transform-origin:-1px -33px; animation:ws-augen .9s ease-out 5.33s; }
+      .ws-dreht { animation:ws-dreht .4s ease-in-out .4s 8 alternate; }
+      .ws-ruettel { transform-origin:226px 131px; animation:ws-ruettel 0.5s ease-in-out 0.90s, ws-ruettel 0.5s ease-in-out 1.70s, ws-ruettel 0.5s ease-in-out 2.50s, ws-treffer .6s ease-out 5.30s; }
+      .ws-funken { animation:ws-blitz .45s ease-out; }
+      .ws-rauch { animation:ws-rauch 1.3s ease-out; }
+      .ws-liegt { animation:ws-liegt 4.15s linear 0.15s backwards; }
+      .ws-brett { animation:ws-brett 1.65s linear 3.50s; }
+      .ws-steht { animation:ws-steht .4s ease-out 4.20s both; }
+      .ws-kopf { transform-origin:0 -62px; }
+      .ws-steht .ws-kopf { animation:ws-kopf .8s ease-in-out 4.55s; }
+      .ws-arm { animation:ws-arm 2.10s linear 4.20s both; }
+      .ws-knall { animation:ws-blitz .5s ease-out 5.30s; }
+      .ws-lichter, .ws-schein { animation:ws-an .7s linear 5.42s both; }
+      .ws-aus { animation:ws-aus .7s linear 5.42s both; }
+      .ws-lichter circle { animation:ws-blink .9s ease-in-out 6.20s 4; }
+      .ws-lichter circle:nth-child(even) { animation-delay:6.65s; }
+      .ws-blatt { animation:ws-flug 1.25s ease-out both; }
+      @keyframes ws-schwanz { 50% { transform:rotate(-13deg); } }
+      @keyframes ws-schreck { 0% { transform:none; } 35% { transform:translateY(-15px) rotate(-5deg); } 75% { transform:translateY(0); } 86% { transform:translateY(-3px); } 100% { transform:none; } }
+      @keyframes ws-augen { 0%, 100% { transform:none; } 12%, 70% { transform:scale(1.35); } }
+      @keyframes ws-dreht { from { transform:rotate(-13deg); } to { transform:rotate(13deg); } }
+      @keyframes ws-ruettel { 0%, 100% { transform:none; } 15% { transform:translate(-2px,-1px) rotate(-1.600deg); } 35% { transform:translate(2px,0) rotate(1.500deg); } 55% { transform:translate(-2px,-1px) rotate(-1.200deg); } 78% { transform:translate(1px,0) rotate(.7deg); } }
+      @keyframes ws-treffer { 0%, 100% { transform:none; } 12% { transform:translate(7px,0) rotate(5deg); } 38% { transform:translate(-4px,0) rotate(-3.200deg); } 62% { transform:translate(2px,0) rotate(1.800deg); } 82% { transform:rotate(-.7deg); } }
+      @keyframes ws-blitz { 0% { opacity:0; } 15%, 45% { opacity:1; } 100% { opacity:0; } }
+      @keyframes ws-rauch { 0% { opacity:0; transform:scale(.3); } 20% { opacity:.9; } 55% { opacity:.6; } 100% { opacity:0; transform:translate(var(--rx),-34px) scale(2.100); } }
+      @keyframes ws-liegt { 0% { opacity:0; transform:none; } 6% { opacity:1; } 80.7% { transform:none; } 94.0% { transform:translateX(-132px); } 97% { opacity:1; } 100% { opacity:0; transform:translateX(-132px); } }
+      @keyframes ws-brett { 0% { transform:none; } 33%, 55% { transform:translateX(-132px); } 94% { transform:translateX(4px); } 100% { transform:none; } }
+      @keyframes ws-steht { 0% { opacity:0; transform:scale(1.100,.35); } 25% { opacity:1; } 65% { transform:scale(.95,1.080); } 100% { opacity:1; transform:none; } }
+      @keyframes ws-kopf { 0%, 100% { transform:none; } 25%, 75% { transform:rotate(11deg); } }
+      @keyframes ws-arm { 0%, 23.8% { transform:rotate(14deg); } 42.9%, 47.6% { transform:rotate(138deg); } 52.4%, 61.0% { transform:rotate(252deg); } 66.7% { transform:rotate(243deg); } 100% { transform:rotate(204deg); } }
+      @keyframes ws-an { 0% { opacity:.08; } 12% { opacity:1; } 24% { opacity:.15; } 40% { opacity:1; } 55% { opacity:.35; } 75%, 100% { opacity:1; } }
+      @keyframes ws-aus { 0% { opacity:1; } 12% { opacity:0; } 24% { opacity:.95; } 40% { opacity:0; } 55% { opacity:.7; } 75%, 100% { opacity:0; } }
+      @keyframes ws-blink { 50% { opacity:.25; } }
+      @keyframes ws-flug { 0% { opacity:0; transform:translate(var(--dx),var(--dy)) scale(.25,.04) rotate(-80deg); } 8% { opacity:1; } 22% { transform:translate(calc(var(--dx) + 26px),calc(var(--dy) - 4px)) scale(.55) rotate(-80deg); } 50% { transform:translate(calc(var(--dx) * .4),calc(var(--dy) * .25)) scale(1) rotate(-32deg); } 66% { transform:translate(0,0) rotate(15deg); } 80% { transform:rotate(-8deg); } 91% { transform:rotate(3deg); } 100% { opacity:1; transform:none; } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stars-bg::before, .nebula, .shooting-star, .ufo, .ufo-light { animation:none !important; }
+    }
+    /* WERKSTATT-GRAFIK-CSS-ENDE */
   </style>
 </head>
 <body>
@@ -209,6 +296,25 @@
   </div>
 
   <h1>Werkstatt-Pakete</h1>
+  <!-- WERKSTATT-GRAFIK-ANFANG -->
+  <svg class="ws-hero" viewBox="0 0 640 206" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animierte Grafik: In der Werkstatt steht ein UFO aufgebockt, ein Alien liegt darunter und schraubt. Es raucht nur. Dann haut das Alien mit dem Schraubenschlüssel dagegen, die Lichter gehen an, und das UFO druckt vier Blätter, die sich an eine Leine hängen: Checkliste, Brief, Entscheidungsbaum und Kalender. Eine Katze auf der Werkzeugkiste erschrickt.">
+    <defs><radialGradient id="ws-haut" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#3db86a"/><stop offset=".7" stop-color="#1a6635"/><stop offset="1" stop-color="#0a2016"/></radialGradient><linearGradient id="ws-rumpf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7474"/><stop offset=".5" stop-color="#2a3a3c"/><stop offset="1" stop-color="#0d1616"/></linearGradient><radialGradient id="ws-glas" cx="50%" cy="85%" r="80%"><stop offset="0" stop-color="#5fffe0" stop-opacity=".5"/><stop offset=".6" stop-color="#14413c" stop-opacity=".75"/><stop offset="1" stop-color="#0a1a1e" stop-opacity=".85"/></radialGradient><radialGradient id="ws-glut"><stop offset="0" stop-color="#00ffcc" stop-opacity=".5"/><stop offset="1" stop-color="#00ffcc" stop-opacity="0"/></radialGradient><linearGradient id="ws-boden" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#00ffcc" stop-opacity="0"/><stop offset=".12" stop-color="#00ffcc" stop-opacity=".5"/><stop offset=".88" stop-color="#00ffcc" stop-opacity=".5"/><stop offset="1" stop-color="#00ffcc" stop-opacity="0"/></linearGradient></defs>
+    <path d="M0 195H640" stroke="url(#ws-boden)" stroke-width="1.500"/>
+    <g class="ws-gestell"><path d="M338 194V12M626 194V12" stroke-width="3"/><path d="M338 20Q482 42 626 20" stroke="#c8d4dc" stroke-width="1.500"/></g>
+    <g class="ws-kiste" transform="translate(478 194)"><path d="M-32 -26H32A4 4 0 0 1 36 -22V-5A4 4 0 0 1 32 -1H-32A4 4 0 0 1 -36 -5V-22A4 4 0 0 1 -32 -26Z"/><path d="M-36-16H36M-9-26V-30A3 3 0 0 1-6-33H6A3 3 0 0 1 9-30V-26" /><path d="M-4 -20H4A2 2 0 0 1 6 -18V-14A2 2 0 0 1 4 -12H-4A2 2 0 0 1 -6 -14V-18A2 2 0 0 1 -4 -20Z" fill="#ff8844"/></g>
+    <g transform="translate(497 167)"><g class="ws-miu"><g class="ws-schwanz"><path d="M9-4C24-2 27-14 20-23" stroke="#5f6b72" stroke-width="6.500"/><path d="M9-4C24-2 27-14 20-23" stroke="#98a5ac" stroke-width="4.500"/></g><path d="M-12 0C-15-13-9-25 0-25C9-25 15-13 12 0Z" fill="#87949b"/><path d="M9-17L13-15.500M8.500-11.500L14-10M8.500-6L13.500-5M-9-17L-12-15.500" stroke="#4d585e" stroke-width="1.700"/><path d="M-11-34L-10.500-46L-3-40ZM9-34L8.500-46L1-40Z" fill="#87949b"/><ellipse cx="-1" cy="-32" rx="12" ry="9.800" fill="#93a0a7"/><path d="M-5-41V-37.500M-1-42V-37.500M3-41V-37.500M8-32L11-33M8-29.500L11-29M-10-32L-13-33M-10-29.500L-13-29" stroke="#4d585e" stroke-width="1.500"/><ellipse cx="-1" cy="-27.500" rx="4.600" ry="3.200" fill="#f2f6f7"/><path d="M-2-29.200H0L-1-28Z" fill="#e79aa5"/><g class="ws-augen"><circle cx="-5.600" cy="-33" r="2.500" fill="#7dff9b"/><circle cx="3.600" cy="-33" r="2.500" fill="#7dff9b"/><path d="M-5.600-34.700V-31.300M3.600-34.700V-31.300" stroke="#05130c" stroke-width="1.300"/></g></g></g>
+    <g class="ws-gestell ws-boecke"><path d="M165 194L176 131H184L195 194M169.5 170H190.5"/><path d="M172 131H188" stroke-width="3.500"/><path d="M257 194L268 131H276L287 194M261.5 170H282.5"/><path d="M264 131H280" stroke-width="3.500"/></g>
+    <g class="ws-brett"><path d="M174.5 183H265.5A2.5 2.5 0 0 1 268 185.5V185.5A2.5 2.5 0 0 1 265.5 188H174.5A2.5 2.5 0 0 1 172 185.5V185.5A2.5 2.5 0 0 1 174.5 183Z"/><circle cx="184" cy="190.500" r="3.200"/><circle cx="256" cy="190.500" r="3.200"/></g>
+    <g class="ws-liegt"><g transform="translate(178 172) rotate(90) scale(-.8 .8)"><g class="ws-anzug"><path d="M-9 -34H-4.5A3 3 0 0 1 -1.5 -31V-6A3 3 0 0 1 -4.5 -3H-9A3 3 0 0 1 -12 -6V-31A3 3 0 0 1 -9 -34ZM4.5 -34H9.0A3 3 0 0 1 12.0 -31V-6A3 3 0 0 1 9.0 -3H4.5A3 3 0 0 1 1.5 -6V-31A3 3 0 0 1 4.5 -34Z"/><path class="ws-schuh" d="M-16 0V-3A4 4 0 0 1-12-7H-1.500V0ZM16 0V-3A4 4 0 0 0 12-7H1.500V0Z"/><path d="M-15-57C-21-50-20-42-17-36" stroke-width="7.500"/><path class="ws-aermel" d="M-15-57C-21-50-20-42-17-36"/><circle class="ws-hand" cx="-16.500" cy="-33" r="3.600"/><path d="M-15-32L-16-56Q-15-63-8-64H8Q15-63 16-56L15-32Z"/><path class="ws-hemd" d="M-6-64L0-47L6-64Z"/><path class="ws-krawatte" d="M-2.200-63H2.200L1.500-59.500L3.200-50L0-46L-3.200-50L-1.500-59.500Z"/></g><g class="ws-kopf"><g transform="translate(-17.500-99) scale(.97)"><g stroke="#00ffcc" stroke-linecap="round" fill="none"><path d="M10.320 2.980L.6-5.200M25.680 2.980L35.400-5.200" stroke-width="1.5"/><circle cx=".6" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/><circle cx="35.400" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/><path fill="url(#ws-haut)" stroke-width=".9" d="M1.640 16.040A16.360 16.040 0 0 1 34.360 16.040C34.360 22.240 23.250 36 18 36C12.750 36 1.640 22.240 1.640 16.040Z"/><path fill="#001a0e" stroke-width=".6" d="M5.410 15.840A6.550 3.520 32 0 0 9.100 22.290A6.550 3.520 32 0 0 16.510 22.780A6.550 3.520 32 0 0 12.830 16.330A6.550 3.520 32 0 0 5.410 15.840ZM19.490 22.780A6.550 3.520-32 0 0 26.900 22.290A6.550 3.520-32 0 0 30.590 15.840A6.550 3.520-32 0 0 23.170 16.330A6.550 3.520-32 0 0 19.490 22.780Z"/><circle cx="9.490" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/><circle cx="26.510" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/></g></g></g></g><g transform="translate(226 136)"><g class="ws-dreht"><path class="ws-stahl" d="M-4-2V4L-2.500 6L-14 19L-10 22L1.500 8.500L4 9V-2L1.500-4V2H-1.500V-4Z"/><path class="ws-arm-rand" d="M0 23L-10 19"/><path class="ws-aermel" d="M0 23L-10 19"/><circle class="ws-hand" cx="-11.500" cy="18.500" r="3.500"/></g></g></g>
+    <ellipse class="ws-schein" cx="226" cy="116" rx="118" ry="52" fill="url(#ws-glut)"/>
+    <g class="ws-ruettel"><g transform="translate(226 112) scale(1.1)"><g class="ws-ufo"><path d="M-27-2A27 37 0 0 1 27-2Z" fill="url(#ws-glas)"/><g transform="translate(-13-27.500) scale(.72)"></g><path d="M-27-2A27 37 0 0 1 27-2" fill="none" stroke="#00ffcc" stroke-width="1.400"/><path d="M-19-14Q-16-26-7-31" fill="none" stroke="#d8fff6" stroke-width="1.600" stroke-linecap="round" opacity=".55"/><ellipse cy="10" rx="34" ry="6" fill="#16221f" stroke="#00ffcc" stroke-width=".8"/><ellipse cy="2" rx="62" ry="9.500" fill="url(#ws-rumpf)" stroke="#00ffcc" stroke-width="1.300"/><path d="M-50-1Q0-8 50-1" fill="none" stroke="#d8fff6" stroke-width=".8" opacity=".35"/><g class="ws-lichter" fill="#fff"><circle cx="-45" cy="4.2" r="2.1"/><circle cx="-30" cy="6.4" r="2.1"/><circle cx="-15" cy="7.6" r="2.1"/><circle cx="0" cy="8" r="2.1"/><circle cx="15" cy="7.6" r="2.1"/><circle cx="30" cy="6.4" r="2.1"/><circle cx="45" cy="4.2" r="2.1"/></g></g><path class="ws-schlitz" d="M40 6.500L58 3"/>
+      <g class="ws-aus"><ellipse cy="10" rx="34" ry="6"/><path d="M-27-2A27 37 0 0 1 27-2Z"/><ellipse cy="2" rx="62" ry="9.500"/></g></g></g>
+    <path class="ws-funken" style="animation-delay:0.90s" d="M220 136l-9 7M226 137l-2 10M232 136l8 8"/><path class="ws-funken" style="animation-delay:1.70s" d="M220 136l-9 7M226 137l-2 10M232 136l8 8"/><path class="ws-funken" style="animation-delay:2.50s" d="M220 136l-9 7M226 137l-2 10M232 136l8 8"/><circle class="ws-rauch" cx="224" cy="68" r="8" style="animation-delay:2.70s;--rx:-20px"/><circle class="ws-rauch" cx="232" cy="68" r="10" style="animation-delay:2.83s;--rx:8px"/><circle class="ws-rauch" cx="218" cy="68" r="7" style="animation-delay:2.96s;--rx:-34px"/><circle class="ws-rauch" cx="229" cy="68" r="9" style="animation-delay:3.09s;--rx:22px"/>
+    <g class="ws-steht" style="transform-origin:90px 194px"><g transform="translate(90 194)"><g class="ws-anzug"><path d="M-9 -34H-4.5A3 3 0 0 1 -1.5 -31V-6A3 3 0 0 1 -4.5 -3H-9A3 3 0 0 1 -12 -6V-31A3 3 0 0 1 -9 -34ZM4.5 -34H9.0A3 3 0 0 1 12.0 -31V-6A3 3 0 0 1 9.0 -3H4.5A3 3 0 0 1 1.5 -6V-31A3 3 0 0 1 4.5 -34Z"/><path class="ws-schuh" d="M-16 0V-3A4 4 0 0 1-12-7H-1.500V0ZM16 0V-3A4 4 0 0 0 12-7H1.500V0Z"/><path d="M-15-57C-21-50-20-42-17-36" stroke-width="7.500"/><path class="ws-aermel" d="M-15-57C-21-50-20-42-17-36"/><circle class="ws-hand" cx="-16.500" cy="-33" r="3.600"/><path d="M-15-32L-16-56Q-15-63-8-64H8Q15-63 16-56L15-32Z"/><path class="ws-hemd" d="M-6-64L0-47L6-64Z"/><path class="ws-krawatte" d="M-2.200-63H2.200L1.500-59.500L3.200-50L0-46L-3.200-50L-1.500-59.500Z"/></g><g class="ws-kopf"><g transform="translate(-17.500-99) scale(.97)"><g stroke="#00ffcc" stroke-linecap="round" fill="none"><path d="M10.320 2.980L.6-5.200M25.680 2.980L35.400-5.200" stroke-width="1.5"/><circle cx=".6" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/><circle cx="35.400" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/><path fill="url(#ws-haut)" stroke-width=".9" d="M1.640 16.040A16.360 16.040 0 0 1 34.360 16.040C34.360 22.240 23.250 36 18 36C12.750 36 1.640 22.240 1.640 16.040Z"/><path fill="#001a0e" stroke-width=".6" d="M5.410 15.840A6.550 3.520 32 0 0 9.100 22.290A6.550 3.520 32 0 0 16.510 22.780A6.550 3.520 32 0 0 12.830 16.330A6.550 3.520 32 0 0 5.410 15.840ZM19.490 22.780A6.550 3.520-32 0 0 26.900 22.290A6.550 3.520-32 0 0 30.590 15.840A6.550 3.520-32 0 0 23.170 16.330A6.550 3.520-32 0 0 19.490 22.780Z"/><circle cx="9.490" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/><circle cx="26.510" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/></g></g></g><g transform="translate(14 -57)"><g class="ws-arm"><path class="ws-stahl" d="M-2.600 22H2.600V49C6.500 50.500 8 53.500 7.500 57L3.500 60.500V54.500H-3.500V60.500L-7.500 57C-8 53.500-6.500 50.500-2.600 49Z"/><path class="ws-arm-rand" d="M0 0V20"/><path class="ws-aermel" d="M0 0V20"/><circle class="ws-hand" cy="24" r="4"/></g></g></g></g>
+    <path class="ws-knall" d="M157 100l3-14M168 104l11-10M147 101l-7-11M171 114l13-1M143 110l-12-3"/>
+    <g class="ws-leine"><g transform="translate(380 25.5)"><g class="ws-blatt" style="--dx:-94px;--dy:90.5px;animation-delay:5.80s"><g stroke="#00ffcc"><path class="ws-papier" d="M-20 3H20A3 3 0 0 1 23 6V62A3 3 0 0 1 20 65H-20A3 3 0 0 1 -23 62V6A3 3 0 0 1 -20 3Z"/><path d="M-14.5 13H-10.5A1.5 1.5 0 0 1 -9 14.5V18.5A1.5 1.5 0 0 1 -10.5 20H-14.5A1.5 1.5 0 0 1 -16 18.5V14.5A1.5 1.5 0 0 1 -14.5 13Z"/><path d="M-14.500 16.5l2 2.200l4-5.200" stroke-width="1.700"/><path d="M-4 16.5H15"/><path d="M-14.5 25H-10.5A1.5 1.5 0 0 1 -9 26.5V30.5A1.5 1.5 0 0 1 -10.5 32H-14.5A1.5 1.5 0 0 1 -16 30.5V26.5A1.5 1.5 0 0 1 -14.5 25Z"/><path d="M-14.500 28.5l2 2.200l4-5.200" stroke-width="1.700"/><path d="M-4 28.5H11"/><path d="M-14.5 37H-10.5A1.5 1.5 0 0 1 -9 38.5V42.5A1.5 1.5 0 0 1 -10.5 44H-14.5A1.5 1.5 0 0 1 -16 42.5V38.5A1.5 1.5 0 0 1 -14.5 37Z"/><path d="M-14.500 40.5l2 2.200l4-5.200" stroke-width="1.700"/><path d="M-4 40.5H15"/><path d="M-14.5 49H-10.5A1.5 1.5 0 0 1 -9 50.5V54.5A1.5 1.5 0 0 1 -10.5 56H-14.5A1.5 1.5 0 0 1 -16 54.5V50.5A1.5 1.5 0 0 1 -14.5 49Z"/><path d="M-14.500 52.5l2 2.200l4-5.200" stroke-width="1.700"/><path d="M-4 52.5H8"/></g><path class="ws-klammer" d="M-1.5 -5H1.5A1.5 1.5 0 0 1 3 -3.5V6.5A1.5 1.5 0 0 1 1.5 8H-1.5A1.5 1.5 0 0 1 -3 6.5V-3.5A1.5 1.5 0 0 1 -1.5 -5Z"/></g></g><g transform="translate(446 30.3)"><g class="ws-blatt" style="--dx:-160px;--dy:85.7px;animation-delay:6.35s"><g stroke="#5ab4ff"><path class="ws-papier" d="M-20 3H20A3 3 0 0 1 23 6V62A3 3 0 0 1 20 65H-20A3 3 0 0 1 -23 62V6A3 3 0 0 1 -20 3Z"/><path d="M-16 13H-5M-16 18H-8M8 13H16"/><path d="M-16 28H16M-16 34H16M-16 40H16M-16 46H6" stroke-opacity=".65"/><path d="M-16 57C-12 50-10 60-7 55S-2 52 1 56"/></g><path class="ws-klammer" d="M-1.5 -5H1.5A1.5 1.5 0 0 1 3 -3.5V6.5A1.5 1.5 0 0 1 1.5 8H-1.5A1.5 1.5 0 0 1 -3 6.5V-3.5A1.5 1.5 0 0 1 -1.5 -5Z"/></g></g><g transform="translate(514 30.5)"><g class="ws-blatt" style="--dx:-228px;--dy:85.5px;animation-delay:6.90s"><g stroke="#ffcc44"><path class="ws-papier" d="M-20 3H20A3 3 0 0 1 23 6V62A3 3 0 0 1 20 65H-20A3 3 0 0 1 -23 62V6A3 3 0 0 1 -20 3Z"/><path d="M-6 11H6A2 2 0 0 1 8 13V18A2 2 0 0 1 6 20H-6A2 2 0 0 1 -8 18V13A2 2 0 0 1 -6 11Z"/><path d="M0 20V26M-10 32V26H10V32"/><path d="M-10 32l6 6l-6 6l-6-6zM10 32l6 6l-6 6l-6-6z"/><path d="M-10 44V50M10 44V50"/><path class="ws-k2" d="M-13.5 54A3.5 3.5 0 1 0 -6.5 54A3.5 3.5 0 1 0 -13.5 54ZM6.5 54A3.5 3.5 0 1 0 13.5 54A3.5 3.5 0 1 0 6.5 54Z"/></g><path class="ws-klammer" d="M-1.5 -5H1.5A1.5 1.5 0 0 1 3 -3.5V6.5A1.5 1.5 0 0 1 1.5 8H-1.5A1.5 1.5 0 0 1 -3 6.5V-3.5A1.5 1.5 0 0 1 -1.5 -5Z"/></g></g><g transform="translate(582 25.7)"><g class="ws-blatt" style="--dx:-296px;--dy:90.3px;animation-delay:7.45s"><g stroke="#b794ff"><path class="ws-papier" d="M-20 3H20A3 3 0 0 1 23 6V62A3 3 0 0 1 20 65H-20A3 3 0 0 1 -23 62V6A3 3 0 0 1 -20 3Z"/><path d="M-23 20H23M-12 8V1M12 8V1"/><path d="M-16.0 27h5.500v5.500h-5.500zM-7.5 27h5.500v5.500h-5.500zM1.0 27h5.500v5.500h-5.500zM9.5 27h5.500v5.500h-5.500zM-16.0 36h5.500v5.500h-5.500zM-7.5 36h5.500v5.500h-5.500zM1.0 36h5.500v5.500h-5.500zM9.5 36h5.500v5.500h-5.500zM-16.0 45h5.500v5.500h-5.500zM-7.5 45h5.500v5.500h-5.500zM9.5 45h5.500v5.500h-5.500zM-16.0 54h5.500v5.500h-5.500zM-7.5 54h5.500v5.500h-5.500zM1.0 54h5.500v5.500h-5.500zM9.5 54h5.500v5.500h-5.500z" stroke-width="1.100" stroke-opacity=".75"/><path class="ws-k3" d="M0 44.500h7v7h-7z"/><path d="M1 48l2 2l5-6.500" stroke-width="1.800" stroke="#fff"/></g><path class="ws-klammer" d="M-1.5 -5H1.5A1.5 1.5 0 0 1 3 -3.5V6.5A1.5 1.5 0 0 1 1.5 8H-1.5A1.5 1.5 0 0 1 -3 6.5V-3.5A1.5 1.5 0 0 1 -1.5 -5Z"/></g></g></g>
+  </svg>
+  <!-- WERKSTATT-GRAFIK-ENDE -->
   <p class="byline"><em>Druckvorlagen zu den Büchern — jeder Band hat sein eigenes Paket.</em></p>
 
   <article id="content">
@@ -219,36 +325,36 @@
       Wähle den Band:
     </p>
 
-    <div class="box" style="display:flex; flex-wrap:wrap; align-items:flex-start;">
-      <a href="werkstatt-band1.html" style="flex:0 0 110px; margin:0 1.5em 1em 0;"><img src="grapheneos-handbuch-cover.jpg" alt="Cover Band 1: GrapheneOS" style="width:110px; border:1px solid #333; border-radius:4px;"></a>
-      <div style="flex:1 1 12em; min-width:0; overflow-wrap:break-word;">
-        <h3><a href="werkstatt-band1.html">Band 1 · GrapheneOS: Android im Überwachungszeitalter</a></h3>
-        <p style="margin:0 0 0.6em 0;">Fünf Prinzip-Blätter ohne Menüpfade: Installations-Checkliste, App-Strategie-Bogen, Nutzerprofile-Plan, Reise-OpSec-Checkliste, Notfallzettel „Handy weg".</p>
-        <a class="btn" href="werkstatt-band1.html" style="display:inline-block; padding:0.5em 1.1em; border:1px solid #00ffcc; border-radius:8px; font-weight:bold;">Zum Paket Band 1</a>
+    <div class="box paket">
+      <a href="werkstatt-band1.html"><img src="grapheneos-handbuch-cover.jpg" alt="Cover Band 1: GrapheneOS"></a>
+      <div>
+        <h3><a href="werkstatt-band1.html">Band 1 · GrapheneOS: Android im Überwachungs&shy;zeitalter</a></h3>
+        <p>Fünf Prinzip-Blätter ohne Menüpfade: Installations-Checkliste, App-Strategie-Bogen, Nutzerprofile-Plan, Reise-OpSec-Checkliste, Notfallzettel „Handy weg“.</p>
+        <a class="btn" href="werkstatt-band1.html">Zum Paket Band 1</a>
       </div>
     </div>
-    <div class="box" style="display:flex; flex-wrap:wrap; align-items:flex-start;">
-      <a href="werkstatt-band2.html" style="flex:0 0 110px; margin:0 1.5em 1em 0;"><img src="souveraenitaet-handbuch-cover.jpg" alt="Cover Band 2: Digitale Souveränität" style="width:110px; border:1px solid #333; border-radius:4px;"></a>
-      <div style="flex:1 1 12em; min-width:0; overflow-wrap:break-word;">
+    <div class="box paket">
+      <a href="werkstatt-band2.html"><img src="souveraenitaet-handbuch-cover.jpg" alt="Cover Band 2: Digitale Souveränität"></a>
+      <div>
         <h3><a href="werkstatt-band2.html">Band 2 · Digitale Souveränität: Das vollständige System</a></h3>
-        <p style="margin:0 0 0.6em 0;">Vier Vorlagen: DSGVO-Schreiben an Data Broker, Antrag Melderegister-Sperren mit ePA-Widerspruch, Netzwerk-Zonenplan, Notfallzettel Passwortmanager.</p>
-        <a class="btn" href="werkstatt-band2.html" style="display:inline-block; padding:0.5em 1.1em; border:1px solid #00ffcc; border-radius:8px; font-weight:bold;">Zum Paket Band 2</a>
+        <p>Vier Vorlagen: DSGVO-Schreiben an Data Broker, Antrag Melderegister-Sperren mit ePA-Widerspruch, Netzwerk-Zonenplan, Notfallzettel Passwortmanager.</p>
+        <a class="btn" href="werkstatt-band2.html">Zum Paket Band 2</a>
       </div>
     </div>
-    <div class="box" style="display:flex; flex-wrap:wrap; align-items:flex-start;">
-      <a href="werkstatt-band3.html" style="flex:0 0 110px; margin:0 1.5em 1em 0;"><img src="dezentrales-system-handbuch-cover.jpg" alt="Cover Band 3: Das dezentrale System" style="width:110px; border:1px solid #333; border-radius:4px;"></a>
-      <div style="flex:1 1 12em; min-width:0; overflow-wrap:break-word;">
+    <div class="box paket">
+      <a href="werkstatt-band3.html"><img src="dezentrales-system-handbuch-cover.jpg" alt="Cover Band 3: Das dezentrale System"></a>
+      <div>
         <h3><a href="werkstatt-band3.html">Band 3 · Das dezentrale System: Bitcoin. Aktien. Echtes Eigentum.</a></h3>
-        <p style="margin:0 0 0.6em 0;">Vier Prinzip-Blätter ohne Anbieternamen: Kaufweg-Entscheidungsbaum, UTXO-Label-Karte, Eigentums-Checkliste Aktien, Steuer-Unterlagen zum Jahresende.</p>
-        <a class="btn" href="werkstatt-band3.html" style="display:inline-block; padding:0.5em 1.1em; border:1px solid #00ffcc; border-radius:8px; font-weight:bold;">Zum Paket Band 3</a>
+        <p>Vier Prinzip-Blätter ohne Anbieternamen: Kaufweg-Entscheidungsbaum, UTXO-Label-Karte, Eigentums-Checkliste Aktien, Steuer-Unterlagen zum Jahresende.</p>
+        <a class="btn" href="werkstatt-band3.html">Zum Paket Band 3</a>
       </div>
     </div>
-    <div class="box" style="display:flex; flex-wrap:wrap; align-items:flex-start;">
-      <a href="werkstatt-paket.html" style="flex:0 0 110px; margin:0 1.5em 1em 0;"><img src="bitcoin-verwahrung-handbuch-cover.jpg" alt="Cover Band 4: Die eigene Bank" style="width:110px; border:1px solid #333; border-radius:4px;"></a>
-      <div style="flex:1 1 12em; min-width:0; overflow-wrap:break-word;">
+    <div class="box paket">
+      <a href="werkstatt-paket.html"><img src="bitcoin-verwahrung-handbuch-cover.jpg" alt="Cover Band 4: Die eigene Bank"></a>
+      <div>
         <h3><a href="werkstatt-paket.html">Band 4 · Die eigene Bank: Bitcoin meisterlich verwahren</a></h3>
-        <p style="margin:0 0 0.6em 0;">Zehn Blätter plus zwei Offline-Werkzeuge: Würfelprotokolle, Passphrase-Blatt, Restore-Drill, Signatur-Anker, Multisig- und Erben-Anleitung, Prüftag-Kalender.</p>
-        <a class="btn" href="werkstatt-paket.html" style="display:inline-block; padding:0.5em 1.1em; border:1px solid #00ffcc; border-radius:8px; font-weight:bold;">Zum Paket Band 4</a>
+        <p>Zehn Blätter plus zwei Offline-Werkzeuge: Würfelprotokolle, Passphrase-Blatt, Restore-Drill, Signatur-Anker, Multisig- und Erben-Anleitung, Prüftag-Kalender.</p>
+        <a class="btn" href="werkstatt-paket.html">Zum Paket Band 4</a>
       </div>
     </div>
 
