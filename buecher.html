@@ -540,6 +540,10 @@
       .book-overview { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       h1 { font-size: 1.6em; }
     }
+    /* Wer am Gerät weniger Bewegung eingestellt hat, sieht die Seite still */
+    @media (prefers-reduced-motion: reduce) {
+      .stars-bg::before, .stars-bg::after, .nebula, .shooting-star, .ufo, .ufo-light, .book-cover img, .book-cover.placeholder, .ov-covers img { animation: none !important; }
+    }
   </style>
   <link rel="stylesheet" href="/yt-zwei-klick.css">
 </head>

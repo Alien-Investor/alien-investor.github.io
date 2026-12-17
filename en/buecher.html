@@ -540,6 +540,10 @@
       .book-overview { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       h1 { font-size: 1.6em; }
     }
+    /* Visitors who prefer reduced motion see a still page */
+    @media (prefers-reduced-motion: reduce) {
+      .stars-bg::before, .stars-bg::after, .nebula, .shooting-star, .ufo, .ufo-light, .book-cover img, .book-cover.placeholder, .ov-covers img { animation: none !important; }
+    }
   </style>
   <link rel="canonical" href="/en/buecher.html">
   <link rel="alternate" hreflang="de" href="/buecher.html">
