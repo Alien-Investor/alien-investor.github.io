@@ -278,6 +278,29 @@
       .nebula, .stars-bg::before, .stars-bg::after { animation: none; }
       .shooting-star { display: none; }
     }
+
+    .nl-box { display: flex; align-items: center; gap: 22px; border: 1px solid rgba(0,255,204,0.35); background: rgba(0,255,204,0.04);
+      border-radius: 10px; padding: 18px 22px; margin: 0 0 2em; view-timeline: --nl-box block; }
+    .nl-box h3 { margin: 0 0 6px; }
+    .nl-box p { color: #aaa; font-size: 0.95em; margin: 0 0 14px; }
+    .nl-box .cta-btn { padding: 10px 24px; font-size: 0.95em; text-decoration: none; }
+    .nm-post { flex: 0 0 128px; width: 128px; height: auto; overflow: visible; }
+    .nm-ufo { filter: drop-shadow(0 0 6px rgba(0,255,204,0.5)); }
+    .nm-brief { transform: translate(70px,96px) rotate(-6deg); }
+    @media (max-width: 560px) {
+      .nl-box { flex-direction: column; gap: 10px; text-align: center; }
+    }
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .nm-flug, .nm-strahl, .nm-brief { animation: linear both; animation-timeline: --nl-box; animation-range: entry 30% cover 44%; }
+        .nm-flug { animation-name: nm-flug; }
+        .nm-strahl { animation-name: nm-strahl; }
+        .nm-brief { animation-name: nm-brief; }
+      }
+    }
+    @keyframes nm-flug { 0% { opacity: 0; transform: translate(-70px,-16px) rotate(8deg); } 15% { opacity: 1; } 48%, 100% { opacity: 1; transform: none; } }
+    @keyframes nm-strahl { 0%, 48% { opacity: 0; } 62%, 100% { opacity: 1; } }
+    @keyframes nm-brief { 0%, 55% { opacity: 0; transform: translate(70px,56px) scale(.2); } 66% { opacity: 1; } 100% { opacity: 1; transform: translate(70px,96px) rotate(-6deg); } }
     /* GUIDES-GRAFIK-CSS-ANFANG (erzeugt von ~/Skripte/website-grafik, nicht von Hand ändern) */
     .gb-hero { display:block; width:100%; max-width:660px; height:auto; margin:.2em auto 1em; overflow:visible; }
     .gb-hero path { stroke-linecap:round; stroke-linejoin:round; }
@@ -420,6 +443,17 @@
         <div class="meta">22 Seiten · Deutsch und Englisch · Ausgabe Dezember 2026</div>
       </li>
     </ul>
+
+    <div class="nl-box">
+      <svg class="nm-post" viewBox="0 0 140 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="nm-haut" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#3db86a"/><stop offset=".7" stop-color="#1a6635"/><stop offset="1" stop-color="#0a2016"/></radialGradient><linearGradient id="nm-rumpf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7474"/><stop offset=".5" stop-color="#2a3a3c"/><stop offset="1" stop-color="#0d1616"/></linearGradient><radialGradient id="nm-glas" cx="50%" cy="85%" r="80%"><stop offset="0" stop-color="#5fffe0" stop-opacity=".5"/><stop offset=".6" stop-color="#14413c" stop-opacity=".75"/><stop offset="1" stop-color="#0a1a1e" stop-opacity=".85"/></radialGradient><linearGradient id="nm-licht" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fffe8" stop-opacity=".6"/><stop offset="1" stop-color="#00ffcc" stop-opacity="0"/></linearGradient></defs><path class="nm-strahl" fill="url(#nm-licht)" d="M52 52L26 130H114L88 52Z"/><g class="nm-brief"><g transform="scale(1.100)"><path d="M-16 -12.5H16A3 3 0 0 1 19 -9.5V9.5A3 3 0 0 1 16 12.5H-16A3 3 0 0 1 -19 9.5V-9.5A3 3 0 0 1 -16 -12.5Z" fill="#f6f3ea" stroke="#fffdf5" stroke-width=".8"/><path d="M-18-11L0 2.500L18-11M-18 11.500L-6-1.500M18 11.500L6-1.500" fill="none" stroke="#b5ae9b" stroke-width="1.300"/><circle cy="1" r="7.200" fill="#0c3f36"/><g transform="translate(0 1.600) scale(1.200)"><path d="M-2-3.600L-3.400-5.600M2-3.600L3.400-5.600" stroke="#00ffcc" stroke-width=".9"/><path d="M-3.600-1C-3.600-4.600 3.600-4.600 3.600-1C3.600 2 1.200 4.400 0 4.400S-3.600 2-3.600-1Z" fill="#00ffcc"/><path d="M-2.900-1.300C-1.700-1.500-.6-.6-.5.700C-1.700.800-2.700.1-2.900-1.300ZM2.900-1.300C1.700-1.500.6-.6.5.700C1.700.800 2.700.1 2.900-1.300Z" fill="#04211c"/></g></g></g><g class="nm-flug"><g transform="translate(70 42) scale(.98)"><g class="nm-ufo"><path d="M-27-2A27 37 0 0 1 27-2Z" fill="url(#nm-glas)"/><g transform="translate(-13-27.500) scale(.72)"><g stroke="#00ffcc" stroke-linecap="round" fill="none"><path d="M10.320 2.980L.6-5.200M25.680 2.980L35.400-5.200" stroke-width="1.5"/><circle cx=".6" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/><circle cx="35.400" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/><path fill="url(#nm-haut)" stroke-width=".9" d="M1.640 16.040A16.360 16.040 0 0 1 34.360 16.040C34.360 22.240 23.250 36 18 36C12.750 36 1.640 22.240 1.640 16.040Z"/><path fill="#001a0e" stroke-width=".6" d="M5.410 15.840A6.550 3.520 32 0 0 9.100 22.290A6.550 3.520 32 0 0 16.510 22.780A6.550 3.520 32 0 0 12.830 16.330A6.550 3.520 32 0 0 5.410 15.840ZM19.490 22.780A6.550 3.520-32 0 0 26.900 22.290A6.550 3.520-32 0 0 30.590 15.840A6.550 3.520-32 0 0 23.170 16.330A6.550 3.520-32 0 0 19.490 22.780Z"/><circle cx="9.490" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/><circle cx="26.510" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/></g></g><path d="M-27-2A27 37 0 0 1 27-2" fill="none" stroke="#00ffcc" stroke-width="1.400"/><path d="M-19-14Q-16-26-7-31" fill="none" stroke="#d8fff6" stroke-width="1.600" stroke-linecap="round" opacity=".55"/><ellipse cy="10" rx="34" ry="6" fill="#16221f" stroke="#00ffcc" stroke-width=".8"/><ellipse cy="2" rx="62" ry="9.500" fill="url(#nm-rumpf)" stroke="#00ffcc" stroke-width="1.300"/><path d="M-50-1Q0-8 50-1" fill="none" stroke="#d8fff6" stroke-width=".8" opacity=".35"/><g class="nm-lichter" fill="#fff"><circle cx="-45" cy="4.2" r="2.1"/><circle cx="-30" cy="6.4" r="2.1"/><circle cx="-15" cy="7.6" r="2.1"/><circle cx="0" cy="8" r="2.1"/><circle cx="15" cy="7.6" r="2.1"/><circle cx="30" cy="6.4" r="2.1"/><circle cx="45" cy="4.2" r="2.1"/></g></g></g></g></svg>
+      <div>
+        <h3>Neue Guides mitbekommen</h3>
+        <p>Im Newsletter steht, wenn ein neuer Guide oder eine neue Ausgabe erscheint, dazu Analysen und Gedanken zu Bitcoin,
+        Aktien und Privatsphäre. Meist einmal im Monat, auf Deutsch und Englisch, mit Abmeldelink in jeder Mail.
+        Freiwillig: Für die Guides brauchst du ihn nicht.</p>
+        <a class="cta-btn" href="newsletter.html">Zum Newsletter</a>
+      </div>
+    </div>
 
     <p style="color:#aaa;">
       <strong style="color:#ccc;">Teilen ist ausdrücklich erwünscht:</strong> Gib die Guides weiter, am besten unverändert, dann weiß jeder,
