@@ -59,6 +59,10 @@
       0%   { opacity: 0.5; transform: scale(1); }
       100% { opacity: 0.8; transform: scale(1.04); }
     }
+    /* Wer am Gerät weniger Bewegung eingestellt hat, sieht die Seite still */
+    @media (prefers-reduced-motion: reduce) {
+      .stars-bg::before, .nebula { animation: none !important; }
+    }
 
     /* Layout */
     .wrap {
