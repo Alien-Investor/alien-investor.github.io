@@ -154,6 +154,10 @@
       0%, 100% { opacity: 1; }
       50%      { opacity: 0.25; }
     }
+    /* Visitors who prefer reduced motion see a still page */
+    @media (prefers-reduced-motion: reduce) {
+      .stars-bg::before, .nebula, .shooting-star, .ufo, .ufo-light { animation: none !important; }
+    }
 
     /* --- HEADER / BANNER --- */
     header {

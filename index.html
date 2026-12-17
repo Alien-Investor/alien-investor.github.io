@@ -153,6 +153,10 @@
       0%, 100% { opacity: 1; }
       50%      { opacity: 0.25; }
     }
+    /* Wer am Gerät weniger Bewegung eingestellt hat, sieht die Seite still */
+    @media (prefers-reduced-motion: reduce) {
+      .stars-bg::before, .nebula, .shooting-star, .ufo, .ufo-light { animation: none !important; }
+    }
 
     /* --- HEADER / BANNER --- */
     header {
