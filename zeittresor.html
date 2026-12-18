@@ -469,12 +469,37 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
     else return;
     w.meldungen.push(text);
   }
+  // Kerstins Stimme wie in Indie-Spielen: Beim Auftippen piept jeder dritte Buchstabe kurz. Die Höhe hängt am Buchstaben
+  // (Vokale höher), so klingt derselbe Satz immer gleich. Gehört zum Ton, „Ton: aus“ schaltet auch sie ab.
+  const TIPPEN = 45, PLAPPER_JEDER = 3, BUCHSTABE = /\p{L}/u;
+  let plapperZahl = 0;
+  function plapperTon(z) {
+    const c = z.toLowerCase(), f = ('aeiouyäöü'.includes(c) ? 660 : 540) + (c.charCodeAt(0) % 5) * 22;
+    plapperZahl++;
+    ton([f], { dauer: .045, laut: .035, ende: f * .9 });
+  }
+  function plappern(m, von, bis) {
+    const text = meldung(m);
+    for (let i = von; i < Math.min(bis, text.length); i++) {
+      if (!BUCHSTABE.test(text[i])) continue;
+      m.laut = (m.laut || 0) + 1;
+      if (m.laut % PLAPPER_JEDER === 1) plapperTon(text[i]);
+    }
+  }
   function bordSchritt(dt) {
     const b = w.bord;
-    if (b.jetzt && (b.jetzt.zeit += dt) >= b.jetzt.dauer) b.jetzt = null;
+    if (b.jetzt) {
+      const vorher = Math.ceil(b.jetzt.zeit * TIPPEN);
+      b.jetzt.zeit += dt;
+      if (!ruhig.matches) plappern(b.jetzt, vorher, Math.ceil(b.jetzt.zeit * TIPPEN));
+      if (b.jetzt.zeit >= b.jetzt.dauer) b.jetzt = null;
+    }
     if (!b.jetzt && b.liste.length) {
       b.jetzt = b.liste.shift();
-      $('bord-vorlesen').textContent = meldung(b.jetzt);
+      const text = meldung(b.jetzt);
+      $('bord-vorlesen').textContent = text;
+      // Bewegung reduzieren: Der Satz steht sofort da, Kerstin piept nur kurz an
+      if (ruhig.matches) [...text].filter(z => BUCHSTABE.test(z)).slice(0, 4).forEach((z, i) => setTimeout(() => plapperTon(z), i * 75));
     }
   }
   // Meldungen, die vom Zustand abhängen (die übrigen lösen die Ereignisse selbst aus)
@@ -909,7 +934,7 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
       return { text, an: false };
     }
     const text = meldung(m);
-    return { text: ruhig.matches ? text : text.slice(0, Math.max(1, Math.ceil(m.zeit * 45))), an: true };
+    return { text: ruhig.matches ? text : text.slice(0, Math.max(1, Math.ceil(m.zeit * TIPPEN))), an: true };
   }
   function anzeigen(immer) {
     const rest = Math.max(0, Math.ceil(DAUER - w.t - w.gefressen)), zeit = `${(rest / 60) | 0}:${String(rest % 60).padStart(2, '0')}`;
@@ -1244,6 +1269,7 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
     // Stück im Element und was nach dem Ende käme (Folge der Stücke), dazu die Erfolgsmelodie
     musik: () => ({ nr: musikNr, geladen: musikGeladen, src: musik.src, jingle: JINGLE ? quelle(JINGLE) : '' }),
     musikEnde: () => musik.dispatchEvent(new Event('ended')),
+    plappern: () => plapperZahl,
     level: () => levelNr,
     zuLevel: nr => karte(nr),
     boerseNutzen: an => { testBoerse = an; },
