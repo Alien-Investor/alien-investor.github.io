@@ -2,13 +2,14 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <title>📊 Berkshire Hathaway B (BRK.B) – Aktienanalyse für langfristige Eigentümer | Alien Investor</title>
+  <title>Berkshire Hathaway B (BRK.B) – Die Festung nach Buffett | Alien Investor</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Aktienanalyse Berkshire Hathaway B (BRK.B) – Geschäftsmodell, Cash-Berg, Panzer-Bilanz, Bewertung, Chancen & Risiken. Langfristige Einordnung aus Eigentümer-Perspektive. Keine Finanzberatung.">
+  <meta name="description" content="Aktienanalyse Berkshire Hathaway (BRK.B) nach den Q3-Zahlen 2026 und dem Tod von Warren Buffett: KGV 16 nach GAAP, rund 26 auf das operative Ergebnis, Kurs/Buchwert 1,61, 352 Mrd. USD Cash und T-Bills, Rückkäufe unter Greg Abel. Einordnung aus Eigentümer-Sicht.">
+  <link rel="alternate" hreflang="en" href="/en/berkshire-hathaway-brkb-analyse.html">
   <style>
     body { background-color: #000; color: #fff; font-family: Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: auto; padding: 0 15px 20px 15px; }
     h1, h2, h3 { color: #00ffcc; }
-    h1 { margin-top: 40px; text-align: center; }
+    h1 { margin-top: 40px; text-align: center; overflow-wrap: break-word; hyphens: auto; }
     a { color: #00ffcc; text-decoration: none; transition: all 0.2s ease; }
     a:hover { color: #fff; text-shadow: 0 0 8px #00ffcc; }
     code { background-color: #111; padding: 0.2em 0.4em; border-radius: 4px; color: #0f0; font-family: monospace; }
@@ -16,8 +17,6 @@
     .byline { margin-top: -0.8em; margin-bottom: 2em; color: #ccc; font-style: italic; text-align: center; }
     blockquote { border-left: 3px solid #00ffcc; margin: 2em 0; padding: 0.5em 1em; color: #ddd; background: #050505; font-style: italic; }
     .box { border: 1px solid #00ffcc; background: #050505; padding: 1.5em; border-radius: 8px; margin: 2em 0; box-shadow: 0 0 10px rgba(0, 255, 204, 0.1); }
-    .recommendation-box { margin: 2em 0; padding: 1em; border: 1px dashed #00ffcc; border-radius: 8px; text-align: center; background-color: #050505; }
-    .recommendation-box h3 { margin-top: 0; font-size: 1.1em; color: #00ffcc; }
     .like-button { margin: 3em 0; display: flex; align-items: center; justify-content: center; gap: 1em; }
     .like-button button { background: #000; color: #00ffcc; border: 1px solid #00ffcc; padding: 0.6em 1.2em; border-radius: 8px; cursor: pointer; font-weight: bold; transition: all 0.2s ease; }
     .like-button button:hover { background: #00ffcc; color: #000; box-shadow: 0 0 15px #00ffcc; }
@@ -27,6 +26,119 @@
     footer { margin-top: 60px; padding: 20px; font-size: 0.85em; color: #666; border-top: 1px solid #222; text-align: center; }
     ul { padding-left: 1.2em; }
     li { margin-bottom: 0.5em; }
+
+    /* Analyzer Screenshot */
+    .analyzer-img { width: 100%; border-radius: 8px; border: 1px solid #1a1a1a; margin: 1.5em 0; display: block; cursor: zoom-in; transition: border-color 0.2s; }
+    .analyzer-img:hover { border-color: #00ffcc; }
+    .img-caption { font-size: 0.82em; color: #666; text-align: center; margin-top: -1em; margin-bottom: 1.5em; font-style: italic; }
+    .img-caption .zoom-hint { color: #00ffcc; opacity: 0.5; font-style: normal; font-size: 0.9em; }
+
+    /* Kennzahlen-Tabelle */
+    .kpi-table { width: 100%; border-collapse: collapse; margin: 1.5em 0; font-size: 0.95em; }
+    .kpi-table th { background: #050505; color: #00ffcc; border-bottom: 1px solid #00ffcc; padding: 8px 12px; text-align: left; }
+    .kpi-table td { padding: 7px 12px; border-bottom: 1px solid #111; }
+    .kpi-table tr:last-child td { border-bottom: none; }
+    .kpi-table .val { color: #00ffcc; font-weight: bold; font-family: monospace; }
+
+    /* Ampel Scorecard */
+    .ampel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 1.5em 0; }
+    @media (max-width: 480px) { .ampel-grid { grid-template-columns: 1fr; } }
+    .ampel-item { background: #050505; border: 1px solid #1a1a1a; border-radius: 6px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; }
+    .ampel-item .label { font-size: 0.88em; color: #ccc; }
+    .ampel-item .value { font-family: monospace; font-size: 0.9em; color: #fff; margin: 0 8px; }
+    .badge { font-size: 0.72em; font-weight: bold; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+    .badge-gut      { background: #003d1a; color: #00cc66; border: 1px solid #00cc66; }
+    .badge-stark    { background: #003d1a; color: #00ff88; border: 1px solid #00ff88; }
+    .badge-negativ  { background: #3d0000; color: #ff4444; border: 1px solid #ff4444; }
+    .badge-teuer    { background: #3d2000; color: #ffaa00; border: 1px solid #ffaa00; }
+    .badge-gering   { background: #1a1a00; color: #cccc00; border: 1px solid #cccc00; }
+    .badge-rueck    { background: #001a3d; color: #44aaff; border: 1px solid #44aaff; }
+    .badge-na       { background: #1a1a1a; color: #888; border: 1px solid #444; }
+
+    /* Wettbewerber-Tabelle */
+    .comp-table { width: 100%; border-collapse: collapse; margin: 1.5em 0; font-size: 0.9em; }
+    .comp-table th { background: #050505; color: #00ffcc; border-bottom: 1px solid #00ffcc; padding: 8px 10px; text-align: left; font-size: 0.85em; }
+    .comp-table td { padding: 8px 10px; border-bottom: 1px solid #111; }
+    .comp-table .highlight { color: #00ffcc; font-weight: bold; }
+    .comp-table tr:last-child td { border-bottom: none; }
+
+    /* Chart Container */
+    .chart-wrap { background: #050505; border: 1px solid #1a1a1a; border-radius: 8px; padding: 1.5em 1em 1em 1em; margin: 1.5em 0; overflow-x: auto; }
+    .chart-title { font-size: 0.85em; color: #888; text-align: center; margin-bottom: 0.8em; font-family: monospace; letter-spacing: 1px; text-transform: uppercase; }
+    .chart-legend { display: flex; gap: 1.5em; justify-content: center; margin-top: 0.8em; font-size: 0.8em; color: #aaa; }
+    .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+    /* AKTIE-BRK-CSS-ANFANG (erzeugt von ~/Skripte/website-grafik, nicht von Hand ändern) */
+    .bk-hero { display:block; width:100%; max-width:720px; height:auto; margin:0 auto 1.6em; overflow:visible; }
+    .bk-linien { filter:drop-shadow(0 0 3px rgba(0,255,204,0.4)); }
+    .bk-linien path { fill:none; stroke:#00ffcc; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .bk-linien .bk-voll { fill:#04110f; }
+    .bk-schlitz { stroke:#00ffcc; stroke-width:4; stroke-linecap:round; }
+    .bk-griff path, .bk-griff circle { fill:none; stroke:#00ffcc; stroke-width:2; stroke-linecap:round; }
+    .bk-griff { filter:drop-shadow(0 0 3px rgba(0,255,204,0.5)); }
+    .bk-schirm { filter:drop-shadow(0 0 3px rgba(200,212,220,0.3)); }
+    .bk-schirm path { fill:none; stroke:#c8d4dc; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .bk-schirm .bk-dach { fill:#0b1618; }
+    .bk-tropfen { stroke:#6fa8b8; stroke-width:1.4; stroke-linecap:round; opacity:.35; }
+    .bk-tropfmuenze { fill:#3a2b05; stroke:#ffcc44; stroke-width:1.6; opacity:0; }
+    .bk-gras path { fill:none; stroke:#2c7d76; stroke-width:1.2; stroke-linecap:round; }
+    .bk-aktie path, .bk-aktie circle { stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .bk-aktie > g > path { fill:none; stroke:#00ffcc; }
+    .bk-aktie > g > .bk-papier { fill:#05201c; }
+    .bk-aktie { filter:drop-shadow(0 0 6px rgba(0,255,204,0.4)); }
+    .bk-zahlung { fill:#3a2b05; stroke:#ffcc44; stroke-width:1.6; }
+    .bk-netz { filter:drop-shadow(0 0 3px rgba(200,212,220,0.3)); }
+    .bk-netz path, .bk-netz ellipse { fill:none; stroke:#c8d4dc; stroke-linecap:round; stroke-linejoin:round; }
+    .bk-netz .bk-seil { stroke-width:1.2; stroke-opacity:.7; }
+    .bk-netz .bk-beutel { stroke-width:2; fill:rgba(200,212,220,0.04); }
+    .bk-netz .bk-masche { stroke-width:1.1; stroke-opacity:.45; stroke-dasharray:3 3; }
+    .bk-netz .bk-ring { stroke-width:2.6; }
+    .bk-fang path { stroke:#00ffcc; stroke-width:2.2; fill:#04110f; }
+    .bk-fang .bk-fluessig { fill:#00ffcc; stroke:none; opacity:.7; }
+    .bk-strahl { opacity:0; }
+    .bk-flug { transform:translate(470px,60px) scale(0.7); }
+    .bk-antl { transform-origin:10.300px 3px; transform:rotate(-30deg); }
+    .bk-antr { transform-origin:25.700px 3px; transform:rotate(30deg); }
+    .bk-ufo { filter:drop-shadow(0 0 7px rgba(0,255,204,0.55)); }
+    @media (prefers-reduced-motion: no-preference) {
+      .bk-linien path[pathLength] { stroke-dasharray:1 2; animation:bk-zeichnen 1s ease-out both; }
+      @keyframes bk-zeichnen { 0% { stroke-dashoffset:1.02; opacity:0; } 8% { opacity:1; } 100% { stroke-dashoffset:0; opacity:1; } }
+      @keyframes bk-ein { from { opacity:0; } to { opacity:1; } }
+      @keyframes bk-aus { from { opacity:1; } to { opacity:0; } }
+      @keyframes bk-flirren { 0% { opacity:0; } 20% { opacity:.9; } 40% { opacity:.25; } 60% { opacity:1; } 80% { opacity:.45; } 100% { opacity:.8; } }
+      .bk-schlitz { animation:bk-ein .4s ease-out 0.90s both; }
+      .bk-griff { animation:bk-ein .4s ease-out 1.00s both; }
+      .bk-rad { animation:bk-dreh 5.70s ease-in-out 3.40s both; }
+      .bk-gras { animation:bk-ein .6s ease-out 3.20s both; }
+      .bk-tropfen { animation:bk-regen .55s linear 6 backwards; }
+      .bk-tropfmuenze { animation:bk-tropf .5s ease-in both; }
+      .bk-strahl { animation:bk-strahl .9s ease-out 6.90s both; }
+      .bk-aktie { animation:bk-huepf .8s ease-in-out 7.10s both; }
+      .bk-z0 { animation:bk-roll0 .7s ease-out 7.40s both; }
+      .bk-z1 { animation:bk-roll1 .7s ease-out 7.55s both; }
+      .bk-fang { animation:bk-ein .3s ease-out 5.50s both; }
+      .bk-flug { animation:bk-flug 2.60s linear 3.60s both; }
+      .bk-antl { animation:bk-antl .6s ease-out 6.30s both; }
+      .bk-antr { animation:bk-antr .6s ease-out 6.30s both; }
+      @keyframes bk-dreh { 0% { transform:rotate(0); } 15.8% { transform:rotate(180deg); } 84.2% { transform:rotate(180deg); } 100% { transform:rotate(360deg); } }
+      @keyframes bk-regen { 0% { transform:translateY(-14px); opacity:0; } 30% { opacity:.8; } 100% { transform:translateY(10px); opacity:.2; } }
+      @keyframes bk-tropf { 0% { opacity:0; transform:translate(1px,-56px); } 15% { opacity:1; } 85% { opacity:1; } 100% { opacity:0; transform:translate(0,6px); } }
+      @keyframes bk-strahl { 0% { opacity:0; } 20% { opacity:.9; } 70% { opacity:.9; } 100% { opacity:0; } }
+      @keyframes bk-huepf { 0% { transform:translate(100px,113px); } 50% { transform:translate(45px,43px); } 100% { transform:none; } }
+      @keyframes bk-roll0 { 0% { opacity:0; transform:translate(-114px,-21px); } 20% { opacity:1; } 100% { opacity:1; transform:none; } }
+      @keyframes bk-roll1 { 0% { opacity:0; transform:translate(-134px,-21px); } 20% { opacity:1; } 100% { opacity:1; transform:none; } }
+      @keyframes bk-antl { from { transform:none; } 60% { transform:rotate(-38deg); } }
+      @keyframes bk-antr { from { transform:none; } 60% { transform:rotate(38deg); } }
+      @keyframes bk-flug { 0.0%{transform:translate(720.0px,-70.0px) rotate(0.0deg) scale(0.70)}3.8%{transform:translate(709.3px,-66.7px) rotate(-4.1deg) scale(0.70)}7.7%{transform:translate(680.9px,-57.8px) rotate(-7.0deg) scale(0.70)}11.5%{transform:translate(640.9px,-44.6px) rotate(-8.7deg) scale(0.70)}15.4%{transform:translate(595.0px,-28.4px) rotate(-9.3deg) scale(0.70)}19.2%{transform:translate(549.1px,-10.5px) rotate(-8.7deg) scale(0.70)}23.1%{transform:translate(509.1px,7.7px) rotate(-7.0deg) scale(0.70)}26.9%{transform:translate(480.7px,25.0px) rotate(-4.1deg) scale(0.70)}30.8%{transform:translate(470.0px,40.0px) rotate(-0.6deg) scale(0.70)}34.6%{transform:translate(470.0px,55.1px) rotate(0.0deg) scale(0.70)}38.5%{transform:translate(470.0px,72.2px) rotate(0.0deg) scale(0.70)}42.3%{transform:translate(470.0px,89.1px) rotate(0.0deg) scale(0.70)}46.2%{transform:translate(470.0px,103.7px) rotate(0.0deg) scale(0.70)}50.0%{transform:translate(470.0px,114.1px) rotate(0.0deg) scale(0.70)}53.8%{transform:translate(470.0px,118.0px) rotate(0.0deg) scale(0.70)}57.7%{transform:translate(470.0px,118.0px) rotate(0.0deg) scale(0.70)}61.5%{transform:translate(470.0px,118.0px) rotate(-0.0deg) scale(0.70)}65.4%{transform:translate(470.0px,118.0px) rotate(0.0deg) scale(0.70)}69.2%{transform:translate(470.0px,118.0px) rotate(0.0deg) scale(0.70)}73.1%{transform:translate(470.0px,118.0px) rotate(-0.0deg) scale(0.70)}76.9%{transform:translate(470.0px,114.8px) rotate(0.0deg) scale(0.70)}80.8%{transform:translate(470.0px,106.5px) rotate(0.0deg) scale(0.70)}84.6%{transform:translate(470.0px,95.2px) rotate(0.0deg) scale(0.70)}88.5%{transform:translate(470.0px,82.8px) rotate(0.0deg) scale(0.70)}92.3%{transform:translate(470.0px,71.5px) rotate(0.0deg) scale(0.70)}96.2%{transform:translate(470.0px,63.2px) rotate(0.0deg) scale(0.70)}100.0%{transform:translate(470.0px,60.0px) rotate(0.0deg) scale(0.70)} }
+      .bk-lichter circle { animation:bk-blink 1.2s ease-in-out 6; }
+      .bk-lichter circle:nth-child(2) { animation-delay:0.15s; }
+      .bk-lichter circle:nth-child(3) { animation-delay:0.30s; }
+      .bk-lichter circle:nth-child(4) { animation-delay:0.45s; }
+      .bk-lichter circle:nth-child(5) { animation-delay:0.60s; }
+      .bk-lichter circle:nth-child(6) { animation-delay:0.75s; }
+      .bk-lichter circle:nth-child(7) { animation-delay:0.90s; }
+      @keyframes bk-blink { 50% { opacity:.2; } }
+    }
+    /* AKTIE-BRK-CSS-ENDE */
   </style>
   <link rel="stylesheet" href="/tank-knopf.css?v=5a7d9687">
 </head>
@@ -36,356 +148,565 @@
     <a href="index.html"><svg class="ai-i ai-i-links" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Zurück zur Zentrale</a>
   </div>
 
-  <h1><svg style="width:1em;height:1em;vertical-align:-0.15em;filter:drop-shadow(0 0 3px #00ffcc88);" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-label="Aktienanalyse" role="img"><line x1="7" y1="3" x2="7" y2="7" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><rect x="4" y="7" width="6" height="9" rx="1" fill="#00ffcc"/><line x1="7" y1="16" x2="7" y2="21" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><line x1="16" y1="7" x2="16" y2="11" stroke="#00cc88" stroke-width="1.5" stroke-linecap="round"/><rect x="13" y="11" width="6" height="12" rx="1" fill="none" stroke="#00cc88" stroke-width="1.5"/><line x1="16" y1="23" x2="16" y2="27" stroke="#00cc88" stroke-width="1.5" stroke-linecap="round"/><line x1="25" y1="4" x2="25" y2="9" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><rect x="22" y="9" width="6" height="11" rx="1" fill="#00ffcc"/><line x1="25" y1="20" x2="25" y2="26" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/></svg> Berkshire Hathaway B (BRK.B) – finanzieller Bunker mit Panzer-Bilanz</h1>
-  <p class="byline"><em>von Alien Investor – Stand: Ende 2024 / Q3-Zahlen 2024</em></p>
+  <h1>Berkshire Hathaway B (BRK.B)<br><span style="font-size:0.6em; color:#aaa;">Die Festung nach Buffett</span></h1>
+  <p class="byline"><em>von Alien Investor – Stand: 19. Dezember 2026, nach den Zahlen zum dritten Quartal (ersetzt die Analyse vom November 2025)</em></p>
+  <!-- AKTIE-BRK-ANFANG -->
+  <svg class="bk-hero" viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animierte Grafik: Regen fällt auf einen Schirm, vom Rand tropfen Münzen in einen großen Tresor. Ein UFO mit einem Alien taucht ein riesiges Netz in die Ebene und holt nur ein kleines Haus und einen kleinen Kolben heraus. Dann hüpft eine Aktie vom Boden auf den Tresor, und zwei Münzen rollen dafür heraus.">
+    <defs><radialGradient id="bk-haut" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#3db86a"/><stop offset=".7" stop-color="#1a6635"/><stop offset="1" stop-color="#0a2016"/></radialGradient><linearGradient id="bk-rumpf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7474"/><stop offset=".5" stop-color="#2a3a3c"/><stop offset="1" stop-color="#0d1616"/></linearGradient><radialGradient id="bk-glas" cx="50%" cy="85%" r="80%"><stop offset="0" stop-color="#5fffe0" stop-opacity=".5"/><stop offset=".6" stop-color="#14413c" stop-opacity=".75"/><stop offset="1" stop-color="#0a1a1e" stop-opacity=".85"/></radialGradient><linearGradient id="bk-strahl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fffe8" stop-opacity=".55"/><stop offset="1" stop-color="#00ffcc" stop-opacity=".06"/></linearGradient><linearGradient id="bk-boden" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#00ffcc" stop-opacity="0"/><stop offset=".5" stop-color="#00ffcc" stop-opacity=".5"/><stop offset="1" stop-color="#00ffcc" stop-opacity="0"/></linearGradient></defs>
+    <path d="M0 228.5H640" stroke="url(#bk-boden)" stroke-width="1.500"/>
+    <g class="bk-gras"><path d="M372 228q-2-7-5-10M372 228q1-8 4-12M372 228v-9"/><path d="M418 228q-2-7-5-10M418 228q1-8 4-12M418 228v-9"/><path d="M528 228q-2-7-5-10M528 228q1-8 4-12M528 228v-9"/><path d="M572 228q-2-7-5-10M572 228q1-8 4-12M572 228v-9"/><path d="M606 228q-2-7-5-10M606 228q1-8 4-12M606 228v-9"/></g>
+    <g class="bk-regen"><path class="bk-tropfen" style="animation-delay:1.40s" d="M57 4v9"/><path class="bk-tropfen" style="animation-delay:1.95s" d="M70 11v9"/><path class="bk-tropfen" style="animation-delay:1.62s" d="M83 6v9"/><path class="bk-tropfen" style="animation-delay:2.17s" d="M96 13v9"/><path class="bk-tropfen" style="animation-delay:1.84s" d="M109 8v9"/><path class="bk-tropfen" style="animation-delay:1.51s" d="M122 15v9"/><path class="bk-tropfen" style="animation-delay:2.06s" d="M135 10v9"/><path class="bk-tropfen" style="animation-delay:1.73s" d="M148 5v9"/></g><g class="bk-schirm"><path class="bk-dach" pathLength="1" d="M49 50Q105 -12 161 50Q147.0 43 133.0 50Q119.0 43 105.0 50Q91.0 43 77.0 50Q63.0 43 49.0 50Z" style="animation-delay:1.00s"/><path pathLength="1" d="M105 19Q87 32 77.0 50M105 19Q123 32 133.0 50" style="animation-delay:1.20s"/><path pathLength="1" d="M105 19V112" style="animation-delay:1.10s"/></g>
+    <circle class="bk-tropfmuenze" style="animation-delay:2.00s" cx="160" cy="108" r="4"/><circle class="bk-tropfmuenze" style="animation-delay:2.30s" cx="160" cy="108" r="4"/><circle class="bk-tropfmuenze" style="animation-delay:2.60s" cx="160" cy="108" r="4"/><circle class="bk-tropfmuenze" style="animation-delay:2.90s" cx="160" cy="108" r="4"/>
+    <g class="bk-linien"><path class="bk-voll" pathLength="1" d="M46 112H224A6 6 0 0 1 230 118V219A6 6 0 0 1 224 225H46A6 6 0 0 1 40 219V118A6 6 0 0 1 46 112Z" style="animation-delay:0.20s"/><path class="bk-voll" pathLength="1" d="M92 172A36 36 0 1 0 164 172A36 36 0 1 0 92 172Z" style="animation-delay:0.50s"/><path pathLength="1" d="M102 172A26 26 0 1 0 154 172A26 26 0 1 0 102 172Z" style="animation-delay:0.70s"/><path pathLength="1" d="M85 148H88A2 2 0 0 1 90 150V158A2 2 0 0 1 88 160H85A2 2 0 0 1 83 158V150A2 2 0 0 1 85 148Z" style="animation-delay:0.80s"/><path pathLength="1" d="M85 184H88A2 2 0 0 1 90 186V194A2 2 0 0 1 88 196H85A2 2 0 0 1 83 194V186A2 2 0 0 1 85 184Z" style="animation-delay:0.80s"/><path pathLength="1" d="M54 225V228" style="animation-delay:0.80s"/><path pathLength="1" d="M216 225V228" style="animation-delay:0.80s"/></g><path class="bk-schlitz" d="M147 112H173"/><g class="bk-griff"><g transform="translate(128 172)"><g class="bk-rad"><path d="M0-17V17M-17 0H17M-12-12L12 12M12-12L-12 12"/><circle r="5"/></g></g></g>
+    <path class="bk-strahl" fill="url(#bk-strahl)" d="M458 68L266 224H330L482 68Z"/>
+    <g class="bk-aktie"><g transform="translate(200 97) rotate(-3) scale(.38)"><path class="bk-papier" d="M-65 -46H65A5 5 0 0 1 70 -41V41A5 5 0 0 1 65 46H-65A5 5 0 0 1 -70 41V-41A5 5 0 0 1 -65 -46Z"/><path d="M-61 -40H61A3 3 0 0 1 64 -37V37A3 3 0 0 1 61 40H-61A3 3 0 0 1 -64 37V-37A3 3 0 0 1 -61 -40Z" stroke-opacity=".5" stroke-width="1"/><path d="M-36-27H36" stroke-width="3.200"/><path d="M-50-13H50M-50-3H28" stroke-opacity=".55"/><g stroke="#ffcc44"><path d="M36 25v18l7-5l7 5V25" fill="#3a2b05"/><circle cx="43" cy="17" r="12" fill="#3a2b05"/><path d="M43 10.500l2 4.300l4.700.6l-3.500 3.200l.9 4.700l-4.100-2.300l-4.100 2.300l.9-4.700l-3.500-3.200l4.700-.6z" fill="#ffcc44" stroke="none"/></g><path d="M-52 29H16" stroke-opacity=".45" stroke-width="1.200"/></g></g>
+    <circle class="bk-zahlung bk-z0" cx="262" cy="223" r="4"/><circle class="bk-zahlung bk-z1" cx="282" cy="223" r="4"/>
+    <g class="bk-flug"><g transform="scale(1)"><g class="bk-netz"><path class="bk-seil" d="M-30 9L-62 96M30 9L62 96M0 12V86"/><path class="bk-beutel" d="M-66 96Q-60 150 0 150Q60 150 66 96"/><path class="bk-masche" d="M-48 104Q-34 138 -10 149M-24 104Q-17 138 -5 149M24 104Q17 138 5 149M48 104Q34 138 10 149M-58 118Q0 130 58 118M-44 136Q0 146 44 136"/><ellipse class="bk-ring" cx="0" cy="96" rx="66" ry="11"/><g class="bk-fang"><path d="M-30 144V128L-21 119L-12 128V144Z"/><path d="M-24 144V136H-18V144"/><path d="M12 118H20M14 118V128L8 141Q7 145 11 145H23Q27 145 26 141L20 128V118"/><path class="bk-fluessig" d="M10 138H24L26 142Q26 144 23 144H11Q8 144 8.500 142Z"/></g></g></g><g class="bk-ufo"><path d="M-27-2A27 37 0 0 1 27-2Z" fill="url(#bk-glas)"/><g transform="translate(-13-27.500) scale(.72)"><g stroke="#00ffcc" stroke-linecap="round" fill="none"><g class="bk-antl"><path d="M10.32 2.980L0.6-5.200" stroke-width="1.5"/><circle cx="0.6" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/></g><g class="bk-antr"><path d="M25.68 2.980L35.4-5.200" stroke-width="1.5"/><circle cx="35.4" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/></g><path fill="url(#bk-haut)" stroke-width=".9" d="M1.640 16.040A16.360 16.040 0 0 1 34.360 16.040C34.360 22.240 23.250 36 18 36C12.750 36 1.640 22.240 1.640 16.040Z"/><path fill="#001a0e" stroke-width=".6" d="M5.410 15.840A6.550 3.520 32 0 0 9.100 22.290A6.550 3.520 32 0 0 16.510 22.780A6.550 3.520 32 0 0 12.830 16.330A6.550 3.520 32 0 0 5.410 15.840ZM19.490 22.780A6.550 3.520-32 0 0 26.900 22.290A6.550 3.520-32 0 0 30.590 15.840A6.550 3.520-32 0 0 23.170 16.330A6.550 3.520-32 0 0 19.490 22.780Z"/><circle cx="9.490" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/><circle cx="26.510" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/></g></g><path d="M-27-2A27 37 0 0 1 27-2" fill="none" stroke="#00ffcc" stroke-width="1.400"/><path d="M-19-14Q-16-26-7-31" fill="none" stroke="#d8fff6" stroke-width="1.600" stroke-linecap="round" opacity=".55"/><ellipse cy="10" rx="34" ry="6" fill="#16221f" stroke="#00ffcc" stroke-width=".8"/><ellipse cy="2" rx="62" ry="9.500" fill="url(#bk-rumpf)" stroke="#00ffcc" stroke-width="1.300"/><path d="M-50-1Q0-8 50-1" fill="none" stroke="#d8fff6" stroke-width=".8" opacity=".35"/><g class="bk-lichter" fill="#fff"><circle cx="-45" cy="4.2" r="2.1"/><circle cx="-30" cy="6.4" r="2.1"/><circle cx="-15" cy="7.6" r="2.1"/><circle cx="0" cy="8" r="2.1"/><circle cx="15" cy="7.6" r="2.1"/><circle cx="30" cy="6.4" r="2.1"/><circle cx="45" cy="4.2" r="2.1"/></g></g></g>
+  </svg>
+  <!-- AKTIE-BRK-ENDE -->
 
   <article id="content">
+
     <p>
-      Berkshire Hathaway ist kein normales Unternehmen, sondern so etwas wie ein kapitalistischer Mothership-Tanker:
-      ein Mischkonzern mit gewaltigem Versicherungsarm, Eisenbahn, Energiegeschäft, Industrieunternehmen und einem
-      gigantischen Aktienportfolio – gesteuert von der Kapitalallokationsmaschine rund um Warren Buffett und sein Team.
-    </p>
-    <p>
-      Die Frage aus Eigentümer-Sicht: Ist die Berkshire-Hathaway-B-Aktie heute eher ein überteuerter Buffett-Kult
-      – oder ein solider „finanzieller Bunker“, der im aufgeblasenen Markt als Stabilitätsanker taugt?
+      Am 1. Dezember 2026 ist Warren Buffett im Alter von 96 Jahren gestorben. Am nächsten Handelstag schloss die B-Aktie von Berkshire Hathaway 0,4 % höher. Die Übergabe hatte Buffett lange vorbereitet: Greg Abel führt den Konzern seit dem 1. Januar 2026, im September gab Buffett auch den Vorsitz des Verwaltungsrats an seinen Sohn Howard ab. Für Eigentümer bleibt eine nüchterne Frage: Was ist die Festung ohne ihren Erbauer wert, und was kostet sie heute? Das KGV von 16 wirkt günstig. Auf das operative Ergebnis gerechnet liegt es bei rund 26, und der Kurs steht beim 1,6-Fachen des Buchwerts. Im dritten Quartal hat Abel eigene Aktien für 9,6 Mrd. USD zurückgekauft, im Schnitt zu rund 500 USD. Heute kostet die Aktie 576 USD. Diese Analyse ersetzt die Fassung vom November 2025.
     </p>
 
     <blockquote>
-      „Wenn Berkshire pleitegeht, ist Geld auf der Erde wahrscheinlich sowieso nichts mehr wert.“ <svg style="width:0.85em;height:1.1em;vertical-align:-0.2em;filter:drop-shadow(0 0 4px #00ffcc88);" viewBox="-4 -14 44 51" xmlns="http://www.w3.org/2000/svg" aria-label="Alien" role="img"><line x1="10.32" y1="2.98" x2="0.6" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="0.6" cy="-5.2" r="3" fill="#00ffcc"/><line x1="25.68" y1="2.98" x2="35.4" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="35.4" cy="-5.2" r="3" fill="#00ffcc"/><path fill="url(#ai-head-5b7eae)" stroke="#00ffcc" stroke-width="0.8" d="M1.64 16.04A16.36 16.04 0 0 1 34.36 16.04C34.36 22.24 23.25 36 18 36C12.75 36 1.64 22.24 1.64 16.04Z"/><path fill="#001a0e" stroke="#00ffcc" stroke-width="0.5" d="M5.41 15.84A6.55 3.52 32 0 0 9.1 22.29A6.55 3.52 32 0 0 16.51 22.78A6.55 3.52 32 0 0 12.83 16.33A6.55 3.52 32 0 0 5.41 15.84ZM19.49 22.78A6.55 3.52 -32 0 0 26.9 22.29A6.55 3.52 -32 0 0 30.59 15.84A6.55 3.52 -32 0 0 23.17 16.33A6.55 3.52 -32 0 0 19.49 22.78Z"/><circle cx="9.49" cy="17.35" r="0.9" fill="#00ffcc"/><circle cx="26.51" cy="17.35" r="0.9" fill="#00ffcc"/></svg>
+      „Ein Erbauer hinterlässt keine Gebrauchsanweisung. Er hinterlässt ein Gebäude, das ohne ihn stehen muss.“ <svg style="width:0.85em;height:1.1em;vertical-align:-0.2em;filter:drop-shadow(0 0 4px #00ffcc88);" viewBox="-4 -14 44 51" xmlns="http://www.w3.org/2000/svg" aria-label="Alien" role="img"><line x1="10.32" y1="2.98" x2="0.6" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="0.6" cy="-5.2" r="3" fill="#00ffcc"/><line x1="25.68" y1="2.98" x2="35.4" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="35.4" cy="-5.2" r="3" fill="#00ffcc"/><path fill="url(#ai-head-footer)" stroke="#00ffcc" stroke-width="0.8" d="M1.64 16.04A16.36 16.04 0 0 1 34.36 16.04C34.36 22.24 23.25 36 18 36C12.75 36 1.64 22.24 1.64 16.04Z"/><path fill="#001a0e" stroke="#00ffcc" stroke-width="0.5" d="M5.41 15.84A6.55 3.52 32 0 0 9.1 22.29A6.55 3.52 32 0 0 16.51 22.78A6.55 3.52 32 0 0 12.83 16.33A6.55 3.52 32 0 0 5.41 15.84ZM19.49 22.78A6.55 3.52 -32 0 0 26.9 22.29A6.55 3.52 -32 0 0 30.59 15.84A6.55 3.52 -32 0 0 23.17 16.33A6.55 3.52 -32 0 0 19.49 22.78Z"/><circle cx="9.49" cy="17.35" r="0.9" fill="#00ffcc"/><circle cx="26.51" cy="17.35" r="0.9" fill="#00ffcc"/></svg>
     </blockquote>
 
+    <!-- ═══════════════════════════════════════════════ -->
     <h2>1) Kurzüberblick</h2>
-    <ul>
-      <li><strong>Ticker:</strong> BRK.B (Class B Shares)</li>
-      <li><strong>Börse:</strong> New York Stock Exchange (NYSE)</li>
-      <li><strong>Branche:</strong> Mischkonzern / Versicherung &amp; Finanzdienstleistungen</li>
-      <li><strong>Aktueller Kurs (Ende 2024):</strong> grob 460–470 USD je BRK.B</li>
-      <li><strong>Marktkapitalisierung:</strong> &gt; 1 Billion USD – der erste Nicht-Tech-Konzern in diesem Club</li>
-      <li>
-        <strong>KGV:</strong> auf Basis der <em>operativen</em> Gewinne eher im Bereich Anfang 20.<br>
-        Auf GAAP-Basis (inklusive Bewertungsgewinnen/-verlusten) liegt das KGV deutlich niedriger, grob um 11.
-      </li>
-      <li>
-        <strong>Vergleich S&amp;P 500:</strong> Der S&amp;P 500 handelt oft im Bereich 24–28 KGV.
-        Berkshire ist also spürbar günstiger als der Gesamtmarkt – trotz Qualitätsstempel.
-      </li>
-    </ul>
+
+    <div class="table-scroll" style="overflow-x:auto">
+    <table class="kpi-table">
+      <thead><tr><th>Kennzahl</th><th>Wert</th></tr></thead>
+      <tbody>
+        <tr><td>Ticker</td><td class="val">BRK.B (NYSE), daneben BRK.A (1 A-Aktie = 1.500 B-Aktien)</td></tr>
+        <tr><td>Kurs (Schluss 18.12.2026)</td><td class="val">576,17 USD</td></tr>
+        <tr><td>Seit der letzten Analyse</td><td class="val">+12,1 % (Schluss 28.11.2025: 513,81 USD)</td></tr>
+        <tr><td>Spanne 2026 (Schlusskurse)</td><td class="val">465,40 USD (22.04.) bis 592,94 USD (13.11., Rekord)</td></tr>
+        <tr><td>Marktkapitalisierung</td><td class="val">~1,22 Bio. USD [eigene Rechnung]</td></tr>
+        <tr><td>KGV (trailing, GAAP)</td><td class="val">15,9 im Tool, 16,1 mit Berkshires Zahlen (auf das operative Ergebnis rund 26¹)</td></tr>
+        <tr><td>Operatives Ergebnis (TTM, nach Steuern)</td><td class="val">47,2 Mrd. USD (Vorjahreszeitraum 48,8 Mrd.)</td></tr>
+        <tr><td>Kurs/Buchwert</td><td class="val">1,61 (Buchwert 357,73 USD je B-Aktie, 30.09.2026)</td></tr>
+        <tr><td>Cash und T-Bills (netto, 30.09.2026)</td><td class="val">352,3 Mrd. USD (ohne Bahn und Energie, nach 20,5 Mrd. noch nicht bezahlter T-Bill-Käufe)</td></tr>
+        <tr><td>Aktienrückkäufe (Jan.–Sept. 2026)</td><td class="val">14,4 Mrd. USD (2025: keine)</td></tr>
+        <tr><td>Dividende</td><td class="val">keine</td></tr>
+        <tr><td>Sektor</td><td class="val">Holding: Versicherung, Bahn, Energie, Industrie, Handel</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:0.8em; color:#888;">¹ Eigene Rechnung [SCHÄTZUNG]: operatives Ergebnis der letzten vier Quartale (Q4 2025 bis Q3 2026) 10.200 + 11.346 + 12.983 + 12.705 = 47.234 Mio. USD, geteilt durch 1.418.900 Aktien in A-Äquivalenten zum 30.09.2026 und durch 1.500: 22,19 USD je B-Aktie, bei 576,17 USD ein KGV von 26,0. Vereinfacht mit dem Aktienbestand am Stichtag statt dem Durchschnitt. Das GAAP-KGV von 16,1 beruht auf Berkshires Gewinn je B-Aktie der letzten vier Quartale (8,90 + 26,92 = 35,82 USD). Marktkapitalisierung: 1.416.346 A-Äquivalente (28.10.2026) × 1.500 × 576,17 USD.</p>
+
     <p>
-      Wichtig: Bei Berkshire sollte man immer auf das <strong>operative Ergebnis</strong> schauen, nicht auf die
-      Netto-Gewinnzahlen nach US-GAAP, die die täglichen Schwankungen des Aktienportfolios voll durch die
-      Gewinn- und Verlustrechnung ziehen.
+      Berkshire Hathaway ist eine Holding mit rund 387.800 Beschäftigten (Ende 2025). Unter dem Dach stecken Versicherer wie GEICO, General Re und die Rückversicherung, die Eisenbahn BNSF, der Energiekonzern Berkshire Hathaway Energy (BHE) und Dutzende Industrie-, Dienstleistungs- und Handelsfirmen, von Precision Castparts über Lubrizol bis Pilot (Tankstellen) und seit 2026 OxyChem (Chemie) und Taylor Morrison (Hausbau). Dazu kommt ein Aktienportfolio mit einem Marktwert von 335,5 Mrd. USD.
     </p>
 
-    <h2>2) Geschäftsmodell &amp; Segmente – das Konglomerat im Überblick</h2>
-    <p>
-      Berkshire ist im Kern ein Vehikel zur Kapitalallokation: Cash aus Versicherungen und operativen Töchtern
-      wird eingesammelt und dann in Unternehmen, Übernahmen und Wertpapiere verteilt.
-    </p>
-    
+    <h3>Was seit der letzten Analyse passiert ist</h3>
+
+    <div class="table-scroll" style="overflow-x:auto">
+    <table class="kpi-table">
+      <thead><tr><th>Datum</th><th>Ereignis</th><th>Kurs BRK.B</th></tr></thead>
+      <tbody>
+        <tr><td>Dezember 2025</td><td>Todd Combs wechselt zu JPMorgan, Nancy Pierce führt GEICO</td><td class="val">—</td></tr>
+        <tr><td>01.01.2026</td><td>Greg Abel wird CEO; am 02.01. ist der Kauf von OxyChem abgeschlossen</td><td class="val">—</td></tr>
+        <tr><td>28.02.2026</td><td>Jahreszahlen 2025 und Abels erster Aktionärsbrief</td><td class="val">—</td></tr>
+        <tr><td>04.03.2026</td><td>Berkshire nimmt die Aktienrückkäufe wieder auf</td><td class="val">—</td></tr>
+        <tr><td>22.04.2026</td><td>Tiefster Schlusskurs des Jahres</td><td class="val">465,40 USD</td></tr>
+        <tr><td>24.07.2026</td><td>Übernahme von Taylor Morrison abgeschlossen (angekündigt 31.05.)</td><td class="val">—</td></tr>
+        <tr><td>18.09.2026</td><td>Buffett wird Chairman Emeritus, Howard G. Buffett Chairman</td><td class="val">—</td></tr>
+        <tr><td>07.11.2026</td><td>Q3: operatives Ergebnis −5,8 %, Rückkäufe von 9,6 Mrd. USD</td><td class="val">—</td></tr>
+        <tr><td>13.11.2026</td><td>Rekord-Schlusskurs</td><td class="val">592,94 USD</td></tr>
+        <tr><td>01.12.2026</td><td>Tod von Warren Buffett, bekanntgegeben nach Börsenschluss</td><td class="val">02.12.: +0,4 % auf 575,96 USD</td></tr>
+        <tr><td>18.12.2026</td><td>Schlusskurs</td><td class="val">576,17 USD</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Drei Entwicklungen prägen das Jahr:</p>
     <ul>
-      <li>
-        <strong>Versicherungen – der Motor („Float“):</strong><br>
-        GEICO, General Re, Alleghany und weitere Einheiten. Sie liefern den berühmten
-        <em>Float</em> – Prämien, die Berkshire heute kassiert und teilweise erst Jahre später als
-        Schadenszahlungen wieder auskehrt. Dieser Float kann in der Zwischenzeit investiert werden.
-      </li>
-      <li>
-        <strong>BNSF – die Eisenbahn als Arterie:</strong><br>
-        Burlington Northern Santa Fe ist eine der größten Frachteisenbahnen der USA. Zyklisch,
-        aber strukturell wichtig für die US-Wirtschaft. Güterverkehr, Rohstoffe, Industrie – ohne BNSF
-        und Co. steht viel still.
-      </li>
-      <li>
-        <strong>Berkshire Hathaway Energy (BHE) – die Energie-Infrastruktur:</strong><br>
-        Stromnetze, Pipelines, erneuerbare Energien und regulierte Versorger. Sehr kapitalintensiv,
-        aber mit planbaren, regulierten Erträgen.
-      </li>
-      <li>
-        <strong>Manufacturing, Service &amp; Retail:</strong><br>
-        Ein buntes Sammelsurium: Marmon, Precision Castparts, See's Candies, Dairy Queen, Duracell und viele mehr.
-        Oft mittelständisch geprägt, aber in Summe ein großer Cashflow-Lieferant.
-      </li>
-      <li>
-        <strong>Investment-Portfolio:</strong><br>
-        Ein internes „Aktien-Hedgefonds-Depot“ mit Schwergewichten wie Apple, American Express,
-        Coca-Cola und anderen. Dazu Anleihen und T-Bills.
-      </li>
+      <li><strong>Die Übergabe ist vollzogen:</strong> neuer CEO, neuer Chairman, die Finanzen seit 01.06.2026 bei Charles Chang, eine neue Chefin bei GEICO. Der Kurs hat den Tod des Gründers ohne Einbruch verarbeitet.</li>
+      <li><strong>Das Geld arbeitet wieder:</strong> 2025 kaufte Berkshire keine eigene Aktie zurück, 2026 bis Ende September für 14,4 Mrd. USD. Dazu kamen zwei Übernahmen und netto 11,2 Mrd. USD Aktienkäufe nach Jahren mit Nettoverkäufen.</li>
+      <li><strong>Das operative Ergebnis schwächelt:</strong> In der Versicherung dreht der Zyklus, und die T-Bills brachten im dritten Quartal weniger Zinsen als vor einem Jahr. Bahn, Energie und Industrie wachsen dagegen.</li>
     </ul>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <h2>2) Geschäftsmodell &amp; Segmente</h2>
+
     <p>
-      Aus Investoren-Sicht ist Berkshire damit eine Mischung aus Versicherer, Infrastrukturbetreiber,
-      Industriekonzern und Investmentholding – mit sehr viel Entscheidungsfreiheit bei der Zuteilung von Kapital.
+      Berkshire weist sein operatives Ergebnis nach Steuern in sechs Blöcken aus. Kursgewinne und -verluste des Aktienportfolios stehen nicht darin, sie laufen erst danach in den Nettogewinn.
     </p>
 
+    <div class="table-scroll" style="overflow-x:auto">
+    <table class="kpi-table">
+      <thead><tr><th>Bereich</th><th>Q3 2026</th><th>Q3 2025</th><th>Veränderung</th><th>Jan.–Sept. 2026</th><th>Jan.–Sept. 2025</th></tr></thead>
+      <tbody>
+        <tr><td>Versicherung: Underwriting</td><td class="val">1.352</td><td class="val">2.369</td><td class="val">−42,9 %</td><td class="val">4.800</td><td class="val">5.697</td></tr>
+        <tr><td>Versicherung: Kapitalerträge</td><td class="val">2.734</td><td class="val">3.181</td><td class="val">−14,1 %</td><td class="val">8.472</td><td class="val">9.441</td></tr>
+        <tr><td>BNSF (Eisenbahn)</td><td class="val">1.729</td><td class="val">1.449</td><td class="val">+19,3 %</td><td class="val">4.664</td><td class="val">4.129</td></tr>
+        <tr><td>Berkshire Hathaway Energy</td><td class="val">1.612</td><td class="val">1.489</td><td class="val">+8,3 %</td><td class="val">3.617</td><td class="val">3.288</td></tr>
+        <tr><td>Industrie, Dienstleistung, Handel</td><td class="val">4.042</td><td class="val">3.616</td><td class="val">+11,8 %</td><td class="val">11.711</td><td class="val">10.277</td></tr>
+        <tr><td>Sonstiges²</td><td class="val">1.236</td><td class="val">1.381</td><td class="val">−10,5 %</td><td class="val">3.770</td><td class="val">1.454</td></tr>
+        <tr><td><strong>Operatives Ergebnis</strong></td><td class="val">12.705</td><td class="val">13.485</td><td class="val">−5,8 %</td><td class="val">37.034</td><td class="val">34.286</td></tr>
+        <tr><td>Investmentgewinne</td><td class="val">9.407</td><td class="val">17.311</td><td class="val">—</td><td class="val">20.851</td><td class="val">17.243</td></tr>
+        <tr><td><strong>Nettogewinn (GAAP)</strong></td><td class="val">22.112</td><td class="val">30.796</td><td class="val">−28,2 %</td><td class="val">57.885</td><td class="val">47.769</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:0.8em; color:#888;">Mio. USD nach Steuern. Quelle: Berkshire-Pressemitteilung zum dritten Quartal 2026 (07.11.2026) und Quartalsbericht 10-Q. Veränderungsraten eigene Rechnung. Der Nettogewinn Jan.–Sept. 2025 enthält zusätzlich eine Wertminderung auf Kraft Heinz von 3.760 Mio. ² Enthält Währungseffekte aus Anleihen in Yen und Euro: Q3 2026 −343 Mio., Q3 2025 +331 Mio.</p>
+
+    <p>
+      Die größte Einzelzeile ist inzwischen die Industrie mit Precision Castparts, Lubrizol, Clayton Homes und Pilot: Im dritten Quartal brachte sie knapp ein Drittel des operativen Ergebnisses, fast so viel wie Underwriting und Kapitalerträge der Versicherung zusammen [eigene Rechnung]. Die Versicherung liefert aber etwas, das in keiner Zeile steht: den <strong>Float</strong>. Prämien kommen herein, lange bevor Schäden bezahlt werden. Dieses Geld, rund 178,5 Mrd. USD, gehört Berkshire nicht, darf aber angelegt werden. Solange das Underwriting Gewinn bringt, kostet es nichts. In den ersten neun Monaten 2025 und 2026 war das der Fall.
+    </p>
+
+    <a href="img/brk-b/brk-b-diagramm-maschine.png" target="_blank" title="Vollbild öffnen"><img src="img/brk-b/brk-b-diagramm-maschine.png" alt="Diagramm: Wie Berkshire Hathaway Geld verdient und verteilt, vom Float der Versicherung und den Gewinnen der Töchter zur Kapitalverteilung durch den CEO" class="analyzer-img"></a>
+    <p class="img-caption">Die Berkshire-Maschine: Float der Versicherung und Gewinne der Töchter fließen in die Holding. Dort entscheidet der CEO, wohin das Geld geht. Eine Dividende zahlt Berkshire nicht. <span class="zoom-hint"><svg class="ai-i ai-i-extern" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg> Zum Vergrößern klicken</span></p>
+
+    <!-- ═══════════════════════════════════════════════ -->
     <h2>3) Wachstum &amp; Entwicklung</h2>
+
+    <!-- SVG Chart: operatives Ergebnis vs. Nettogewinn 2021–2025 + TTM -->
+    <div class="chart-wrap">
+      <div class="chart-title">Operatives Ergebnis und Nettogewinn (GAAP) 2021 – 2025 und letzte zwölf Monate (Mrd. USD)</div>
+      <svg viewBox="0 0 720 262" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:720px; display:block; margin:0 auto;">
+        <!-- Skala: 1,5 px pro Mrd. USD, Nulllinie y=190 -->
+        <line x1="55" y1="40"    x2="700" y2="40"    stroke="#1a1a1a" stroke-width="1"/>
+        <line x1="55" y1="77.5"  x2="700" y2="77.5"  stroke="#1a1a1a" stroke-width="1"/>
+        <line x1="55" y1="115"   x2="700" y2="115"   stroke="#1a1a1a" stroke-width="1"/>
+        <line x1="55" y1="152.5" x2="700" y2="152.5" stroke="#1a1a1a" stroke-width="1"/>
+        <line x1="55" y1="190"   x2="700" y2="190"   stroke="#222"    stroke-width="1"/>
+        <line x1="55" y1="227.5" x2="700" y2="227.5" stroke="#1a1a1a" stroke-width="1"/>
+        <text x="50" y="43"    text-anchor="end" fill="#444" font-size="11" font-family="monospace">100</text>
+        <text x="50" y="80.5"  text-anchor="end" fill="#444" font-size="11" font-family="monospace">75</text>
+        <text x="50" y="118"   text-anchor="end" fill="#444" font-size="11" font-family="monospace">50</text>
+        <text x="50" y="155.5" text-anchor="end" fill="#444" font-size="11" font-family="monospace">25</text>
+        <text x="50" y="193"   text-anchor="end" fill="#444" font-size="11" font-family="monospace">0</text>
+        <text x="50" y="230.5" text-anchor="end" fill="#444" font-size="11" font-family="monospace">−25</text>
+
+        <!-- 2021: operativ 27,6 (h 41,4) | GAAP 89,9 (h 134,9) -->
+        <rect x="72"  y="148.6" width="38" height="41.4"  fill="#00ffcc" opacity="0.25" rx="3"/>
+        <rect x="72"  y="148.6" width="38" height="41.4"  fill="none" stroke="#00ffcc" stroke-width="1" rx="3"/>
+        <text x="91"  y="142"   text-anchor="middle" fill="#00ffcc" font-size="11" font-family="monospace" font-weight="bold">27,6</text>
+        <rect x="114" y="55.1"  width="38" height="134.9" fill="#ffaa00" opacity="0.15" rx="3"/>
+        <rect x="114" y="55.1"  width="38" height="134.9" fill="none" stroke="#ffaa00" stroke-width="1" stroke-dasharray="4,3" rx="3"/>
+        <text x="133" y="49"    text-anchor="middle" fill="#ffaa00" font-size="11" font-family="monospace">89,9</text>
+        <text x="112" y="252"   text-anchor="middle" fill="#666" font-size="12" font-family="monospace">2021</text>
+
+        <!-- 2022: operativ 30,9 (h 46,4) | GAAP −22,8 (h 34,2 unter null) -->
+        <rect x="177" y="143.6" width="38" height="46.4"  fill="#00ffcc" opacity="0.25" rx="3"/>
+        <rect x="177" y="143.6" width="38" height="46.4"  fill="none" stroke="#00ffcc" stroke-width="1" rx="3"/>
+        <text x="196" y="137"   text-anchor="middle" fill="#00ffcc" font-size="11" font-family="monospace" font-weight="bold">30,9</text>
+        <rect x="219" y="190"   width="38" height="34.2"  fill="#ff4444" opacity="0.5" rx="3"/>
+        <text x="238" y="240"   text-anchor="middle" fill="#ff4444" font-size="11" font-family="monospace">−22,8</text>
+        <text x="217" y="252"   text-anchor="middle" fill="#666" font-size="12" font-family="monospace">2022</text>
+
+        <!-- 2023: operativ 37,4 (h 56,1) | GAAP 96,2 (h 144,3) -->
+        <rect x="282" y="133.9" width="38" height="56.1"  fill="#00ffcc" opacity="0.25" rx="3"/>
+        <rect x="282" y="133.9" width="38" height="56.1"  fill="none" stroke="#00ffcc" stroke-width="1" rx="3"/>
+        <text x="301" y="127"   text-anchor="middle" fill="#00ffcc" font-size="11" font-family="monospace" font-weight="bold">37,4</text>
+        <rect x="324" y="45.7"  width="38" height="144.3" fill="#ffaa00" opacity="0.15" rx="3"/>
+        <rect x="324" y="45.7"  width="38" height="144.3" fill="none" stroke="#ffaa00" stroke-width="1" stroke-dasharray="4,3" rx="3"/>
+        <text x="343" y="39"    text-anchor="middle" fill="#ffaa00" font-size="11" font-family="monospace">96,2</text>
+        <text x="322" y="252"   text-anchor="middle" fill="#666" font-size="12" font-family="monospace">2023</text>
+
+        <!-- 2024: operativ 47,4 (h 71,1) | GAAP 89,0 (h 133,5) -->
+        <rect x="387" y="118.9" width="38" height="71.1"  fill="#00ffcc" opacity="0.25" rx="3"/>
+        <rect x="387" y="118.9" width="38" height="71.1"  fill="none" stroke="#00ffcc" stroke-width="1" rx="3"/>
+        <text x="406" y="112"   text-anchor="middle" fill="#00ffcc" font-size="11" font-family="monospace" font-weight="bold">47,4</text>
+        <rect x="429" y="56.5"  width="38" height="133.5" fill="#ffaa00" opacity="0.15" rx="3"/>
+        <rect x="429" y="56.5"  width="38" height="133.5" fill="none" stroke="#ffaa00" stroke-width="1" stroke-dasharray="4,3" rx="3"/>
+        <text x="448" y="50"    text-anchor="middle" fill="#ffaa00" font-size="11" font-family="monospace">89,0</text>
+        <text x="427" y="252"   text-anchor="middle" fill="#666" font-size="12" font-family="monospace">2024</text>
+
+        <!-- 2025: operativ 44,5 (h 66,8) | GAAP 67,0 (h 100,5) -->
+        <rect x="492" y="123.2" width="38" height="66.8"  fill="#00ffcc" opacity="0.25" rx="3"/>
+        <rect x="492" y="123.2" width="38" height="66.8"  fill="none" stroke="#00ffcc" stroke-width="1" rx="3"/>
+        <text x="511" y="117"   text-anchor="middle" fill="#00ffcc" font-size="11" font-family="monospace" font-weight="bold">44,5</text>
+        <rect x="534" y="89.5"  width="38" height="100.5" fill="#ffaa00" opacity="0.15" rx="3"/>
+        <rect x="534" y="89.5"  width="38" height="100.5" fill="none" stroke="#ffaa00" stroke-width="1" stroke-dasharray="4,3" rx="3"/>
+        <text x="553" y="83"    text-anchor="middle" fill="#ffaa00" font-size="11" font-family="monospace">67,0</text>
+        <text x="532" y="252"   text-anchor="middle" fill="#666" font-size="12" font-family="monospace">2025</text>
+
+        <!-- TTM 09/2026: operativ 47,2 (h 70,8) | GAAP 77,1 (h 115,7) -->
+        <rect x="597" y="119.2" width="38" height="70.8"  fill="#00ffcc" opacity="0.3" rx="3"/>
+        <rect x="597" y="119.2" width="38" height="70.8"  fill="none" stroke="#00ffcc" stroke-width="2" rx="3"/>
+        <text x="616" y="113"   text-anchor="middle" fill="#00ffcc" font-size="11" font-family="monospace" font-weight="bold">47,2</text>
+        <rect x="639" y="74.3"  width="38" height="115.7" fill="#ffaa00" opacity="0.15" rx="3"/>
+        <rect x="639" y="74.3"  width="38" height="115.7" fill="none" stroke="#ffaa00" stroke-width="1" stroke-dasharray="4,3" rx="3"/>
+        <text x="658" y="68"    text-anchor="middle" fill="#ffaa00" font-size="11" font-family="monospace">77,1</text>
+        <text x="637" y="252"   text-anchor="middle" fill="#666" font-size="12" font-family="monospace">TTM 09/26</text>
+      </svg>
+      <div class="chart-legend">
+        <span><span class="legend-dot" style="background:#00ffcc;"></span>Operatives Ergebnis (nach Steuern)</span>
+        <span><span class="legend-dot" style="background:#ffaa00;"></span>Nettogewinn nach GAAP, mit Kursgewinnen und -verlusten</span>
+        <span><span class="legend-dot" style="background:#ff4444;"></span>Verlustjahr</span>
+      </div>
+    </div>
+
+    <div class="table-scroll" style="overflow-x:auto">
+    <table class="kpi-table">
+      <thead><tr><th>Jahr</th><th>Umsatz</th><th>Op. Ergebnis</th><th>Nettogewinn (GAAP)</th><th>Buchwert je B-Aktie</th><th>Cash + T-Bills (Bilanz)</th></tr></thead>
+      <tbody>
+        <tr><td>2021</td><td class="val">276,2 Mrd.</td><td class="val">27,6 Mrd.</td><td class="val">89,9 Mrd.</td><td class="val">226,33 USD</td><td class="val">146,7 Mrd.</td></tr>
+        <tr><td>2022</td><td class="val">302,0 Mrd.</td><td class="val">30,9 Mrd.</td><td class="val">−22,8 Mrd.</td><td class="val">216,21 USD</td><td class="val">128,6 Mrd.</td></tr>
+        <tr><td>2023</td><td class="val">364,5 Mrd.</td><td class="val">37,4 Mrd.</td><td class="val">96,2 Mrd.</td><td class="val">259,58 USD</td><td class="val">167,6 Mrd.</td></tr>
+        <tr><td>2024</td><td class="val">371,4 Mrd.</td><td class="val">47,4 Mrd.</td><td class="val">89,0 Mrd.</td><td class="val">301,00 USD</td><td class="val">334,2 Mrd.</td></tr>
+        <tr><td>2025</td><td class="val">371,4 Mrd.</td><td class="val">44,5 Mrd.</td><td class="val">67,0 Mrd.</td><td class="val">332,55 USD</td><td class="val">373,3 Mrd.</td></tr>
+        <tr><td>TTM bis 09/2026</td><td class="val">395,4 Mrd.</td><td class="val">47,2 Mrd.</td><td class="val">77,1 Mrd.</td><td class="val">357,73 USD</td><td class="val">377,4 Mrd. (netto 352,3)</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:0.8em; color:#888;">Quellen: Berkshire-Geschäftsberichte 2022–2025, Pressemitteilungen zum vierten Quartal 2025 und zum dritten Quartal 2026, 10-Q zum 30.09.2026. Beträge in USD. 2021 und 2022 in der 2023 rückwirkend angepassten Fassung (neue Bilanzierung langfristiger Versicherungsverträge). Buchwert je B-Aktie = Eigenkapital der Aktionäre geteilt durch die Aktien in A-Äquivalenten am Jahresende, geteilt durch 1.500 [eigene Rechnung]. Cash + T-Bills einschließlich Bahn und Energie, am 30.09.2026 einschließlich 20,5 Mrd. noch nicht bezahlter T-Bill-Käufe; netto nennt Berkshire 352,3 Mrd. (Ende 2025: 369,0 Mrd.).</p>
+
     <p>
-      Klassische Umsatzkennzahlen sind bei Berkshire wenig aussagekräftig, weil insbesondere die
-      <strong>Bilanzierung von Wertpapiergewinnen</strong> die Zahlen extrem schwanken lässt.
-      Entscheidend ist das <strong>operative Ergebnis</strong>.
+      Das operative Ergebnis stieg von 2021 bis 2024 um gut 70 % [eigene Rechnung]. Seitdem tritt es auf der Stelle: 2025 waren es 44,5 Mrd. USD, in den letzten zwölf Monaten 47,2 Mrd., 3,2 % weniger als im Vorjahreszeitraum. Der Buchwert je Aktie wuchs dagegen weiter, von 2021 bis September 2026 um 58 % [eigene Rechnung]. Er enthält auch die Kursgewinne des Portfolios.
     </p>
-    <ul>
-      <li>
-        <strong>Operative Gewinne:</strong> In den Q3-Zahlen 2024 lagen die operativen Gewinne bei etwa
-        10 Mrd. USD – trotz Belastungen durch Naturkatastrophen.
-      </li>
-      <li>
-        <strong>Versicherung:</strong> Profitiert von höheren Prämien und gestiegenen Zinsen auf
-        die Anleihebestände. Gleichzeitig drücken Sturmschäden (z. B. Hurricanes Helene und Milton)
-        auf die Ergebnisse.
-      </li>
-      <li>
-        <strong>BNSF:</strong> Kämpft mit flacher Nachfrage und hohen Kosten. Kein Wachstumswunder,
-        eher ein stabiler, aber zyklischer Cash-Generator.
-      </li>
-      <li>
-        <strong>BHE:</strong> Steht vor gewaltigen Investitionen in Netze und erneuerbare Energien –
-        mit potenziell attraktiven, aber regulierten Renditen.
-      </li>
-    </ul>
     <p>
-      Berkshire ist kein klassischer Wachstumswert wie eine Tech-Aktie. Das Wachstum kommt vor allem aus
-      <strong>Zinseszins</strong>, <strong>konservativem Underwriting</strong> in der Versicherung
-      und dem geschickten Einsatz des gigantischen Cash-Bergs – wenn sich Gelegenheiten ergeben.
+      Der Nettogewinn nach GAAP taugt bei Berkshire nicht als Maßstab. Seit 2018 laufen die Kursschwankungen des Aktienportfolios durch die Gewinnrechnung. 2022 stand deshalb ein Verlust von 22,8 Mrd. USD in den Büchern, obwohl das operative Ergebnis mit 30,9 Mrd. so hoch war wie nie zuvor. Berkshire selbst sagt seinen Aktionären seit Jahren, sie sollten auf das operative Ergebnis schauen.
+    </p>
+    <p>
+      <strong>Das dritte Quartal im Detail:</strong> Das operative Ergebnis fiel um 5,8 % auf 12,7 Mrd. USD. Zwei Bremsen: Das Underwriting brachte 1,4 Mrd. nach 2,4 Mrd., vor allem weil bei GEICO die Schadenquote auf 76,6 % stieg (Vorjahr 71,5 %). Und die Kapitalerträge der Versicherung sanken um 14 %, weil die kurzfristigen Zinsen niedriger waren als im Vorjahresquartal. Die Bahn verdiente 19 % mehr, bei 3,9 % mehr Volumen, Energie 8 % und die Industrie 12 %. Ohne die Währungseffekte aus den Yen- und Euro-Anleihen wäre das operative Ergebnis fast unverändert gewesen (−0,8 %) [eigene Rechnung]. In den ersten neun Monaten 2026 gab es keine Großschäden. Im ersten Quartal 2025 hatten die Waldbrände in Südkalifornien Berkshire rund 1,1 Mrd. USD vor Steuern gekostet.
     </p>
 
-    <h2>4) Profitabilität &amp; Bilanz – die „Panzer-Bilanz“</h2>
+    <a href="img/brk-b/brk-b-fairer-wert.png" target="_blank" title="Vollbild öffnen"><img src="img/brk-b/brk-b-fairer-wert.png" alt="Alien Analyzer: Fairer Wert, Kurs- und Gewinnverlauf Berkshire Hathaway B über 10 Jahre" class="analyzer-img"></a>
+    <p class="img-caption">Alien Analyzer V2, Fairer-Wert-Tab (19.12.2026): Der Kurs hat sich seit 2017 mehr als verdreifacht. Die Fair-Value-Linien beginnen erst 2024, weil der Analyzer für die B-Aktie nur rund vier Jahresgewinne von Yahoo hat. Einen Fair Value nennt das Tool zu Recht nicht: „VERZERRT – GAAP-Gewinn mit Kursgewinnen“, die Linie beruht auf diesem Gewinn. <span class="zoom-hint"><svg class="ai-i ai-i-extern" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg> Zum Vergrößern klicken</span></p>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <h2>4) Profitabilität &amp; Bilanz</h2>
+
+    <a href="img/brk-b/brk-b-qualitaetscheck.png" target="_blank" title="Vollbild öffnen"><img src="img/brk-b/brk-b-qualitaetscheck.png" alt="Alien Analyzer: Qualitätscheck &amp; Ampel-Bilanz Berkshire Hathaway B" class="analyzer-img"></a>
+    <p class="img-caption">Alien Analyzer V2, Qualitätscheck (19.12.2026, Bilanzstand 30.09.2026). KGV und Eigenkapitalrendite tragen den Hinweis auf Kursgewinne im GAAP-Gewinn, das PEG steht auf „N/A“. Das „TEUER“ beim KGV vergleicht mit dem eigenen Schnitt seit 01/2024, ebenfalls auf GAAP-Basis. <span class="zoom-hint"><svg class="ai-i ai-i-extern" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg> Zum Vergrößern klicken</span></p>
+
+    <!-- Ampel Scorecard -->
+    <div class="ampel-grid">
+      <div class="ampel-item">
+        <span class="label">KGV (GAAP)</span>
+        <span class="value">15,9–16,1</span>
+        <span class="badge badge-gering">VERZERRT</span>
+      </div>
+      <div class="ampel-item">
+        <span class="label">KGV auf operatives Ergebnis</span>
+        <span class="value">~26</span>
+        <span class="badge badge-teuer">HOCH</span>
+      </div>
+      <div class="ampel-item">
+        <span class="label">Kurs/Buchwert</span>
+        <span class="value">1,61</span>
+        <span class="badge badge-gering">FAIR</span>
+      </div>
+      <div class="ampel-item">
+        <span class="label">Cash + T-Bills (netto)</span>
+        <span class="value">352,3 Mrd. USD</span>
+        <span class="badge badge-gut">FESTUNG</span>
+      </div>
+      <div class="ampel-item">
+        <span class="label">Operatives Ergebnis (TTM)</span>
+        <span class="value">−3,2 %</span>
+        <span class="badge badge-gering">SCHWÄCHER</span>
+      </div>
+      <div class="ampel-item">
+        <span class="label">Underwriting (Q3)</span>
+        <span class="value">−42,9 %</span>
+        <span class="badge badge-teuer">ZYKLUS DREHT</span>
+      </div>
+      <div class="ampel-item">
+        <span class="label">Float</span>
+        <span class="value">~178,5 Mrd. USD</span>
+        <span class="badge badge-gut">KOSTENLOS</span>
+      </div>
+      <div class="ampel-item">
+        <span class="label">Debt/Equity</span>
+        <span class="value">0,17</span>
+        <span class="badge badge-gut">GUT</span>
+      </div>
+      <div class="ampel-item">
+        <span class="label">Eigenkapitalquote</span>
+        <span class="value">58,4 %</span>
+        <span class="badge badge-gut">HOCH</span>
+      </div>
+      <div class="ampel-item">
+        <span class="label">Aktienrückkäufe (9 Monate)</span>
+        <span class="value">14,4 Mrd. USD</span>
+        <span class="badge badge-gut">WIEDER AKTIV</span>
+      </div>
+    </div>
+
     <p>
-      Hier liegt die eigentliche Anomalie von Berkshire Hathaway: eine Bilanz, die in ihrer Stabilität
-      und Feuerkraft kaum einen Vergleich hat.
+      <strong>Zur Datenbasis:</strong> Kurs/Buchwert, Debt/Equity und Eigenkapitalquote im Screenshot passen zum Quartalsbericht zum 30.09.2026. Vier Werte brauchen eine Erklärung. Das <strong>KGV</strong> von 15,9 rechnet mit Yahoos Gewinn von 36,34 USD je B-Aktie. Berkshires eigene Zahlen ergeben 35,82 USD und ein KGV von 16,1. Beides enthält Kursgewinne. Das <strong>Gewinnwachstum</strong> von −16,0 % pro Jahr ist der GAAP-Gewinn je Aktie von 2023 bis 2025 und folgt damit dem Aktienmarkt, nicht dem Geschäft. Beim operativen Ergebnis waren es im selben Zeitraum +9 % pro Jahr [eigene Rechnung]. Zur <strong>Eigenkapitalquote</strong> blendet das Tool den allgemeinen Versicherer-Hinweis ein, dass niedrige Quoten bei Versicherern strukturell sind. Für Berkshire passt er nicht: 58,4 % sind hoch. Die <strong>Aktienzahl</strong> sank laut den Berichten von 2022 bis 2025 im Schnitt um 0,7 % pro Jahr, 2025 gar nicht; das Tool zeigt −0,8 %. 2026 kamen die Rückkäufe dazu: Bis Ende September sank die Zahl der Aktien um 1,3 % [eigene Rechnung].
     </p>
-    <ul>
-      <li>
-        <strong>Cash-Position:</strong> Über 325 Mrd. USD an liquiden Mitteln und T-Bills (Stand Q3 2024).
-        Das ist mehr Cash, als viele große S&amp;P-500-Konzerne überhaupt an Börsenwert haben.
-      </li>
-      <li>
-        <strong>Verschuldung:</strong> Sehr konservativ. Schulden sitzen überwiegend auf Ebene der Tochterunternehmen
-        (Eisenbahn, Energie) und sind durch Assets gedeckt. Die Holding selbst ist faktisch nahezu netto schuldenfrei.
-      </li>
-      <li>
-        <strong>Cashflows:</strong> Die operativen Töchter generieren stetige, hohe Cashflows, die nach Omaha fließen
-        und dort entweder im Cash-Berg landen, in T-Bills geparkt oder in Übernahmen/Buybacks verwandelt werden.
-      </li>
-    </ul>
+
     <p>
-      Aus Eigentümer-Sicht ist das eine <strong>maximal defensive Struktur</strong>. Der Nachteil: Der enorme Cash-Berg
-      drückt die Eigenkapitalrendite (ROE), solange er nicht produktiver investiert wird. Der Vorteil: Berkshire kann
-      in Krisen dort kaufen, wo andere verkaufen müssen.
+      <strong>Bilanz:</strong> Das Eigenkapital der Aktionäre lag zum 30.09.2026 bei 761,4 Mrd. USD, die Bilanzsumme bei 1.303,9 Mrd. Bei den Schulden lohnt der genaue Blick, weil Berkshire sie in getrennten Töpfen führt. Ohne Bahn und Energie schuldet der Konzern 45,8 Mrd. USD, vor allem über die Holding (rund 20,4 Mrd.) und ihre garantierte Finanzierungstochter (rund 18,2 Mrd.). BNSF hat 23,5 Mrd. Schulden, BHE 61,5 Mrd. Für diese beiden haftet Berkshire nicht. Den 352,3 Mrd. USD Cash und T-Bills, die Berkshire netto für Versicherung und übriges Geschäft ausweist, stehen dort 45,8 Mrd. Finanzschulden gegenüber. Bleiben rund 306 Mrd. USD mehr Geld als Schulden [eigene Rechnung]. Das ist eine Festung im wörtlichen Sinn.
     </p>
-
-    <h2>5) Aktuelle strategische Themen</h2>
-    <h3>Der große Ausverkauf im Aktienportfolio</h3>
     <p>
-      In den letzten Quartalen hat Buffett vor allem seine <strong>Apple</strong>-Position massiv verkleinert und auch
-      Anteile an <strong>Bank of America</strong> reduziert; die Erlöse wurden überwiegend in kurzlaufende US-Staatsanleihen
-      (T-Bills) umgeschichtet.
+      Netto ist der Geldberg 2026 trotzdem leicht geschrumpft, von 369,0 Mrd. USD Ende 2025 auf 352,3 Mrd. Es floss in Rückkäufe (14,4 Mrd. bis September), in Firmenkäufe (16,2 Mrd. Abfluss in neun Monaten) und netto 11,2 Mrd. in Aktien. Ein Teil davon ist Absicherung: Die Versicherungstöchter allein hielten zum 30.09.2026 rund 230,9 Mrd. Cash und T-Bills. Eine Untergrenze hat sich Berkshire selbst gesetzt: Zurückgekauft wird nur, solange Cash und T-Bills nicht unter 30 Mrd. USD fallen.
     </p>
-    <ul>
-      <li>
-        <strong>Interpretation:</strong> Buffett findet aktuell kaum Übernahmeziele zu Preisen, die er für attraktiv hält,
-        und hält den Gesamtmarkt tendenziell für teuer. Statt in überbewertete Aktien zu drängen, parkt er das Geld lieber
-        zu 4–5 % in sicheren T-Bills.
-      </li>
-    </ul>
 
-    <h3>Nachfolgefrage: Leben nach Buffett</h3>
-    <ul>
-      <li>
-        <strong>Greg Abel</strong> ist als zukünftiger CEO gesetzt. Die operative Führung ist dezentral organisiert,
-        viele Einheiten werden von starken Managern eigenständig geführt.
-      </li>
-      <li>
-        Die Kultur „Capital Allocation über Zentrale, operative Freiheit in den Töchtern“ soll auch nach Buffett
-        fortgeführt werden. Trotzdem bleibt ein psychologisches Key-Man-Risiko.
-      </li>
-    </ul>
+    <!-- ═══════════════════════════════════════════════ -->
+    <h2>5) Strategische Themen</h2>
 
-    <h3>Energie-Transition &amp; Klagerisiken</h3>
-    <ul>
-      <li>
-        BHE steht vor massiven Investitionen in Netze und erneuerbare Energien – ein Jahrhundertprojekt
-        mit regulierter Rendite.
-      </li>
-      <li>
-        Gleichzeitig drohen Klagen und Haftungsrisiken wegen Waldbränden und Netzausfällen,
-        wie man sie auch bei anderen Versorgern (z. B. in Kalifornien) sieht.
-      </li>
-    </ul>
+    <p>
+      <strong>Führung ohne Buffett:</strong> Greg Abel, bis 2025 für das Nicht-Versicherungsgeschäft zuständig, ist seit Januar CEO und entscheidet nun auch über das Aktienportfolio. Howard G. Buffett, seit 1993 im Verwaltungsrat, ist seit September Chairman. Ajit Jain führt weiter die Versicherung. Ted Weschler verwaltet laut Abels Brief rund 6 % der Anlagen, einen Teil davon aus dem früheren Bereich von Todd Combs. Die Finanzen hat Charles Chang übernommen, Marc Hamburg geht im Juni 2027 in den Ruhestand.
+    </p>
+    <p>
+      <strong>Rückkäufe als Signal:</strong> Berkshire kauft eigene Aktien nur, wenn der Kurs nach konservativer Schätzung unter dem inneren Wert liegt. Eine feste Grenze gibt es seit 2018 nicht mehr, vorher lag sie beim 1,2-Fachen des Buchwerts. 2025 kaufte Buffett keine einzige Aktie zurück. Abel nahm die Rückkäufe am 4. März 2026 wieder auf, im dritten Quartal mit 9,6 Mrd. USD im Rekordtempo. Die B-Aktien kaufte er im Juli, August und September im Schnitt zu 496 bis 507 USD, rund zum 1,4-Fachen des Buchwerts vom 30.09.2026 [eigene Rechnung]. Heute steht der Kurs beim 1,61-Fachen. Meine Lesart: Rund 500 USD hielt die neue Führung für günstig. Im Oktober kaufte Berkshire weiter zurück, nach der Aktienzahl für rund 2 Mrd. USD [eigene Rechnung]. Zu welchen Kursen, zeigen erst die Jahreszahlen.
+    </p>
+    <p>
+      <strong>Zukäufe:</strong> Die Chemiesparte von Occidental (OxyChem) übernahm Berkshire zum 2. Januar 2026, angekündigt für 9,7 Mrd. USD, endgültig rund 9,4 Mrd. Am 24. Juli folgte der Hausbauer Taylor Morrison für 72,50 USD je Aktie, rund 6,8 Mrd. USD Eigenkapitalwert. Beide zusammen entsprechen weniger als 5 % des Geldbergs [eigene Rechnung]. Den großen Zukauf, den Buffett jahrelang suchte, hat auch Abel noch nicht gefunden.
+    </p>
+    <p>
+      <strong>Portfolio:</strong> 2024 verkaufte Berkshire netto Aktien für 134,1 Mrd. USD, vor allem Apple, 2025 noch für 13,8 Mrd. In den ersten neun Monaten 2026 war Berkshire wieder Nettokäufer (11,2 Mrd.). Laut der Meldung an die SEC zum 30.09.2026 sind die größten Positionen Apple (75,9 Mrd. USD), American Express (46,1 Mrd.), Alphabet (36,4 Mrd.), Coca-Cola (34,4 Mrd.) und Bank of America (24,8 Mrd.). Alphabet ist 2026 neu unter die fünf größten Positionen gerückt, die Apple-Stückzahl ist seit Ende 2025 unverändert. Die fünf japanischen Handelshäuser waren Ende 2025 zusammen 35,4 Mrd. USD wert. Abel nennt sie im Aktionärsbrief gleich wichtig wie die großen US-Beteiligungen.
+    </p>
+    <p>
+      <strong>Dividende:</strong> Auch unter Abel keine. Begründung im Aktionärsbrief: Solange jeder einbehaltene Dollar voraussichtlich mehr als einen Dollar Marktwert schafft, bleibt das Geld im Konzern. Der Verwaltungsrat prüft das jährlich.
+    </p>
+    <p>
+      <strong>Analysten:</strong> Berkshire wird nur von wenigen Analysten beobachtet. Laut stockanalysis.com sind es vier, Konsens „Halten“, mittleres Kursziel 564,67 USD (Stand Dezember 2026); andere Anbieter melden „Moderate Buy“. Die Spanne reicht von 510 USD (Keefe, Bruyette &amp; Woods, „Underperform“, 765.000 USD je A-Aktie, 09.11.2026) bis 628 USD (UBS, 22.10.2026). Das sind fremde Schätzungen, keine Tatsachen.
+    </p>
 
+    <!-- ═══════════════════════════════════════════════ -->
     <h2>6) Bewertung im Kontext</h2>
+
+    <a href="img/brk-b/brk-b-multiples.png" target="_blank" title="Vollbild öffnen"><img src="img/brk-b/brk-b-multiples.png" alt="Alien Analyzer: Multiples KGV KBV KUV KCV Berkshire Hathaway B" class="analyzer-img"></a>
+    <p class="img-caption">Alien Analyzer V2, Multiples-Tab (19.12.2026): Die Linien beginnen erst 2023 (KBV, KUV, KCV) und 2024 (KGV), weil der Analyzer für die B-Aktie keine lange Reihe aus den SEC-Berichten hat. Das KGV stieg seit 2024 von unter 10 auf 15,9, das KBV liegt mit 1,6 knapp über seinem Schnitt von 1,5. <span class="zoom-hint"><svg class="ai-i ai-i-extern" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg> Zum Vergrößern klicken</span></p>
+
+    <!-- SVG Chart: Kurs/Buchwert im Vergleich -->
+    <div class="chart-wrap">
+      <div class="chart-title">Kurs/Buchwert im Vergleich (Dezember 2026)</div>
+      <svg viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:680px; display:block; margin:0 auto;">
+        <!-- Skala: 200 px pro 1,0, Balken ab x=150 -->
+        <line x1="150" y1="20" x2="150" y2="210" stroke="#222" stroke-width="1"/>
+        <line x1="350" y1="20" x2="350" y2="210" stroke="#1a1a1a" stroke-width="1"/>
+        <line x1="550" y1="20" x2="550" y2="210" stroke="#1a1a1a" stroke-width="1"/>
+        <text x="150" y="224" text-anchor="middle" fill="#444" font-size="11" font-family="monospace">0</text>
+        <text x="350" y="224" text-anchor="middle" fill="#444" font-size="11" font-family="monospace">1,0</text>
+        <text x="550" y="224" text-anchor="middle" fill="#444" font-size="11" font-family="monospace">2,0</text>
+
+        <text x="10" y="44"  fill="#aaa" font-size="13" font-family="monospace">Berkshire</text>
+        <text x="10" y="94"  fill="#aaa" font-size="13" font-family="monospace">Fairfax*</text>
+        <text x="10" y="144" fill="#aaa" font-size="13" font-family="monospace">Markel</text>
+        <text x="10" y="194" fill="#aaa" font-size="13" font-family="monospace">Loews</text>
+
+        <!-- Berkshire 1,61 → 322 -->
+        <rect x="150" y="30"  width="322" height="18" fill="#00ffcc" opacity="0.3" rx="3"/>
+        <text x="480" y="44"  fill="#00ffcc" font-size="12" font-family="monospace" font-weight="bold">1,61</text>
+        <!-- Rückkauf-Niveau Q3 ~1,41 → 282 -->
+        <line x1="432" y1="24" x2="432" y2="54" stroke="#ffaa00" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text x="432" y="18" fill="#ffaa00" font-size="10" font-family="monospace" text-anchor="middle">Rückkäufe Q3 ~1,4**</text>
+        <!-- Fairfax ~1,5 → 300 -->
+        <rect x="150" y="80"  width="300" height="18" fill="#666" opacity="0.35" rx="3"/>
+        <text x="458" y="94"  fill="#999" font-size="12" font-family="monospace">~1,5</text>
+        <!-- Markel ~1,2 → 244 -->
+        <rect x="150" y="130" width="244" height="18" fill="#666" opacity="0.35" rx="3"/>
+        <text x="402" y="144" fill="#999" font-size="12" font-family="monospace">~1,2</text>
+        <!-- Loews ~1,2 → 240 -->
+        <rect x="150" y="180" width="240" height="18" fill="#666" opacity="0.35" rx="3"/>
+        <text x="398" y="194" fill="#999" font-size="12" font-family="monospace">~1,2</text>
+      </svg>
+      <div class="chart-legend">
+        <span><span class="legend-dot" style="background:#00ffcc; opacity:0.5;"></span>Berkshire (Kurs 18.12., Buchwert 30.09.2026)</span>
+        <span><span class="legend-dot" style="background:#666;"></span>Vergleichsfirmen, grob</span>
+        <span><span class="legend-dot" style="background:#ffaa00;"></span>Eigene Rechnung</span>
+      </div>
+      <p style="font-size:0.75em; color:#666; text-align:center; margin:0.6em 0 0 0;">Vergleichswerte aus Datenanbietern und den Quartalsberichten zum 30.09.2026, Kurse Mitte Dezember 2026. * Fairfax bilanziert nach IFRS, Kurs in kanadischen Dollar umgerechnet, nur grob vergleichbar. ** Durchschnittspreis der B-Aktien-Rückkäufe Juli bis September 2026 (rund 504 USD) geteilt durch den Buchwert je B-Aktie zum 30.09.2026 [SCHÄTZUNG, eigene Rechnung].</p>
+    </div>
+
+    <p>
+      Einen Fair Value nennt der Analyzer hier nicht, und das ist richtig. Ein GAAP-Gewinn, in dem Kursgewinne von 20,9 Mrd. USD aus neun Monaten stecken, ergibt auch multipliziert mit einem historischen KGV keinen fairen Wert. Statt einer Zahl drei Blickwinkel auf denselben Kurs von 576,17 USD [SCHÄTZUNG — eigene Rechnungen, keine Tatsachen]:
+    </p>
     <ul>
-      <li>
-        <strong>Price/Book:</strong> Das Kurs-Buchwert-Verhältnis liegt historisch oft im Bereich
-        1,5–1,6. Buffett selbst hat früher bei etwa 1,2–1,4 Buchwert aggressiv eigene Aktien zurückgekauft.
-      </li>
-      <li>
-        <strong>Operatives KGV:</strong> Grob Anfang 20 auf Basis der laufenden operativen Erträge – in einem Markt,
-        in dem viele Großkonzerne ebenfalls mit 20+ bewertet werden.
-      </li>
-      <li>
-        <strong>Marktvergleich:</strong> Im Vergleich zur teuren Tech-Ecke wirkt Berkshire wie ein „Value-Anker“:
-        solide Qualität, günstiger Multiplikator, dafür weniger Wachstumsfantasie.
-      </li>
+      <li><strong>GAAP-KGV 16:</strong> sieht günstig aus, beschreibt aber zu einem guten Teil das Aktienportfolio. In einem schwachen Börsenjahr kann das KGV deutlich steigen oder ein Verlust entstehen, ohne dass sich im Geschäft etwas ändert.</li>
+      <li><strong>KGV auf das operative Ergebnis rund 26:</strong> Ende 2024 lag es bei 20,6 (453,28 USD geteilt durch 22,00 USD operatives Ergebnis je B-Aktie). Seitdem ist der Kurs gestiegen, das operative Ergebnis nicht. Ein Teil dieses Ergebnisses sind Zinsen auf T-Bills, die mit den Leitzinsen schwanken. Umgekehrt steckt im Preis ein Geldberg, der heute nur Zinsen bringt und morgen Firmen kaufen kann.</li>
+      <li><strong>Kurs/Buchwert 1,61:</strong> der Maßstab, den Berkshire selbst lange nutzte. Knapp über dem Schnitt im Analyzer (1,5 seit 2023), über Fairfax, Markel und Loews und über dem Niveau, zu dem Abel im dritten Quartal zurückkaufte (rund 1,4).</li>
     </ul>
     <p>
-      Fazit auf einen Blick: <strong>fair bewertet bis leicht günstig</strong>. Kein brutales Schnäppchen mehr,
-      aber im Vergleich zum breiten Markt und zur Tech-Rallye ein Hort der Vernunft – mit eingebauter
-      Crash-Optionalität über den Cash-Berg.
+      Meine Einordnung: Berkshire ist nicht teuer für das, was es ist, nämlich eine der Bilanzen mit dem größten Sicherheitspuffer unter den großen US-Konzernen. Ein Schnäppchen ist die Aktie zu diesem Kurs aber nicht mehr. Der einzige Käufer mit Einblick in die Zahlen, das eigene Management, hat im dritten Quartal deutlich tiefer gekauft.
     </p>
 
-        <!-- ALIEN ANALYZER PROMO -->
     <div class="box" style="border-color: #00ffcc; background: #020d0a;">
       <p style="margin: 0 0 0.5em 0; font-size: 0.8em; color: #00ffcc; font-family: monospace; letter-spacing: 1px; text-transform: uppercase;">Tool-Tipp</p>
-      <p style="margin: 0 0 0.6em 0;"><strong>Die Kennzahlen in dieser Analyse stammen aus dem Alien Analyzer V2</strong> — dem eigenen Screening-Tool für Aktien. Fairer Wert, Multiples, Dividenden und Qualitätscheck auf einen Blick. Kostenlos, kein Login, kein Abo.</p>
+      <p style="margin: 0 0 0.6em 0;"><strong>Die Screenshots in dieser Analyse stammen aus dem Alien Analyzer V2</strong> — dem eigenen Screening-Tool für Aktien. Fairer Wert, Multiples, Dividenden und Qualitätscheck auf einen Blick. Kostenlos, kein Login, kein Abo.</p>
       <p style="margin: 0; font-size: 0.95em;"><a href="https://api.alien-investor.org/alien-analyzer-v2.html?lang=de"><strong>Alien Analyzer V2</strong></a> — Ticker eingeben, analysieren.</p>
     </div>
 
-<h2>7) Wettbewerbsumfeld &amp; Konkurrenten</h2>
+    <h2>7) Wettbewerbsumfeld &amp; Moat</h2>
+
+    <div class="table-scroll" style="overflow-x:auto">
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Unternehmen</th>
+          <th>Modell</th>
+          <th>Marktwert</th>
+          <th>Kurs/Buchwert</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="highlight">Berkshire Hathaway</td>
+          <td>Versicherung plus Bahn, Energie, Industrie, Aktienportfolio</td>
+          <td class="highlight">~1,22 Bio. USD</td>
+          <td class="highlight">1,61</td>
+        </tr>
+        <tr>
+          <td>Fairfax Financial</td>
+          <td>Versicherung, Beteiligungen (Kanada)</td>
+          <td>~43 Mrd. USD (umgerechnet)</td>
+          <td>~1,5</td>
+        </tr>
+        <tr>
+          <td>Markel Group</td>
+          <td>Spezialversicherung plus Industriebeteiligungen</td>
+          <td>~23 Mrd. USD</td>
+          <td>~1,2</td>
+        </tr>
+        <tr>
+          <td>Loews</td>
+          <td>Holding mit Versicherung (CNA), Pipelines, Hotels</td>
+          <td>~21 Mrd. USD</td>
+          <td>~1,2</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:0.8em; color:#888;">Quellen: Datenanbieter (Marktwerte, Mitte Dezember 2026), Buchwerte aus den Quartalsmitteilungen zum 30.09.2026. Grobe Werte, Fairfax nach IFRS.</p>
+
     <p>
-      Echte Konglomerate wie Berkshire sind seltener geworden – aber es gibt ein paar relevante Vergleichsgruppen:
+      <strong>Echte Konkurrenten</strong> hat Berkshire als Ganzes nicht. Die Holdings, die das Modell nachahmen, sind höchstens ein Zwanzigstel so groß. Jede Tochter hat ihre eigenen Wettbewerber: GEICO kämpft mit Progressive und State Farm um Autoversicherte, BNSF mit Union Pacific um Fracht, Pilot mit anderen Tankstellenketten.
     </p>
-    <ul>
-      <li>
-        <strong>Asset Manager (BlackRock, Vanguard):</strong><br>
-        Verwalten gigantische Summen, besitzen die Unternehmen aber nicht selbst. Sie sind eher Dienstleister
-        für Anleger, keine richtigen Eigentümer der operativen Firmen.
-      </li>
-      <li>
-        <strong>Private Equity (Blackstone, KKR, Apollo):</strong><br>
-        Das sind die eigentlichen Gegner bei Übernahmen. Sie jagen dieselben „Elefanten“ wie Berkshire,
-        müssen die Beute aber meist nach wenigen Jahren wieder verkaufen – während Berkshire Firmen
-        im Idealfall ewig halten kann.
-      </li>
-      <li>
-        <strong>„Mini-Berkshires“ (Markel, Fairfax Financial):</strong><br>
-        Versicherungsgetriebene Holdings, die das Modell teilweise kopieren. Deutlich kleiner und volatiler,
-        bieten dafür mehr Hebel – und mehr Risiko.
-      </li>
-    </ul>
     <p>
-      Der größte Burggraben von Berkshire ist die <strong>Finanzkraft</strong>: Es gibt kaum jemanden,
-      der in einer Krise ohne Banken und Konsortialkredite einen Scheck über 20–50 Mrd. USD ausstellen kann.
+      <strong>Der Burggraben</strong> liegt in drei Dingen, die sich nicht kaufen lassen. Erstens der Float: 178,5 Mrd. USD fremdes Geld, das bei profitablem Underwriting nichts kostet. Zweitens der Ruf als Käufer, der Firmen behält und ihre Leitung in Ruhe lässt. Für Familienunternehmen, die nicht an einen Finanzinvestor verkaufen wollen, ist das oft wichtiger als der höchste Preis. Drittens die Bilanz: Wer in einer Krise Hunderte Milliarden flüssig hat, kann zu Bedingungen helfen, die andere nicht bieten können. Meine Einordnung: Der erste und der dritte Teil hängen nicht an Buffett. Ob der zweite unter Abel genauso trägt, entscheidet sich erst über Jahre.
     </p>
 
-    <h2>8) Kundenperspektive – was sagen Nutzer?</h2>
+    <!-- ═══════════════════════════════════════════════ -->
+    <h2>8) Kundenperspektive</h2>
+
     <p>
-      Als Holding kann man Berkshire nicht direkt auf Bewertungsportalen suchen – man muss sich die Töchter ansehen.
-      Das Bild ist gemischt:
-    </p>
-    <ul>
-      <li>
-        <strong>GEICO:</strong> Preislich oft attraktiv, aber Kritik bei Service und Schadenabwicklung.
-        Unter dem neuen Management (Todd Combs) gibt es harte Maßnahmen, Kostendruck und Personalabbau,
-        was sich in den Bewertungen widerspiegelt.
-      </li>
-      <li>
-        <strong>BNSF:</strong> Logistikkunden klagen über Verspätungen und mäßigen Service – allerdings ist das
-        im US-Schienenverkehr eher die Regel als die Ausnahme.
-      </li>
-      <li>
-        <strong>See's Candies, Dairy Queen &amp; Co.:</strong> Kultstatus, treue Kundschaft, hohe Wiederkaufraten.
-      </li>
-    </ul>
-    <p>
-      Insgesamt liefert Berkshire eher solide „Alltagsprodukte“ als glänzenden Luxus – mit Ausnahme einiger Premium-Dienste
-      wie NetJets, die im Privatjet-Segment unterwegs sind.
+      Berkshire hat keine einheitliche Kundschaft: Autofahrer bei GEICO, Verlader bei BNSF, Stromkunden bei BHE, Lkw-Fahrer bei Pilot, Hauskäufer bei Clayton und Taylor Morrison. Eine konzernweite Messung der Kundenzufriedenheit gibt es nicht. [NICHT VERFÜGBAR] Sichtbar wird die Kundenseite am ehesten bei den Energieversorgern: PacifiCorp, eine Tochter von BHE, steht wegen Waldbränden in Oregon und Kalifornien aus den Jahren 2020 und 2022 vor Gericht und hat bereits rund 2,3 Mrd. USD an Vergleichen gezahlt (Abschnitt 10).
     </p>
 
-    <h2>9) Mitarbeiterperspektive – wie sieht es innen aus?</h2>
-    <ul>
-      <li>
-        <strong>Omaha-Zentrale:</strong> Extrem schlank, nur rund zwei Dutzend Mitarbeiter. Hohe Loyalität,
-        familiäre Kultur, lange Betriebszugehörigkeit.
-      </li>
-      <li>
-        <strong>GEICO:</strong> Deutlich rauer. Berichte über harte Entlassungsrunden, starken Leistungsdruck und
-        sinkende Moral, weil Profitabilität konsequent durchgedrückt wird.
-      </li>
-      <li>
-        <strong>BNSF:</strong> Angespannte Lage mit Gewerkschaften, Streit über Anwesenheitspflichten und
-        Arbeitsbedingungen – klassisches Bild im US-Schienenverkehr.
-      </li>
-    </ul>
+    <!-- ═══════════════════════════════════════════════ -->
+    <h2>9) Mitarbeiterperspektive</h2>
+
     <p>
-      Auf Holding-Ebene herrscht Stabilität, in den großen operativen Einheiten spürt man dagegen klar den
-      Optimierungsdruck – insbesondere dort, wo Margen in den letzten Jahren unter Druck gerieten.
+      Ende 2025 arbeiteten rund 387.800 Menschen für Berkshire und seine Töchter, die meisten davon in der Industrie. Die Zentrale in Omaha ist dagegen winzig, sie kommt mit wenigen Dutzend Beschäftigten aus. Die Töchter führen ihre Geschäfte selbst, Berkshire greift selten ein. Für so unterschiedliche Firmen sagt ein Durchschnittswert auf Bewertungsportalen wenig, systematische Daten zur Zufriedenheit der Beschäftigten über alle Töchter hinweg liegen für diese Analyse nicht vor. [NICHT VERFÜGBAR]
     </p>
 
+    <!-- ═══════════════════════════════════════════════ -->
     <h2>10) Chancen &amp; Risiken</h2>
-    <h3>Chancen</h3>
-    <ul>
-      <li>
-        <strong>Marktcrash:</strong> Mit über 300 Mrd. USD Cash ist Berkshire wahrscheinlich
-        der einzige Player, der in einer echten Finanzkrise massiv als Käufer auftreten kann –
-        ähnlich wie 2008, nur mit noch größerer Feuerkraft.
-      </li>
-      <li>
-        <strong>Zinseinnahmen:</strong> Solange die Zinsen nicht wieder bei 0 % landen, verdient Berkshire
-        auf T-Bills und Anleihen nahezu risikolose Milliarden.
-      </li>
-      <li>
-        <strong>Versicherungshärtung:</strong> Steigende Prämien in der Schaden-/Unfallversicherung
-        erhöhen die Profitabilität, wenn das Underwriting diszipliniert bleibt.
-      </li>
-    </ul>
 
-    <h3>Risiken</h3>
-    <ul>
-      <li>
-        <strong>Key-Man-Risk:</strong> Der Tod von Warren Buffett könnte kurzfristig eine emotionale
-          Abverkaufswelle auslösen – auch wenn die operative Substanz unverändert bleibt.
-      </li>
-      <li>
-        <strong>Klimawandel:</strong> Als großer Rückversicherer und Energieversorger ist Berkshire
-        doppelt exponiert gegenüber Extremwetter, Waldbränden und regulatorischen Klimarisiken.
-      </li>
-      <li>
-        <strong>Größenproblem:</strong> Es wird immer schwieriger, Deals zu finden, die bei dieser
-        Unternehmensgröße überhaupt noch „die Nadel bewegen“.
-      </li>
-    </ul>
+    <!-- SVG Risk/Opportunity Visual -->
+    <div class="chart-wrap">
+      <div class="chart-title">Chancen &amp; Risiken im Überblick</div>
+      <svg viewBox="0 0 680 290" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:680px; display:block; margin:0 auto;">
 
-    <h2>11) Alien-Fazit <svg style="width:1.6em;height:0.8em;vertical-align:-0.1em;filter:drop-shadow(0 0 4px #00ffcc88);" viewBox="0 0 72 36" xmlns="http://www.w3.org/2000/svg" aria-label="UFO" role="img"><path d="M 22 16 A 14 10 0 0 1 50 16 Z" fill="url(#ufo-dome-5b7eae)" stroke="#00ffcc" stroke-width="0.4" opacity="0.9"/><ellipse cx="36" cy="18" rx="34" ry="5" fill="url(#ufo-body-5b7eae)" stroke="#00ffcc" stroke-width="0.4"/><ellipse cx="36" cy="20.5" rx="26" ry="2.2" fill="#0c1416"/><ellipse cx="36" cy="22" rx="20" ry="3" fill="#1a2628" stroke="#00ffcc" stroke-width="0.3" opacity="0.8"/><circle cx="20" cy="20.5" r="1.3" fill="#fff"/><circle cx="27" cy="21.2" r="1.3" fill="#fff"/><circle cx="34" cy="21.6" r="1.3" fill="#fff"/><circle cx="41" cy="21.6" r="1.3" fill="#fff"/><circle cx="48" cy="21.2" r="1.3" fill="#fff"/><circle cx="55" cy="20.5" r="1.3" fill="#fff"/></svg></h2>
+        <!-- Left: Chancen -->
+        <text x="160" y="22" text-anchor="middle" fill="#00cc66" font-size="12" font-family="monospace" letter-spacing="2">CHANCEN</text>
+        <line x1="20" y1="28" x2="300" y2="28" stroke="#00cc66" stroke-width="1" opacity="0.4"/>
+
+        <rect x="20"  y="38"  width="280" height="48" fill="#001a0d" rx="5" stroke="#00cc66" stroke-width="0.5" opacity="0.7"/>
+        <text x="32" y="57" fill="#00cc66" font-size="12" font-family="monospace" font-weight="bold">352 Mrd. USD Cash netto</text>
+        <text x="32" y="74" fill="#777" font-size="10" font-family="Arial">Reserve für Zukäufe, Rückkäufe und Krisen</text>
+
+        <rect x="20"  y="95"  width="280" height="48" fill="#001a0d" rx="5" stroke="#00cc66" stroke-width="0.5" opacity="0.7"/>
+        <text x="32" y="114" fill="#00cc66" font-size="12" font-family="monospace" font-weight="bold">Rückkäufe wieder aktiv</text>
+        <text x="32" y="131" fill="#777" font-size="10" font-family="Arial">14,4 Mrd. USD bis September 2026</text>
+
+        <rect x="20"  y="152" width="280" height="48" fill="#001a0d" rx="5" stroke="#00cc66" stroke-width="0.5" opacity="0.7"/>
+        <text x="32" y="171" fill="#00cc66" font-size="12" font-family="monospace" font-weight="bold">Bahn, Energie, Industrie</text>
+        <text x="32" y="188" fill="#777" font-size="10" font-family="Arial">Q3: +19 %, +8 %, +12 % operativ</text>
+
+        <rect x="20"  y="209" width="280" height="48" fill="#001a0d" rx="5" stroke="#00cc66" stroke-width="0.5" opacity="0.7"/>
+        <text x="32" y="228" fill="#00cc66" font-size="12" font-family="monospace" font-weight="bold">Float ~178,5 Mrd. USD</text>
+        <text x="32" y="245" fill="#777" font-size="10" font-family="Arial">fremdes Geld, kostenlos bei Underwriting-Gewinn</text>
+
+        <!-- Right: Risiken -->
+        <text x="520" y="22" text-anchor="middle" fill="#ff4444" font-size="12" font-family="monospace" letter-spacing="2">RISIKEN</text>
+        <line x1="380" y1="28" x2="660" y2="28" stroke="#ff4444" stroke-width="1" opacity="0.4"/>
+
+        <rect x="380" y="38"  width="280" height="48" fill="#1a0000" rx="5" stroke="#ff4444" stroke-width="0.5" opacity="0.7"/>
+        <text x="392" y="57" fill="#ff4444" font-size="12" font-family="monospace" font-weight="bold">Versicherungszyklus dreht</text>
+        <text x="392" y="74" fill="#777" font-size="10" font-family="Arial">Underwriting Q3 −43 %, GEICO-Schadenquote 76,6 %</text>
+
+        <rect x="380" y="95"  width="280" height="48" fill="#1a0000" rx="5" stroke="#ff4444" stroke-width="0.5" opacity="0.7"/>
+        <text x="392" y="114" fill="#ff4444" font-size="12" font-family="monospace" font-weight="bold">Zinsen schwanken</text>
+        <text x="392" y="131" fill="#777" font-size="10" font-family="Arial">Kapitalerträge der Versicherung Q3 −14 %</text>
+
+        <rect x="380" y="152" width="280" height="48" fill="#1a0000" rx="5" stroke="#ff4444" stroke-width="0.5" opacity="0.7"/>
+        <text x="392" y="171" fill="#ff4444" font-size="12" font-family="monospace" font-weight="bold">Waldbrand-Haftung offen</text>
+        <text x="392" y="188" fill="#777" font-size="10" font-family="Arial">PacifiCorp: Verfahren läuft bis 2027</text>
+
+        <rect x="380" y="209" width="280" height="48" fill="#1a0000" rx="5" stroke="#ff4444" stroke-width="0.5" opacity="0.7"/>
+        <text x="392" y="228" fill="#ff4444" font-size="12" font-family="monospace" font-weight="bold">Größe und Nachfolge</text>
+        <text x="392" y="245" fill="#777" font-size="10" font-family="Arial">Buffett tot, große Zukäufe bleiben selten</text>
+      </svg>
+    </div>
+
     <p>
-      Berkshire Hathaway ist aktuell weniger eine „Wachstumsrakete“ als ein <strong>finanzieller Bunker</strong>
-      mit eingebauter Optionalität. Die Panzer-Bilanz mit über 300 Mrd. USD Cash ist ein klares,
-      stilles Misstrauensvotum gegenüber einem heiß gelaufenen Aktienmarkt – und gleichzeitig eine enorme Waffe
-      für den nächsten Crash.
+      <strong>Waldbrände:</strong> Für die Brände von 2020 und das McKinney-Feuer 2022 rechnet PacifiCorp mit Verlusten von insgesamt rund 2,85 Mrd. USD, davon sind rund 2,3 Mrd. bezahlt. Im Hauptverfahren, einer Sammelklage in Oregon, hob das Berufungsgericht im April 2026 das Urteil gegen PacifiCorp auf. Der Oregon Supreme Court hat den Fall am 3. November 2026 verhandelt und seine Prüfung am 20. November ausgeweitet; die nächste Verhandlung ist für den 6. April 2027 angesetzt. Berkshire hält weitere wesentliche Verluste für möglich, aber nicht schätzbar.
     </p>
     <p>
-      Operativ gibt es Baustellen (GEICO, BNSF, Klagerisiken bei BHE), aber die Kombination aus Versicherungs-Float,
-      Infrastruktur, Industrie und Aktienportfolio ist einzigartig. Wer hier investiert, kauft keine
-      „Buffett-Story“ für schnellen Reichtum, sondern ein <strong>robustes, konservatives Kapitalallokations-Vehikel</strong>.
+      <strong>Klumpen im Portfolio:</strong> Die fünf größten Aktien machen 65 % des Aktienbestands aus, Apple allein rund ein Viertel des gemeldeten US-Portfolios [eigene Rechnung]. 2025 musste Berkshire zudem die Beteiligungen an Kraft Heinz und Occidental zusammen um 8,3 Mrd. USD nach Steuern abschreiben.
     </p>
     <p>
-      Für mich als Alien-Investor wirkt Berkshire wie eine <strong>Kernposition für Sicherheits-orientierte Eigentümer</strong>,
-      die bei einer Übertreibung im Gesamtmarkt lieber den Panzer nehmen als den Meme-Jet. Ob das zu dir passt,
-      hängt von deiner eigenen Risikowahrnehmung und Portfolio-Strategie ab.
+      <strong>Größe:</strong> Bei einem Marktwert von über 1,2 Bio. USD bewegen selbst Zukäufe von 7 bis 9 Mrd. USD wenig. Abel schreibt im Aktionärsbrief selbst, dass die Mathematik des Zinseszinses bei dieser Größe gegen Berkshire arbeitet.
     </p>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <h2>11) Alien-Fazit <svg style="width:1.6em;height:0.8em;vertical-align:-0.1em;filter:drop-shadow(0 0 4px #00ffcc88);" viewBox="0 0 72 36" xmlns="http://www.w3.org/2000/svg" aria-label="UFO" role="img"><defs><radialGradient id="ufo-dome-brk" cx="50%" cy="80%" r="60%"><stop offset="0%" stop-color="#5fffe0"/><stop offset="60%" stop-color="#1a3a38"/><stop offset="100%" stop-color="#0a1a1e"/></radialGradient><linearGradient id="ufo-body-brk" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a5a5a"/><stop offset="50%" stop-color="#2a3638"/><stop offset="100%" stop-color="#101818"/></linearGradient></defs><path d="M 22 16 A 14 10 0 0 1 50 16 Z" fill="url(#ufo-dome-brk)" stroke="#00ffcc" stroke-width="0.4" opacity="0.9"/><ellipse cx="36" cy="18" rx="34" ry="5" fill="url(#ufo-body-brk)" stroke="#00ffcc" stroke-width="0.4"/><ellipse cx="36" cy="20.5" rx="26" ry="2.2" fill="#0c1416"/><ellipse cx="36" cy="22" rx="20" ry="3" fill="#1a2628" stroke="#00ffcc" stroke-width="0.3" opacity="0.8"/><circle cx="20" cy="20.5" r="1.3" fill="#fff"/><circle cx="27" cy="21.2" r="1.3" fill="#fff"/><circle cx="34" cy="21.6" r="1.3" fill="#fff"/><circle cx="41" cy="21.6" r="1.3" fill="#fff"/><circle cx="48" cy="21.2" r="1.3" fill="#fff"/><circle cx="55" cy="20.5" r="1.3" fill="#fff"/></svg></h2>
+
+    <p>
+      Die Festung steht. 352 Mrd. USD Cash und T-Bills netto, eine Holding mit weit mehr Geld als Schulden, ein Float, der nichts kostet, und Töchter, die im dritten Quartal bei Bahn, Energie und Industrie mehr verdient haben. Die Übergabe von Buffett an Abel lief geordnet, und der Kurs hat den Tod des Gründers ohne Einbruch verarbeitet.
+    </p>
+    <p>
+      Die Zahlen sind aber schwächer, als das KGV von 16 vermuten lässt. Das operative Ergebnis liegt seit 2024 bei rund 45 bis 47 Mrd. USD. In der Versicherung dreht der Zyklus, und die Zinserträge hängen an der Zinspolitik: Bis September sanken sie, seit September hebt die Fed die Zinsen wieder an. Gemessen am operativen Ergebnis kostet die Aktie das 26-Fache, gemessen am Buchwert das 1,6-Fache, mehr als das eigene Management im dritten Quartal für Rückkäufe bezahlt hat. Neu ist, dass dieses Management handelt: Rückkäufe, zwei Übernahmen, Alphabet im Portfolio. Den einen großen Zukauf, für den der Geldberg da ist, hat es noch nicht gefunden.
+    </p>
+    <p>
+      Die nächsten Prüfsteine sind konkret: die Jahreszahlen 2026 mit Abels zweitem Aktionärsbrief, voraussichtlich Ende Februar 2027, zu welchen Kursen Berkshire im vierten Quartal zurückgekauft hat, wie das Waldbrand-Verfahren ausgeht (nächste Verhandlung April 2027) und ob das Underwriting 2027 wieder mehr verdient. Der Dividenden-Tab des Analyzers bleibt übrigens leer: Berkshire schüttet nichts aus.
+    </p>
+
+    <blockquote>
+      „Der Schatz liegt noch im Keller. Die Frage ist nicht mehr, wer ihn bewacht, sondern wofür sein neuer Hüter ihn ausgibt.“ <svg style="width:0.85em;height:1.1em;vertical-align:-0.2em;filter:drop-shadow(0 0 4px #00ffcc88);" viewBox="-4 -14 44 51" xmlns="http://www.w3.org/2000/svg" aria-label="Alien" role="img"><line x1="10.32" y1="2.98" x2="0.6" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="0.6" cy="-5.2" r="3" fill="#00ffcc"/><line x1="25.68" y1="2.98" x2="35.4" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="35.4" cy="-5.2" r="3" fill="#00ffcc"/><path fill="url(#ai-head-footer)" stroke="#00ffcc" stroke-width="0.8" d="M1.64 16.04A16.36 16.04 0 0 1 34.36 16.04C34.36 22.24 23.25 36 18 36C12.75 36 1.64 22.24 1.64 16.04Z"/><path fill="#001a0e" stroke="#00ffcc" stroke-width="0.5" d="M5.41 15.84A6.55 3.52 32 0 0 9.1 22.29A6.55 3.52 32 0 0 16.51 22.78A6.55 3.52 32 0 0 12.83 16.33A6.55 3.52 32 0 0 5.41 15.84ZM19.49 22.78A6.55 3.52 -32 0 0 26.9 22.29A6.55 3.52 -32 0 0 30.59 15.84A6.55 3.52 -32 0 0 23.17 16.33A6.55 3.52 -32 0 0 19.49 22.78Z"/><circle cx="9.49" cy="17.35" r="0.9" fill="#00ffcc"/><circle cx="26.51" cy="17.35" r="0.9" fill="#00ffcc"/></svg>
+    </blockquote>
+
+    <p style="font-size:0.8em; color:#888;">
+      Datenstand und Quellen: Kurse bis Schluss 18.12.2026 (NYSE, über stockanalysis.com und Yahoo Finance). Analyzer-Screenshots vom 19.12.2026 (Yahoo-Finance-Basis). Zahlen aus den Berkshire-Pressemitteilungen zum vierten Quartal 2025 (28.02.2026) und zum ersten bis dritten Quartal 2026, den Quartalsberichten 10-Q 2026, den Geschäftsberichten 2022–2025 einschließlich Greg Abels Aktionärsbrief vom Februar 2026 sowie den Mitteilungen vom 08.12.2025, 05.03.2026, 18.09.2026 und 01.12.2026. Portfolio laut Form 13F zum 30.09.2026. Übernahmen laut Berkshire-Mitteilungen vom 02.10.2025, 02.01.2026, 31.05.2026 und 24.07.2026. Analysten: stockanalysis.com, MarketBeat, TipRanks, Dezember 2026. Vergleichsfirmen: Quartalsmitteilungen von Fairfax, Markel und Loews und Datenanbieter, Dezember 2026. Mit [SCHÄTZUNG] oder [eigene Rechnung] markierte Werte sind eigene Rechnungen oder fremde Prognosen, keine Tatsachen.
+    </p>
+
   </article>
 
-  <div class="offenlegung" style="font-size:0.9em; color:#bbb; border-left:3px solid #00ffcc; padding:10px 14px; margin:24px 0;"><strong>Offenlegung (Stand 22.10.2026):</strong> Analyse veröffentlicht am 30.11.2025 um 20:44 Uhr. Ich halte Aktien von Berkshire Hathaway. Eine geschäftliche Beziehung zu Berkshire Hathaway habe ich nicht. Bewertungen, Fair Value und Kursziele sind meine Einschätzung, keine Tatsachen. Mit * markierte Links sind Affiliate-Links (Werbung). So entstehen meine Analysen: <a href="/analyse-methodik.html">Methodik</a>.</div>
+
+  <div class="offenlegung" style="font-size:0.9em; color:#bbb; border-left:3px solid #00ffcc; padding:10px 14px; margin:24px 0;"><strong>Offenlegung (Stand 19.12.2026):</strong> Analyse veröffentlicht am 30.11.2025 um 20:44 Uhr, komplett überarbeitet am 19.12.2026 um 16:01 Uhr. Ich halte Aktien von Berkshire Hathaway. Eine geschäftliche Beziehung zu Berkshire Hathaway habe ich nicht. Bewertungen, Fair Value und Kursziele sind meine Einschätzung, keine Tatsachen. Mit * markierte Links sind Affiliate-Links (Werbung). So entstehen meine Analysen: <a href="/analyse-methodik.html">Methodik</a>.</div>
+
+  <!-- Disclaimer -->
+  <div class="box" style="border-color: #333; border-style: dashed;">
+    <p style="font-size: 0.88em; color: #888; margin: 0;">
+      <strong style="color: #aaa;">Hinweis:</strong> Diese Analyse ist keine Finanz-, Steuer- oder Rechtsberatung — nur eine Einordnung der Zahlen aus Alien-Perspektive. Alle Angaben nach bestem Wissen, ohne Gewähr. Investitionsentscheidungen liegen in eigener Verantwortung.
+    </p>
+  </div>
+
+  <!-- Tools Box -->
   <div class="box">
     <h3>Tools für echte Eigentümer</h3>
     <p style="font-size:0.95em;">
-      Tools, die ich selbst nutze – für Bitcoin-Selbstverwahrung und digitale Souveränität:
+      Tools, die ich selbst nutze — für Bitcoin-Selbstverwahrung und digitale Souveränität:
     </p>
     <ul>
       <li>
         <svg style="width:0.7em;height:1em;vertical-align:-0.15em;filter:drop-shadow(0 0 3px #00ffcc88);" viewBox="0 0 24 36" xmlns="http://www.w3.org/2000/svg" aria-label="Blitz" role="img"><polygon points="14,2 4,20 12,20 10,34 20,16 12,16" fill="#00ffcc" opacity="0.9" stroke="#00ffcc" stroke-width="0.5" stroke-linejoin="round"/></svg> <strong>Bitcoin kaufen in Europa – 21bitcoin:</strong><br>
-        Bitcoin-only App aus Europa, ideal für DCA und regelmäßiges sats stapeln – ohne Shitcoins.<br>
-        Mit dem Code <strong>ALIENINVESTOR</strong> erhältst du dauerhaft 0,2&nbsp;Prozentpunkte Gebührenreduktion
-        auf Sofort- und Sparplankäufe.<br>
+        Bitcoin-only App aus Europa, ideal für DCA und regelmäßiges Sats stapeln — ohne Shitcoins.<br>
+        Mit dem Code <strong>ALIENINVESTOR</strong> erhältst du dauerhaft 0,2 Prozentpunkte Gebührenreduktion auf Sofort- und Sparplankäufe.<br>
         <svg style="width:0.8em;height:0.8em;vertical-align:-0.1em;filter:drop-shadow(0 0 3px #00ffcc88);" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10,2 L11.5,8.5 L18,10 L11.5,11.5 L10,18 L8.5,11.5 L2,10 L8.5,8.5 Z" fill="#00ffcc" opacity="0.85"/></svg> <a href="https://alien-investor.org/21bitcoin" target="_blank">https://alien-investor.org/21bitcoin</a><sup class="aff" title="Affiliate-Link (Werbung)">*</sup>
       </li>
       <li>
         <svg class="ai-i ai-i-bitcoin" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em;color:#00ffcc;filter:drop-shadow(0 0 3px #00ffcc88)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h5.5a3.5 3.5 0 0 1 0 7H8zM8 12h6.5a3.5 3.5 0 0 1 0 7H8zM6 5h2M6 19h2M10 2.8V5M13 2.8V5M10 19v2.2M13 19v2.2"/></svg> <strong>Bitcoin in Selbstverwahrung:</strong><br>
-        Hardware-Wallet statt Börsenkonto. Ich nutze die BitBox – es gibt die klassische BitBox02 und die neue
-        BitBox für iPhone (Nova).<br>
+        Hardware-Wallet statt Börsenkonto. Ich nutze die BitBox — es gibt die klassische BitBox02 und die neue BitBox für iPhone (Nova).<br>
         <svg style="width:0.8em;height:0.8em;vertical-align:-0.1em;filter:drop-shadow(0 0 3px #00ffcc88);" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10,2 L11.5,8.5 L18,10 L11.5,11.5 L10,18 L8.5,11.5 L2,10 L8.5,8.5 Z" fill="#00ffcc" opacity="0.85"/></svg> <a href="https://alien-investor.org/bitbox" target="_blank">https://alien-investor.org/bitbox</a><sup class="aff" title="Affiliate-Link (Werbung)">*</sup>
       </li>
       <li>
         <svg style="width:1em;height:1em;vertical-align:-0.15em;filter:drop-shadow(0 0 3px #00ffcc88);" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-label="Satellitenschüssel" role="img"><path d="M4 24 A16 16 0 0 1 20 8" fill="#00ffcc" fill-opacity="0.06" stroke="#00ffcc" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="8" r="2.8" fill="#00ffcc"/><line x1="20" y1="8" x2="28" y2="4" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><path d="M15 13 A6 6 0 0 1 21 7" fill="none" stroke="#00ffcc" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/><path d="M12 16 A9 9 0 0 1 21 7" fill="none" stroke="#00ffcc" stroke-width="0.9" stroke-linecap="round" opacity="0.45"/></svg> <strong>Privacy &amp; Mail:</strong><br>
-        Für E-Mail, VPN und Cloud nutze ich Proton – datensparsam und ohne Big-Tech-Abhängigkeit.<br>
+        Für E-Mail, VPN und Cloud nutze ich Proton — datensparsam und ohne Big-Tech-Abhängigkeit.<br>
         <svg style="width:0.8em;height:0.8em;vertical-align:-0.1em;filter:drop-shadow(0 0 3px #00ffcc88);" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10,2 L11.5,8.5 L18,10 L11.5,11.5 L10,18 L8.5,11.5 L2,10 L8.5,8.5 Z" fill="#00ffcc" opacity="0.85"/></svg> <a href="https://alien-investor.org/proton" target="_blank">https://alien-investor.org/proton</a><sup class="aff" title="Affiliate-Link (Werbung)">*</sup>
       </li>
     </ul>
@@ -399,7 +720,7 @@
   </div>
 
   <div class="like-button">
-    <button id="likeButton"><svg style="width:0.85em;height:1.1em;vertical-align:-0.2em;filter:drop-shadow(0 0 4px #00ffcc88);" viewBox="-4 -14 44 51" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="10.32" y1="2.98" x2="0.6" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="0.6" cy="-5.2" r="3" fill="#00ffcc"/><line x1="25.68" y1="2.98" x2="35.4" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="35.4" cy="-5.2" r="3" fill="#00ffcc"/><path fill="url(#ai-head-5b7eae)" stroke="#00ffcc" stroke-width="0.8" d="M1.64 16.04A16.36 16.04 0 0 1 34.36 16.04C34.36 22.24 23.25 36 18 36C12.75 36 1.64 22.24 1.64 16.04Z"/><path fill="#001a0e" stroke="#00ffcc" stroke-width="0.5" d="M5.41 15.84A6.55 3.52 32 0 0 9.1 22.29A6.55 3.52 32 0 0 16.51 22.78A6.55 3.52 32 0 0 12.83 16.33A6.55 3.52 32 0 0 5.41 15.84ZM19.49 22.78A6.55 3.52 -32 0 0 26.9 22.29A6.55 3.52 -32 0 0 30.59 15.84A6.55 3.52 -32 0 0 23.17 16.33A6.55 3.52 -32 0 0 19.49 22.78Z"/><circle cx="9.49" cy="17.35" r="0.9" fill="#00ffcc"/><circle cx="26.51" cy="17.35" r="0.9" fill="#00ffcc"/></svg> Gefällt mir</button>
+    <button id="likeButton"><svg style="width:0.85em;height:1.1em;vertical-align:-0.2em;filter:drop-shadow(0 0 4px #00ffcc88);" viewBox="-4 -14 44 51" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="10.32" y1="2.98" x2="0.6" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="0.6" cy="-5.2" r="3" fill="#00ffcc"/><line x1="25.68" y1="2.98" x2="35.4" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="35.4" cy="-5.2" r="3" fill="#00ffcc"/><path fill="url(#ai-head-footer)" stroke="#00ffcc" stroke-width="0.8" d="M1.64 16.04A16.36 16.04 0 0 1 34.36 16.04C34.36 22.24 23.25 36 18 36C12.75 36 1.64 22.24 1.64 16.04Z"/><path fill="#001a0e" stroke="#00ffcc" stroke-width="0.5" d="M5.41 15.84A6.55 3.52 32 0 0 9.1 22.29A6.55 3.52 32 0 0 16.51 22.78A6.55 3.52 32 0 0 12.83 16.33A6.55 3.52 32 0 0 5.41 15.84ZM19.49 22.78A6.55 3.52 -32 0 0 26.9 22.29A6.55 3.52 -32 0 0 30.59 15.84A6.55 3.52 -32 0 0 23.17 16.33A6.55 3.52 -32 0 0 19.49 22.78Z"/><circle cx="9.49" cy="17.35" r="0.9" fill="#00ffcc"/><circle cx="26.51" cy="17.35" r="0.9" fill="#00ffcc"/></svg> Gefällt mir</button>
     <span id="likeMsg" style="color:#888; font-size:0.9em;"></span>
   </div>
 
@@ -422,6 +743,7 @@
     })();
   </script>
 
+
   <div class="back-links">
     <a href="aktien-analysen.html" style="font-size: 1.1em;"><svg style="width:0.9em;height:0.9em;vertical-align:-0.12em;filter:drop-shadow(0 0 2px #00ffcc88);" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="7" y1="3" x2="7" y2="7" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><rect x="4" y="7" width="6" height="9" rx="1" fill="#00ffcc"/><line x1="7" y1="16" x2="7" y2="21" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><line x1="16" y1="7" x2="16" y2="11" stroke="#00cc88" stroke-width="1.5" stroke-linecap="round"/><rect x="13" y="11" width="6" height="12" rx="1" fill="none" stroke="#00cc88" stroke-width="1.5"/><line x1="16" y1="23" x2="16" y2="27" stroke="#00cc88" stroke-width="1.5" stroke-linecap="round"/><line x1="25" y1="4" x2="25" y2="9" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><rect x="22" y="9" width="6" height="11" rx="1" fill="#00ffcc"/><line x1="25" y1="20" x2="25" y2="26" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/></svg> Zurück zu den Aktienanalysen</a>
     <a href="blog.html" style="font-size: 1.1em;"><svg class="ai-i ai-i-links" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Zurück zum Blog</a>
@@ -435,19 +757,16 @@
         <svg style="width:0.7em;height:1em;vertical-align:-0.15em;filter:drop-shadow(0 0 3px #00ffcc88);" viewBox="0 0 24 36" xmlns="http://www.w3.org/2000/svg" aria-label="Energie" role="img"><polygon points="14,2 4,20 12,20 10,34 20,16 12,16" fill="#00ffcc" opacity="0.9" stroke="#00ffcc" stroke-width="0.5" stroke-linejoin="round"/></svg> Energie aufladen
         <span style="font-size: 0.6em; color: #888; font-weight: normal; vertical-align: middle;">(Spenden)</span>
       </h3>
-      
       <a href="spenden.html" class="tank-knopf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5.500A2.500 2.500 0 0 1 6.500 3H11.500A2.500 2.500 0 0 1 14 5.500V21M2.500 21H15.500M7 6.500H11V10.500H7Z"/><path d="M14 12.500H15.500A2 2 0 0 1 17.500 14.500V17A1.900 1.900 0 0 0 21.300 17V9L18 5.700M21.300 9.500H19.500A1.500 1.500 0 0 1 18 8V5.700"/></svg><span>Treibstoff für das Mutterschiff senden</span></a>
-      
       <p style="color:#888; font-size: 0.95em; line-height: 1.5; margin-top: 20px; max-width: 600px; margin-left: auto; margin-right: auto;">
-        Danke für deine Unterstützung – für freie Inhalte, Finanzsouveränität und den außerirdischen Widerstand! <svg style="width:1.6em;height:0.8em;vertical-align:-0.1em;filter:drop-shadow(0 0 4px #00ffcc88);" viewBox="0 0 72 36" xmlns="http://www.w3.org/2000/svg" aria-label="UFO" role="img"><defs><radialGradient id="ufo-dome-5b7eae" cx="50%" cy="80%" r="60%"><stop offset="0%" stop-color="#5fffe0"/><stop offset="60%" stop-color="#1a3a38"/><stop offset="100%" stop-color="#0a1a1e"/></radialGradient><linearGradient id="ufo-body-5b7eae" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a5a5a"/><stop offset="50%" stop-color="#2a3638"/><stop offset="100%" stop-color="#101818"/></linearGradient></defs><path d="M 22 16 A 14 10 0 0 1 50 16 Z" fill="url(#ufo-dome-5b7eae)" stroke="#00ffcc" stroke-width="0.4" opacity="0.9"/><ellipse cx="36" cy="18" rx="34" ry="5" fill="url(#ufo-body-5b7eae)" stroke="#00ffcc" stroke-width="0.4"/><ellipse cx="36" cy="20.5" rx="26" ry="2.2" fill="#0c1416"/><ellipse cx="36" cy="22" rx="20" ry="3" fill="#1a2628" stroke="#00ffcc" stroke-width="0.3" opacity="0.8"/><circle cx="20" cy="20.5" r="1.3" fill="#fff"/><circle cx="27" cy="21.2" r="1.3" fill="#fff"/><circle cx="34" cy="21.6" r="1.3" fill="#fff"/><circle cx="41" cy="21.6" r="1.3" fill="#fff"/><circle cx="48" cy="21.2" r="1.3" fill="#fff"/><circle cx="55" cy="20.5" r="1.3" fill="#fff"/></svg>
+        Danke für deine Unterstützung – für freie Inhalte, Finanzsouveränität und den außerirdischen Widerstand! <svg style="width:1.6em;height:0.8em;vertical-align:-0.1em;filter:drop-shadow(0 0 4px #00ffcc88);" viewBox="0 0 72 36" xmlns="http://www.w3.org/2000/svg" aria-label="UFO" role="img"><defs><radialGradient id="ufo-dome-footer" cx="50%" cy="80%" r="60%"><stop offset="0%" stop-color="#5fffe0"/><stop offset="60%" stop-color="#1a3a38"/><stop offset="100%" stop-color="#0a1a1e"/></radialGradient><linearGradient id="ufo-body-footer" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a5a5a"/><stop offset="50%" stop-color="#2a3638"/><stop offset="100%" stop-color="#101818"/></linearGradient></defs><path d="M 22 16 A 14 10 0 0 1 50 16 Z" fill="url(#ufo-dome-footer)" stroke="#00ffcc" stroke-width="0.4" opacity="0.9"/><ellipse cx="36" cy="18" rx="34" ry="5" fill="url(#ufo-body-footer)" stroke="#00ffcc" stroke-width="0.4"/><ellipse cx="36" cy="20.5" rx="26" ry="2.2" fill="#0c1416"/><ellipse cx="36" cy="22" rx="20" ry="3" fill="#1a2628" stroke="#00ffcc" stroke-width="0.3" opacity="0.8"/><circle cx="20" cy="20.5" r="1.3" fill="#fff"/><circle cx="27" cy="21.2" r="1.3" fill="#fff"/><circle cx="34" cy="21.6" r="1.3" fill="#fff"/><circle cx="41" cy="21.6" r="1.3" fill="#fff"/><circle cx="48" cy="21.2" r="1.3" fill="#fff"/><circle cx="55" cy="20.5" r="1.3" fill="#fff"/></svg>
       </p>
   </div>
 
   <footer>
     <p><svg style="width:1em;height:1em;vertical-align:-0.15em;filter:drop-shadow(0 0 3px #00ffcc88);" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-label="Kontakt" role="img"><circle cx="18" cy="20" r="2" fill="#00ffcc"/><path d="M12 18 A7 7 0 0 1 24 18" fill="none" stroke="#00ffcc" stroke-width="1.2" stroke-linecap="round"/><path d="M8 14 A12 12 0 0 1 28 14" fill="none" stroke="#00ffcc" stroke-width="1" stroke-linecap="round" opacity="0.7"/><path d="M4 10 A17 17 0 0 1 32 10" fill="none" stroke="#00ffcc" stroke-width="0.8" stroke-linecap="round" opacity="0.45"/><line x1="18" y1="22" x2="18" y2="32" stroke="#00ffcc" stroke-width="1.2" stroke-linecap="round"/><line x1="13" y1="32" x2="23" y2="32" stroke="#00ffcc" stroke-width="1.2" stroke-linecap="round"/></svg> Kontakt: <a href="mailto:kontakt@alien-investor.org">kontakt@alien-investor.org</a> <span style="color:#666; font-size:0.85em;">·</span> <a href="/kontakt@alien-investor.org/pubkey.asc.key" download="kontakt-alien-investor-pubkey.asc" style="color:#555; font-size:0.8em; text-decoration:none;" title="PGP Public Key für verschlüsselte Nachrichten">PGP Key</a> · <a href="https://www.mein.online-impressum.de/alien-investor/" target="_blank" rel="noopener" style="color:#555; font-size:0.8em; text-decoration:none;">Impressum</a> · <a href="/datenschutz.html" class="datenschutz-link" style="color:#555; font-size:0.8em; text-decoration:none;">Datenschutz</a> · <a href="/lizenzen.html" class="lizenzen-link" style="color:#555; font-size:0.8em; text-decoration:none;">Lizenzen</a></p>
-    
     <p style="margin-top: 20px;">
-      <svg style="width:0.85em;height:1.1em;vertical-align:-0.2em;filter:drop-shadow(0 0 4px #00ffcc88);" viewBox="-4 -14 44 51" xmlns="http://www.w3.org/2000/svg" aria-label="Alien" role="img"><defs><radialGradient id="ai-head-5b7eae" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#3db86a"/><stop offset="70%" stop-color="#1a6635"/><stop offset="100%" stop-color="#0a2016"/></radialGradient></defs><line x1="10.32" y1="2.98" x2="0.6" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="0.6" cy="-5.2" r="3" fill="#00ffcc"/><line x1="25.68" y1="2.98" x2="35.4" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="35.4" cy="-5.2" r="3" fill="#00ffcc"/><path fill="url(#ai-head-5b7eae)" stroke="#00ffcc" stroke-width="0.8" d="M1.64 16.04A16.36 16.04 0 0 1 34.36 16.04C34.36 22.24 23.25 36 18 36C12.75 36 1.64 22.24 1.64 16.04Z"/><path fill="#001a0e" stroke="#00ffcc" stroke-width="0.5" d="M5.41 15.84A6.55 3.52 32 0 0 9.1 22.29A6.55 3.52 32 0 0 16.51 22.78A6.55 3.52 32 0 0 12.83 16.33A6.55 3.52 32 0 0 5.41 15.84ZM19.49 22.78A6.55 3.52 -32 0 0 26.9 22.29A6.55 3.52 -32 0 0 30.59 15.84A6.55 3.52 -32 0 0 23.17 16.33A6.55 3.52 -32 0 0 19.49 22.78Z"/><circle cx="9.49" cy="17.35" r="0.9" fill="#00ffcc"/><circle cx="26.51" cy="17.35" r="0.9" fill="#00ffcc"/></svg> <strong>Haftungsausschluss:</strong><br><br>
+      <svg style="width:0.85em;height:1.1em;vertical-align:-0.2em;filter:drop-shadow(0 0 4px #00ffcc88);" viewBox="-4 -14 44 51" xmlns="http://www.w3.org/2000/svg" aria-label="Alien" role="img"><defs><radialGradient id="ai-head-footer" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#3db86a"/><stop offset="70%" stop-color="#1a6635"/><stop offset="100%" stop-color="#0a2016"/></radialGradient></defs><line x1="10.32" y1="2.98" x2="0.6" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="0.6" cy="-5.2" r="3" fill="#00ffcc"/><line x1="25.68" y1="2.98" x2="35.4" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="35.4" cy="-5.2" r="3" fill="#00ffcc"/><path fill="url(#ai-head-footer)" stroke="#00ffcc" stroke-width="0.8" d="M1.64 16.04A16.36 16.04 0 0 1 34.36 16.04C34.36 22.24 23.25 36 18 36C12.75 36 1.64 22.24 1.64 16.04Z"/><path fill="#001a0e" stroke="#00ffcc" stroke-width="0.5" d="M5.41 15.84A6.55 3.52 32 0 0 9.1 22.29A6.55 3.52 32 0 0 16.51 22.78A6.55 3.52 32 0 0 12.83 16.33A6.55 3.52 32 0 0 5.41 15.84ZM19.49 22.78A6.55 3.52 -32 0 0 26.9 22.29A6.55 3.52 -32 0 0 30.59 15.84A6.55 3.52 -32 0 0 23.17 16.33A6.55 3.52 -32 0 0 19.49 22.78Z"/><circle cx="9.49" cy="17.35" r="0.9" fill="#00ffcc"/><circle cx="26.51" cy="17.35" r="0.9" fill="#00ffcc"/></svg> <strong>Haftungsausschluss:</strong><br><br>
       Dieser Artikel stellt keine Finanz-, Steuer- oder Rechtsberatung dar.<br>
       Ich teile hier meine persönliche Alien-Meinung – unabhängig, rebellisch und frei.<br>
       Investieren ist mit Risiken verbunden – du kannst Geld verlieren. Prüfe Informationen selbst
