@@ -68,6 +68,70 @@
     .chart-title { font-size: 0.85em; color: #888; text-align: center; margin-bottom: 0.8em; font-family: monospace; letter-spacing: 1px; text-transform: uppercase; }
     .chart-legend { display: flex; gap: 1.5em; justify-content: center; margin-top: 0.8em; font-size: 0.8em; color: #aaa; }
     .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+    /* AKTIE-ROL-CSS-ANFANG (erzeugt von ~/Skripte/website-grafik, nicht von Hand ändern) */
+    .rl-hero { display:block; width:100%; max-width:720px; height:auto; margin:0 auto 1.6em; overflow:visible; }
+    .rl-linien { filter:drop-shadow(0 0 3px rgba(0,255,204,0.4)); }
+    .rl-linien path { fill:none; stroke:#00ffcc; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .rl-linien .rl-voll { fill:#04110f; }
+    .rl-linien .rl-fein { stroke:#2c7d76; stroke-width:1.4; }
+    .rl-route { fill:none; stroke:#2c7d76; stroke-width:1.2; stroke-dasharray:2 5; }
+    .rl-kaefer { opacity:0; }
+    .rl-kaefer.rl-bleibt { opacity:1; }
+    .rl-kaefer ellipse, .rl-kaefer circle { fill:#3a1414; stroke:#ff8a8a; stroke-width:1.2; }
+    .rl-beine { fill:none; stroke:#ff8a8a; stroke-width:1; stroke-linecap:round; }
+    .rl-eigen { filter:drop-shadow(0 0 4px rgba(0,255,204,0.5)); }
+    .rl-eigen path, .rl-eigen circle { fill:none; stroke:#00ffcc; stroke-width:1.8; stroke-linejoin:round; }
+    .rl-eigen .rl-koerper, .rl-eigen circle { fill:#05201c; }
+    .rl-grau path, .rl-grau circle { fill:none; stroke:#7d8a90; stroke-width:1.8; stroke-linejoin:round; }
+    .rl-grau .rl-koerper, .rl-grau circle { fill:#0d1416; }
+    .rl-blase { filter:drop-shadow(0 0 3px rgba(200,212,220,0.3)); }
+    .rl-blase path { fill:none; stroke:#c8d4dc; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .rl-blase .rl-form { fill:#0b1618; }
+    .rl-blase .rl-zeile { stroke-opacity:.5; stroke-width:2.4; }
+    .rl-bahn { fill:none; stroke:#2c7d76; stroke-width:1.2; stroke-dasharray:2 4; stroke-linecap:round; }
+    .rl-punkt { fill:#00ffcc; opacity:.6; filter:drop-shadow(0 0 3px rgba(0,255,204,0.8)); }
+    .rl-antwort { fill:none; stroke:#c8d4dc; stroke-width:1.5; stroke-dasharray:3 4; stroke-linecap:round; opacity:.55; }
+    .rl-flug { transform:translate(584px,40px) scale(0.5); }
+    .rl-antl { transform-origin:10.300px 3px; transform:rotate(-30deg); }
+    .rl-antr { transform-origin:25.700px 3px; transform:rotate(-8deg); }
+    .rl-ufo { filter:drop-shadow(0 0 7px rgba(0,255,204,0.55)); }
+    @media (prefers-reduced-motion: no-preference) {
+      .rl-linien path[pathLength] { stroke-dasharray:1 2; animation:rl-zeichnen 1s ease-out both; }
+      @keyframes rl-zeichnen { 0% { stroke-dashoffset:1.02; opacity:0; } 8% { opacity:1; } 100% { stroke-dashoffset:0; opacity:1; } }
+      @keyframes rl-ein { from { opacity:0; } to { opacity:1; } }
+      @keyframes rl-aus { from { opacity:1; } to { opacity:0; } }
+      @keyframes rl-flirren { 0% { opacity:0; } 20% { opacity:.9; } 40% { opacity:.25; } 60% { opacity:1; } 80% { opacity:.45; } 100% { opacity:.8; } }
+      .rl-route { animation:rl-ein .5s ease-out 1.00s both; }
+      .rl-kaefer { animation:rl-kaefer .4s ease-out both, rl-aus .35s ease-in both; }
+      .rl-kaefer.rl-bleibt { animation:rl-kaefer .4s ease-out both; }
+      .rl-wagen { animation:rl-fahrt 4.40s ease-in-out 1.40s both; }
+      .rl-fremd { animation:rl-ein .5s ease-out 5.50s both; }
+      .rl-frage { animation:rl-ein .4s ease-out 4.10s both; }
+      .rl-punkt { animation:rl-welle .8s ease-out 3 backwards; }
+      .rl-blase { animation:rl-ein .5s ease-out 3.90s both; }
+      .rl-a1 { animation:rl-a1 2.20s linear 5.90s both; }
+      .rl-a2 { animation:rl-a2 2.20s linear 5.90s both; }
+      .rl-flug { animation:rl-flug 1.30s linear 7.10s both; }
+      .rl-antl { animation:rl-antl 1.2s ease-in-out 8.90s both; }
+      .rl-antr { animation:rl-antr 1.2s ease-in-out 8.90s both; }
+      @keyframes rl-kaefer { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+      @keyframes rl-fahrt { 0.0% { transform:translateX(-340px); } 18.0% { transform:translateX(-312px); } 26.0% { transform:translateX(-312px); } 48.0% { transform:translateX(-242px); } 56.0% { transform:translateX(-242px); } 100.0% { transform:translateX(0px); } }
+      @keyframes rl-welle { 0% { opacity:.1; } 25% { opacity:1; } 100% { opacity:.6; } }
+      @keyframes rl-a1 { 0% { opacity:0; } 20% { opacity:0; } 30% { opacity:.9; } 45% { opacity:.15; } 70% { opacity:.9; } 85% { opacity:.2; } 100% { opacity:.55; } }
+      @keyframes rl-a2 { 0% { opacity:0; } 10% { opacity:.9; } 30% { opacity:.15; } 55% { opacity:.9; } 70% { opacity:.15; } 100% { opacity:.55; } }
+      @keyframes rl-antl { 0% { transform:none; } 40% { transform:rotate(-30deg); } 70% { transform:rotate(10deg); } 100% { transform:rotate(-30deg); } }
+      @keyframes rl-antr { 0% { transform:none; } 40% { transform:rotate(-8deg); } 70% { transform:rotate(30deg); } 100% { transform:rotate(-8deg); } }
+      @keyframes rl-flug { 0.0%{transform:translate(720.0px,-50.0px) rotate(0.0deg) scale(0.50)}7.7%{transform:translate(714.0px,-47.1px) rotate(-2.3deg) scale(0.50)}15.4%{transform:translate(698.0px,-39.5px) rotate(-4.0deg) scale(0.50)}23.1%{transform:translate(674.8px,-28.3px) rotate(-5.1deg) scale(0.50)}30.8%{transform:translate(647.5px,-14.9px) rotate(-5.7deg) scale(0.50)}38.5%{transform:translate(618.8px,-0.7px) rotate(-5.6deg) scale(0.50)}46.2%{transform:translate(591.7px,13.1px) rotate(-5.0deg) scale(0.50)}53.8%{transform:translate(569.1px,25.1px) rotate(-3.8deg) scale(0.50)}61.5%{transform:translate(554.0px,34.0px) rotate(-2.0deg) scale(0.50)}69.2%{transform:translate(550.4px,39.1px) rotate(0.4deg) scale(0.50)}76.9%{transform:translate(557.0px,41.1px) rotate(1.9deg) scale(0.50)}84.6%{transform:translate(568.4px,41.2px) rotate(2.4deg) scale(0.50)}92.3%{transform:translate(579.2px,40.5px) rotate(1.7deg) scale(0.50)}100.0%{transform:translate(584.0px,40.0px) rotate(0.0deg) scale(0.50)} }
+      .rl-lichter circle { animation:rl-blink 1.2s ease-in-out 6; }
+      .rl-lichter circle:nth-child(2) { animation-delay:0.15s; }
+      .rl-lichter circle:nth-child(3) { animation-delay:0.30s; }
+      .rl-lichter circle:nth-child(4) { animation-delay:0.45s; }
+      .rl-lichter circle:nth-child(5) { animation-delay:0.60s; }
+      .rl-lichter circle:nth-child(6) { animation-delay:0.75s; }
+      .rl-lichter circle:nth-child(7) { animation-delay:0.90s; }
+      @keyframes rl-blink { 50% { opacity:.2; } }
+    }
+    /* AKTIE-ROL-CSS-ENDE */
   </style>
   <link rel="stylesheet" href="/tank-knopf.css?v=5a7d9687">
 </head>
@@ -79,6 +143,20 @@
 
   <h1>Rollins Inc. (ROL)<br><span style="font-size:0.6em; color:#aaa;">When AI Picks the Exterminator</span></h1>
   <p class="byline"><em>by Alien Investor &ndash; November 5, 2026, after the third-quarter results (replaces the November 2025 analysis)</em></p>
+  <!-- AKTIE-ROL-ANFANG -->
+  <svg class="rl-hero" viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated graphic: small bugs appear at three houses. A pest control van drives its route, stops at two of them, the bugs there disappear, and it parks in front of a commercial building. Then the third house, where it did not stop, asks through a speech bubble with a magnifying glass, and the answer wavers between this van and a second, grey van. In the end it points to both. A UFO with an alien watches.">
+    <defs><radialGradient id="rl-haut" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#3db86a"/><stop offset=".7" stop-color="#1a6635"/><stop offset="1" stop-color="#0a2016"/></radialGradient><linearGradient id="rl-rumpf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7474"/><stop offset=".5" stop-color="#2a3a3c"/><stop offset="1" stop-color="#0d1616"/></linearGradient><radialGradient id="rl-glas" cx="50%" cy="85%" r="80%"><stop offset="0" stop-color="#5fffe0" stop-opacity=".5"/><stop offset=".6" stop-color="#14413c" stop-opacity=".75"/><stop offset="1" stop-color="#0a1a1e" stop-opacity=".85"/></radialGradient><linearGradient id="rl-boden" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#00ffcc" stop-opacity="0"/><stop offset=".5" stop-color="#00ffcc" stop-opacity=".5"/><stop offset="1" stop-color="#00ffcc" stop-opacity="0"/></linearGradient></defs>
+    <path d="M0 228.5H640" stroke="url(#rl-boden)" stroke-width="1.500"/>
+    <path class="rl-route" d="M0 227H390"/>
+    <g class="rl-linien"><path class="rl-voll" pathLength="1" d="M30 228V188L55.0 166L80 188V228" style="animation-delay:0.20s"/><path pathLength="1" d="M48.0 228V210H62.0V228" style="animation-delay:0.60s"/><path class="rl-fein" pathLength="1" d="M38.5 194H45.5A1.5 1.5 0 0 1 47 195.5V201.5A1.5 1.5 0 0 1 45.5 203H38.5A1.5 1.5 0 0 1 37 201.5V195.5A1.5 1.5 0 0 1 38.5 194Z" style="animation-delay:0.70s"/><path class="rl-voll" pathLength="1" d="M100 228V188L125.0 166L150 188V228" style="animation-delay:0.35s"/><path pathLength="1" d="M118.0 228V210H132.0V228" style="animation-delay:0.75s"/><path class="rl-fein" pathLength="1" d="M108.5 194H115.5A1.5 1.5 0 0 1 117 195.5V201.5A1.5 1.5 0 0 1 115.5 203H108.5A1.5 1.5 0 0 1 107 201.5V195.5A1.5 1.5 0 0 1 108.5 194Z" style="animation-delay:0.85s"/><path class="rl-voll" pathLength="1" d="M170 228V188L195.0 166L220 188V228" style="animation-delay:0.50s"/><path pathLength="1" d="M188.0 228V210H202.0V228" style="animation-delay:0.90s"/><path class="rl-fein" pathLength="1" d="M178.5 194H185.5A1.5 1.5 0 0 1 187 195.5V201.5A1.5 1.5 0 0 1 185.5 203H178.5A1.5 1.5 0 0 1 177 201.5V195.5A1.5 1.5 0 0 1 178.5 194Z" style="animation-delay:1.00s"/><path class="rl-voll" pathLength="1" d="M253 140H327A3 3 0 0 1 330 143V225A3 3 0 0 1 327 228H253A3 3 0 0 1 250 225V143A3 3 0 0 1 253 140Z" style="animation-delay:0.70s"/><path class="rl-fein" pathLength="1" d="M262 154h10M282 154h10M302 154h10M262 172h10M282 172h10M302 172h10M262 190h10M282 190h10M302 190h10M262 208h10M282 208h10M302 208h10" style="animation-delay:1.00s"/></g>
+    <g class="rl-kaeferg"><g class="rl-kaefer" style="animation-delay:1.00s,2.44s"><path class="rl-beine" d="M61.0 205l-4 -2M61.0 205l4 -2M63.0 205l-4 0M63.0 205l4 0M65.0 205l-4 2M65.0 205l4 2"/><ellipse cx="63.0" cy="206" rx="3.2" ry="4.2"/><circle cx="63.0" cy="200.8" r="1.8"/></g><g class="rl-kaefer" style="animation-delay:1.20s,3.76s"><path class="rl-beine" d="M113.0 213l-4 -2M113.0 213l4 -2M115.0 213l-4 0M115.0 213l4 0M117.0 213l-4 2M117.0 213l4 2"/><ellipse cx="115.0" cy="214" rx="3.2" ry="4.2"/><circle cx="115.0" cy="208.8" r="1.8"/></g><g class="rl-kaefer rl-bleibt" style="animation-delay:1.40s"><path class="rl-beine" d="M201.0 205l-4 -2M201.0 205l4 -2M203.0 205l-4 0M203.0 205l4 0M205.0 205l-4 2M205.0 205l4 2"/><ellipse cx="203.0" cy="206" rx="3.2" ry="4.2"/><circle cx="203.0" cy="200.8" r="1.8"/></g></g>
+    <g class="rl-frage"><path class="rl-bahn" d="M199.0 164Q255.0 80 370 86"/><circle class="rl-punkt" style="animation-delay:4.40s" cx="223.8" cy="134.0" r="2.4"/><circle class="rl-punkt" style="animation-delay:4.55s" cx="269.8" cy="102.5" r="2.4"/><circle class="rl-punkt" style="animation-delay:4.70s" cx="326.4" cy="87.2" r="2.4"/></g><path class="rl-antwort rl-a1" d="M424.0 98Q385 148 366 194"/><path class="rl-antwort rl-a2" d="M424.0 98Q497 148 550 194"/>
+    <g class="rl-blase"><path class="rl-form" d="M382 50H466A10 10 0 0 1 476 60V86A10 10 0 0 1 466 96H382A10 10 0 0 1 372 86V60A10 10 0 0 1 382 50ZM402 96l-8 12l18-12"/><path d="M398 70m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0M404 76l6 6"/><path class="rl-zeile" d="M420 66H464M420 76H454M420 86H446"/></g>
+    <g class="rl-fremd"><g class="rl-grau"><path class="rl-koerper" d="M530 200H558A2 2 0 0 1 560 202V216A2 2 0 0 1 558 218H530A2 2 0 0 1 528 216V202A2 2 0 0 1 530 200Z"/><path class="rl-koerper" d="M560 218V204H566L574 212V218Z"/><path d="M534 208H552"/><circle cx="537" cy="220" r="4"/><circle cx="565" cy="220" r="4"/></g></g>
+    <g class="rl-wagen"><g class="rl-eigen"><path class="rl-koerper" d="M346 200H374A2 2 0 0 1 376 202V216A2 2 0 0 1 374 218H346A2 2 0 0 1 344 216V202A2 2 0 0 1 346 200Z"/><path class="rl-koerper" d="M376 218V204H382L390 212V218Z"/><path d="M350 208H368"/><circle cx="353" cy="220" r="4"/><circle cx="381" cy="220" r="4"/></g></g>
+    <g class="rl-flug"><g class="rl-ufo"><path d="M-27-2A27 37 0 0 1 27-2Z" fill="url(#rl-glas)"/><g transform="translate(-13-27.500) scale(.72)"><g stroke="#00ffcc" stroke-linecap="round" fill="none"><g class="rl-antl"><path d="M10.32 2.980L0.6-5.200" stroke-width="1.5"/><circle cx="0.6" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/></g><g class="rl-antr"><path d="M25.68 2.980L35.4-5.200" stroke-width="1.5"/><circle cx="35.4" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/></g><path fill="url(#rl-haut)" stroke-width=".9" d="M1.640 16.040A16.360 16.040 0 0 1 34.360 16.040C34.360 22.240 23.250 36 18 36C12.750 36 1.640 22.240 1.640 16.040Z"/><path fill="#001a0e" stroke-width=".6" d="M5.410 15.840A6.550 3.520 32 0 0 9.100 22.290A6.550 3.520 32 0 0 16.510 22.780A6.550 3.520 32 0 0 12.830 16.330A6.550 3.520 32 0 0 5.410 15.840ZM19.490 22.780A6.550 3.520-32 0 0 26.900 22.290A6.550 3.520-32 0 0 30.590 15.840A6.550 3.520-32 0 0 23.170 16.330A6.550 3.520-32 0 0 19.490 22.780Z"/><circle cx="9.490" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/><circle cx="26.510" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/></g></g><path d="M-27-2A27 37 0 0 1 27-2" fill="none" stroke="#00ffcc" stroke-width="1.400"/><path d="M-19-14Q-16-26-7-31" fill="none" stroke="#d8fff6" stroke-width="1.600" stroke-linecap="round" opacity=".55"/><ellipse cy="10" rx="34" ry="6" fill="#16221f" stroke="#00ffcc" stroke-width=".8"/><ellipse cy="2" rx="62" ry="9.500" fill="url(#rl-rumpf)" stroke="#00ffcc" stroke-width="1.300"/><path d="M-50-1Q0-8 50-1" fill="none" stroke="#d8fff6" stroke-width=".8" opacity=".35"/><g class="rl-lichter" fill="#fff"><circle cx="-45" cy="4.2" r="2.1"/><circle cx="-30" cy="6.4" r="2.1"/><circle cx="-15" cy="7.6" r="2.1"/><circle cx="0" cy="8" r="2.1"/><circle cx="15" cy="7.6" r="2.1"/><circle cx="30" cy="6.4" r="2.1"/><circle cx="45" cy="4.2" r="2.1"/></g></g></g>
+  </svg>
+  <!-- AKTIE-ROL-ENDE -->
 
   <article id="content">
 

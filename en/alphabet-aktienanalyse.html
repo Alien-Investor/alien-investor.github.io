@@ -68,6 +68,72 @@
     .chart-title { font-size: 0.85em; color: #888; text-align: center; margin-bottom: 0.8em; font-family: monospace; letter-spacing: 1px; text-transform: uppercase; }
     .chart-legend { display: flex; gap: 1.5em; justify-content: center; margin-top: 0.8em; font-size: 0.8em; color: #aaa; }
     .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+    /* AKTIE-GOOGL-CSS-ANFANG (erzeugt von ~/Skripte/website-grafik, nicht von Hand ändern) */
+    .gg-hero { display:block; width:100%; max-width:720px; height:auto; margin:0 auto 1.6em; overflow:visible; }
+    .gg-linien { filter:drop-shadow(0 0 3px rgba(0,255,204,0.4)); }
+    .gg-linien path { fill:none; stroke:#00ffcc; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .gg-linien .gg-voll { fill:#04110f; }
+    .gg-linien .gg-skala { stroke:#2c7d76; stroke-width:1.4; }
+    .gg-linien .gg-griff { stroke-width:5; }
+    .gg-radg { filter:drop-shadow(0 0 3px rgba(0,255,204,0.5)); }
+    .gg-radg circle, .gg-radg path { fill:none; stroke:#00ffcc; stroke-width:2; stroke-linecap:round; }
+    .gg-pegel { fill:#3a2b05; stroke:#ffcc44; stroke-width:1.2; stroke-opacity:.6; transform-origin:0 222px; transform:scaleY(0.62); }
+    .gg-kran { filter:drop-shadow(0 0 3px rgba(200,212,220,0.3)); }
+    .gg-kran path { fill:none; stroke:#c8d4dc; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .gg-kran .gg-voll { fill:#0b1618; }
+    .gg-kran .gg-gitter { stroke-width:1.1; stroke-opacity:.6; }
+    .gg-kran .gg-seil { stroke-width:1.1; stroke-opacity:.7; }
+    .gg-turm { filter:drop-shadow(0 0 4px rgba(0,255,204,0.4)); }
+    .gg-rack { fill:#05201c; stroke:#00ffcc; stroke-width:1.8; }
+    .gg-fuge { fill:none; stroke:#2c7d76; stroke-width:1.6; stroke-linecap:round; }
+    .gg-led { fill:#00ffcc; }
+    .gg-bahn { fill:none; stroke:#2c7d76; stroke-width:1.2; stroke-dasharray:2 4; stroke-linecap:round; }
+    .gg-muenze, .gg-rueck { fill:#3a2b05; stroke:#ffcc44; stroke-width:1.6; opacity:.85; }
+    .gg-scan { opacity:0; }
+    .gg-flug { transform:translate(330px,46px) scale(0.55); }
+    .gg-antl { transform-origin:10.300px 3px; transform:rotate(-12deg); }
+    .gg-antr { transform-origin:25.700px 3px; transform:rotate(22deg); }
+    .gg-ufo { filter:drop-shadow(0 0 7px rgba(0,255,204,0.55)); }
+    @media (prefers-reduced-motion: no-preference) {
+      .gg-linien path[pathLength] { stroke-dasharray:1 2; animation:gg-zeichnen 1s ease-out both; }
+      @keyframes gg-zeichnen { 0% { stroke-dashoffset:1.02; opacity:0; } 8% { opacity:1; } 100% { stroke-dashoffset:0; opacity:1; } }
+      @keyframes gg-ein { from { opacity:0; } to { opacity:1; } }
+      @keyframes gg-aus { from { opacity:1; } to { opacity:0; } }
+      @keyframes gg-flirren { 0% { opacity:0; } 20% { opacity:.9; } 40% { opacity:.25; } 60% { opacity:1; } 80% { opacity:.45; } 100% { opacity:.8; } }
+      .gg-radg { animation:gg-ein .4s ease-out 1.00s both; }
+      .gg-rad { animation:gg-dreh 8.00s linear 1.00s both; }
+      .gg-pegel { animation:gg-pegel 4.00s ease-in-out 2.30s both; }
+      .gg-kran { animation:gg-ein .5s ease-out 1.00s both; }
+      .gg-block { animation:gg-block .55s cubic-bezier(.3,.1,.4,1.15) both; }
+      .gg-led { animation:gg-led .5s steps(1) 4 backwards; }
+      .gg-fluss1 { animation:gg-ein .4s ease-out 1.40s both; }
+      .gg-fluss2 { animation:gg-ein .4s ease-out 1.90s both; }
+      .gg-fluss3 { animation:gg-ein .4s ease-out 6.50s both; }
+      .gg-muenze { animation:gg-welle .9s ease-out 4 backwards; }
+      .gg-rueck { animation:gg-welle .9s ease-out 2 backwards; }
+      .gg-scan { transform-origin:330px 54px; animation:gg-scan 1.60s ease-in-out 7.30s both; }
+      .gg-flug { animation:gg-flug 1.60s linear 3.00s both; }
+      .gg-antl { animation:gg-antl .6s ease-out 8.70s both; }
+      .gg-antr { animation:gg-antr .6s ease-out 8.70s both; }
+      @keyframes gg-dreh { from { transform:rotate(0); } to { transform:rotate(720deg); } }
+      @keyframes gg-pegel { from { transform:scaleY(0.82); } to { transform:scaleY(0.62); } }
+      @keyframes gg-block { 0% { opacity:0; transform:translateY(-120px); } 15% { opacity:1; } 100% { opacity:1; transform:none; } }
+      @keyframes gg-led { 0% { opacity:.15; } 50% { opacity:1; } }
+      @keyframes gg-welle { 0% { opacity:.1; } 25% { opacity:1; } 100% { opacity:.85; } }
+      @keyframes gg-scan { 0% { opacity:0; transform:rotate(-38deg); } 15% { opacity:.9; } 85% { opacity:.9; } 100% { opacity:0; transform:rotate(38deg); } }
+      @keyframes gg-antl { from { transform:none; } }
+      @keyframes gg-antr { from { transform:none; } }
+      @keyframes gg-flug { 0.0%{transform:translate(700.0px,-60.0px) rotate(0.0deg) scale(0.55)}6.2%{transform:translate(692.8px,-57.9px) rotate(-2.8deg) scale(0.55)}12.5%{transform:translate(673.1px,-52.1px) rotate(-5.0deg) scale(0.55)}18.8%{transform:translate(643.3px,-43.4px) rotate(-6.8deg) scale(0.55)}25.0%{transform:translate(606.0px,-32.6px) rotate(-8.0deg) scale(0.55)}31.2%{transform:translate(563.9px,-20.3px) rotate(-8.7deg) scale(0.55)}37.5%{transform:translate(519.5px,-7.3px) rotate(-8.9deg) scale(0.55)}43.8%{transform:translate(475.3px,5.5px) rotate(-8.6deg) scale(0.55)}50.0%{transform:translate(433.9px,17.5px) rotate(-7.8deg) scale(0.55)}56.2%{transform:translate(398.0px,27.9px) rotate(-6.5deg) scale(0.55)}62.5%{transform:translate(370.0px,36.0px) rotate(-4.7deg) scale(0.55)}68.8%{transform:translate(351.0px,41.3px) rotate(-3.1deg) scale(0.55)}75.0%{transform:translate(339.1px,44.5px) rotate(-1.8deg) scale(0.55)}81.2%{transform:translate(332.7px,46.0px) rotate(-0.9deg) scale(0.55)}87.5%{transform:translate(330.1px,46.4px) rotate(-0.2deg) scale(0.55)}93.8%{transform:translate(329.8px,46.2px) rotate(0.0deg) scale(0.55)}100.0%{transform:translate(330.0px,46.0px) rotate(0.0deg) scale(0.55)} }
+      .gg-lichter circle { animation:gg-blink 1.2s ease-in-out 6; }
+      .gg-lichter circle:nth-child(2) { animation-delay:0.15s; }
+      .gg-lichter circle:nth-child(3) { animation-delay:0.30s; }
+      .gg-lichter circle:nth-child(4) { animation-delay:0.45s; }
+      .gg-lichter circle:nth-child(5) { animation-delay:0.60s; }
+      .gg-lichter circle:nth-child(6) { animation-delay:0.75s; }
+      .gg-lichter circle:nth-child(7) { animation-delay:0.90s; }
+      @keyframes gg-blink { 50% { opacity:.2; } }
+    }
+    /* AKTIE-GOOGL-CSS-ENDE */
   </style>
   <link rel="stylesheet" href="/tank-knopf.css?v=5a7d9687">
 </head>
@@ -79,6 +145,19 @@
 
   <h1>Alphabet A (GOOGL)<br><span style="font-size:0.6em; color:#aaa;">The Cash Machine Invests More Than It Generates</span></h1>
   <p class="byline"><em>by Alien Investor &ndash; October 30, 2026, after the third-quarter results (replaces the August 2026 analysis)</em></p>
+  <!-- AKTIE-GOOGL-ANFANG -->
+  <svg class="gg-hero" viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated graphic: a machine with a magnifying glass fills a tank with coins. Coins flow from the tank to a construction site, a crane stacks a data center block by block, and the level in the tank drops. Then the data center lights up, and the first coins flow back. A UFO with an alien watches and scans the scene with a beam.">
+    <defs><radialGradient id="gg-haut" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#3db86a"/><stop offset=".7" stop-color="#1a6635"/><stop offset="1" stop-color="#0a2016"/></radialGradient><linearGradient id="gg-rumpf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7474"/><stop offset=".5" stop-color="#2a3a3c"/><stop offset="1" stop-color="#0d1616"/></linearGradient><radialGradient id="gg-glas" cx="50%" cy="85%" r="80%"><stop offset="0" stop-color="#5fffe0" stop-opacity=".5"/><stop offset=".6" stop-color="#14413c" stop-opacity=".75"/><stop offset="1" stop-color="#0a1a1e" stop-opacity=".85"/></radialGradient><linearGradient id="gg-strahl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fffe8" stop-opacity=".5"/><stop offset="1" stop-color="#00ffcc" stop-opacity=".05"/></linearGradient><linearGradient id="gg-boden" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#00ffcc" stop-opacity="0"/><stop offset=".5" stop-color="#00ffcc" stop-opacity=".5"/><stop offset="1" stop-color="#00ffcc" stop-opacity="0"/></linearGradient></defs>
+    <path d="M0 228.5H640" stroke="url(#gg-boden)" stroke-width="1.500"/>
+    <g class="gg-fluss1"><path class="gg-bahn" d="M162 140Q199 110 254 110"/><circle class="gg-muenze" style="animation-delay:1.70s" cx="173.5" cy="131.7" r="3.4"/><circle class="gg-muenze" style="animation-delay:1.82s" cx="192.7" cy="121.5" r="3.4"/><circle class="gg-muenze" style="animation-delay:1.94s" cx="213.8" cy="114.6" r="3.4"/><circle class="gg-muenze" style="animation-delay:2.06s" cx="236.9" cy="110.8" r="3.4"/></g><g class="gg-fluss2"><path class="gg-bahn" d="M294 214H478"/><circle class="gg-muenze" style="animation-delay:2.20s" cx="314" cy="214" r="3.4"/><circle class="gg-muenze" style="animation-delay:2.32s" cx="348" cy="214" r="3.4"/><circle class="gg-muenze" style="animation-delay:2.44s" cx="382" cy="214" r="3.4"/><circle class="gg-muenze" style="animation-delay:2.56s" cx="416" cy="214" r="3.4"/><circle class="gg-muenze" style="animation-delay:2.68s" cx="450" cy="214" r="3.4"/></g><g class="gg-fluss3"><path class="gg-bahn" d="M478 167Q398 139 298 179"/><circle class="gg-rueck" style="animation-delay:6.80s" cx="436.8" cy="157.2" r="3.4"/><circle class="gg-rueck" style="animation-delay:6.96s" cx="389.4" cy="156.3" r="3.4"/><circle class="gg-rueck" style="animation-delay:7.12s" cx="339.1" cy="165.2" r="3.4"/></g>
+    <g class="gg-linien"><path class="gg-voll" pathLength="1" d="M36 118H142A8 8 0 0 1 150 126V217A8 8 0 0 1 142 225H36A8 8 0 0 1 28 217V126A8 8 0 0 1 36 118Z" style="animation-delay:0.20s"/><path pathLength="1" d="M59 170A25 25 0 1 0 109 170A25 25 0 1 0 59 170Z" style="animation-delay:0.50s"/><path class="gg-griff" pathLength="1" d="M102 188L118 204" style="animation-delay:0.70s"/><path pathLength="1" d="M150 140H160" style="animation-delay:0.70s"/><path pathLength="1" d="M42 225V228" style="animation-delay:0.70s"/><path pathLength="1" d="M136 225V228" style="animation-delay:0.70s"/></g><g class="gg-radg"><g transform="translate(128 100)"><g class="gg-rad"><circle r="10"/><circle r="3.5"/><path d="M0-10V-15" transform="rotate(0)"/><path d="M0-10V-15" transform="rotate(45)"/><path d="M0-10V-15" transform="rotate(90)"/><path d="M0-10V-15" transform="rotate(135)"/><path d="M0-10V-15" transform="rotate(180)"/><path d="M0-10V-15" transform="rotate(225)"/><path d="M0-10V-15" transform="rotate(270)"/><path d="M0-10V-15" transform="rotate(315)"/></g></g></g>
+    <g class="gg-linien"><path class="gg-voll" pathLength="1" d="M238 116H286A6 6 0 0 1 292 122V219A6 6 0 0 1 286 225H238A6 6 0 0 1 232 219V122A6 6 0 0 1 238 116Z" style="animation-delay:0.60s"/><path pathLength="1" d="M242 225V228" style="animation-delay:1.00s"/><path pathLength="1" d="M282 225V228" style="animation-delay:1.00s"/></g><rect class="gg-pegel" x="237" y="122" width="44" height="100" rx="3"/><g class="gg-linien"><path class="gg-skala" pathLength="1" d="M283 147h5" style="animation-delay:1.10s"/><path class="gg-skala" pathLength="1" d="M283 172h5" style="animation-delay:1.10s"/><path class="gg-skala" pathLength="1" d="M283 197h5" style="animation-delay:1.10s"/></g>
+    <g class="gg-kran"><path pathLength="1" d="M418 228V60M430 228V60" style="animation-delay:1.00s"/><path pathLength="1" d="M424 228V46" style="animation-delay:1.00s"/><path class="gg-gitter" pathLength="1" d="M418 224L430 210M418 206L430 192M418 188L430 174M418 170L430 156M418 152L430 138M418 134L430 120M418 116L430 102M418 98L430 84M418 80L430 66M418 62L430 48" style="animation-delay:1.20s"/><path pathLength="1" d="M390 60H574M424 46L574 60M424 46L390 60" style="animation-delay:1.30s"/><path class="gg-voll" pathLength="1" d="M392 62H404A2 2 0 0 1 406 64V70A2 2 0 0 1 404 72H392A2 2 0 0 1 390 70V64A2 2 0 0 1 392 62Z" style="animation-delay:1.50s"/><path class="gg-voll" pathLength="1" d="M516.5 61H527.5A1.5 1.5 0 0 1 529 62.5V64.5A1.5 1.5 0 0 1 527.5 66H516.5A1.5 1.5 0 0 1 515 64.5V62.5A1.5 1.5 0 0 1 516.5 61Z" style="animation-delay:1.60s"/><path class="gg-seil" pathLength="1" d="M522 63V113" style="animation-delay:1.60s"/><path pathLength="1" d="M518 113H526M522 113v4" style="animation-delay:1.70s"/></g>
+    <g class="gg-turm"><g class="gg-block" style="animation-delay:2.40s"><path class="gg-rack" d="M487 208H557A3 3 0 0 1 560 211V224A3 3 0 0 1 557 227H487A3 3 0 0 1 484 224V211A3 3 0 0 1 487 208Z"/><path class="gg-fuge" d="M492 217.5H514"/><circle class="gg-led" style="animation-delay:6.30s" cx="548" cy="217.5" r="1.7"/><circle class="gg-led" style="animation-delay:6.65s" cx="540" cy="217.5" r="1.7"/><circle class="gg-led" style="animation-delay:6.37s" cx="532" cy="217.5" r="1.7"/></g><g class="gg-block" style="animation-delay:3.12s"><path class="gg-rack" d="M487 187H557A3 3 0 0 1 560 190V203A3 3 0 0 1 557 206H487A3 3 0 0 1 484 203V190A3 3 0 0 1 487 187Z"/><path class="gg-fuge" d="M492 196.5H514"/><circle class="gg-led" style="animation-delay:6.44s" cx="548" cy="196.5" r="1.7"/><circle class="gg-led" style="animation-delay:6.79s" cx="540" cy="196.5" r="1.7"/><circle class="gg-led" style="animation-delay:6.51s" cx="532" cy="196.5" r="1.7"/></g><g class="gg-block" style="animation-delay:3.84s"><path class="gg-rack" d="M487 166H557A3 3 0 0 1 560 169V182A3 3 0 0 1 557 185H487A3 3 0 0 1 484 182V169A3 3 0 0 1 487 166Z"/><path class="gg-fuge" d="M492 175.5H514"/><circle class="gg-led" style="animation-delay:6.58s" cx="548" cy="175.5" r="1.7"/><circle class="gg-led" style="animation-delay:6.30s" cx="540" cy="175.5" r="1.7"/><circle class="gg-led" style="animation-delay:6.65s" cx="532" cy="175.5" r="1.7"/></g><g class="gg-block" style="animation-delay:4.56s"><path class="gg-rack" d="M487 145H557A3 3 0 0 1 560 148V161A3 3 0 0 1 557 164H487A3 3 0 0 1 484 161V148A3 3 0 0 1 487 145Z"/><path class="gg-fuge" d="M492 154.5H514"/><circle class="gg-led" style="animation-delay:6.72s" cx="548" cy="154.5" r="1.7"/><circle class="gg-led" style="animation-delay:6.44s" cx="540" cy="154.5" r="1.7"/><circle class="gg-led" style="animation-delay:6.79s" cx="532" cy="154.5" r="1.7"/></g><g class="gg-block" style="animation-delay:5.28s"><path class="gg-rack" d="M487 124H557A3 3 0 0 1 560 127V140A3 3 0 0 1 557 143H487A3 3 0 0 1 484 140V127A3 3 0 0 1 487 124Z"/><path class="gg-fuge" d="M492 133.5H514"/><circle class="gg-led" style="animation-delay:6.86s" cx="548" cy="133.5" r="1.7"/><circle class="gg-led" style="animation-delay:6.58s" cx="540" cy="133.5" r="1.7"/><circle class="gg-led" style="animation-delay:6.30s" cx="532" cy="133.5" r="1.7"/></g></g>
+    <path class="gg-scan" fill="url(#gg-strahl)" d="M322 54L260 226H400L338 54Z"/>
+    <g class="gg-flug"><g class="gg-ufo"><path d="M-27-2A27 37 0 0 1 27-2Z" fill="url(#gg-glas)"/><g transform="translate(-13-27.500) scale(.72)"><g stroke="#00ffcc" stroke-linecap="round" fill="none"><g class="gg-antl"><path d="M10.32 2.980L0.6-5.200" stroke-width="1.5"/><circle cx="0.6" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/></g><g class="gg-antr"><path d="M25.68 2.980L35.4-5.200" stroke-width="1.5"/><circle cx="35.4" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/></g><path fill="url(#gg-haut)" stroke-width=".9" d="M1.640 16.040A16.360 16.040 0 0 1 34.360 16.040C34.360 22.240 23.250 36 18 36C12.750 36 1.640 22.240 1.640 16.040Z"/><path fill="#001a0e" stroke-width=".6" d="M5.410 15.840A6.550 3.520 32 0 0 9.100 22.290A6.550 3.520 32 0 0 16.510 22.780A6.550 3.520 32 0 0 12.830 16.330A6.550 3.520 32 0 0 5.410 15.840ZM19.490 22.780A6.550 3.520-32 0 0 26.900 22.290A6.550 3.520-32 0 0 30.590 15.840A6.550 3.520-32 0 0 23.170 16.330A6.550 3.520-32 0 0 19.490 22.780Z"/><circle cx="9.490" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/><circle cx="26.510" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/></g></g><path d="M-27-2A27 37 0 0 1 27-2" fill="none" stroke="#00ffcc" stroke-width="1.400"/><path d="M-19-14Q-16-26-7-31" fill="none" stroke="#d8fff6" stroke-width="1.600" stroke-linecap="round" opacity=".55"/><ellipse cy="10" rx="34" ry="6" fill="#16221f" stroke="#00ffcc" stroke-width=".8"/><ellipse cy="2" rx="62" ry="9.500" fill="url(#gg-rumpf)" stroke="#00ffcc" stroke-width="1.300"/><path d="M-50-1Q0-8 50-1" fill="none" stroke="#d8fff6" stroke-width=".8" opacity=".35"/><g class="gg-lichter" fill="#fff"><circle cx="-45" cy="4.2" r="2.1"/><circle cx="-30" cy="6.4" r="2.1"/><circle cx="-15" cy="7.6" r="2.1"/><circle cx="0" cy="8" r="2.1"/><circle cx="15" cy="7.6" r="2.1"/><circle cx="30" cy="6.4" r="2.1"/><circle cx="45" cy="4.2" r="2.1"/></g></g></g>
+  </svg>
+  <!-- AKTIE-GOOGL-ENDE -->
 
   <article id="content">
 
