@@ -30,6 +30,58 @@
     .chart-figure { margin: 2.2em 0; }
     .chart-figure img { width: 100%; height: auto; display: block; border: 1px solid rgba(0,255,204,0.22); border-radius: 8px; background: #050505; box-shadow: 0 0 12px rgba(0, 255, 204, 0.08); }
     .chart-figure figcaption { color: #888; font-size: 0.82em; text-align: center; margin-top: 0.7em; font-style: italic; line-height: 1.5; }
+    /* BTC-KURS-CSS-ANFANG (erzeugt von ~/Skripte/website-grafik, nicht von Hand ändern) */
+    .bm-hero { display:block; width:100%; max-width:720px; height:auto; margin:0 auto .3em; overflow:visible; }
+    .bm-unterschrift { max-width:640px; margin:0 auto 1.6em; text-align:center; font-size:.85em; font-style:italic; color:#9fb3b3; }
+    .bm-pfosten { fill:none; stroke:#2c7d76; stroke-width:1.6; stroke-dasharray:4 5; }
+    .bm-band rect { fill:#00ffcc; fill-opacity:.07; }
+    .bm-band path { fill:none; stroke:#c8d4dc; stroke-width:1.3; stroke-dasharray:6 5; stroke-opacity:.6; }
+    .bm-band .bm-mitte { stroke:#2c7d76; stroke-dasharray:2 5; stroke-opacity:.9; }
+    .bm-start { fill:#04110f; stroke:#00ffcc; stroke-width:1.6; }
+    .bm-kurs { fill:none; stroke:#00ffcc; stroke-width:2.6; stroke-linejoin:round; stroke-linecap:round; filter:drop-shadow(0 0 4px rgba(0,255,204,0.6)); }
+    .bm-weiter { fill:none; stroke:url(#bm-weiter); stroke-width:2; stroke-dasharray:5 6; stroke-linecap:round; }
+    .bm-wolke { fill:#7a9a9a; opacity:.16; filter:url(#bm-unschaerfe); }
+    .bm-ring { fill:none; stroke:#c8d4dc; stroke-width:1.5; stroke-dasharray:3 4; opacity:.8; }
+    .bm-strahl { opacity:0; }
+    .bm-muenze { transform:translate(456.0px,82.0px); filter:drop-shadow(0 0 6px rgba(255,136,68,0.7)); }
+    .bm-muenze path { fill:none; stroke:#fff; stroke-width:2.3; stroke-linecap:round; stroke-linejoin:round; }
+    .bm-flug { transform:translate(276px,34px) scale(0.55); }
+    .bm-antl { transform-origin:10.300px 3px; }
+    .bm-antr { transform-origin:25.700px 3px; }
+    .bm-ufo { filter:drop-shadow(0 0 7px rgba(0,255,204,0.55)); }
+    @media (prefers-reduced-motion: no-preference) {
+      .bm-pfosten { animation:bm-ein .8s ease-out 0.20s both; }
+      .bm-start { animation:bm-ein .4s ease-out 0.50s both; }
+      .bm-kurs { stroke-dasharray:1 2; animation:bm-zeichnen 4.00s linear 1.00s both; }
+      .bm-muenze { animation:bm-muenze 4.00s linear 1.00s both, bm-ein .3s ease-out 0.70s both; }
+      .bm-flug { animation:bm-flug 1.50s linear 4.60s both; }
+      .bm-strahl { animation:bm-strahl 1.3s ease-in-out 6.20s both; }
+      .bm-band { transform-origin:96px 140px; animation:bm-band .9s cubic-bezier(.3,.1,.3,1) 6.40s both; }
+      .bm-ring { transform-origin:456.0px 82.0px; animation:bm-ring .7s ease-out 7.40s both; }
+      .bm-weiter { animation:bm-ein 1.2s ease-out 7.70s both; }
+      .bm-wolke { animation:bm-wolke 1.6s ease-out both; }
+      .bm-antl { animation:bm-antl 1s ease-in-out 8.30s both; }
+      .bm-antr { animation:bm-antr 1s ease-in-out 8.30s both; }
+      @keyframes bm-ein { from { opacity:0; } to { opacity:1; } }
+      @keyframes bm-zeichnen { 0% { stroke-dashoffset:1.005; opacity:0; } 1% { opacity:1; } 100% { stroke-dashoffset:0; opacity:1; } }
+      @keyframes bm-muenze { 0.00%{transform:translate(96.0px,140.0px)} 3.78%{transform:translate(111.0px,140.9px)} 7.59%{transform:translate(126.0px,142.8px)} 11.39%{transform:translate(141.0px,144.5px)} 16.11%{transform:translate(156.0px,155.7px)} 19.98%{transform:translate(171.0px,152.3px)} 23.76%{transform:translate(186.0px,151.7px)} 27.65%{transform:translate(201.0px,148.0px)} 31.70%{transform:translate(216.0px,153.8px)} 36.00%{transform:translate(231.0px,145.7px)} 41.68%{transform:translate(246.0px,128.8px)} 45.49%{transform:translate(261.0px,130.7px)} 49.28%{transform:translate(276.0px,132.0px)} 53.22%{transform:translate(291.0px,136.5px)} 59.93%{transform:translate(306.0px,114.5px)} 63.78%{transform:translate(321.0px,117.3px)} 67.64%{transform:translate(336.0px,114.1px)} 71.42%{transform:translate(351.0px,113.2px)} 76.14%{transform:translate(366.0px,102.0px)} 79.93%{transform:translate(381.0px,100.8px)} 83.75%{transform:translate(396.0px,103.0px)} 88.04%{transform:translate(411.0px,95.0px)} 92.19%{transform:translate(426.0px,88.1px)} 96.22%{transform:translate(441.0px,82.5px)} 100.00%{transform:translate(456.0px,82.0px)} }
+      @keyframes bm-strahl { 0% { opacity:0; } 25% { opacity:.9; } 75% { opacity:.7; } 100% { opacity:0; } }
+      @keyframes bm-band { from { opacity:0; transform:scaleX(0); } 20% { opacity:1; } to { opacity:1; transform:none; } }
+      @keyframes bm-ring { 0% { opacity:0; transform:scale(1.8); } 60% { opacity:1; } 100% { opacity:.8; transform:none; } }
+      @keyframes bm-wolke { from { opacity:0; transform:translateX(24px); } to { opacity:.16; transform:none; } }
+      @keyframes bm-antl { 0%, 100% { transform:none; } 50% { transform:rotate(-16deg); } }
+      @keyframes bm-antr { 0%, 100% { transform:none; } 50% { transform:rotate(16deg); } }
+      @keyframes bm-flug { 0.0%{transform:translate(720.0px,-50.0px) rotate(0.0deg) scale(0.55)}6.7%{transform:translate(711.1px,-48.3px) rotate(-3.4deg) scale(0.55)}13.3%{transform:translate(686.4px,-43.7px) rotate(-6.3deg) scale(0.55)}20.0%{transform:translate(649.2px,-36.7px) rotate(-8.5deg) scale(0.55)}26.7%{transform:translate(602.7px,-27.9px) rotate(-10.0deg) scale(0.55)}33.3%{transform:translate(550.0px,-18.0px) rotate(-10.9deg) scale(0.55)}40.0%{transform:translate(494.4px,-7.5px) rotate(-11.2deg) scale(0.55)}46.7%{transform:translate(438.9px,2.9px) rotate(-10.8deg) scale(0.55)}53.3%{transform:translate(386.9px,12.7px) rotate(-9.8deg) scale(0.55)}60.0%{transform:translate(341.6px,21.3px) rotate(-8.2deg) scale(0.55)}66.7%{transform:translate(306.0px,28.0px) rotate(-5.8deg) scale(0.55)}73.3%{transform:translate(283.9px,32.2px) rotate(-3.1deg) scale(0.55)}80.0%{transform:translate(274.1px,34.1px) rotate(-1.1deg) scale(0.55)}86.7%{transform:translate(272.4px,34.6px) rotate(0.1deg) scale(0.55)}93.3%{transform:translate(274.4px,34.3px) rotate(0.5deg) scale(0.55)}100.0%{transform:translate(276.0px,34.0px) rotate(0.0deg) scale(0.55)} }
+      .bm-lichter circle { animation:bm-blink 1.2s ease-in-out 6; }
+      .bm-lichter circle:nth-child(2) { animation-delay:0.15s; }
+      .bm-lichter circle:nth-child(3) { animation-delay:0.30s; }
+      .bm-lichter circle:nth-child(4) { animation-delay:0.45s; }
+      .bm-lichter circle:nth-child(5) { animation-delay:0.60s; }
+      .bm-lichter circle:nth-child(6) { animation-delay:0.75s; }
+      .bm-lichter circle:nth-child(7) { animation-delay:0.90s; }
+      @keyframes bm-blink { 50% { opacity:.2; } }
+    }
+    /* BTC-KURS-CSS-ENDE */
   </style>
   <link rel="stylesheet" href="/tank-knopf.css?v=5a7d9687">
 </head>
@@ -43,6 +95,23 @@
   <p class="byline">
     Von Alien Investor – Stand: 7. September 2026.
   </p>
+  <!-- BTC-KURS-ANFANG -->
+  <svg class="bm-hero" viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animierte schematische Grafik, Verlauf frei gezeichnet, nur die Endlage folgt dem echten Monatsschluss August 2026 gegen Juli: Eine Bitcoin-Münze zieht eine Kurslinie vom Anfang bis zum Ende des Monats, mit Ausschlägen nach oben und unten. Ein UFO mit einem Alien misst nach und legt ein Band um den Startwert, die Spanne für seitwärts. Die Linie endet über dem Band. Hinter dem Monatsende läuft sie gestrichelt in den Nebel.">
+    <defs><radialGradient id="bm-haut" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#3db86a"/><stop offset=".7" stop-color="#1a6635"/><stop offset="1" stop-color="#0a2016"/></radialGradient><linearGradient id="bm-rumpf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7474"/><stop offset=".5" stop-color="#2a3a3c"/><stop offset="1" stop-color="#0d1616"/></linearGradient><radialGradient id="bm-glas" cx="50%" cy="85%" r="80%"><stop offset="0" stop-color="#5fffe0" stop-opacity=".5"/><stop offset=".6" stop-color="#14413c" stop-opacity=".75"/><stop offset="1" stop-color="#0a1a1e" stop-opacity=".85"/></radialGradient><linearGradient id="bm-strahl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fffe8" stop-opacity=".5"/><stop offset="1" stop-color="#00ffcc" stop-opacity=".05"/></linearGradient><linearGradient id="bm-boden" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#00ffcc" stop-opacity="0"/><stop offset=".5" stop-color="#00ffcc" stop-opacity=".5"/><stop offset="1" stop-color="#00ffcc" stop-opacity="0"/></linearGradient><linearGradient id="bm-weiter" gradientUnits="userSpaceOnUse" x1="456.0" x2="616.0" y1="0" y2="0"><stop offset="0" stop-color="#00ffcc" stop-opacity=".8"/><stop offset="1" stop-color="#00ffcc" stop-opacity="0"/></linearGradient><filter id="bm-unschaerfe" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter><radialGradient id="bm-muenze" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#ffc18a"/><stop offset=".5" stop-color="#ff8844"/><stop offset="1" stop-color="#9a3d0c"/></radialGradient></defs>
+    <path d="M0 228.5H640" stroke="url(#bm-boden)" stroke-width="1.500"/>
+    <path class="bm-pfosten" d="M96 52V228M456 52V228"/>
+    <g class="bm-band"><rect x="96" y="112" width="360" height="56"/><path d="M96 112H456M96 168H456"/><path class="bm-mitte" d="M96 140H456"/></g>
+    <circle class="bm-start" cx="96" cy="140" r="4"/>
+    <g class="bm-nebel"><ellipse class="bm-wolke" style="animation-delay:7.70s" cx="530" cy="68.0" rx="46" ry="20"/><ellipse class="bm-wolke" style="animation-delay:7.95s" cx="592" cy="92.0" rx="52" ry="24"/><ellipse class="bm-wolke" style="animation-delay:8.20s" cx="566" cy="42.0" rx="38" ry="16"/></g>
+    <path class="bm-weiter" d="M456.0 82.0L496.0 76.0L534.0 87.0L576.0 79.0L616.0 86.0"/>
+    <path class="bm-kurs" pathLength="1" d="M96.0 140.0L111.0 140.9L126.0 142.8L141.0 144.5L156.0 155.7L171.0 152.3L186.0 151.7L201.0 148.0L216.0 153.8L231.0 145.7L246.0 128.8L261.0 130.7L276.0 132.0L291.0 136.5L306.0 114.5L321.0 117.3L336.0 114.1L351.0 113.2L366.0 102.0L381.0 100.8L396.0 103.0L411.0 95.0L426.0 88.1L441.0 82.5L456.0 82.0"/>
+    <circle class="bm-ring" cx="456.0" cy="82.0" r="21"/>
+    <path class="bm-strahl" fill="url(#bm-strahl)" d="M266 42L96 168H456L286 42Z"/>
+    <g class="bm-muenze"><circle r="14" fill="url(#bm-muenze)" stroke="#ffd2ab" stroke-width="1.300"/><path transform="translate(-10.300-10.900) scale(.9)" d="M8 5h5.5a3.5 3.5 0 0 1 0 7H8zM8 12h6.5a3.5 3.5 0 0 1 0 7H8zM6 5h2M6 19h2M10 2.8V5M13 2.8V5M10 19v2.2M13 19v2.2"/></g>
+    <g class="bm-flug"><g class="bm-ufo"><path d="M-27-2A27 37 0 0 1 27-2Z" fill="url(#bm-glas)"/><g transform="translate(-13-27.500) scale(.72)"><g stroke="#00ffcc" stroke-linecap="round" fill="none"><g class="bm-antl"><path d="M10.32 2.980L0.6-5.200" stroke-width="1.5"/><circle cx="0.6" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/></g><g class="bm-antr"><path d="M25.68 2.980L35.4-5.200" stroke-width="1.5"/><circle cx="35.4" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/></g><path fill="url(#bm-haut)" stroke-width=".9" d="M1.640 16.040A16.360 16.040 0 0 1 34.360 16.040C34.360 22.240 23.250 36 18 36C12.750 36 1.640 22.240 1.640 16.040Z"/><path fill="#001a0e" stroke-width=".6" d="M5.410 15.840A6.550 3.520 32 0 0 9.100 22.290A6.550 3.520 32 0 0 16.510 22.780A6.550 3.520 32 0 0 12.830 16.330A6.550 3.520 32 0 0 5.410 15.840ZM19.490 22.780A6.550 3.520-32 0 0 26.900 22.290A6.550 3.520-32 0 0 30.590 15.840A6.550 3.520-32 0 0 23.170 16.330A6.550 3.520-32 0 0 19.490 22.780Z"/><circle cx="9.490" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/><circle cx="26.510" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/></g></g><path d="M-27-2A27 37 0 0 1 27-2" fill="none" stroke="#00ffcc" stroke-width="1.400"/><path d="M-19-14Q-16-26-7-31" fill="none" stroke="#d8fff6" stroke-width="1.600" stroke-linecap="round" opacity=".55"/><ellipse cy="10" rx="34" ry="6" fill="#16221f" stroke="#00ffcc" stroke-width=".8"/><ellipse cy="2" rx="62" ry="9.500" fill="url(#bm-rumpf)" stroke="#00ffcc" stroke-width="1.300"/><path d="M-50-1Q0-8 50-1" fill="none" stroke="#d8fff6" stroke-width=".8" opacity=".35"/><g class="bm-lichter" fill="#fff"><circle cx="-45" cy="4.2" r="2.1"/><circle cx="-30" cy="6.4" r="2.1"/><circle cx="-15" cy="7.6" r="2.1"/><circle cx="0" cy="8" r="2.1"/><circle cx="15" cy="7.6" r="2.1"/><circle cx="30" cy="6.4" r="2.1"/><circle cx="45" cy="4.2" r="2.1"/></g></g></g>
+  </svg>
+  <p class="bm-unterschrift">Gemessen: Monatsschluss August 2026 gegen Juli (über 10 % steigt, unter minus 10 % fällt, dazwischen seitwärts). Verlauf schematisch.</p>
+  <!-- BTC-KURS-ENDE -->
   <p style="font-size:0.85em; color:#999; text-align:center; margin-top:-1.2em; margin-bottom:2em;"><em>Sprachlich überarbeitet am 6. Dezember 2026: Formulierungen, die sich als Kaufaufforderung lesen ließen, sind neutral gefasst. Zahlen unverändert. Dazu ein Nachtrag zum Rechenweg (Abschnitt 4) und eine Korrektur im Gold-Abschnitt.</em></p>
 
   <p>
