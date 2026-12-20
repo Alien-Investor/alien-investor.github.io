@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zeittresor: das UFO-Spiel | Alien Investor</title>
-<meta name="description" content="Kleines Pixelspiel im Browser: Sammle mit dem UFO Bitcoin-Münzen und bring sie in den Tresor, bevor Späher-Augen, eine Börse oder die Inflationsraupe dazwischenkommen. Drei Level, das Spiel speichert nichts.">
+<meta name="description" content="Kleines Pixelspiel im Browser: Sammle mit dem UFO Bitcoin-Münzen oder Aktien und bring sie in den Tresor oder ins Register, bevor Späher-Augen und Raupen dazwischenkommen. Zwei Missionen mit je drei Level, das Spiel speichert nichts.">
 <link rel="canonical" href="/zeittresor.html">
 <link rel="alternate" hreflang="de" href="/zeittresor.html">
 <link rel="alternate" hreflang="en" href="/en/zeittresor.html">
@@ -159,7 +159,7 @@ button:disabled { opacity: .4; cursor: default; }
 <main class="spiel">
   <div class="kopf">
     <div class="wert" id="w-laderaum"><span data-t="laderaum">Laderaum</span><b id="laderaum">0</b></div>
-    <div class="wert"><span data-t="verwahrt">Verwahrt</span><b><span id="verwahrt">0</span> <span data-t="von">von</span> 21</b></div>
+    <div class="wert"><span data-t="verwahrt">Verwahrt</span><b><span id="verwahrt">0</span> <span data-t="von">von</span> <span id="gesamt">21</span></b></div>
     <div class="wert boerse" id="w-boerse" hidden><span data-t="boerse">Börse</span><b id="boerse">0</b></div>
     <div class="wert" id="w-zeit"><span data-t="flugzeit">Flugzeit</span><b id="zeit">2:00</b><span class="zeitbalken" id="zeitbalken" hidden><i id="zb-rest"></i><i id="zb-biss"></i></span></div>
     <div class="bord" id="bord"><span class="bord-bild" id="bord-bild"></span><b id="bord-text" aria-hidden="true"></b><span class="vorlesen" id="bord-vorlesen" aria-live="polite"></span></div>
@@ -171,10 +171,11 @@ button:disabled { opacity: .4; cursor: default; }
       <canvas class="titelbild" id="titelbild" width="64" height="64" aria-hidden="true"></canvas>
       <h1 data-t="titel">Zeittresor</h1>
       <p class="klein unterzeile" data-t="untertitel">Geld ist gespeicherte Lebenszeit.</p>
-      <p data-t="regel1">Sammle mit dem Fangstrahl Bitcoin-Münzen ein. Sie zählen erst, wenn du sie in den Tresor bringst.</p>
-      <p data-t="regel2">Erwischt dich vorher ein Späher-Auge, sind die Münzen im Laderaum weg. Jedes Level hat 21 Münzen, mehr nie.</p>
+      <p data-t="regel1">Sammle mit dem Fangstrahl ein, was dir gehören soll. Es zählt erst am Ziel: Bitcoin-Münzen im Tresor, Aktien im Register.</p>
+      <p data-t="regel2">Erwischt dich vorher ein Späher-Auge, ist der Laderaum weg. Wähle eine Mission.</p>
       <p class="klein"><span data-t="tastatur">Tastatur: Pfeiltasten oder W A S D, P für Pause, M für den Ton.</span><br><span data-t="finger">Handy und Maus: irgendwo auf der Fläche ziehen.</span></p>
-      <button id="k-start" data-t="start">Losfliegen</button>
+      <!-- Mehrere Missionen: k-start fliegt die erste, die übrigen Knöpfe setzt das Spiel dazu -->
+      <div class="wahl" id="missionswahl"><button id="k-start" data-t="start">Losfliegen</button></div>
     </section>
     <section class="overlay" id="o-karte" hidden>
       <p class="klein" id="kt-nr">Level 1</p>
@@ -190,9 +191,10 @@ button:disabled { opacity: .4; cursor: default; }
     </section>
     <section class="overlay" id="o-ende" hidden>
       <h2 id="e-titel"></h2>
-      <p class="gross"><b id="e-verwahrt">0</b> <span data-t="inVerwahrung">von 21 Münzen in eigener Verwahrung</span></p>
+      <p class="gross"><b id="e-verwahrt">0</b> <span id="e-von"></span></p>
       <p id="e-satz"></p>
       <ul class="bilanz">
+        <li id="e-z-depot" hidden><span id="e-depot-text"></span> <b id="e-depot">0</b></li>
         <li><span data-t="bilanzAugen">Verloren an Späher-Augen:</span> <b id="e-treffer">0</b></li>
         <li id="e-z-boerse" hidden><span data-t="bilanzBoerse">Verloren an der Börse:</span> <b id="e-boerse">0</b></li>
         <li id="e-z-raupe" hidden><span data-t="bilanzRaupe">Verloren an die Raupe:</span> <b id="e-raupe-muenzen">0</b></li>
@@ -208,19 +210,12 @@ button:disabled { opacity: .4; cursor: default; }
       <canvas id="a-szene" width="160" height="62" role="img" aria-label="Cockpit: Der Alien Investor steht neben dem Tresor, Kerstin leuchtet als Hologramm, Katze Miu schläft auf der Konsole und schiebt einen Becher herunter."></canvas>
       <h2 data-t="aufTitel">Auflösung</h2>
       <p data-t="aufIntro">Geld ist gespeicherte Lebenszeit: Du hast dafür Stunden deines Lebens gearbeitet. Die drei Level zeigen, was damit passieren kann.</p>
-      <ul class="lehren">
-        <li><b data-t="aufTresorKopf">Der Tresor.</b> <span data-t="aufTresor">Die Münzen zählten erst dort. Im echten Leben heißt das eigene Verwahrung: Du hältst die Schlüssel zu deinen Bitcoin selbst.</span></li>
-        <li><b data-t="aufBoerseKopf">Die Börse.</b> <span data-t="aufBoerse">Sie war bequem und schrieb sofort gut, bis sie die Auszahlungen stoppte. Wer die Schlüssel hält, entscheidet, ob du an deine Münzen kommst.</span></li>
-        <li><b data-t="aufRaupeKopf">Die Raupe.</b> <span data-t="aufRaupe">Sie fraß Flugzeit. Inflation frisst Kaufkraft und damit einen Teil der Arbeitszeit, die in deinem Geld steckt. Der Tresor schützt vor fremdem Zugriff, nicht vor Wertverlust.</span></li>
-      </ul>
-      <p class="weiterlesen"><span data-t="aufWeiter">Weiterlesen:</span>
-        <a href="/self-custody.html" data-h="hVerwahrung" data-t="aufLinkVerwahrung" target="_blank" rel="noopener">Warum eigene Schlüssel zählen</a>
+      <!-- Sätze und Links je Mission (texte.json, missionen.*.lehren, weiterlesen, buecher) setzt das Spiel ein -->
+      <ul class="lehren" id="a-lehren"></ul>
+      <p class="weiterlesen" id="a-weiter"><span data-t="aufWeiter">Weiterlesen:</span>
         <a href="/charaktere.html" data-h="hCrew" data-t="aufLinkCrew" target="_blank" rel="noopener">Die Crew</a></p>
-      <p class="weiterlesen"><span data-t="aufBuecher">In meinen Büchern:</span>
-        <a href="/buecher.html#band4" data-h="hBand4" data-t="aufLinkBand4" target="_blank" rel="noopener">Bitcoin selbst verwahren (Band 4)</a>
-        <a href="/buecher.html#band3" data-h="hBand3" data-t="aufLinkBand3" target="_blank" rel="noopener">Was dir wirklich gehört (Band 3)</a>
-        <a href="/buecher.html#band1" data-h="hBand12" data-t="aufLinkBand12" target="_blank" rel="noopener">Weniger Spuren hinterlassen (Band 1 und 2)</a></p>
-      <div class="wahl"><button id="k-vorn" data-t="vonVorn">Nochmal von vorn</button></div>
+      <p class="weiterlesen" id="a-buecher"><span data-t="aufBuecher">In meinen Büchern:</span></p>
+      <div class="wahl"><button id="k-vorn" data-t="vonVorn">Nochmal von vorn</button><button id="k-andere" data-t="andereMission" hidden>Andere Mission</button></div>
     </section>
   </div>
   <div class="knoepfe">
@@ -237,20 +232,23 @@ button:disabled { opacity: .4; cursor: default; }
   <a href="/lizenzen.html" class="lizenzen-link" data-h="hLizenzen" data-t="lizenzen">Lizenzen</a>
 </footer>
 <script>
-window.FIGUREN = {"ufo":{"r":[".........cccccc.........",".......ccttttttcc.......","......cttttttttttc......","......ctBBttttBBtc......","......ctBBttttBBtc......","......ctttGttGtttc......","......ctttGttGtttc......","......cttGGGGGGttc......","......ctGKKGGKKGtc......","......ctGKKGGKKGtc......","...mmmmmmGGGGGGmmmmmm...",".mmMMMMMMMMMMMMMMMMMMmm.","mMwMMMwMMMwMMwMMMwMMMwMm",".dddddddddddddddddddddd.",".......dddddddddd......."],"f":{"c":"#00ffcc","t":"#0f3b36","G":"#58c26f","K":"#05080a","m":"#7f9a9a","M":"#3a5052","w":"#ffffff","d":"#16262a","B":"#c9e25c"}},"muenze":{"r":["...ooooo...",".oooWoWooo.",".ooWWWWWoO.","oloWWooWWoO","oloWWooWWoO","oooWWWWWooO","oooWWooWWoO","oooWWooWWoO",".ooWWWWWoO.",".oooWoWoOO.","...OOOOO..."],"f":{"o":"#ff9a3c","O":"#c4621a","l":"#ffd08a","W":"#ffffff"}},"tresor":{"r":[".cccccccccccccccccc.","cddddddddddddddddddc","cdDDDDDDDDDDDDDDDDdc","cdDmmmmmmmmmmmmmmDdc","cdDmDDDDDDDDDDDDmDdc","cdDmDDDDwwwwDDDDmDdc","cdDmDDDwDDDDwDDDmDdc","cdDmDDwDDwwDDwDDmDdc","cdDmDDwDwDDwDwDDmDdc","cdDmDDwDwDDwDwDDmDdc","cdDmDDwDDwwDDwDDmDdc","cdDmDDDwDDDDwDDDmDdc","cdDmDDDDwwwwDDDDmDdc","cdDmDDDDDDDDDDDDmDdc","cdDmmmmmmmmmmmmmmDdc","cdDDDDDDDDDDDDDDDDdc","cddddddddddddddddddc",".cccccccccccccccccc."],"f":{"c":"#00ffcc","d":"#0a2d28","D":"#12574c","m":"#1d8a78","w":"#c8d4dc"}},"auge":{"r":["..ggggggggg..","......g......","......g......","....aaaaa....","..aawwwwwaa..",".awwwwwwwwwa.",".awwwwwwwwwa.","awwwwwwwwwwwa","awwwwwwwwwwwa","awwwwwwwwwwwa","awwwwwwwwwwwa","awwwwwwwwwwwa",".awwwwwwwwwa.",".awwwwwwwwwa.","..aawwwwwaa..","....aaaaa...."],"f":{"g":"#8d9a98","a":"#5d7474","w":"#f4f4ee"}},"iris":{"r":[".rrrrr.","rrrrrrr","rrrrrrr","rrrrrrr","rrrrrrr","rrrrrrr",".rrrrr."],"f":{"r":"#d42f3a"}},"auge_schuetze":{"r":["..ggggggggg..","......g......","......g......","....aaaaa....","..aawwwwwaa..",".awwwwwwwwwa.",".awwwwwwwwwa.","awwwwwwwwwwwa","awwwwwwwwwwwa","awwwwwwwwwwwa","awwwwwwwwwwwa","awwwwwwwwwwwa",".awwwwwwwwwa.",".awwwwwwwwwa.","..aawwwwwaa..","....aaaaa...."],"f":{"g":"#8d9a98","a":"#c42a36","w":"#f4f4ee"}},"iris_hell":{"r":[".rrrrr.","rrrrrrr","rrrrrrr","rrrrrrr","rrrrrrr","rrrrrrr",".rrrrr."],"f":{"r":"#ff6670"}},"blick":{"r":[".r.","rWr",".r."],"f":{"r":"#ff4a55","W":"#ffe0e3"}},"boerse":{"r":["........yyyy........","......yyYYYYyy......","....yyYYYYYYYYyy....","..yyYYYYYYYYYYYYyy..","yyyyyyyyyyyyyyyyyyyy","YYYYYYYYYYYYYYYYYYYY",".GgddGgddGgddGgddGg.",".GgddGgddGgddGgddGg.",".GgddGgddGgddGgddGg.",".GgddGgddGgddGgddGg.",".GgddGgddGgddGgddGg.",".GgddGgddGgddGgddGg.",".GgddGgddGgddGgddGg.",".GgddGgddGgddGgddGg.",".GgddGgddGgddGgddGg.",".yyyyyyyyyyyyyyyyyy.","yyyyyyyyyyyyyyyyyyyy","YYYYYYYYYYYYYYYYYYYY"],"f":{"y":"#ffd54a","Y":"#c99a2e","G":"#ece4cc","g":"#a89f86","d":"#1a1408"}},"raupe_kopf":{"r":["...yy..............yy..","..yyyyPP........PPyyyy.","...yy...P......P...yy..","........P......P.......",".........P....P........",".........P....P........",".........kkkkkP........","......kkkkPPPkkkk......",".....kkPLLLPPPPPkk.....","....kPLLLLLLPPPPPPk....","...kPLwwLLLLLwwwPPPk...","..kPwwwwwLLLwwwwwPPPk..",".kkPwwwwwwLwwwwwwwPPkk.",".kPwwwwwwwLwKKwwwwPPPk.",".kPwKKwwwwLwKKwwwwPPPk.","kkPwKKwwwwLwKKwwwwPPPkk","kPPwKKwwwwLLwwwwwPPPPDk","kPPPwwwwwwLPwwwwPPPPDDk","kPPPPwwwPPPPPPPcccPPDDk","kkmmwmmwPPPPPPcccccDDkk",".kmmwmmwmmPPPPcccccDDk.",".kmmmmmmmmPPPPccccDDDk.",".kkmmmmmmmPPPPPccDDDkk.","..kmmmmmmPPPPPPDDDDDk..","...kPmmmPPPPPDDDDDDk...","....kDDDDDDDDDDDDDk....",".....kkDDDDDDDDDkk.....","......kkkkDDDkkkk......",".........kkkkk........."],"f":{"k":"#7d1733","L":"#ff8da3","P":"#ff5577","D":"#b02a4c","w":"#ffffff","K":"#14080c","m":"#3a0715","c":"#ff96ab","y":"#ffd54a","l":"#ffb3c3"}},"raupe_kopf_zu":{"r":["...yy..............yy..","..yyyyPP........PPyyyy.","...yy...P......P...yy..","........P......P.......",".........P....P........",".........P....P........",".........kkkkkP........","......kkkkPPPkkkk......",".....kkPLLLPPPPPkk.....","....kPLLLLLLPPPPPPk....","...kPLwwLLLLLwwwPPPk...","..kPwwwwwLLLwwwwwPPPk..",".kkPwwwwwwLwwwwwwwPPkk.",".kPwwwwwwwLwKKwwwwPPPk.",".kPwKKwwwwLwKKwwwwPPPk.","kkPwKKwwwwLwKKwwwwPPPkk","kPPwKKwwwwLLwwwwwPPPPDk","kPPPwwwwwwLPwwwwPPPPDDk","kPPPPwwwPPPPPPPcccPPDDk","kkPPPPPPPPPPPPcccccDDkk",".kmmmmmmPPPPPPcccccDDk.",".kPPPPPmmPPPPPccccDDDk.",".kkPPPPPPPPPPPPccDDDkk.","..kPPPPPPPPPPPPDDDDDk..","...kDPPPPPPPPDDDDDDk...","....kDDDDDDDDDDDDDk....",".....kkDDDDDDDDDkk.....","......kkkkDDDkkkk......",".........kkkkk........."],"f":{"k":"#7d1733","L":"#ff8da3","P":"#ff5577","D":"#b02a4c","w":"#ffffff","K":"#14080c","m":"#3a0715","c":"#ff96ab","y":"#ffd54a","l":"#ffb3c3"}},"raupe_kopf_schlaeft":{"r":["...yy..............yy..","..yyyyPP........PPyyyy.","...yy...P......P...yy..","........P......P.......",".........P....P........",".........P....P........",".........kkkkkP........","......kkkkPPPkkkk......",".....kkPLLLPPPPPkk.....","....kPLLLLLLPPPPPPk....","...kPLLLLLLLLPPPPPPk...","..kPPLLLLLLLLLPPPPPPk..",".kkPPLLLLLLLLLPPPPPPkk.",".kPPPLLLLLLkLLPPPkPPPk.",".kPkPLLLLkLLkkkkkPPPPk.","kkPPkkkkkLLLLPPPPPPPPkk","kPPPPPLLLLLLPPPPPPPPPDk","kPPPPPPPLLLPPPPPPPPPDDk","kPPPPPPPPPPPPPPcccPPDDk","kkPPPPPPPPPPPPcccccDDkk",".kPmmPPPPPPPPPcccccDDk.",".kPmmPPPPPPPPPccccDDDk.",".kkPPPPPPPPPPPPccDDDkk.","..kPPPPPPPPPPPPDDDDDk..","...kDPPPPPPPPDDDDDDk...","....kDDDDDDDDDDDDDk....",".....kkDDDDDDDDDkk.....","......kkkkDDDkkkk......",".........kkkkk........."],"f":{"k":"#7d1733","L":"#ff8da3","P":"#ff5577","D":"#b02a4c","w":"#ffffff","K":"#14080c","m":"#3a0715","c":"#ff96ab","y":"#ffd54a","l":"#ffb3c3"}},"raupe_glied":{"r":["......kkk......","....kkPPPkk....","..kkLLLLPPPkk..","..kLLLllLPPPk..",".kPLLllllPPPPk.",".kPLLlllLPPPPk.","kPPPLLLLPPPPPPk","kPPPPLLPPPPPPDk","kPPPPPPPPPPPPDk",".kPPPPPPPPPPDk.",".kPPPPPPPPPDDk.","..kPPPPPPPDDk..","..kkDDDDDDDkk..","....kkDDDkk....","....D.kkk.D....","....D.....D....","...D.......D..."],"f":{"k":"#7d1733","L":"#ff8da3","P":"#ff5577","D":"#b02a4c","w":"#ffffff","K":"#14080c","m":"#3a0715","c":"#ff96ab","y":"#ffd54a","l":"#ffb3c3"}},"raupe_glied_2":{"r":["......kkk......","....kkPPPkk....","..kkLLLLPPPkk..","..kLLLllLPPPk..",".kPLLllllPPPPk.",".kPLLlllLPPPPk.","kPPPLLLLPPPPPPk","kPPPPLLPPPPPPDk","kPPPPPPPPPPPPDk",".kPPPPPPPPPPDk.",".kPPPPPPPPPDDk.","..kPPPPPPPDDk..","..kkDDDDDDDkk..","....kkDDDkk....",".....DkkkD.....",".....D...D.....",".....D...D....."],"f":{"k":"#7d1733","L":"#ff8da3","P":"#ff5577","D":"#b02a4c","w":"#ffffff","K":"#14080c","m":"#3a0715","c":"#ff96ab","y":"#ffd54a","l":"#ffb3c3"}},"z_klein":{"r":["zzzz","..z.",".z..","zzzz"],"f":{"z":"#d7e6ff"}},"z_gross":{"r":["zzzzz","...z.","..z..",".z...","zzzzz"],"f":{"z":"#d7e6ff"}},"kerstin":{"r":["........DHHHHHHHD.......","......DHHHHLHHHHHHD.....",".....DHHHLLHHHHHHHHD....","....DHHHLHHHHHHHHHHHD...","....HHHLHHHHLLHHHHHHH...","...DHHHHFFHHHHLLHHHHHD..","...DHHHFFFFFHHHHHHHHHD..","...DHHFFFFFFFFFHHHHHHD..","...DHHFFFFFFFFFFFHHHHD..","...DHFDDDFFFFDDDFHHHHD..","...DHFWEEFFFFWEEFHHHHD..","...DHFWEEFFFFWEEFHHHHD..","...DHFFFFFFFFFFFFHHHHD..","...DHFFFFFffFFFFFHHHHD..","...DHHFFFFFFFFFFfHHHHD..","...DHHFFMFFFFMFFfHHHHD..","...DHHfFFMMMMFFfHHHHHD..","....DHH.fFFFFFf.HHHHD...",".....DD..fFFFf...DDD...."],"f":{"D":"#0b5f8a","H":"#168fc2","L":"#7fe3fb","F":"#a5ecfc","f":"#5cc4e6","E":"#03202d","W":"#ffffff","M":"#0d6d94","T":"#0a4058","t":"#3ccdf2"}},"alien":{"r":[".BB..............BB.",".BB..............BB.","...g............g...","....g..........g....",".....gGGGGGGGGg.....","...gGGLLGGGGLLGGg...","..gGGLLGGGGGGLLGGg..","..GGLGGGGGGGGGGLGG..","..GKKGGGGGGGGGGKKG..","..KKKKKGGGGGGKKKKK..","..KwKKKKGGGGKKKKwK..","..GKKKKKGGGGKKKKKG..","...GKKKKGGGGKKKKG...","...gGGGGGGGGGGGGg...","....gGGGGGGGGGGg....",".....gGGGGGGGGg.....",".......gggggg.......","...nNNNWWRRWWNNNn...","..nNNNNNWRRWNNNNNn..","..NnNNNNWRRWNNNNnN..","..NnNNNNNRRNNNNNnN..","..NnNNNNNRRNNNNNnN..","..NnNNNNNNNNNNNNnN..","..GGnnnnnnnnnnnnGG.."],"f":{"B":"#c9e25c","g":"#2f8f4e","G":"#58c26f","L":"#a4efae","K":"#05080a","w":"#ffffff","N":"#31488c","n":"#1b2a58","W":"#f2f6fa","R":"#e0323c","S":"#4a5070","s":"#8a93b8"}},"alien_beine":{"r":["....NNNN....NNNN....","....NNNN....NNNN....","....NNNN....NNNN....","...sSSSS....SSSSs..."],"f":{"B":"#c9e25c","g":"#2f8f4e","G":"#58c26f","L":"#a4efae","K":"#05080a","w":"#ffffff","N":"#31488c","n":"#1b2a58","W":"#f2f6fa","R":"#e0323c","S":"#4a5070","s":"#8a93b8"}},"miu_koerper":{"r":["......ddssdds.....","....ssddssddssds..","..ssddssddssddssdd",".ssddssddssddssdds",".sddssddssddssddss","ssddssddssddssddss","dddsddsddsddsddSss","sddsddsddsddsddSss"],"f":{"s":"#9ba5ae","S":"#cdd5db","d":"#434b54","w":"#f6f9fa","n":"#5f686f","k":"#14181c","i":"#7d6a70","e":"#59d86b"}},"miu_kopf":{"r":["d..........d","dsd......dsd","dissddddssid","dssdssssdssd","dsdssddssdsd","ssssssssssss","dskkksskkksd","dssssnnssssd",".dsswwwwssd.","..dswwwwsd.."],"f":{"s":"#9ba5ae","S":"#cdd5db","d":"#434b54","w":"#f6f9fa","n":"#5f686f","k":"#14181c","i":"#7d6a70","e":"#59d86b"}},"miu_schwanz":{"r":["dds..","dss..","ssd..","sdd..","dds..","dsss.",".sddd","..dd."],"f":{"s":"#9ba5ae","S":"#cdd5db","d":"#434b54","w":"#f6f9fa","n":"#5f686f","k":"#14181c","i":"#7d6a70","e":"#59d86b"}},"miu_auge":{"r":["eke","eke"],"f":{"s":"#9ba5ae","S":"#cdd5db","d":"#434b54","w":"#f6f9fa","n":"#5f686f","k":"#14181c","i":"#7d6a70","e":"#59d86b"}},"miu_pfote":{"r":["dssdssdssdssdssdssdssdsS","dssdssdssdssdssdssdssdsS"],"f":{"s":"#9ba5ae","S":"#cdd5db","d":"#434b54","w":"#f6f9fa","n":"#5f686f","k":"#14181c","i":"#7d6a70","e":"#59d86b"}},"becher":{"r":["bbbb..","ccccC.","cyyc.C","cyyc.C","ccccC."],"f":{"c":"#eaf4f2","C":"#a9bab8","b":"#7a4a26","y":"#00ffcc"}},"becher_liegt":{"r":["......","..CC..",".cccc.","bcyycc","bcyycc","bccccc"],"f":{"c":"#eaf4f2","C":"#a9bab8","b":"#7a4a26","y":"#00ffcc"}},"pfuetze":{"r":["...bbbbb.....","bbbbbbbbbbbb."],"f":{"b":"#6b4020"}}};
+window.FIGUREN = {"ufo":{"r":[".........cccccc.........",".......ccttttttcc.......","......cttttttttttc......","......ctBBttttBBtc......","......ctBBttttBBtc......","......ctttGttGtttc......","......ctttGttGtttc......","......cttGGGGGGttc......","......ctGKKGGKKGtc......","......ctGKKGGKKGtc......","...mmmmmmGGGGGGmmmmmm...",".mmMMMMMMMMMMMMMMMMMMmm.","mMwMMMwMMMwMMwMMMwMMMwMm",".dddddddddddddddddddddd.",".......dddddddddd......."],"f":{"c":"#00ffcc","t":"#0f3b36","G":"#58c26f","K":"#05080a","m":"#7f9a9a","M":"#3a5052","w":"#ffffff","d":"#16262a","B":"#c9e25c"}},"muenze":{"r":["...ooooo...",".oooWoWooo.",".ooWWWWWoO.","oloWWooWWoO","oloWWooWWoO","oooWWWWWooO","oooWWooWWoO","oooWWooWWoO",".ooWWWWWoO.",".oooWoWoOO.","...OOOOO..."],"f":{"o":"#ff9a3c","O":"#c4621a","l":"#ffd08a","W":"#ffffff"}},"tresor":{"r":[".cccccccccccccccccc.","cddddddddddddddddddc","cdDDDDDDDDDDDDDDDDdc","cdDmmmmmmmmmmmmmmDdc","cdDmDDDDDDDDDDDDmDdc","cdDmDDDDwwwwDDDDmDdc","cdDmDDDwDDDDwDDDmDdc","cdDmDDwDDwwDDwDDmDdc","cdDmDDwDwDDwDwDDmDdc","cdDmDDwDwDDwDwDDmDdc","cdDmDDwDDwwDDwDDmDdc","cdDmDDDwDDDDwDDDmDdc","cdDmDDDDwwwwDDDDmDdc","cdDmDDDDDDDDDDDDmDdc","cdDmmmmmmmmmmmmmmDdc","cdDDDDDDDDDDDDDDDDdc","cddddddddddddddddddc",".cccccccccccccccccc."],"f":{"c":"#00ffcc","d":"#0a2d28","D":"#12574c","m":"#1d8a78","w":"#c8d4dc"}},"auge":{"r":["..ggggggggg..","......g......","......g......","....aaaaa....","..aawwwwwaa..",".awwwwwwwwwa.",".awwwwwwwwwa.","awwwwwwwwwwwa","awwwwwwwwwwwa","awwwwwwwwwwwa","awwwwwwwwwwwa","awwwwwwwwwwwa",".awwwwwwwwwa.",".awwwwwwwwwa.","..aawwwwwaa..","....aaaaa...."],"f":{"g":"#8d9a98","a":"#5d7474","w":"#f4f4ee"}},"iris":{"r":[".rrrrr.","rrrrrrr","rrrrrrr","rrrrrrr","rrrrrrr","rrrrrrr",".rrrrr."],"f":{"r":"#d42f3a"}},"auge_schuetze":{"r":["..ggggggggg..","......g......","......g......","....aaaaa....","..aawwwwwaa..",".awwwwwwwwwa.",".awwwwwwwwwa.","awwwwwwwwwwwa","awwwwwwwwwwwa","awwwwwwwwwwwa","awwwwwwwwwwwa","awwwwwwwwwwwa",".awwwwwwwwwa.",".awwwwwwwwwa.","..aawwwwwaa..","....aaaaa...."],"f":{"g":"#8d9a98","a":"#c42a36","w":"#f4f4ee"}},"iris_hell":{"r":[".rrrrr.","rrrrrrr","rrrrrrr","rrrrrrr","rrrrrrr","rrrrrrr",".rrrrr."],"f":{"r":"#ff6670"}},"blick":{"r":[".r.","rWr",".r."],"f":{"r":"#ff4a55","W":"#ffe0e3"}},"boerse":{"r":["........yyyy........","......yyYYYYyy......","....yyYYYYYYYYyy....","..yyYYYYYYYYYYYYyy..","yyyyyyyyyyyyyyyyyyyy","YYYYYYYYYYYYYYYYYYYY",".GgddGgddGgddGgddGg.",".GgddGgddGgddGgddGg.",".GgddGgddGgddGgddGg.",".GgddGgddGgddGgddGg.",".GgddGgddGgddGgddGg.",".GgddGgddGgddGgddGg.",".GgddGgddGgddGgddGg.",".GgddGgddGgddGgddGg.",".GgddGgddGgddGgddGg.",".yyyyyyyyyyyyyyyyyy.","yyyyyyyyyyyyyyyyyyyy","YYYYYYYYYYYYYYYYYYYY"],"f":{"y":"#ffd54a","Y":"#c99a2e","G":"#ece4cc","g":"#a89f86","d":"#1a1408"}},"raupe_kopf":{"r":["...yy..............yy..","..yyyyPP........PPyyyy.","...yy...P......P...yy..","........P......P.......",".........P....P........",".........P....P........",".........kkkkkP........","......kkkkPPPkkkk......",".....kkPLLLPPPPPkk.....","....kPLLLLLLPPPPPPk....","...kPLwwLLLLLwwwPPPk...","..kPwwwwwLLLwwwwwPPPk..",".kkPwwwwwwLwwwwwwwPPkk.",".kPwwwwwwwLwKKwwwwPPPk.",".kPwKKwwwwLwKKwwwwPPPk.","kkPwKKwwwwLwKKwwwwPPPkk","kPPwKKwwwwLLwwwwwPPPPDk","kPPPwwwwwwLPwwwwPPPPDDk","kPPPPwwwPPPPPPPcccPPDDk","kkmmwmmwPPPPPPcccccDDkk",".kmmwmmwmmPPPPcccccDDk.",".kmmmmmmmmPPPPccccDDDk.",".kkmmmmmmmPPPPPccDDDkk.","..kmmmmmmPPPPPPDDDDDk..","...kPmmmPPPPPDDDDDDk...","....kDDDDDDDDDDDDDk....",".....kkDDDDDDDDDkk.....","......kkkkDDDkkkk......",".........kkkkk........."],"f":{"k":"#7d1733","L":"#ff8da3","P":"#ff5577","D":"#b02a4c","w":"#ffffff","K":"#14080c","m":"#3a0715","c":"#ff96ab","y":"#ffd54a","l":"#ffb3c3"}},"raupe_kopf_zu":{"r":["...yy..............yy..","..yyyyPP........PPyyyy.","...yy...P......P...yy..","........P......P.......",".........P....P........",".........P....P........",".........kkkkkP........","......kkkkPPPkkkk......",".....kkPLLLPPPPPkk.....","....kPLLLLLLPPPPPPk....","...kPLwwLLLLLwwwPPPk...","..kPwwwwwLLLwwwwwPPPk..",".kkPwwwwwwLwwwwwwwPPkk.",".kPwwwwwwwLwKKwwwwPPPk.",".kPwKKwwwwLwKKwwwwPPPk.","kkPwKKwwwwLwKKwwwwPPPkk","kPPwKKwwwwLLwwwwwPPPPDk","kPPPwwwwwwLPwwwwPPPPDDk","kPPPPwwwPPPPPPPcccPPDDk","kkPPPPPPPPPPPPcccccDDkk",".kmmmmmmPPPPPPcccccDDk.",".kPPPPPmmPPPPPccccDDDk.",".kkPPPPPPPPPPPPccDDDkk.","..kPPPPPPPPPPPPDDDDDk..","...kDPPPPPPPPDDDDDDk...","....kDDDDDDDDDDDDDk....",".....kkDDDDDDDDDkk.....","......kkkkDDDkkkk......",".........kkkkk........."],"f":{"k":"#7d1733","L":"#ff8da3","P":"#ff5577","D":"#b02a4c","w":"#ffffff","K":"#14080c","m":"#3a0715","c":"#ff96ab","y":"#ffd54a","l":"#ffb3c3"}},"raupe_kopf_schlaeft":{"r":["...yy..............yy..","..yyyyPP........PPyyyy.","...yy...P......P...yy..","........P......P.......",".........P....P........",".........P....P........",".........kkkkkP........","......kkkkPPPkkkk......",".....kkPLLLPPPPPkk.....","....kPLLLLLLPPPPPPk....","...kPLLLLLLLLPPPPPPk...","..kPPLLLLLLLLLPPPPPPk..",".kkPPLLLLLLLLLPPPPPPkk.",".kPPPLLLLLLkLLPPPkPPPk.",".kPkPLLLLkLLkkkkkPPPPk.","kkPPkkkkkLLLLPPPPPPPPkk","kPPPPPLLLLLLPPPPPPPPPDk","kPPPPPPPLLLPPPPPPPPPDDk","kPPPPPPPPPPPPPPcccPPDDk","kkPPPPPPPPPPPPcccccDDkk",".kPmmPPPPPPPPPcccccDDk.",".kPmmPPPPPPPPPccccDDDk.",".kkPPPPPPPPPPPPccDDDkk.","..kPPPPPPPPPPPPDDDDDk..","...kDPPPPPPPPDDDDDDk...","....kDDDDDDDDDDDDDk....",".....kkDDDDDDDDDkk.....","......kkkkDDDkkkk......",".........kkkkk........."],"f":{"k":"#7d1733","L":"#ff8da3","P":"#ff5577","D":"#b02a4c","w":"#ffffff","K":"#14080c","m":"#3a0715","c":"#ff96ab","y":"#ffd54a","l":"#ffb3c3"}},"raupe_glied":{"r":["......kkk......","....kkPPPkk....","..kkLLLLPPPkk..","..kLLLllLPPPk..",".kPLLllllPPPPk.",".kPLLlllLPPPPk.","kPPPLLLLPPPPPPk","kPPPPLLPPPPPPDk","kPPPPPPPPPPPPDk",".kPPPPPPPPPPDk.",".kPPPPPPPPPDDk.","..kPPPPPPPDDk..","..kkDDDDDDDkk..","....kkDDDkk....","....D.kkk.D....","....D.....D....","...D.......D..."],"f":{"k":"#7d1733","L":"#ff8da3","P":"#ff5577","D":"#b02a4c","w":"#ffffff","K":"#14080c","m":"#3a0715","c":"#ff96ab","y":"#ffd54a","l":"#ffb3c3"}},"raupe_glied_2":{"r":["......kkk......","....kkPPPkk....","..kkLLLLPPPkk..","..kLLLllLPPPk..",".kPLLllllPPPPk.",".kPLLlllLPPPPk.","kPPPLLLLPPPPPPk","kPPPPLLPPPPPPDk","kPPPPPPPPPPPPDk",".kPPPPPPPPPPDk.",".kPPPPPPPPPDDk.","..kPPPPPPPDDk..","..kkDDDDDDDkk..","....kkDDDkk....",".....DkkkD.....",".....D...D.....",".....D...D....."],"f":{"k":"#7d1733","L":"#ff8da3","P":"#ff5577","D":"#b02a4c","w":"#ffffff","K":"#14080c","m":"#3a0715","c":"#ff96ab","y":"#ffd54a","l":"#ffb3c3"}},"z_klein":{"r":["zzzz","..z.",".z..","zzzz"],"f":{"z":"#d7e6ff"}},"z_gross":{"r":["zzzzz","...z.","..z..",".z...","zzzzz"],"f":{"z":"#d7e6ff"}},"kerstin":{"r":["........DHHHHHHHD.......","......DHHHHLHHHHHHD.....",".....DHHHLLHHHHHHHHD....","....DHHHLHHHHHHHHHHHD...","....HHHLHHHHLLHHHHHHH...","...DHHHHFFHHHHLLHHHHHD..","...DHHHFFFFFHHHHHHHHHD..","...DHHFFFFFFFFFHHHHHHD..","...DHHFFFFFFFFFFFHHHHD..","...DHFDDDFFFFDDDFHHHHD..","...DHFWEEFFFFWEEFHHHHD..","...DHFWEEFFFFWEEFHHHHD..","...DHFFFFFFFFFFFFHHHHD..","...DHFFFFFffFFFFFHHHHD..","...DHHFFFFFFFFFFfHHHHD..","...DHHFFMFFFFMFFfHHHHD..","...DHHfFFMMMMFFfHHHHHD..","....DHH.fFFFFFf.HHHHD...",".....DD..fFFFf...DDD...."],"f":{"D":"#0b5f8a","H":"#168fc2","L":"#7fe3fb","F":"#a5ecfc","f":"#5cc4e6","E":"#03202d","W":"#ffffff","M":"#0d6d94","T":"#0a4058","t":"#3ccdf2"}},"alien":{"r":[".BB..............BB.",".BB..............BB.","...g............g...","....g..........g....",".....gGGGGGGGGg.....","...gGGLLGGGGLLGGg...","..gGGLLGGGGGGLLGGg..","..GGLGGGGGGGGGGLGG..","..GKKGGGGGGGGGGKKG..","..KKKKKGGGGGGKKKKK..","..KwKKKKGGGGKKKKwK..","..GKKKKKGGGGKKKKKG..","...GKKKKGGGGKKKKG...","...gGGGGGGGGGGGGg...","....gGGGGGGGGGGg....",".....gGGGGGGGGg.....",".......gggggg.......","...nNNNWWRRWWNNNn...","..nNNNNNWRRWNNNNNn..","..NnNNNNWRRWNNNNnN..","..NnNNNNNRRNNNNNnN..","..NnNNNNNRRNNNNNnN..","..NnNNNNNNNNNNNNnN..","..GGnnnnnnnnnnnnGG.."],"f":{"B":"#c9e25c","g":"#2f8f4e","G":"#58c26f","L":"#a4efae","K":"#05080a","w":"#ffffff","N":"#31488c","n":"#1b2a58","W":"#f2f6fa","R":"#e0323c","S":"#4a5070","s":"#8a93b8"}},"alien_beine":{"r":["....NNNN....NNNN....","....NNNN....NNNN....","....NNNN....NNNN....","...sSSSS....SSSSs..."],"f":{"B":"#c9e25c","g":"#2f8f4e","G":"#58c26f","L":"#a4efae","K":"#05080a","w":"#ffffff","N":"#31488c","n":"#1b2a58","W":"#f2f6fa","R":"#e0323c","S":"#4a5070","s":"#8a93b8"}},"miu_koerper":{"r":["......ddssdds.....","....ssddssddssds..","..ssddssddssddssdd",".ssddssddssddssdds",".sddssddssddssddss","ssddssddssddssddss","dddsddsddsddsddSss","sddsddsddsddsddSss"],"f":{"s":"#9ba5ae","S":"#cdd5db","d":"#434b54","w":"#f6f9fa","n":"#5f686f","k":"#14181c","i":"#7d6a70","e":"#59d86b"}},"miu_kopf":{"r":["d..........d","dsd......dsd","dissddddssid","dssdssssdssd","dsdssddssdsd","ssssssssssss","dskkksskkksd","dssssnnssssd",".dsswwwwssd.","..dswwwwsd.."],"f":{"s":"#9ba5ae","S":"#cdd5db","d":"#434b54","w":"#f6f9fa","n":"#5f686f","k":"#14181c","i":"#7d6a70","e":"#59d86b"}},"miu_schwanz":{"r":["dds..","dss..","ssd..","sdd..","dds..","dsss.",".sddd","..dd."],"f":{"s":"#9ba5ae","S":"#cdd5db","d":"#434b54","w":"#f6f9fa","n":"#5f686f","k":"#14181c","i":"#7d6a70","e":"#59d86b"}},"miu_auge":{"r":["eke","eke"],"f":{"s":"#9ba5ae","S":"#cdd5db","d":"#434b54","w":"#f6f9fa","n":"#5f686f","k":"#14181c","i":"#7d6a70","e":"#59d86b"}},"miu_pfote":{"r":["dssdssdssdssdssdssdssdsS","dssdssdssdssdssdssdssdsS"],"f":{"s":"#9ba5ae","S":"#cdd5db","d":"#434b54","w":"#f6f9fa","n":"#5f686f","k":"#14181c","i":"#7d6a70","e":"#59d86b"}},"becher":{"r":["bbbb..","ccccC.","cyyc.C","cyyc.C","ccccC."],"f":{"c":"#eaf4f2","C":"#a9bab8","b":"#7a4a26","y":"#00ffcc"}},"becher_liegt":{"r":["......","..CC..",".cccc.","bcyycc","bcyycc","bccccc"],"f":{"c":"#eaf4f2","C":"#a9bab8","b":"#7a4a26","y":"#00ffcc"}},"pfuetze":{"r":["...bbbbb.....","bbbbbbbbbbbb."],"f":{"b":"#6b4020"}},"aktie":{"r":["kkkkkkk...","kwwwwwkk..","kwllllksk.","kwwwwwkkkk","kwllllllwk","kwwwwwwwwk","kwlllllwwk","kwllwrrrwk","kwwwrrrrrk","kwllrrYrrk","kwwwrrrrrk","kwwwwrrrwk","kkkkkkkkkk"],"f":{"k":"#6b5a3a","w":"#f3ead2","s":"#cbbd98","l":"#8f8266","r":"#d83a34","Y":"#ffd54a"}},"aktie_klein":{"r":["kkkk.","kwwkk","kllwk","kwwwk","klrrk","kkkkk"],"f":{"k":"#6b5a3a","w":"#f3ead2","s":"#cbbd98","l":"#8f8266","r":"#d83a34","Y":"#ffd54a"}},"register":{"r":[".cccccccccccccccccc.","cddddddddddddddddddc","cdpppppppbbpppppppdc","cdplllllpbbplllllpdc","cdpppppppbbpppppppdc","cdpllllppbbplllllpdc","cdpppppppbbpppppppdc","cdplllllpbbpllllppdc","cdpppppppbbpppppppdc","cdplllllpbbplllllpdc","cdpppppppbbpppppppdc","cdpllllppbbpnnnnnpdc","cdpppppppbbpppppppdc","cdplllllpbbpllllppdc","cdpppppppbbpppppppdc","cdpppppppbbpppppppdc","cdsssssssbbsssssssdc",".cccccccccccccccccc."],"f":{"c":"#00ffcc","d":"#0a2d28","p":"#f3ead2","l":"#8f8266","n":"#ffd54a","b":"#12574c","s":"#cbbd98"}},"depot":{"r":[".....................yy.....................","...................yyYYyy.......yyyyyyyyyyyy","yyyyyyyyyyyy.....yyYYYYYYyy.....YYYYYYYYYYYY","yYyYyYyYyYyY....yyyyyyyyyyyy.....GGGGGGGGGG.","YdYdYdYdYdYd....YYYYYYYYYYYY.....GddGddGddG.",".GGGGGGGGGG......GgdGgdGgdG......GddGddGddG.",".GddGGGGddG......GgdGgdGgdG......GGGGGGGGGG.",".GddGGGGddG..YY..GgdGgdGgdG..YY..GddGddGddG.",".GGGGGGGGGG.Y..Y.GgdGgdGgdG.Y..Y.GddGddGddG.",".GGGGddGGGG..YY..GgdGgdGgdG..YY..GGGGGGGGGG.",".GGGGddGGGG......GgdGgdGgdG......GddGddGddG.",".GGGGddGGGG......GgdGgdGgdG......GddGddGddG.",".GGGGddGGGG......GgdGgdGgdG......GGGGGGGGGG.",".GGGGddGGGG......yyyyyyyyyy......yyyyyyyyyy.","yyyyyyyyyyyy....yyyyyyyyyyyy....yyyyyyyyyyyy","YYYYYYYYYYYY....YYYYYYYYYYYY....YYYYYYYYYYYY"],"f":{"y":"#ffd54a","Y":"#c99a2e","G":"#ece4cc","g":"#a89f86","d":"#1a1408"}},"korb":{"r":[".kkk.kkk.kkk.",".kwk.krk.kwk.",".klkkkwkkklk.","kkkkkkkkkkkkk","kbBbBbBbBbBbk","kBbBbBbBbBbBk","kbBbBbBbBbBbk","kBbBbBbBbBbBk",".kbBbBbBbBbk.","..kkkkkkkkk.."],"f":{"k":"#5a3d1a","b":"#c08a3e","B":"#8f6128","w":"#f3ead2","l":"#8f8266","r":"#d83a34"}},"antrag":{"r":["kkkkkkkkk","kwwwwwwwk","kwlllllwk","kwwwwwwwk","kwkkkwwwk","kwkxkllwk","kwkkkwwwk","kwwwwwwwk","kwllllwwk","kwwwwwbbk","kkkkkkkkk"],"f":{"k":"#2a4a7a","w":"#eef4ff","l":"#7d93b8","x":"#0b8f5f","b":"#35c3f2"}},"vraupe_kopf":{"r":["...yy..............yy..","..yyyyPP........PPyyyy.","...yy...P......P...yy..","........P......P.......",".........P....P........",".........P....P........",".........kkkkkP........","......kkkkPPPkkkk......",".....kkPLLLPPPPPkk.....","....kPLLLLLLPPPPPPk....","...kPLwwLLLLLwwwPPPk...","..kPwwwwwLLLwwwwwPPPk..",".kkPwwwwwwLwwwwwwwPPkk.",".kPwwwwwwwLwKKwwwwPPPk.",".kPwKKwwwwLwKKwwwwPPPk.","kkPwKKwwwwLwKKwwwwPPPkk","kPPwKKwwwwLLwwwwwPPPPDk","kPPPwwwwwwLPwwwwPPPPDDk","kPPPPwwwPPPPPPPcccPPDDk","kkmmwmmwPPPPPPcccccDDkk",".kmmwmmwmmPPPPcccccDDk.",".kmmmmmmmmPPPPccccDDDk.",".kkmmmmmmmPPPPPccDDDkk.","..kmmmmmmPPPPPPDDDDDk..","...kPmmmPPPPPDDDDDDk...","....kDDDDDDDDDDDDDk....",".....kkDDDDDDDDDkk.....","......kkkkDDDkkkk......",".........kkkkk........."],"f":{"k":"#123d22","L":"#9dffb4","P":"#3fcf6c","D":"#1f8443","w":"#ffffff","K":"#14080c","m":"#06331a","c":"#b8ffc8","y":"#ffd54a","l":"#c4ffd2"}},"vraupe_kopf_zu":{"r":["...yy..............yy..","..yyyyPP........PPyyyy.","...yy...P......P...yy..","........P......P.......",".........P....P........",".........P....P........",".........kkkkkP........","......kkkkPPPkkkk......",".....kkPLLLPPPPPkk.....","....kPLLLLLLPPPPPPk....","...kPLwwLLLLLwwwPPPk...","..kPwwwwwLLLwwwwwPPPk..",".kkPwwwwwwLwwwwwwwPPkk.",".kPwwwwwwwLwKKwwwwPPPk.",".kPwKKwwwwLwKKwwwwPPPk.","kkPwKKwwwwLwKKwwwwPPPkk","kPPwKKwwwwLLwwwwwPPPPDk","kPPPwwwwwwLPwwwwPPPPDDk","kPPPPwwwPPPPPPPcccPPDDk","kkPPPPPPPPPPPPcccccDDkk",".kmmmmmmPPPPPPcccccDDk.",".kPPPPPmmPPPPPccccDDDk.",".kkPPPPPPPPPPPPccDDDkk.","..kPPPPPPPPPPPPDDDDDk..","...kDPPPPPPPPDDDDDDk...","....kDDDDDDDDDDDDDk....",".....kkDDDDDDDDDkk.....","......kkkkDDDkkkk......",".........kkkkk........."],"f":{"k":"#123d22","L":"#9dffb4","P":"#3fcf6c","D":"#1f8443","w":"#ffffff","K":"#14080c","m":"#06331a","c":"#b8ffc8","y":"#ffd54a","l":"#c4ffd2"}},"vraupe_kopf_schlaeft":{"r":["...yy..............yy..","..yyyyPP........PPyyyy.","...yy...P......P...yy..","........P......P.......",".........P....P........",".........P....P........",".........kkkkkP........","......kkkkPPPkkkk......",".....kkPLLLPPPPPkk.....","....kPLLLLLLPPPPPPk....","...kPLLLLLLLLPPPPPPk...","..kPPLLLLLLLLLPPPPPPk..",".kkPPLLLLLLLLLPPPPPPkk.",".kPPPLLLLLLkLLPPPkPPPk.",".kPkPLLLLkLLkkkkkPPPPk.","kkPPkkkkkLLLLPPPPPPPPkk","kPPPPPLLLLLLPPPPPPPPPDk","kPPPPPPPLLLPPPPPPPPPDDk","kPPPPPPPPPPPPPPcccPPDDk","kkPPPPPPPPPPPPcccccDDkk",".kPmmPPPPPPPPPcccccDDk.",".kPmmPPPPPPPPPccccDDDk.",".kkPPPPPPPPPPPPccDDDkk.","..kPPPPPPPPPPPPDDDDDk..","...kDPPPPPPPPDDDDDDk...","....kDDDDDDDDDDDDDk....",".....kkDDDDDDDDDkk.....","......kkkkDDDkkkk......",".........kkkkk........."],"f":{"k":"#123d22","L":"#9dffb4","P":"#3fcf6c","D":"#1f8443","w":"#ffffff","K":"#14080c","m":"#06331a","c":"#b8ffc8","y":"#ffd54a","l":"#c4ffd2"}},"vraupe_glied":{"r":["......kkk......","....kkPPPkk....","..kkLLLLPPPkk..","..kLLLllLPPPk..",".kPLLllllPPPPk.",".kPLLlllLPPPPk.","kPPPLLLLPPPPPPk","kPPPPLLPPPPPPDk","kPPPPPPPPPPPPDk",".kPPPPPPPPPPDk.",".kPPPPPPPPPDDk.","..kPPPPPPPDDk..","..kkDDDDDDDkk..","....kkDDDkk....","....D.kkk.D....","....D.....D....","...D.......D..."],"f":{"k":"#123d22","L":"#9dffb4","P":"#3fcf6c","D":"#1f8443","w":"#ffffff","K":"#14080c","m":"#06331a","c":"#b8ffc8","y":"#ffd54a","l":"#c4ffd2"}},"vraupe_glied_2":{"r":["......kkk......","....kkPPPkk....","..kkLLLLPPPkk..","..kLLLllLPPPk..",".kPLLllllPPPPk.",".kPLLlllLPPPPk.","kPPPLLLLPPPPPPk","kPPPPLLPPPPPPDk","kPPPPPPPPPPPPDk",".kPPPPPPPPPPDk.",".kPPPPPPPPPDDk.","..kPPPPPPPDDk..","..kkDDDDDDDkk..","....kkDDDkk....",".....DkkkD.....",".....D...D.....",".....D...D....."],"f":{"k":"#123d22","L":"#9dffb4","P":"#3fcf6c","D":"#1f8443","w":"#ffffff","K":"#14080c","m":"#06331a","c":"#b8ffc8","y":"#ffd54a","l":"#c4ffd2"}}};
 window.MUSIK = [{"id": "groove-c", "name": "groove-c", "dateien": ["/zeittresor/musik/groove-c.opus", "/zeittresor/musik/groove-c.mp3"]}, {"id": "groove-a", "name": "groove-a", "dateien": ["/zeittresor/musik/groove-a.opus", "/zeittresor/musik/groove-a.mp3"]}, {"id": "groove-b", "name": "groove-b", "dateien": ["/zeittresor/musik/groove-b.opus", "/zeittresor/musik/groove-b.mp3"]}, {"id": "groove-d", "name": "groove-d", "dateien": ["/zeittresor/musik/groove-d.opus", "/zeittresor/musik/groove-d.mp3"]}];
 window.JINGLE = {"id": "erfolg", "name": "erfolg", "dateien": ["/zeittresor/musik/erfolg.opus", "/zeittresor/musik/erfolg.mp3"]};
-window.TEXTE = {"de":{"seitentitel":"Zeittresor: das UFO-Spiel | Alien Investor","beschreibung":"Kleines Pixelspiel im Browser: Sammle mit dem UFO Bitcoin-Münzen und bring sie in den Tresor, bevor Späher-Augen, eine Börse oder die Inflationsraupe dazwischenkommen. Drei Level, das Spiel speichert nichts.","andere":"English","leinwand":"Spielfeld: Ein UFO sammelt im All Bitcoin-Münzen ein und bringt sie in den Tresor, Späher-Augen sind unterwegs, in Level 2 auch eine Börse, in Level 3 die Inflationsraupe","laderaum":"Laderaum","verwahrt":"Verwahrt","von":"von","boerse":"Börse","flugzeit":"Flugzeit","wischen":"Hier wischen: Das UFO folgt deiner Bewegung","titel":"Zeittresor","untertitel":"Geld ist gespeicherte Lebenszeit.","regel1":"Sammle mit dem Fangstrahl Bitcoin-Münzen ein. Sie zählen erst, wenn du sie in den Tresor bringst.","regel2":"Erwischt dich vorher ein Späher-Auge, sind die Münzen im Laderaum weg. Jedes Level hat 21 Münzen, mehr nie.","tastatur":"Tastatur: Pfeiltasten oder W A S D, P für Pause, M für den Ton.","finger":"Handy und Maus: irgendwo auf der Fläche ziehen.","start":"Losfliegen","los":"Los","pause":"Pause","weiterfliegen":"Weiterfliegen","weiter":"Weiter","inVerwahrung":"von 21 Münzen in eigener Verwahrung","bilanzAugen":"Verloren an Späher-Augen:","bilanzBoerse":"Verloren an der Börse:","bilanzRaupe":"Verloren an die Raupe:","bilanzLaderaum":"Am Ende noch im Laderaum:","bilanzVerpasst":"Nicht eingesammelt:","gutZuWissen":"Gut zu wissen:","gesperrt":"gesperrt","ton":"Ton","musik":"Musik","an":"an","aus":"aus","keineStuecke":"keine Stücke","levelZeile":"Level {n}: {name}","levelVon":"Level {n} von {m}","laedt":"Thorsten lädt Level {n}","geladen":"Thorsten hat geladen","flugBeendet":"Flug beendet","geschafft":"Level {n} geschafft","raupeGefressen":"Die Raupe hat {n} Sekunden Flugzeit gefressen und schläft jetzt.","raupeLeer":"Die Raupe geht leer aus. Jetzt schläft sie.","satz":["Alle 21 Münzen in eigener Verwahrung. Mehr gibt es nicht.","Stark. Fast alles ist sicher im Tresor.","Ordentlich. Ein Teil ist unterwegs verloren gegangen.","Die meisten Münzen sind nie im Tresor angekommen. Auf ein Neues."],"gesamtAlle":"Alle Level zusammen: {n} von {m} Münzen verwahrt","gesamtBisher":"Bisher zusammen: {n} von {m} Münzen verwahrt","vonVorn":"Nochmal von vorn","weiterZu":"Weiter zu Level {n}","nochmal":"Level {n} nochmal","zurAufloesung":"Zur Auflösung","level":[{"name":"Der Tresor","karte":"Fang die Münzen mit dem Strahl ein und bring sie in den Tresor. Erst dort zählen sie.","wissen":"Im echten Leben heißt der Tresor eigene Verwahrung. Du hältst die Schlüssel zu deinen Bitcoin selbst."},{"name":"Unter Beobachtung","karte":"Manche Augen schießen jetzt. Und unterwegs wartet eine Börse.","wissen":"Auf einer Börse hält meist die Börse die Schlüssel. Stoppt sie die Auszahlungen, kommst du nicht an deine Münzen."},{"name":"Die Raupe","karte":"Die Inflationsraupe ist da. Berührt sie dich, frisst sie Flugzeit. Weich ihr aus und bring die Münzen in den Tresor.","wissen":"Inflation frisst Kaufkraft: Für dasselbe Geld bekommst du später weniger. Der Tresor schützt vor fremdem Zugriff, nicht vor Wertverlust."}],"aufTitel":"Auflösung","aufIntro":"Geld ist gespeicherte Lebenszeit: Du hast dafür Stunden deines Lebens gearbeitet. Die drei Level zeigen, was damit passieren kann.","aufTresorKopf":"Der Tresor.","aufTresor":"Die Münzen zählten erst dort. Im echten Leben heißt das eigene Verwahrung: Du hältst die Schlüssel zu deinen Bitcoin selbst.","aufBoerseKopf":"Die Börse.","aufBoerse":"Sie war bequem und schrieb sofort gut, bis sie die Auszahlungen stoppte. Wer die Schlüssel hält, entscheidet, ob du an deine Münzen kommst.","aufRaupeKopf":"Die Raupe.","aufRaupe":"Sie fraß Flugzeit. Inflation frisst Kaufkraft und damit einen Teil der Arbeitszeit, die in deinem Geld steckt. Der Tresor schützt vor fremdem Zugriff, nicht vor Wertverlust.","aufWeiter":"Weiterlesen:","aufLinkVerwahrung":"Warum eigene Schlüssel zählen","aufLinkCrew":"Die Crew","aufBuecher":"In meinen Büchern:","aufLinkBand4":"Bitcoin selbst verwahren (Band 4)","aufLinkBand3":"Was dir wirklich gehört (Band 3)","aufLinkBand12":"Weniger Spuren hinterlassen (Band 1 und 2)","hVerwahrung":"/self-custody.html","hCrew":"/charaktere.html","hBand4":"/buecher.html#band4","hBand3":"/buecher.html#band3","hBand12":"/buecher.html#band1","szene":"Cockpit: Der Alien Investor steht neben dem Tresor, Kerstin leuchtet als Hologramm, Katze Miu schläft auf der Konsole und schiebt einen Becher herunter.","startseite":"alien-investor.org","hStart":"/","impressum":"Impressum","datenschutz":"Datenschutz","hDatenschutz":"/datenschutz.html","lizenzen":"Lizenzen","hLizenzen":"/lizenzen.html","sagt":{"start":["Willkommen an Bord, Commander. Münzen zählen erst im Tresor.","Willkommen zurück, Commander. Hier wird genauer hingesehen.","Achtung, Commander. Die Inflationsraupe ist unterwegs. Bitte Abstand halten."],"erste":"Erste Münze an Bord. Ihnen gehört sie erst im Tresor.","tresor":"Tresor voraus, Commander.","fuenf":"Fünf Münzen im Laderaum. Ich empfehle den Tresor.","zehn":"Zehn Münzen an Bord, Commander. Das ist viel Risiko.","verwahrt":"Verwahrt. Diese Münzen gehören jetzt Ihnen.","treffer":["Die Augen haben uns gesehen. Laderaum verloren.","Erwischt, Commander. Die Münzen an Bord sind weg."],"blick":"Treffer vom Auge. Laderaum verloren.","leer":"Gesehen. Zum Glück war der Laderaum leer.","zwanzig":"Noch zwanzig Sekunden, Commander.","keinTresor":"Kein Tresor mehr in Sicht. Was im Laderaum liegt, zählt nicht.","schuetze":"Augen mit rotem Rand schießen. Bitte der roten Linie ausweichen.","boerse":["Das ist kein Tresor, Commander. Das ist eine Börse.","Wieder eine Börse. Ich erinnere: kein Tresor.","Börse voraus. Dort behält die Börse die Schlüssel."],"gutgeschrieben":"Gutgeschrieben, sagt die Börse.","stopp":"Die Börse hat die Auszahlungen gestoppt.","stoppMit":"Nicht Ihre Schlüssel, nicht Ihre Münzen.","stoppOhne":"Gut, dass dort nichts von uns lag.","phase":["Die Raupe wächst, Commander. Und sie wird schneller.","Sie hat uns entdeckt. Jetzt kommt sie direkt auf uns zu."],"biss":["Die Raupe hat uns erwischt. Fünf Sekunden Flugzeit sind weg.","Schon wieder gebissen. Noch einmal fünf Sekunden weg."],"bissLaderaum":"Erwischt. Laderaum leer und fünf Sekunden Flugzeit weg.","satt":"Die Raupe ist satt und schläft ein.","raupeLeer":"Die Raupe geht leer aus, Commander. Jetzt schläft sie.","dank":"Danke fürs Mitfliegen, Commander. Hier ist die Auflösung.","becher":"Miu. Der Becher. Schon wieder."}},"en":{"seitentitel":"Time Vault: the UFO game | Alien Investor","beschreibung":"A small pixel game in your browser: collect Bitcoin coins with the UFO and bring them to the vault before spy eyes, an exchange or the inflation caterpillar get in the way. Three levels, the game saves nothing.","andere":"Deutsch","leinwand":"Playing field: A UFO collects Bitcoin coins in space and brings them to the vault, spy eyes are on the move, in level 2 also an exchange, in level 3 the inflation caterpillar","laderaum":"Cargo","verwahrt":"In vault","von":"of","boerse":"Exchange","flugzeit":"Time","wischen":"Swipe here: the UFO follows your movement","titel":"Time Vault","untertitel":"Money is stored time.","regel1":"Collect Bitcoin coins with the tractor beam. They only count once you bring them to the vault.","regel2":"If a spy eye catches you first, the coins in your cargo hold are gone. Every level has 21 coins, never more.","tastatur":"Keyboard: arrow keys or W A S D, P to pause, M for sound.","finger":"Phone and mouse: drag anywhere on the screen.","start":"Take off","los":"Go","pause":"Pause","weiterfliegen":"Keep flying","weiter":"Resume","inVerwahrung":"of 21 coins in self-custody","bilanzAugen":"Lost to spy eyes:","bilanzBoerse":"Lost at the exchange:","bilanzRaupe":"Lost to the caterpillar:","bilanzLaderaum":"Still in the cargo hold at the end:","bilanzVerpasst":"Not collected:","gutZuWissen":"Good to know:","gesperrt":"frozen","ton":"Sound","musik":"Music","an":"on","aus":"off","keineStuecke":"no tracks","levelZeile":"Level {n}: {name}","levelVon":"Level {n} of {m}","laedt":"Thorsten is loading level {n}","geladen":"Thorsten has finished loading","flugBeendet":"Flight complete","geschafft":"Level {n} complete","raupeGefressen":"The caterpillar ate {n} seconds of flight time and is asleep now.","raupeLeer":"The caterpillar goes hungry. Now it is asleep.","satz":["All 21 coins in self-custody. There are no more.","Strong. Almost everything is safe in the vault.","Decent. Some coins got lost along the way.","Most coins never made it to the vault. Try again."],"gesamtAlle":"All levels together: {n} of {m} coins in the vault","gesamtBisher":"Total so far: {n} of {m} coins in the vault","vonVorn":"Start over","weiterZu":"On to level {n}","nochmal":"Replay level {n}","zurAufloesung":"What it was about","level":[{"name":"The Vault","karte":"Catch the coins with the beam and bring them to the vault. Only there do they count.","wissen":"In real life, the vault is called self-custody. You hold the keys to your bitcoin yourself."},{"name":"Under Watch","karte":"Some eyes shoot now. And an exchange is waiting along the way.","wissen":"On an exchange, the exchange usually holds the keys. If it halts withdrawals, you cannot get to your coins."},{"name":"The Caterpillar","karte":"The inflation caterpillar is here. If it touches you, it eats flight time. Dodge it and bring the coins to the vault.","wissen":"Inflation eats purchasing power: later, the same money buys you less. The vault protects against others' access, not against loss of value."}],"aufTitel":"What it was about","aufIntro":"Money is stored time: you worked hours of your life for it. The three levels show what can happen to it.","aufTresorKopf":"The Vault.","aufTresor":"Coins only counted there. In real life, this is called self-custody: you hold the keys to your bitcoin yourself.","aufBoerseKopf":"The Exchange.","aufBoerse":"It was convenient and credited you at once, until it stopped withdrawals. Whoever holds the keys decides whether you can get to your coins.","aufRaupeKopf":"The Caterpillar.","aufRaupe":"It ate flight time. Inflation eats purchasing power, and with it part of the working time stored in your money. The vault protects against others' access, not against loss of value.","aufWeiter":"Read more:","aufLinkVerwahrung":"Why your own keys matter","aufLinkCrew":"The crew","aufBuecher":"In my books:","aufLinkBand4":"Bitcoin self-custody (Book 4)","aufLinkBand3":"What you really own (Book 3)","aufLinkBand12":"Leaving fewer traces (Books 1 and 2)","hVerwahrung":"/en/self-custody.html","hCrew":"/en/charaktere.html","hBand4":"/en/buecher.html#band4-en","hBand3":"/en/buecher.html#band3-en","hBand12":"/en/buecher.html#band1-en","szene":"Cockpit: Alien Investor stands next to the vault, Kerstin glows as a hologram, Miu the cat sleeps on the console and pushes a cup off it.","startseite":"alien-investor.org","hStart":"/en/index.html","impressum":"Legal Notice","datenschutz":"Privacy","hDatenschutz":"/en/datenschutz.html","lizenzen":"Licenses","hLizenzen":"/en/lizenzen.html","sagt":{"start":["Welcome on board, Commander. Coins count only in the vault.","Welcome back, Commander. Here they look more closely.","Attention, Commander. The inflation caterpillar is coming. Please keep distance."],"erste":"First coin on board. It belongs to you only in the vault.","tresor":"Vault ahead, Commander.","fuenf":"Five coins in the cargo hold. I recommend the vault.","zehn":"Ten coins on board, Commander. This is much risk.","verwahrt":"In the vault. These coins belong to you now.","treffer":["The eyes have seen us. Cargo hold lost.","Caught, Commander. The coins on board are gone."],"blick":"Hit from the eye. Cargo hold lost.","leer":"Seen. Luckily the cargo hold was empty.","zwanzig":"Twenty seconds remaining, Commander.","keinTresor":"No more vault in sight. What lies in the cargo hold does not count.","schuetze":"Eyes with a red rim do shoot. Please avoid the red line.","boerse":["This is no vault, Commander. This is an exchange.","Again an exchange. I remind you: no vault.","Exchange ahead. There, the exchange keeps the keys."],"gutgeschrieben":"Credited, says the exchange.","stopp":"The exchange has stopped the withdrawals.","stoppMit":"Not your keys, not your coins.","stoppOhne":"Good that nothing of ours was lying there.","phase":["The caterpillar grows, Commander. And it becomes faster.","It has discovered us. Now it comes directly at us."],"biss":["The caterpillar has caught us. Five seconds of flight time are gone.","Bitten again. Once more five seconds gone."],"bissLaderaum":"Caught. Cargo hold empty and five seconds of flight time gone.","satt":"The caterpillar is full and falls asleep.","raupeLeer":"The caterpillar goes hungry, Commander. Now it sleeps.","dank":"Thank you for flying with us, Commander. Here is what it was about.","becher":"Miu. The cup. Again."}}};
+window.TEXTE = {"de":{"seitentitel":"Zeittresor: das UFO-Spiel | Alien Investor","beschreibung":"Kleines Pixelspiel im Browser: Sammle mit dem UFO Bitcoin-Münzen oder Aktien und bring sie in den Tresor oder ins Register, bevor Späher-Augen und Raupen dazwischenkommen. Zwei Missionen mit je drei Level, das Spiel speichert nichts.","andere":"English","laderaum":"Laderaum","von":"von","flugzeit":"Flugzeit","wischen":"Hier wischen: Das UFO folgt deiner Bewegung","titel":"Zeittresor","untertitel":"Geld ist gespeicherte Lebenszeit.","regel1":"Sammle mit dem Fangstrahl ein, was dir gehören soll. Es zählt erst am Ziel: Bitcoin-Münzen im Tresor, Aktien im Register.","regel2":"Erwischt dich vorher ein Späher-Auge, ist der Laderaum weg. Wähle eine Mission.","tastatur":"Tastatur: Pfeiltasten oder W A S D, P für Pause, M für den Ton.","finger":"Handy und Maus: irgendwo auf der Fläche ziehen.","start":"Losfliegen","los":"Los","pause":"Pause","weiterfliegen":"Weiterfliegen","weiter":"Weiter","bilanzAugen":"Verloren an Späher-Augen:","bilanzDepot":"Im Depot, über die Verwahrkette:","bilanzBoerse":"Verloren an der Börse:","bilanzRaupe":"Verloren an die Raupe:","bilanzLaderaum":"Am Ende noch im Laderaum:","bilanzVerpasst":"Nicht eingesammelt:","gutZuWissen":"Gut zu wissen:","gesperrt":"gesperrt","ton":"Ton","musik":"Musik","an":"an","aus":"aus","keineStuecke":"keine Stücke","levelZeile":"Level {n}: {name}","levelVon":"Level {n} von {m}","laedt":"Thorsten lädt Level {n}","geladen":"Thorsten hat geladen","flugBeendet":"Flug beendet","geschafft":"Level {n} geschafft","vonVorn":"Nochmal von vorn","andereMission":"Andere Mission","missionKnopf":"Mission {name}","weiterZu":"Weiter zu Level {n}","nochmal":"Level {n} nochmal","zurAufloesung":"Zur Auflösung","aufTitel":"Auflösung","aufWeiter":"Weiterlesen:","aufLinkCrew":"Die Crew","aufBuecher":"In meinen Büchern:","hCrew":"/charaktere.html","startseite":"alien-investor.org","hStart":"/","impressum":"Impressum","datenschutz":"Datenschutz","hDatenschutz":"/datenschutz.html","lizenzen":"Lizenzen","hLizenzen":"/lizenzen.html","sagt":{"treffer":["Die Augen haben uns gesehen. Laderaum verloren.","Erwischt, Commander. Die Münzen an Bord sind weg."],"blick":"Treffer vom Auge. Laderaum verloren.","leer":"Gesehen. Zum Glück war der Laderaum leer.","zwanzig":"Noch zwanzig Sekunden, Commander.","schuetze":"Augen mit rotem Rand schießen. Bitte der roten Linie ausweichen.","dank":"Danke fürs Mitfliegen, Commander. Hier ist die Auflösung.","becher":"Miu. Der Becher. Schon wieder."},"missionen":{"bitcoin":{"name":"Bitcoin","verwahrt":"Verwahrt","boerse":"Börse","inVerwahrung":"von {m} Münzen in eigener Verwahrung","raupeGefressen":"Die Raupe hat {n} Sekunden Flugzeit gefressen und schläft jetzt.","raupeLeer":"Die Raupe geht leer aus. Jetzt schläft sie.","satz":["Alle 21 Münzen in eigener Verwahrung. Mehr gibt es nicht.","Stark. Fast alles ist sicher im Tresor.","Ordentlich. Ein Teil ist unterwegs verloren gegangen.","Die meisten Münzen sind nie im Tresor angekommen. Auf ein Neues."],"gesamtAlle":"Alle Level zusammen: {n} von {m} Münzen verwahrt","gesamtBisher":"Bisher zusammen: {n} von {m} Münzen verwahrt","level":[{"name":"Der Tresor","karte":"Fang die Münzen mit dem Strahl ein und bring sie in den Tresor. Erst dort zählen sie. 21 je Level, mehr nie.","wissen":"Im echten Leben heißt der Tresor eigene Verwahrung. Du hältst die Schlüssel zu deinen Bitcoin selbst."},{"name":"Unter Beobachtung","karte":"Manche Augen schießen jetzt. Und unterwegs wartet eine Börse.","wissen":"Auf einer Börse hält meist die Börse die Schlüssel. Stoppt sie die Auszahlungen, kommst du nicht an deine Münzen."},{"name":"Die Raupe","karte":"Die Inflationsraupe ist da. Berührt sie dich, frisst sie Flugzeit. Weich ihr aus und bring die Münzen in den Tresor.","wissen":"Inflation frisst Kaufkraft: Für dasselbe Geld bekommst du später weniger. Der Tresor schützt vor fremdem Zugriff, nicht vor Wertverlust."}],"aufIntro":"Geld ist gespeicherte Lebenszeit: Du hast dafür Stunden deines Lebens gearbeitet. Die drei Level zeigen, was damit passieren kann.","szene":"Cockpit: Der Alien Investor steht neben dem Tresor, Kerstin leuchtet als Hologramm, Katze Miu schläft auf der Konsole und schiebt einen Becher herunter.","sagt":{"start":["Willkommen an Bord, Commander. Münzen zählen erst im Tresor.","Willkommen zurück, Commander. Hier wird genauer hingesehen.","Achtung, Commander. Die Inflationsraupe ist unterwegs. Bitte Abstand halten."],"erste":"Erste Münze an Bord. Ihnen gehört sie erst im Tresor.","fuenf":"Fünf Münzen im Laderaum. Ich empfehle den Tresor.","zehn":"Zehn Münzen an Bord, Commander. Das ist viel Risiko.","keinTresor":"Kein Tresor mehr in Sicht. Was im Laderaum liegt, zählt nicht.","tresor":"Tresor voraus, Commander.","verwahrt":"Verwahrt. Diese Münzen gehören jetzt Ihnen.","boerse":["Das ist kein Tresor, Commander. Das ist eine Börse.","Wieder eine Börse. Ich erinnere: kein Tresor.","Börse voraus. Dort behält die Börse die Schlüssel."],"gutgeschrieben":"Gutgeschrieben, sagt die Börse.","stopp":"Die Börse hat die Auszahlungen gestoppt.","stoppMit":"Nicht Ihre Schlüssel, nicht Ihre Münzen.","stoppOhne":"Gut, dass dort nichts von uns lag.","phase":["Die Raupe wächst, Commander. Und sie wird schneller.","Sie hat uns entdeckt. Jetzt kommt sie direkt auf uns zu."],"biss":["Die Raupe hat uns erwischt. Fünf Sekunden Flugzeit sind weg.","Schon wieder gebissen. Noch einmal fünf Sekunden weg."],"bissLaderaum":"Erwischt. Laderaum leer und fünf Sekunden Flugzeit weg.","satt":"Die Raupe ist satt und schläft ein.","raupeLeer":"Die Raupe geht leer aus, Commander. Jetzt schläft sie."},"lehren":[["Der Tresor.","Die Münzen zählten erst dort. Im echten Leben heißt das eigene Verwahrung: Du hältst die Schlüssel zu deinen Bitcoin selbst."],["Die Börse.","Sie war bequem und schrieb sofort gut, bis sie die Auszahlungen stoppte. Wer die Schlüssel hält, entscheidet, ob du an deine Münzen kommst."],["Die Raupe.","Sie fraß Flugzeit. Inflation frisst Kaufkraft und damit einen Teil der Arbeitszeit, die in deinem Geld steckt. Der Tresor schützt vor fremdem Zugriff, nicht vor Wertverlust."]],"weiterlesen":[["Warum eigene Schlüssel zählen","/self-custody.html"]],"buecher":[["Bitcoin selbst verwahren (Band 4)","/buecher.html#band4"],["Was dir wirklich gehört (Band 3)","/buecher.html#band3"],["Weniger Spuren hinterlassen (Band 1 und 2)","/buecher.html#band1"]],"leinwand":"Spielfeld: Ein UFO sammelt im All Bitcoin-Münzen ein und bringt sie in den Tresor, Späher-Augen sind unterwegs, in Level 2 auch eine Börse, in Level 3 die Inflationsraupe"},"aktien":{"name":"Aktien","verwahrt":"Eingetragen","boerse":"Depot","inVerwahrung":"von {m} Aktien auf deinen Namen im Register","satz":["Alle Aktien stehen auf deinen Namen im Register.","Stark. Fast alle Aktien stehen auf deinen Namen.","Ordentlich. Ein Teil steht auf deinen Namen.","Meist steht nicht dein Name im Register."],"gesamtAlle":"Alle Level zusammen: {n} von {m} Aktien auf deinen Namen","gesamtBisher":"Bisher zusammen: {n} von {m} Aktien auf deinen Namen","level":[{"name":"Die Verwahrkette","karte":"Jetzt fängst du Aktien, 25 je Level. Noch. Bring sie ins Register, dort steht dann dein Name. Unterwegs wartet ein Depot.","wissen":"Im Depot führt dich der Broker in seinen Büchern. Im Register einer US-Firma steht dann meist Cede & Co. Mit DRS stehst du selbst drin."},{"name":"Der Korb","karte":"Neu sind Körbe voller kleiner Aktien. Sie sind groß und leicht zu fangen.","wissen":"Ein ETF bündelt viele Aktien in einem Korb. Du besitzt dafür Fondsanteile, nicht die Aktien darin, im Register der Firmen stehst du nie.","bilanzDepot":"Im Depot, Aktien und Körbe:","satz":["Alles heimgebracht, Aktien wie Körbe.","Stark. Fast alles ist im Register oder im Depot.","Ordentlich. Ein Teil ist unterwegs verloren gegangen.","Vieles kam nie im Register oder im Depot an."]},{"name":"Die Versammlung","karte":"Das Register trägt dich jetzt nur mit Antrag ein, fang ihn unterwegs. Und eine grüne Raupe gibt neue Aktien aus.","wissen":"Ohne Eintrag bleibt eine Schweizer Namenaktie ohne Stimmrecht (Dispoaktie). Neue Aktien verkleinern jeden bisherigen Anteil, außer du nutzt ein Bezugsrecht, wo es gilt.","bilanzDepot":"Im Depot, ohne Eintrag:"}],"aufIntro":"Eine Aktie ist ein Anteil an einer Firma. Die Frage ist, wessen Name im Register steht.","szene":"Cockpit: Der Alien Investor steht neben dem Aktienregister, Kerstin leuchtet als Hologramm, Katze Miu schläft auf der Konsole und schiebt einen Becher herunter.","lehren":[["Das Register.","Dort stehst du mit Namen als Aktionär: bei US-Aktien über DRS, bei Schweizer Namenaktien auf Antrag. Bei Schweizer Aktien bringt erst der Eintrag das Stimmrecht."],["Depot und Korb.","Bequem, und die Aktien gehören dir wirtschaftlich. Im Register steht aber meist nicht dein Name, und beim ETF besitzt du Fondsanteile, nicht die Aktien darin."],["Die Raupe.","Neue Aktien verkleinern jeden bisherigen Anteil. Wo es ein Bezugsrecht gibt, kannst du die neuen Aktien kaufen und deinen Anteil halten."]],"weiterlesen":[["Aktien auf deinen Namen","/direct-registration-us-aktien.html"],["Namensaktien und Verwahrkette","/namensaktien.html"]],"buecher":[["Was dir wirklich gehört (Band 3)","/buecher.html#band3"]],"sagt":{"start":["Neue Fracht, Commander: Aktien. Im Register steht dann Ihr Name.","Willkommen zurück, Commander. Heute fliegen auch Körbe mit.","Achtung, Commander. Eine grüne Raupe gibt neue Aktien aus."],"erste":"Erste Aktie an Bord. Ins Register damit, dort steht dann Ihr Name.","fuenf":"Fünf Aktien im Laderaum. Ich empfehle das Register.","zehn":"Zehn Aktien an Bord, Commander. Das ist viel Risiko.","keinTresor":"Kein Register mehr in Sicht. Was im Laderaum liegt, zählt nicht.","tresor":"Register voraus, Commander.","verwahrt":"Eingetragen. Im Register steht jetzt Ihr Name.","boerse":["Depot voraus, Commander. Bequem, aber das ist kein Register.","Wieder ein Depot. Dort führt Sie der Broker in seinen Büchern.","Depot voraus. Ich erinnere: kein Register."],"gutgeschrieben":"Gebucht. Der Broker reicht die Aktien weiter.","kette":"Angekommen beim Zentralverwahrer. Ihr Name steht nicht im Register.","korb":"Ein Korb voller Aktien, Commander. Das ist ein Fondsanteil.","korbRegister":"Das Register nimmt keine Körbe. Mit einem Fondsanteil stehen Sie dort nie.","antrag":"Ein Antrag voraus. Ohne ihn trägt uns das Register nicht ein.","antragDa":"Antrag an Bord. Das Register ist offen.","zu":"Das Register ist zu, Commander. Ohne Antrag keine Eintragung.","spucken":"Neue Aktien, Commander. Wer sie fängt, behält seinen Anteil.","spuckenWieder":"Schon wieder neue Aktien. Unser Anteil wird kleiner.","phase":["Die Raupe wächst, Commander. Und sie wird schneller.","Sie hat uns entdeckt. Jetzt kommt sie direkt auf uns zu."],"biss":["Die Raupe hat uns gestreift. Zum Glück war der Laderaum leer.","Wieder gestreift. Der Laderaum war leer."],"bissLaderaum":"Erwischt. Die Raupe hat den Laderaum geleert.","satt":"Die Generalversammlung beginnt. Stimmrecht haben nur Eingetragene.","raupeLeer":"Die Generalversammlung beginnt. Die Raupe schläft ein.","treffer":["Die Augen haben uns gesehen. Laderaum verloren.","Erwischt, Commander. Die Aktien an Bord sind weg."],"korbDepot":"Fondsanteil im Depot. Das zählt, nur nicht auf Ihren Namen."},"raupeNeu":"Die Raupe gab {n} neue Aktien aus, du hast {g} gefangen.","raupeNeuAlle":"Die Raupe gab {n} neue Aktien aus, du hast alle gefangen.","leinwand":"Spielfeld: Ein UFO sammelt im All Aktien ein und bringt sie ins Register, Späher-Augen sind unterwegs, dazu ein Depot, in Level 2 Körbe, in Level 3 Anträge und die Verwässerungsraupe"}}},"en":{"seitentitel":"Time Vault: the UFO game | Alien Investor","beschreibung":"A small pixel game in your browser: collect Bitcoin coins or shares with the UFO and bring them to the vault or the register before spy eyes and caterpillars get in the way. Two missions with three levels each, the game saves nothing.","andere":"Deutsch","laderaum":"Cargo","von":"of","flugzeit":"Time","wischen":"Swipe here: the UFO follows your movement","titel":"Time Vault","untertitel":"Money is stored time.","regel1":"Collect with the tractor beam what should belong to you. It only counts at the goal: Bitcoin coins in the vault, shares in the register.","regel2":"If a spy eye catches you first, your cargo hold is gone. Choose a mission.","tastatur":"Keyboard: arrow keys or W A S D, P to pause, M for sound.","finger":"Phone and mouse: drag anywhere on the screen.","start":"Take off","los":"Go","pause":"Pause","weiterfliegen":"Keep flying","weiter":"Resume","bilanzAugen":"Lost to spy eyes:","bilanzDepot":"At the broker, through the custody chain:","bilanzBoerse":"Lost at the exchange:","bilanzRaupe":"Lost to the caterpillar:","bilanzLaderaum":"Still in the cargo hold at the end:","bilanzVerpasst":"Not collected:","gutZuWissen":"Good to know:","gesperrt":"frozen","ton":"Sound","musik":"Music","an":"on","aus":"off","keineStuecke":"no tracks","levelZeile":"Level {n}: {name}","levelVon":"Level {n} of {m}","laedt":"Thorsten is loading level {n}","geladen":"Thorsten has finished loading","flugBeendet":"Flight complete","geschafft":"Level {n} complete","vonVorn":"Start over","andereMission":"Other mission","missionKnopf":"Mission {name}","weiterZu":"On to level {n}","nochmal":"Replay level {n}","zurAufloesung":"What it was about","aufTitel":"What it was about","aufWeiter":"Read more:","aufLinkCrew":"The crew","aufBuecher":"In my books:","hCrew":"/en/charaktere.html","startseite":"alien-investor.org","hStart":"/en/index.html","impressum":"Legal Notice","datenschutz":"Privacy","hDatenschutz":"/en/datenschutz.html","lizenzen":"Licenses","hLizenzen":"/en/lizenzen.html","sagt":{"treffer":["The eyes have seen us. Cargo hold lost.","Caught, Commander. The coins on board are gone."],"blick":"Hit from the eye. Cargo hold lost.","leer":"Seen. Luckily the cargo hold was empty.","zwanzig":"Twenty seconds remaining, Commander.","schuetze":"Eyes with a red rim do shoot. Please avoid the red line.","dank":"Thank you for flying with us, Commander. Here is what it was about.","becher":"Miu. The cup. Again."},"missionen":{"bitcoin":{"name":"Bitcoin","verwahrt":"In vault","boerse":"Exchange","inVerwahrung":"of {m} coins in self-custody","raupeGefressen":"The caterpillar ate {n} seconds of flight time and is asleep now.","raupeLeer":"The caterpillar goes hungry. Now it is asleep.","satz":["All 21 coins in self-custody. There are no more.","Strong. Almost everything is safe in the vault.","Decent. Some coins got lost along the way.","Most coins never made it to the vault. Try again."],"gesamtAlle":"All levels together: {n} of {m} coins in the vault","gesamtBisher":"Total so far: {n} of {m} coins in the vault","level":[{"name":"The Vault","karte":"Catch the coins with the beam and bring them to the vault. Only there do they count. 21 per level, never more.","wissen":"In real life, the vault is called self-custody. You hold the keys to your bitcoin yourself."},{"name":"Under Watch","karte":"Some eyes shoot now. And an exchange is waiting along the way.","wissen":"On an exchange, the exchange usually holds the keys. If it halts withdrawals, you cannot get to your coins."},{"name":"The Caterpillar","karte":"The inflation caterpillar is here. If it touches you, it eats flight time. Dodge it and bring the coins to the vault.","wissen":"Inflation eats purchasing power: later, the same money buys you less. The vault protects against others' access, not against loss of value."}],"aufIntro":"Money is stored time: you worked hours of your life for it. The three levels show what can happen to it.","szene":"Cockpit: Alien Investor stands next to the vault, Kerstin glows as a hologram, Miu the cat sleeps on the console and pushes a cup off it.","sagt":{"start":["Welcome on board, Commander. Coins count only in the vault.","Welcome back, Commander. Here they look more closely.","Attention, Commander. The inflation caterpillar is coming. Please keep distance."],"erste":"First coin on board. It belongs to you only in the vault.","fuenf":"Five coins in the cargo hold. I recommend the vault.","zehn":"Ten coins on board, Commander. That is a lot of risk.","keinTresor":"No more vault in sight. What lies in the cargo hold does not count.","tresor":"Vault ahead, Commander.","verwahrt":"In the vault. These coins belong to you now.","boerse":["This is no vault, Commander. This is an exchange.","Again an exchange. I remind you: no vault.","Exchange ahead. There, the exchange keeps the keys."],"gutgeschrieben":"Credited, says the exchange.","stopp":"The exchange has stopped the withdrawals.","stoppMit":"Not your keys, not your coins.","stoppOhne":"Good that nothing of ours was lying there.","phase":["The caterpillar grows, Commander. And it becomes faster.","It has discovered us. Now it comes directly at us."],"biss":["The caterpillar has caught us. Five seconds of flight time are gone.","Bitten again. Once more five seconds gone."],"bissLaderaum":"Caught. Cargo hold empty and five seconds of flight time gone.","satt":"The caterpillar is full and falls asleep.","raupeLeer":"The caterpillar goes hungry, Commander. Now it sleeps."},"lehren":[["The Vault.","Coins only counted there. In real life, this is called self-custody: you hold the keys to your bitcoin yourself."],["The Exchange.","It was convenient and credited you at once, until it stopped withdrawals. Whoever holds the keys decides whether you can get to your coins."],["The Caterpillar.","It ate flight time. Inflation eats purchasing power, and with it part of the working time stored in your money. The vault protects against others' access, not against loss of value."]],"weiterlesen":[["Why your own keys matter","/en/self-custody.html"]],"buecher":[["Bitcoin self-custody (Book 4)","/en/buecher.html#band4-en"],["What you really own (Book 3)","/en/buecher.html#band3-en"],["Leaving fewer traces (Books 1 and 2)","/en/buecher.html#band1-en"]],"leinwand":"Playing field: A UFO collects Bitcoin coins in space and brings them to the vault, spy eyes are on the move, in level 2 also an exchange, in level 3 the inflation caterpillar"},"aktien":{"name":"Stocks","verwahrt":"Registered","boerse":"Broker","inVerwahrung":"of {m} shares in your name in the register","satz":["All shares are in your name in the register.","Strong. Almost all shares are in your name.","Decent. Some shares are in your name.","Your name is mostly not in the register."],"gesamtAlle":"All levels together: {n} of {m} shares in your name","gesamtBisher":"Total so far: {n} of {m} shares in your name","level":[{"name":"The Custody Chain","karte":"Now you catch shares, 25 per level. For now. Bring them to the register, where your name goes in. On the way, a broker is waiting.","wissen":"At a broker, the broker keeps you in its own books. In the register of a US company, it then usually says Cede & Co. With DRS, you are in it yourself."},{"name":"The Basket","karte":"New: baskets full of small shares. They are big and easy to catch.","wissen":"An ETF bundles many shares in one basket. You own fund units, not the shares inside, and your name is never in the company registers.","bilanzDepot":"At the broker, shares and baskets:","satz":["Everything brought home, shares and baskets.","Strong. Almost everything is in the register or at the broker.","Decent. Some got lost along the way.","Much never arrived in the register or at the broker."]},{"name":"The Meeting","karte":"Now the register enters you only with an application, catch it on the way. And a green caterpillar issues new shares.","wissen":"Without an entry, a Swiss registered share has no voting right (dispo share). New shares make every existing stake smaller, unless you use a subscription right where it applies.","bilanzDepot":"At the broker, not registered:"}],"aufIntro":"A share is a part of a company. The question is whose name is in the register.","szene":"Cockpit: Alien Investor stands next to the share register, Kerstin glows as a hologram, Miu the cat sleeps on the console and pushes a cup off it.","lehren":[["The register.","There you are listed by name as a shareholder: for US shares through DRS, for Swiss registered shares on application. For those, only the entry brings the voting right."],["Broker and basket.","Convenient, and the shares belong to you economically. But your name is usually not in the register, and with an ETF you own fund units, not the shares inside."],["The caterpillar.","New shares make every existing stake smaller. Where there is a subscription right, you can buy the new shares and keep your stake."]],"weiterlesen":[["Shares in your own name","/en/direct-registration-us-aktien.html"],["Registered shares and the custody chain","/en/namensaktien.html"]],"buecher":[["What you really own (Book 3)","/en/buecher.html#band3-en"]],"sagt":{"start":["New cargo, Commander: shares. The register will show your name.","Welcome back, Commander. Today baskets fly with us.","Attention, Commander. A green caterpillar issues new shares."],"erste":"First share on board. Take it to the register, then your name stands there.","fuenf":"Five shares in the cargo hold. I recommend the register.","zehn":"Ten shares on board, Commander. That is a lot of risk.","keinTresor":"No more register in sight. What lies in the cargo hold does not count.","tresor":"Register ahead, Commander.","verwahrt":"Registered. The register now shows your name.","boerse":["Broker ahead, Commander. Convenient, but this is no register.","Again a broker. There, the broker keeps you in its own books.","Broker ahead. I remind you: no register."],"gutgeschrieben":"Booked. The broker passes the shares on.","kette":"Arrived at the central securities depository. Your name is not in the register.","korb":"A basket full of shares, Commander. This is a fund unit.","korbRegister":"The register takes no baskets. With a fund unit, you never appear there.","antrag":"An application ahead. Without it, the register will not enter us.","antragDa":"Application on board. The register is open.","zu":"The register is closed, Commander. No application, no entry.","spucken":"New shares, Commander. Whoever catches them keeps the stake.","spuckenWieder":"Again new shares. Our stake becomes smaller.","phase":["The caterpillar grows, Commander. And it becomes faster.","It has discovered us. Now it comes directly at us."],"biss":["The caterpillar has touched us. Luckily the cargo hold was empty.","Touched again. The cargo hold was empty."],"bissLaderaum":"Caught. The caterpillar has emptied the cargo hold.","satt":"The general meeting begins. Only registered shareholders have a vote.","raupeLeer":"The general meeting begins. The caterpillar falls asleep.","treffer":["The eyes have seen us. Cargo hold lost.","Caught, Commander. The shares on board are gone."],"korbDepot":"Fund unit at the broker. It counts, only not in your name."},"raupeNeu":"The caterpillar issued {n} new shares, you caught {g}.","raupeNeuAlle":"The caterpillar issued {n} new shares, you caught all of them.","leinwand":"Playing field: A UFO collects shares in space and brings them to the register, spy eyes are on the move, plus a broker, in level 2 baskets, in level 3 applications and the dilution caterpillar"}}}};
 window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex":142,"bild":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iNjIiIHZpZXdCb3g9IjAgMCAxNjAgNjIiIHNoYXBlLXJlbmRlcmluZz0iY3Jpc3BFZGdlcyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJjci1zdHJhaGwiIHgxPSIwIiB5MT0iMSIgeDI9IjAiIHkyPSIwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzNWMzZjIiIHN0b3Atb3BhY2l0eT0iLjU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzVjM2YyIiBzdG9wLW9wYWNpdHk9Ii4wNCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGZpbGw9IiMwYjE1MTgiIGQ9Ik0wIDBoMTYwdjYyaC0xNjB6Ii8+PHBhdGggZmlsbD0iIzAzMDYwZiIgZD0iTTUgNGgxMDR2MzRoLTEwNHoiLz48cGF0aCBmaWxsPSIjNmY4NmE4IiBkPSJNNiA1aDF2MWgtMXpNNjggNWgxdjFoLTF6TTkzIDVoMXYxaC0xek04MCA2aDF2MWgtMXpNMzIgN2gxdjFoLTF6TTQ3IDdoMXYxaC0xek02MyA4aDF2MWgtMXpNMTEgMTFoMXYxaC0xek0xNCAxMmgxdjFoLTF6TTI0IDEyaDF2MWgtMXpNNDkgMTJoMXYxaC0xek0zMCAxNGgxdjFoLTF6TTYzIDE0aDF2MWgtMXpNMTAgMTZoMXYxaC0xek0yOSAxNmgxdjFoLTF6TTMwIDE3aDF2MWgtMXpNNDAgMThoMXYxaC0xek00OSAxOGgxdjFoLTF6TTk5IDE4aDF2MWgtMXpNMzEgMTloMXYxaC0xek02NiAxOWgxdjFoLTF6TTI4IDIwaDF2MWgtMXpNMTAgMjJoMXYxaC0xek0xNiAyM2gxdjFoLTF6TTIxIDIzaDF2MWgtMXpNMTA3IDIzaDF2MWgtMXpNMzcgMjVoMXYxaC0xek03MCAyN2gxdjFoLTF6TTEwMCAyN2gxdjFoLTF6TTQwIDI4aDF2MWgtMXpNNyAzMGgxdjFoLTF6TTMxIDMwaDF2MWgtMXpNNDcgMzBoMnYxaC0yek0xNyAzM2gxdjFoLTF6TTE5IDM0aDF2MWgtMXpNMTAxIDM0aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNNjQgNmgxdjFoLTF6TTcgN2gxdjFoLTF6TTk1IDhoMXYxaC0xek00NiAxMGgxdjFoLTF6TTc5IDExaDF2MWgtMXpNODMgMTFoMXYxaC0xek0yMSAxM2gxdjFoLTF6TTIxIDE3aDF2MWgtMXpNOTAgMTloMXYxaC0xek0xMCAyMWgxdjFoLTF6TTYzIDIxaDF2MWgtMXpNNjQgMjNoMXYxaC0xek00MCAyNGgxdjFoLTF6TTQyIDI0aDF2MWgtMXpNNzggMjRoMXYxaC0xek05NCAyNGgxdjFoLTF6TTEwNSAyNGgxdjFoLTF6TTQ4IDI1aDF2MWgtMXpNNjkgMjVoMXYxaC0xek00OSAyN2gxdjFoLTF6TTM4IDMxaDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjZGZlNmVlIiBkPSJNOTggN2gzdjFoLTN6TTEwMiA3aDJ2MWgtMnpNOTcgOGg4djFoLTh6TTk3IDloMnYxaC0yek0xMDEgOWg0djFoLTR6TTk3IDEwaDZ2MWgtNnpNMTA0IDEwaDF2MWgtMXpNOTcgMTFoOHYxaC04ek05NyAxMmgxdjFoLTF6TTk5IDEyaDN2MWgtM3pNMTAzIDEyaDJ2MWgtMnpNOTcgMTNoOHYxaC04ek05OCAxNGg2djFoLTZ6Ii8+PHBhdGggZmlsbD0iI2E5YjRjNCIgZD0iTTEwMSA3aDF2MWgtMXpNOTkgOWgydjFoLTJ6TTEwMyAxMGgxdjFoLTF6TTk4IDEyaDF2MWgtMXpNMTAyIDEyaDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjMGEyNDUwIiBkPSJNNTIgMzJoMTF2MWgtMTF6TTY0IDMyaDV2MWgtNXpNNDMgMzNoMTN2MWgtMTN6TTcwIDMzaDh2MWgtOHpNMzcgMzRoMTl2MWgtMTl6TTcxIDM0aDEzdjFoLTEzek0zNSAzNWgyMnYxaC0yMnpNODAgMzVoOHYxaC04ek0zNSAzNmgyNnYxaC0yNnpNODEgMzZoMTF2MWgtMTF6TTI3IDM3aDF2MWgtMXpNMzAgMzdoMzV2MWgtMzV6TTc5IDM3aDE3djFoLTE3eiIvPjxwYXRoIGZpbGw9IiMwZjNkNDYiIGQ9Ik02MyAzMmgxdjFoLTF6TTU2IDMzaDR2MWgtNHpNNjEgMzNoMXYxaC0xek02NCAzM2gxdjFoLTF6TTY2IDMzaDJ2MWgtMnpNNTYgMzRoMnYxaC0yek01OSAzNGgydjFoLTJ6TTYyIDM0aDF2MWgtMXpNNjQgMzRoMXYxaC0xek02NiAzNGgxdjFoLTF6TTY4IDM0aDN2MWgtM3pNMzMgMzVoMnYxaC0yek01NyAzNWg1djFoLTV6TTYzIDM1aDJ2MWgtMnpNNjYgMzVoOXYxaC05ek03NyAzNWgzdjFoLTN6TTI5IDM2aDZ2MWgtNnpNNjEgMzZoMXYxaC0xek02MyAzNmgxdjFoLTF6TTY1IDM2aDN2MWgtM3pNNzAgMzZoMnYxaC0yek03MyAzNmg0djFoLTR6TTc4IDM2aDJ2MWgtMnpNMjUgMzdoMnYxaC0yek0yOSAzN2gxdjFoLTF6TTY1IDM3aDZ2MWgtNnpNNzIgMzdoMXYxaC0xek03NCAzN2g0djFoLTR6Ii8+PHBhdGggZmlsbD0iI2ZmYzY1YyIgZD0iTTYwIDMzaDF2MWgtMXpNNjIgMzNoMnYxaC0yek02NSAzM2gxdjFoLTF6TTY4IDMzaDJ2MWgtMnpNNTggMzRoMXYxaC0xek02MSAzNGgxdjFoLTF6TTYzIDM0aDF2MWgtMXpNNjUgMzRoMXYxaC0xek02NyAzNGgxdjFoLTF6TTYyIDM1aDF2MWgtMXpNNjUgMzVoMXYxaC0xek03NSAzNWgydjFoLTJ6TTYyIDM2aDF2MWgtMXpNNjQgMzZoMXYxaC0xek02OCAzNmgydjFoLTJ6TTcyIDM2aDF2MWgtMXpNNzcgMzZoMXYxaC0xek04MCAzNmgxdjFoLTF6TTI4IDM3aDF2MWgtMXpNNzEgMzdoMXYxaC0xek03MyAzN2gxdjFoLTF6TTc4IDM3aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjNThiZGY3IiBkPSJNNDkgMzFoMjN2MWgtMjN6TTQxIDMyaDExdjFoLTExek02OSAzMmgxMXYxaC0xMXpNMzYgMzNoN3YxaC03ek03OCAzM2g3djFoLTd6TTMyIDM0aDV2MWgtNXpNODQgMzRoNXYxaC01ek0yOCAzNWg1djFoLTV6TTg4IDM1aDV2MWgtNXpNMjQgMzZoNXYxaC01ek05MiAzNmg1djFoLTV6TTIxIDM3aDR2MWgtNHpNOTYgMzdoNHYxaC00eiIvPjxwYXRoIGZpbGw9IiMxZDMzMzgiIGQ9Ik00IDNoMTA2djFoLTEwNnpNNCAzOGgxMDZ2MWgtMTA2ek00IDRoMXYzNGgtMXpNMTA5IDRoMXYzNGgtMXpNNSA0aDV2MWgtNXpNMTA0IDRoNXYxaC01ek01IDVoNHYxaC00ek0xMDUgNWg0djFoLTR6TTUgNmgzdjFoLTN6TTEwNiA2aDN2MWgtM3pNNSA3aDJ2MWgtMnpNMTA3IDdoMnYxaC0yek01IDhoMXYxaC0xek0xMDggOGgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iIzAwZmZjYyIgZmlsbC1vcGFjaXR5PSIuNTUiIGQ9Ik0xMCAzaDk0djFoLTk0eiIvPjxwYXRoIGZpbGw9IiMxMDFmMjQiIGQ9Ik0wIDM5aDE2MHYxNWgtMTYweiIvPjxwYXRoIGZpbGw9IiMxYTMwMzYiIGQ9Ik0xMiA0MWgxdjExaC0xek0yOCA0MWgxdjExaC0xek00NCA0MWgxdjExaC0xek02MCA0MWgxdjExaC0xek03NiA0MWgxdjExaC0xek05MiA0MWgxdjExaC0xek0wIDM5aDEwOHYxaC0xMDh6Ii8+PHBhdGggZmlsbD0iIzBhMTQxNyIgZD0iTTE2IDQ0aDh2MWgtOHpNMTYgNDZoOHYxaC04ek0xNiA0OGg4djFoLTh6TTY0IDQ0aDh2MWgtOHpNNjQgNDZoOHYxaC04ek02NCA0OGg4djFoLTh6Ii8+PHBhdGggZmlsbD0iIzAwZmZjYyIgZmlsbC1vcGFjaXR5PSIuNyIgZD0iTTMzIDQ0aDF2MWgtMXpNMzMgNDdoMXYxaC0xek05NyA0M2gxdjFoLTF6Ii8+PHBhdGggZmlsbD0iI2ZmODg0NCIgZD0iTTMzIDUwaDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjMTYyODJkIiBkPSJNMCA1NGgxNjB2OGgtMTYweiIvPjxwYXRoIGZpbGw9IiMyZjUyNTkiIGQ9Ik0wIDU0aDE2MHYxaC0xNjB6Ii8+PHBhdGggZmlsbD0iIzBjMTgxYiIgZD0iTTAgNThoMTYwdjFoLTE2MHpNOCA1NWgxdjNoLTF6TTI4IDU1aDF2M2gtMXpNNDggNTVoMXYzaC0xek02OCA1NWgxdjNoLTF6TTg4IDU1aDF2M2gtMXpNMTA4IDU1aDF2M2gtMXpNMTI4IDU1aDF2M2gtMXpNMTQ4IDU1aDF2M2gtMXpNMTggNTloMXYzaC0xek0zOCA1OWgxdjNoLTF6TTU4IDU5aDF2M2gtMXpNNzggNTloMXYzaC0xek05OCA1OWgxdjNoLTF6TTExOCA1OWgxdjNoLTF6TTEzOCA1OWgxdjNoLTF6TTE1OCA1OWgxdjNoLTF6Ii8+PHBhdGggZmlsbD0iIzE2MjgyZCIgZD0iTTEzMCAyNGg0djE3aC00eiIvPjxwYXRoIGZpbGw9IiMyYTZmZDYiIGQ9Ik0xMTQgM2gzN3YyMWgtMzd6Ii8+PHBhdGggZmlsbD0iIzA2MTMyNiIgZD0iTTExNSA0aDM1djE5aC0zNXoiLz48cGF0aCBmaWxsPSIjMmE2ZmQ2IiBkPSJNMTE2IDE1aDMzdjdoLTMzeiIvPjxwYXRoIGZpbGw9IiMwYTFhMmUiIGQ9Ik0xMTcgMTZoMzF2NWgtMzF6Ii8+PHBhdGggY2xhc3M9ImNyLXNlZyIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTowLjkwcyIgZmlsbD0iIzJmNzRlMCIgZD0iTTExOCAxN2gydjNoLTJ6Ii8+PHBhdGggY2xhc3M9ImNyLXNlZyIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheToxLjQwcyIgZmlsbD0iIzNkOGJmZiIgZD0iTTEyMSAxN2gydjNoLTJ6Ii8+PHBhdGggY2xhc3M9ImNyLXNlZyIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheToyLjEwcyIgZmlsbD0iIzJmNzRlMCIgZD0iTTEyNCAxN2gydjNoLTJ6Ii8+PHBhdGggY2xhc3M9ImNyLXNlZyIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTozLjEwcyIgZmlsbD0iIzNkOGJmZiIgZD0iTTEyNyAxN2gydjNoLTJ6Ii8+PHBhdGggY2xhc3M9ImNyLXNlZyIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTozLjUwcyIgZmlsbD0iIzJmNzRlMCIgZD0iTTEzMCAxN2gydjNoLTJ6Ii8+PHBhdGggY2xhc3M9ImNyLXNlZyIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTo0LjYwcyIgZmlsbD0iIzNkOGJmZiIgZD0iTTEzMyAxN2gydjNoLTJ6Ii8+PHBhdGggY2xhc3M9ImNyLXNlZyIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTo1LjIwcyIgZmlsbD0iIzJmNzRlMCIgZD0iTTEzNiAxN2gydjNoLTJ6Ii8+PHBhdGggY2xhc3M9ImNyLXNlZyIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTo2LjMwcyIgZmlsbD0iIzNkOGJmZiIgZD0iTTEzOSAxN2gydjNoLTJ6Ii8+PHBhdGggY2xhc3M9ImNyLXNlZyIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTo3LjIwcyIgZmlsbD0iIzJmNzRlMCIgZD0iTTE0MiAxN2gydjNoLTJ6Ii8+PHBhdGggY2xhc3M9ImNyLXNlZyIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTo3LjkwcyIgZmlsbD0iIzNkOGJmZiIgZD0iTTE0NSAxN2gydjNoLTJ6Ii8+PGcgZmlsbD0iIzdkYjRmZiI+PHBhdGggY2xhc3M9ImNyLXRvbiIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTo4LjIwcyIgZD0iTTExOCA5aDF2MmgtMXoiLz48cGF0aCBjbGFzcz0iY3ItdG9uIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjguMjRzIiBkPSJNMTIwIDhoMXY0aC0xeiIvPjxwYXRoIGNsYXNzPSJjci10b24iIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6OC4yOHMiIGQ9Ik0xMjIgOWgxdjNoLTF6Ii8+PHBhdGggY2xhc3M9ImNyLXRvbiIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTo4LjMycyIgZD0iTTEyNCA3aDF2NmgtMXoiLz48cGF0aCBjbGFzcz0iY3ItdG9uIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjguMzZzIiBkPSJNMTI2IDloMXYyaC0xeiIvPjxwYXRoIGNsYXNzPSJjci10b24iIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6OC40MHMiIGQ9Ik0xMjggOGgxdjVoLTF6Ii8+PHBhdGggY2xhc3M9ImNyLXRvbiIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTo4LjQ0cyIgZD0iTTEzMCA2aDF2OGgtMXoiLz48cGF0aCBjbGFzcz0iY3ItdG9uIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjguNDhzIiBkPSJNMTMyIDhoMXY0aC0xeiIvPjxwYXRoIGNsYXNzPSJjci10b24iIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6OC41MnMiIGQ9Ik0xMzQgN2gxdjZoLTF6Ii8+PHBhdGggY2xhc3M9ImNyLXRvbiIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTo4LjU2cyIgZD0iTTEzNiA5aDF2M2gtMXoiLz48cGF0aCBjbGFzcz0iY3ItdG9uIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjguNjBzIiBkPSJNMTM4IDdoMXY3aC0xeiIvPjxwYXRoIGNsYXNzPSJjci10b24iIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6OC42NHMiIGQ9Ik0xNDAgOGgxdjVoLTF6Ii8+PHBhdGggY2xhc3M9ImNyLXRvbiIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTo4LjY4cyIgZD0iTTE0MiA5aDF2MmgtMXoiLz48cGF0aCBjbGFzcz0iY3ItdG9uIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjguNzJzIiBkPSJNMTQ0IDhoMXY0aC0xeiIvPjxwYXRoIGNsYXNzPSJjci10b24iIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6OC43NnMiIGQ9Ik0xNDYgOWgxdjNoLTF6Ii8+PC9nPjxwYXRoIGZpbGw9IiMxYzM0M2EiIGQ9Ik03OCA1MWgxOHYzaC0xOHoiLz48cGF0aCBmaWxsPSIjMzVjM2YyIiBkPSJNODAgNTBoMTR2MWgtMTR6Ii8+PHBhdGggZmlsbD0iIzAwZmZjYyIgZD0iTTgxIDUyaDJ2MWgtMnoiLz48ZyBjbGFzcz0iY3Itc3RyYWhsIj48cGF0aCBmaWxsPSJ1cmwoI2NyLXN0cmFobCkiIGQ9Ik04MSA1MEw3NSA0MEg5OUw5MyA1MFoiLz48L2c+PGcgY2xhc3M9ImNyLWhvbG8iPjxnIGNsYXNzPSJjci1weCIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTozLjkwcyI+PHBhdGggZmlsbD0iIzBhNDA1OCIgZD0iTTkyIDQ2aDJ2MWgtMnoiLz48L2c+PGcgY2xhc3M9ImNyLXB4IiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjMuOThzIj48cGF0aCBmaWxsPSIjM2NjZGYyIiBkPSJNNzkgNDNoMXYxaC0xek03NyA0NWgxdjFoLTF6TTk3IDQ1aDF2MWgtMXpNODMgNDZoMXYxaC0xek04NyA0NmgxdjFoLTF6TTk1IDQ2aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjMGE0MDU4IiBkPSJNOTMgNDNoMXYxaC0xek05NSA0NGgxdjFoLTF6TTgxIDQ1aDF2MWgtMXpNOTYgNDVoMXYxaC0xek04MCA0NmgzdjFoLTN6TTg5IDQ2aDF2MWgtMXoiLz48L2c+PGcgY2xhc3M9ImNyLXB4IiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjQuMDdzIj48cGF0aCBmaWxsPSIjNWNjNGU2IiBkPSJNODQgMzloMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiMxNjhmYzIiIGQ9Ik05MyAzOWgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iI2E1ZWNmYyIgZD0iTTg4IDQwaDF2MWgtMXpNODcgNDFoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiMwYTQwNTgiIGQ9Ik04NCA0MmgxdjFoLTF6TTkyIDQzaDF2MWgtMXpNODAgNDRoM3YxaC0zek04NCA0NGgydjFoLTJ6TTg4IDQ0aDF2MWgtMXpNOTMgNDRoMnYxaC0yek03OCA0NWgydjFoLTJ6TTkyIDQ1aDF2MWgtMXpNOTAgNDZoMXYxaC0xek05NiA0NmgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iIzNjY2RmMiIgZD0iTTg0IDQzaDF2MWgtMXpNOTcgNDRoMXYxaC0xeiIvPjwvZz48ZyBjbGFzcz0iY3ItcHgiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6NC4xNnMiPjxwYXRoIGZpbGw9IiMxNjhmYzIiIGQ9Ik04MCAzNmgxdjFoLTF6TTgxIDM4aDF2MWgtMXpNODEgMzloMXYxaC0xek05MiAzOWgxdjFoLTF6TTk1IDM5aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjYTVlY2ZjIiBkPSJNODIgMzdoMXYxaC0xek04NSAzOWgxdjFoLTF6TTg3IDM5aDN2MWgtM3pNODggNDFoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiM1Y2M0ZTYiIGQ9Ik05MSAzOGgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iIzBiNWY4YSIgZD0iTTk1IDQwaDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjMGE0MDU4IiBkPSJNODMgNDJoMXYxaC0xek04OCA0MmgxdjFoLTF6TTkwIDQyaDJ2MWgtMnpNODAgNDNoMXYxaC0xek04MiA0M2gxdjFoLTF6TTg5IDQzaDF2MWgtMXpNNzggNDRoMXYxaC0xek05MCA0NGgxdjFoLTF6TTk2IDQ0aDF2MWgtMXpNODQgNDVoMnYxaC0yek04OCA0NWgydjFoLTJ6TTk1IDQ1aDF2MWgtMXpNNzcgNDZoMXYxaC0xek04NCA0NmgxdjFoLTF6TTk3IDQ2aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjM2NjZGYyIiBkPSJNODUgNDJoMXYxaC0xek04OSA0MmgxdjFoLTF6TTkyIDQyaDF2MWgtMXpNNzcgNDRoMXYxaC0xek04MyA0NWgxdjFoLTF6TTc2IDQ2aDF2MWgtMXpNOTggNDZoMXYxaC0xeiIvPjwvZz48ZyBjbGFzcz0iY3ItcHgiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6NC4yNHMiPjxwYXRoIGZpbGw9IiNhNWVjZmMiIGQ9Ik04NSAzNGgxdjFoLTF6TTg5IDM1aDF2MWgtMXpNOTIgMzVoMXYxaC0xek04MiAzNmgzdjFoLTN6TTg3IDM2aDF2MWgtMXpNODMgMzdoMXYxaC0xek04OSAzOGgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iIzE2OGZjMiIgZD0iTTgxIDM2aDF2MWgtMXpNOTUgMzZoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiMwYjVmOGEiIGQ9Ik05NyAzNmgxdjFoLTF6TTk3IDM3aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjM2NjZGYyIiBkPSJNODkgNDFoMXYxaC0xek04NyA0M2gxdjFoLTF6TTkwIDQzaDF2MWgtMXpNODMgNDRoMXYxaC0xek04NyA0NWgxdjFoLTF6TTc5IDQ2aDF2MWgtMXpNOTEgNDZoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiMwYTQwNTgiIGQ9Ik04NiA0MmgxdjFoLTF6TTg1IDQzaDF2MWgtMXpNODggNDNoMXYxaC0xek03OSA0NGgxdjFoLTF6TTg2IDQ0aDF2MWgtMXpNODkgNDRoMXYxaC0xek05MiA0NGgxdjFoLTF6TTgwIDQ1aDF2MWgtMXpNODYgNDVoMXYxaC0xek05MCA0NWgxdjFoLTF6TTkzIDQ1aDF2MWgtMXpNODUgNDZoMnYxaC0yek04OCA0NmgxdjFoLTF6TTk0IDQ2aDF2MWgtMXoiLz48L2c+PGcgY2xhc3M9ImNyLXB4IiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjQuMzNzIj48cGF0aCBmaWxsPSIjMGI1ZjhhIiBkPSJNOTcgMzJoMXYxaC0xek05NyAzM2gxdjFoLTF6TTc5IDM4aDF2MWgtMXpNODAgMzloMXYxaC0xek04MSA0MGgxdjFoLTF6TTkzIDQwaDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjMTY4ZmMyIiBkPSJNOTMgMzNoMXYxaC0xek05NSAzNGgxdjFoLTF6TTkzIDM1aDJ2MWgtMnpNOTQgMzZoMXYxaC0xek05NiAzNmgxdjFoLTF6TTgxIDM3aDF2MWgtMXpNOTQgMzdoMXYxaC0xek05NiAzN2gxdjFoLTF6TTgyIDM5aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjYTVlY2ZjIiBkPSJNODcgMzRoMXYxaC0xek04MSAzNWgxdjFoLTF6TTg0IDM1aDF2MWgtMXpNODkgMzZoM3YxaC0zek04NyAzN2gxdjFoLTF6TTkwIDM3aDJ2MWgtMnpNODMgMzhoMXYxaC0xek05MCAzOGgxdjFoLTF6TTg2IDQwaDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjMGQ2ZDk0IiBkPSJNODQgMzdoMXYxaC0xek04NiAzOGgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iIzVjYzRlNiIgZD0iTTgyIDM4aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjM2NjZGYyIiBkPSJNODUgNDFoMXYxaC0xek04MiA0MmgxdjFoLTF6TTg3IDQ0aDF2MWgtMXpNOTEgNDRoMXYxaC0xek05MSA0NWgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iIzBhNDA1OCIgZD0iTTg3IDQyaDF2MWgtMXpNODMgNDNoMXYxaC0xek04NiA0M2gxdjFoLTF6TTkxIDQzaDF2MWgtMXpNOTQgNDNoMXYxaC0xek04MiA0NWgxdjFoLTF6TTk0IDQ1aDF2MWgtMXpNNzggNDZoMXYxaC0xeiIvPjwvZz48ZyBjbGFzcz0iY3ItcHgiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6NC40MXMiPjxwYXRoIGZpbGw9IiNhNWVjZmMiIGQ9Ik04MyAyOWgxdjFoLTF6TTg2IDI5aDF2MWgtMXpNODkgMjloMXYxaC0xek05MiAzMGgxdjFoLTF6TTgxIDMyaDF2MWgtMXpNODcgMzJoMnYxaC0yek04NSAzM2gxdjFoLTF6TTkyIDMzaDF2MWgtMXpNODggMzRoMXYxaC0xek05MSAzNGgxdjFoLTF6TTgyIDM1aDF2MWgtMXpNODggMzZoMXYxaC0xek04NSAzN2gxdjFoLTF6TTg2IDM5aDF2MWgtMXpNODcgNDBoMXYxaC0xek04NiA0MWgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iIzE2OGZjMiIgZD0iTTk2IDI5aDF2MWgtMXpNODAgMzFoMXYxaC0xek05NCAzMWgydjFoLTJ6TTk2IDMyaDF2MWgtMXpNOTUgMzNoMXYxaC0xek05NCAzNGgxdjFoLTF6TTgwIDM1aDF2MWgtMXpNOTUgMzVoMnYxaC0yek05MyAzNmgxdjFoLTF6TTgwIDM4aDF2MWgtMXpNOTMgMzhoMXYxaC0xek05NiAzOGgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iIzBiNWY4YSIgZD0iTTk3IDI5aDF2MWgtMXpNNzkgMzFoMXYxaC0xek04MyAzMWgxdjFoLTF6TTg5IDMxaDF2MWgtMXpNOTcgMzFoMXYxaC0xek05NyAzNWgxdjFoLTF6TTc5IDM3aDF2MWgtMXpNOTcgMzhoMXYxaC0xek04MiA0MGgxdjFoLTF6TTk0IDQwaDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjZmZmZmZmIiBkPSJNODIgMzJoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiMwMzIwMmQiIGQ9Ik05MCAzMmgxdjFoLTF6TTkwIDMzaDJ2MWgtMnoiLz48cGF0aCBmaWxsPSIjMGQ2ZDk0IiBkPSJNODkgMzdoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiM1Y2M0ZTYiIGQ9Ik05MiAzN2gxdjFoLTF6TTg5IDQwaDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjMGE0MDU4IiBkPSJNODEgNDNoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiMzY2NkZjIiIGQ9Ik05NSA0M2gxdjFoLTF6Ii8+PC9nPjxnIGNsYXNzPSJjci1weCIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTo0LjUwcyI+PHBhdGggZmlsbD0iIzE2OGZjMiIgZD0iTTkxIDI2aDF2MWgtMXpNODMgMjdoMXYxaC0xek05MyAyN2gxdjFoLTF6TTk1IDI3aDF2MWgtMXpNODAgMjhoMnYxaC0yek04MSAzMGgxdjFoLTF6TTk1IDMwaDJ2MWgtMnpNOTMgMzJoMnYxaC0yek05NCAzM2gxdjFoLTF6TTkzIDM0aDF2MWgtMXpNODAgMzdoMXYxaC0xek05MyAzN2gxdjFoLTF6TTk1IDM3aDF2MWgtMXpNOTIgMzhoMXYxaC0xek05NCAzOGgydjFoLTJ6TTk0IDM5aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjMGI1ZjhhIiBkPSJNNzkgMjdoMXYxaC0xek03OSAyOWgxdjFoLTF6TTg0IDMxaDF2MWgtMXpNOTAgMzFoMXYxaC0xek05NyAzNGgxdjFoLTF6TTc5IDM2aDF2MWgtMXpNOTYgMzloMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNhNWVjZmMiIGQ9Ik04NSAyN2gxdjFoLTF6TTg0IDMwaDR2MWgtNHpNODkgMzBoMXYxaC0xek04MSAzMWgxdjFoLTF6TTg1IDMxaDF2MWgtMXpNODcgMzFoMXYxaC0xek04NiAzMmgxdjFoLTF6TTkyIDMyaDF2MWgtMXpNODQgMzRoMXYxaC0xek04OSAzNGgydjFoLTJ6TTkwIDM1aDF2MWgtMXpNODYgMzdoMXYxaC0xek04OCAzN2gxdjFoLTF6TTg0IDM4aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjMDMyMDJkIiBkPSJNOTEgMzJoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik04MiAzM2gxdjFoLTF6TTg5IDMzaDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjNWNjNGU2IiBkPSJNOTIgMzZoMXYxaC0xek05MCAzOWgxdjFoLTF6TTg1IDQwaDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjMGQ2ZDk0IiBkPSJNODUgMzhoMXYxaC0xek04NyAzOGgydjFoLTJ6Ii8+PC9nPjxnIGNsYXNzPSJjci1weCIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTo0LjU4cyI+PHBhdGggZmlsbD0iIzBiNWY4YSIgZD0iTTk0IDIzaDF2MWgtMXpNODAgMjVoMXYxaC0xek05NyAyOGgxdjFoLTF6TTc5IDM1aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjMTY4ZmMyIiBkPSJNODQgMjRoMXYxaC0xek04MSAyNWgxdjFoLTF6TTgxIDI2aDF2MWgtMXpNODcgMjZoMXYxaC0xek05MCAyNmgxdjFoLTF6TTk0IDI2aDF2MWgtMXpNODAgMjdoMXYxaC0xek04NyAyN2gxdjFoLTF6TTkyIDI3aDF2MWgtMXpNOTYgMjdoMXYxaC0xek05NSAyOGgxdjFoLTF6TTkxIDI5aDF2MWgtMXpNOTMgMjloMXYxaC0xek05MyAzMGgxdjFoLTF6TTkzIDMxaDF2MWgtMXpNOTYgMzFoMXYxaC0xek04MCAzNGgxdjFoLTF6TTk2IDM0aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjYTVlY2ZjIiBkPSJNODMgMjhoMXYxaC0xek04NiAyOGgxdjFoLTF6TTg0IDI5aDF2MWgtMXpNODIgMzBoMXYxaC0xek05MCAzMGgxdjFoLTF6TTg2IDMzaDF2MWgtMXpNODggMzNoMXYxaC0xek04NiAzNGgxdjFoLTF6TTgzIDM1aDF2MWgtMXpNODUgMzVoMXYxaC0xek04OCAzNWgxdjFoLTF6TTkxIDM1aDF2MWgtMXpNODUgMzZoMnYxaC0yeiIvPjxwYXRoIGZpbGw9IiMwMzIwMmQiIGQ9Ik04NCAzMmgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iIzVjYzRlNiIgZD0iTTg2IDM1aDJ2MWgtMnoiLz48L2c+PGcgY2xhc3M9ImNyLXB4IiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjQuNjdzIj48cGF0aCBmaWxsPSIjMTY4ZmMyIiBkPSJNODkgMjJoMnYxaC0yek04OCAyM2gxdjFoLTF6TTgzIDI0aDF2MWgtMXpNODIgMjVoMXYxaC0xek04NiAyNWgxdjFoLTF6TTg4IDI1aDJ2MWgtMnpNOTYgMjZoMXYxaC0xek04OCAyOGgxdjFoLTF6TTkwIDI4aDN2MWgtM3pNOTQgMjhoMXYxaC0xek04MSAyOWgxdjFoLTF6TTkyIDI5aDF2MWgtMXpNOTQgMzBoMXYxaC0xek04MCAzMmgxdjFoLTF6TTgwIDMzaDF2MWgtMXpNOTYgMzNoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiMwYjVmOGEiIGQ9Ik04MiAyM2gxdjFoLTF6TTk3IDI3aDF2MWgtMXpNNzkgMjhoMXYxaC0xek03OSAzMGgxdjFoLTF6TTgyIDMxaDF2MWgtMXpNOTEgMzFoMXYxaC0xek03OSAzMmgxdjFoLTF6TTc5IDMzaDF2MWgtMXpNNzkgMzRoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiM3ZmUzZmIiIGQ9Ik05MCAyN2gxdjFoLTF6Ii8+PHBhdGggZmlsbD0iI2E1ZWNmYyIgZD0iTTg3IDI4aDF2MWgtMXpNODIgMjloMXYxaC0xek04NSAyOWgxdjFoLTF6TTg3IDI5aDJ2MWgtMnpNOTAgMjloMXYxaC0xek04MyAzMGgxdjFoLTF6TTg4IDMwaDF2MWgtMXpNOTEgMzBoMXYxaC0xek04NiAzMWgxdjFoLTF6TTg1IDMyaDF2MWgtMXpNODEgMzNoMXYxaC0xek04NyAzM2gxdjFoLTF6TTgxIDM0aDN2MWgtM3pNOTIgMzRoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiMwMzIwMmQiIGQ9Ik04MyAzMmgxdjFoLTF6TTgzIDMzaDJ2MWgtMnoiLz48cGF0aCBmaWxsPSIjZmZmZmZmIiBkPSJNODkgMzJoMXYxaC0xeiIvPjwvZz48ZyBjbGFzcz0iY3ItcHgiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6NC43NXMiPjxwYXRoIGZpbGw9IiMwYjVmOGEiIGQ9Ik04NCAyMmgxdjFoLTF6TTkyIDIyaDF2MWgtMXpNOTcgMzBoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiMxNjhmYzIiIGQ9Ik04NiAyMmgxdjFoLTF6TTg0IDIzaDF2MWgtMXpNOTEgMjRoMXYxaC0xek05MyAyNGgxdjFoLTF6TTg3IDI1aDF2MWgtMXpNOTAgMjVoMnYxaC0yek04MCAyNmgxdjFoLTF6TTg1IDI2aDF2MWgtMXpNODYgMjdoMXYxaC0xek05NCAyN2gxdjFoLTF6TTg5IDI4aDF2MWgtMXpNOTYgMjhoMXYxaC0xek05NCAyOWgydjFoLTJ6TTgwIDMwaDF2MWgtMXpNOTUgMzJoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiM3ZmUzZmIiIGQ9Ik04NiAyNGgxdjFoLTF6TTg0IDI1aDF2MWgtMXpNODkgMjZoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNhNWVjZmMiIGQ9Ik04NCAyN2gxdjFoLTF6TTg4IDMxaDF2MWgtMXpNOTIgMzFoMXYxaC0xeiIvPjwvZz48ZyBjbGFzcz0iY3ItcHgiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6NC44M3MiPjxwYXRoIGZpbGw9IiMxNjhmYzIiIGQ9Ik04NSAyMmgxdjFoLTF6TTg2IDIzaDF2MWgtMXpNODkgMjNoMXYxaC0xek05MSAyM2gxdjFoLTF6TTkzIDIzaDF2MWgtMXpNODIgMjRoMXYxaC0xek04NyAyNGgxdjFoLTF6TTg5IDI0aDF2MWgtMXpNODUgMjVoMXYxaC0xek05MyAyNWgxdjFoLTF6TTgyIDI2aDF2MWgtMXpNODYgMjZoMXYxaC0xek05MiAyNmgxdjFoLTF6TTk1IDI2aDF2MWgtMXpNODEgMjdoMnYxaC0yek04OCAyN2gxdjFoLTF6TTgyIDI4aDF2MWgtMXpNOTMgMjhoMXYxaC0xek04MCAyOWgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iIzdmZTNmYiIgZD0iTTg3IDIzaDF2MWgtMXpNODggMjZoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNhNWVjZmMiIGQ9Ik04NCAyOGgydjFoLTJ6Ii8+PC9nPjxnIGNsYXNzPSJjci1weCIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTo0LjkycyI+PHBhdGggZmlsbD0iIzE2OGZjMiIgZD0iTTg3IDIyaDJ2MWgtMnpNODUgMjNoMXYxaC0xek05MCAyM2gxdjFoLTF6TTkyIDIzaDF2MWgtMXpNODggMjRoMXYxaC0xek05MCAyNGgxdjFoLTF6TTkyIDI0aDF2MWgtMXpNOTQgMjRoMXYxaC0xek04MyAyNWgxdjFoLTF6TTkyIDI1aDF2MWgtMXpNOTQgMjVoMnYxaC0yek04NCAyNmgxdjFoLTF6TTkzIDI2aDF2MWgtMXpNODkgMjdoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiMwYjVmOGEiIGQ9Ik04MSAyNGgxdjFoLTF6TTk1IDI0aDF2MWgtMXpNOTYgMjVoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiM3ZmUzZmIiIGQ9Ik04NSAyNGgxdjFoLTF6TTgzIDI2aDF2MWgtMXpNOTEgMjdoMXYxaC0xeiIvPjwvZz48ZyBjbGFzcz0iY3ItcHgiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6NS4wMHMiPjxwYXRoIGZpbGw9IiMxNjhmYzIiIGQ9Ik05MSAyMmgxdjFoLTF6TTgzIDIzaDF2MWgtMXoiLz48L2c+PHBhdGggZmlsbD0iIzAyMjAyYyIgZmlsbC1vcGFjaXR5PSIuMTQiIGQ9Ik04NCAyMmg5djFoLTl6TTgwIDI1aDE3djFoLTE3ek03OSAyOGgxOXYxaC0xOXpNNzkgMzFoMTl2MWgtMTl6TTc5IDM0aDE5djFoLTE5ek03OSAzN2gxOXYxaC0xOXpNODEgNDBoMnYxaC0yek04NSA0MGg1djFoLTV6TTkzIDQwaDN2MWgtM3pNNzkgNDNoMTd2MWgtMTd6TTc2IDQ2aDIzdjFoLTIzeiIvPjwvZz48cGF0aCBmaWxsPSIjMWMzNDNhIiBkPSJNMTA4IDQwaDQ0djE0aC00NHoiLz48cGF0aCBmaWxsPSIjNGZkOWMwIiBkPSJNMTA4IDQwaDQ0djFoLTQ0eiIvPjxwYXRoIGZpbGw9IiMwZDFjMjAiIGQ9Ik0xMDggNDFoNDR2MWgtNDR6Ii8+PHBhdGggZmlsbD0iIzBhMTQxNyIgZD0iTTExMCA0NGgyNnY1aC0yNnoiLz48cGF0aCBmaWxsPSIjMDBmZmNjIiBkPSJNMTEzIDQ1aDJ2MWgtMnoiLz48cGF0aCBmaWxsPSIjZmY4ODQ0IiBkPSJNMTE3IDQ1aDJ2MWgtMnoiLz48cGF0aCBmaWxsPSIjMDBmZmNjIiBkPSJNMTIxIDQ1aDJ2MWgtMnoiLz48cGF0aCBmaWxsPSIjNWFiNGZmIiBkPSJNMTI1IDQ1aDJ2MWgtMnoiLz48cGF0aCBmaWxsPSIjMDBmZmNjIiBkPSJNMTI5IDQ1aDJ2MWgtMnoiLz48cGF0aCBmaWxsPSIjMmM1YTYwIiBkPSJNMTEzIDQ3aDJ2MWgtMnpNMTE3IDQ3aDJ2MWgtMnpNMTIxIDQ3aDJ2MWgtMnpNMTI1IDQ3aDJ2MWgtMnpNMTI5IDQ3aDJ2MWgtMnoiLz48cGF0aCBmaWxsPSIjMDQyMTFjIiBkPSJNMTM5IDQ0aDEwdjdoLTEweiIvPjxwYXRoIGZpbGw9IiMwMGZmY2MiIGQ9Ik0xNDAgNDdoMXYxaC0xek0xNDEgNDdoMXYxaC0xek0xNDIgNDZoMXYxaC0xek0xNDMgNDVoMXYxaC0xek0xNDQgNDhoMXYxaC0xek0xNDUgNDloMXYxaC0xek0xNDYgNDdoMXYxaC0xek0xNDcgNDdoMXYxaC0xeiIvPjwvc3ZnPg=="};
+window.MISSIONEN = ["bitcoin", "aktien"];
 </script>
 <script>
 'use strict';
-// Zeittresor, das UFO-Spiel: drei Level (Tresor, Börse und schießende Augen, Inflationsraupe), Kerstin als Bordanzeige,
-// Levelkarten mit Thorsten als Ladebalken, Auflösung im Cockpit mit Alien, Kerstin und Miu. Deutsch und Englisch.
+// Zeittresor, das UFO-Spiel: Missionen mit je drei Level (Bitcoin: Tresor, Börse und schießende Augen, Inflationsraupe), Kerstin
+// als Bordanzeige, Levelkarten mit Thorsten als Ladebalken, Auflösung im Cockpit mit Alien, Kerstin und Miu. Deutsch und Englisch.
 // Reines JavaScript auf einer Leinwand von 240 x 135 Pixeln, nichts von fremden Servern, nichts gespeichert.
-// Figuren, Musikliste, Texte und die Kulisse des Cockpits setzt bauen.py als window.FIGUREN, MUSIK, TEXTE und SZENE ein.
+// Figuren, Musikliste, Texte, die Kulisse des Cockpits und die sichtbaren Missionen setzt bauen.py als window.FIGUREN, MUSIK,
+// TEXTE, SZENE und MISSIONEN ein. Weitere Skriptteile (JS_TEILE in bauen.py) kommen an die Marke TEILE unten.
 (() => {
   const FIG = window.FIGUREN, MUSIK = window.MUSIK || [];
+  // MUENZEN: Stück je Level, wenn das Level nichts anderes sagt (stueck). Bitcoin 21, mehr nie; Aktien 25 (eine Firma kann neue ausgeben)
   const B = 240, H = 135, DAUER = 120, MUENZEN = 21, TEMPO = 85;
   // Schießende Augen: so lange zielen sie (bis ZIEL_FEST folgt die Linie dem UFO, danach steht sie), so schnell fliegt der Blick
   const ZIELZEIT = .9, ZIEL_FEST = .35, BLICK_TEMPO = 80, SCHUSS_PAUSE = 2.2, SCHUESSE_JE_AUGE = 2;
@@ -265,16 +263,37 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
   // Biss: so viele Sekunden Flugzeit frisst sie (Kerstins Sätze sagen „fünf“). Abstände und Trefferkreise in Pixeln.
   const BISS = 5, HALS = 14, GLIED_ABSTAND = 10, KOPF_R = 10, GLIED_R = 6.5, SCHLUSS_ZEIT = 2.6;
 
-  // Je Level: Musikstück (Dateiname ohne Endung), Himmelsfarbe, wann Tresore und Börsen kommen (Sekunden), Anteil der schießenden
-  // Augen, Takt der Augen (Abstand am Anfang, kürzester Abstand), wann die Börse die Auszahlungen stoppt (0 = nie). Name, Satz der
-  // Levelkarte und „Gut zu wissen“ stehen je Sprache in TEXTE.
-  const LEVEL = [
-    { musik: 'groove-c', himmel: '#03060f', tresor: [27, 53, 79, 105], boerse: [], schuetzen: 0, takt: [6.5, 2.8], stopp: 0 },
-    { musik: 'groove-a', himmel: '#070414', tresor: [34, 72, 108], boerse: [15, 27, 49, 61, 87, 98], schuetzen: .4, takt: [6, 2.6], stopp: 112 },
-    { musik: 'groove-d', himmel: '#0b0410', tresor: [24, 50, 76, 102], boerse: [], schuetzen: 0, takt: [14, 8], stopp: 0, raupe: true },
-  ];
+  // Je Mission ihre Level. Je Level: Musikstück (Dateiname ohne Endung), Himmelsfarbe, wann Tresore und Börsen kommen (Sekunden),
+  // Anteil der schießenden Augen, Takt der Augen (Abstand am Anfang, kürzester Abstand), wann die Börse die Auszahlungen stoppt
+  // (0 = nie). Name, Satz der Levelkarte und „Gut zu wissen“ stehen je Sprache in TEXTE (missionen.<id>.level).
+  const MISSIONEN = {
+    bitcoin: [
+      { musik: 'groove-c', himmel: '#03060f', tresor: [27, 53, 79, 105], boerse: [], schuetzen: 0, takt: [6.5, 2.8], stopp: 0 },
+      { musik: 'groove-a', himmel: '#070414', tresor: [34, 72, 108], boerse: [15, 27, 49, 61, 87, 98], schuetzen: .4, takt: [6, 2.6], stopp: 112 },
+      { musik: 'groove-d', himmel: '#0b0410', tresor: [24, 50, 76, 102], boerse: [], schuetzen: 0, takt: [14, 8], stopp: 0, raupe: true },
+    ],
+    // Aktien: Das UFO fängt Aktien (objekt), bringt sie ins Register (ziel, an Stelle des Tresors) oder ins Depot (lager, an Stelle
+    // der Börse, kommt öfter und auf Höhe des UFOs). Das Depot stoppt nie: Dort gehen keine Aktien verloren, sie zählen nur nicht
+    // als „auf deinen Namen“. kette: Das Depot ist eine Verwahrkette, die Aktien hüpfen vom Broker bis zum Zentralverwahrer (aktien.js).
+    aktien: [
+      { musik: 'groove-b', himmel: '#05070f', tresor: [30, 66, 102], boerse: [16, 44, 56, 84, 94], schuetzen: 0, takt: [6.5, 2.8], stopp: 0,
+        objekt: 'aktie', ziel: 'register', lager: 'depot', kette: true, stueck: 25 },
+      // korb: jedes vierte Stück kommt als Korb (ETF, Fondsanteil): groß, langsam, passt nur ins Depot und zählt dort voll.
+      // heim: Der Bilanzsatz zählt alles, was heimkommt, Register und Depot (Körbe fangen lohnt sich; Entscheid 20.12.2026)
+      { musik: 'groove-a', himmel: '#06050f', tresor: [28, 62, 96], boerse: [14, 40, 52, 78, 90, 106], schuetzen: 0, takt: [6, 2.6], stopp: 0,
+        objekt: 'aktie', ziel: 'register', lager: 'depot', kette: true, stueck: 25, korb: 4, heim: true },
+      // antrag: wann ein Antrag kommt (das Register trägt nur mit Antrag ein, je Eintrag einer). verwaessern: die Raupe ist grün,
+      // frisst keine Zeit und gibt zu den Zeiten in spucken je SPUCK_ZAHL neue Aktien aus (die Gesamtzahl wächst)
+      { musik: 'groove-d', himmel: '#040c08', tresor: [30, 62, 94], boerse: [18, 46, 78, 106], schuetzen: 0, takt: [14, 8], stopp: 0,
+        objekt: 'aktie', ziel: 'register', lager: 'depot', kette: true, stueck: 25, antrag: [18, 50, 82],
+        raupe: true, verwaessern: true, spucken: [30, 58, 86] },
+    ],
+  };
+  // Auf dem Titel nur die Missionen, die bauen.py nennt (lokal mehr als auf der Website), in dieser Reihenfolge
+  const SICHTBAR = (window.MISSIONEN || ['bitcoin']).filter(m => MISSIONEN[m]);
 
   // Alle Texte je Sprache aus texte.json (bauen.py prüft, dass beide Sprachen dieselben Schlüssel haben). Platzhalter wie {n} füllt f().
+  // T() mischt die gemeinsamen Texte mit denen der Mission (missionen.<id>, Kerstins Sätze unter sagt ebenso).
   // Kerstin siezt den Commander. Auf Englisch spricht sie steif und einfach, ohne Kurzformen (Entscheid 18.12.2026).
   // Bei BISS = 5 sagen ihre Sätze „fünf“ und „five“.
   const TEXTE = window.TEXTE, SZENE = window.SZENE;
@@ -285,7 +304,19 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
   // Der Knopf schaltet um, gespeichert wird nichts.
   const Q = PARAM.get('lang');
   let sprache = Q === 'en' || Q === 'de' ? Q : document.documentElement.lang === 'en' ? 'en' : 'de';
-  const T = () => TEXTE[sprache];
+  // Mission: ?mission=<id> wählt eine sichtbare vor (Direktlink), sonst die erste. Gespeichert wird nichts.
+  let mission = SICHTBAR.includes(PARAM.get('mission')) ? PARAM.get('mission') : SICHTBAR[0];
+  const LEVEL = () => MISSIONEN[mission];
+  const gemischt = {};
+  function texteFuer(sp, m) {
+    const k = sp + '|' + m;
+    if (!gemischt[k]) {
+      const a = TEXTE[sp], b = a.missionen[m];
+      gemischt[k] = { ...a, ...b, sagt: { ...a.sagt, ...b.sagt } };
+    }
+    return gemischt[k];
+  }
+  const T = () => texteFuer(sprache, mission);
   const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
   const $ = id => document.getElementById(id);
   const leinwand = $('leinwand'), g = leinwand.getContext('2d');
@@ -316,6 +347,12 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
   for (const k of Object.keys(FIG)) BILD[k] = malen(FIG[k]);
   const UFO_B = BILD.ufo.width, UFO_H = BILD.ufo.height, RUMPF_Y = UFO_H - 5, TRESOR_B = BILD.tresor.width, TRESOR_H = BILD.tresor.height;
   const BOERSE_B = BILD.boerse.width, BOERSE_H = BILD.boerse.height, GIEBEL = 4;
+  // Was das Level statt Münze, Tresor und Börse zeigt (Register ist so groß wie der Tresor). Das Lager ist die Börse oder das Depot:
+  // lagerBox ist die Fläche, an der das UFO ablädt (Börse ohne Giebel, beim Depot nur die erste Station, der Broker).
+  const objektBild = () => BILD[w.L.objekt || 'muenze'], zielBild = () => BILD[w.L.ziel || 'tresor'], lagerBild = () => BILD[w.L.lager || 'boerse'];
+  const DEPOT_STATION = 12, DEPOT_SCHRITT = 16;
+  const lagerBox = o => (w.L.kette ? { x: o.x, y: o.y + 2, b: DEPOT_STATION, h: lagerBild().height - 2 }
+    : { x: o.x, y: o.y + GIEBEL, b: BOERSE_B, h: BOERSE_H - GIEBEL });
   $('bord-bild').append(BILD.kerstin);
   $('e-raupe-bild').append(BILD.raupe_kopf_schlaeft);
 
@@ -428,14 +465,18 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
   let zustand = 'titel', start = TEST ? 7 : Date.now(), levelNr = 0, w;
   const ergebnisse = [];
   function neueWelt(nr) {
-    const L = LEVEL[nr], z = zufall(start++);
+    const L = LEVEL()[nr], z = zufall(start++);
     const sterne = [];
     for (let i = 0; i < 70; i++) sterne.push({ x: z() * B, y: z() * H, nah: z() < .3 });
     return {
       nr, L, z, t: 0, ufo: { x: 34, y: 56, schutz: 0 }, sterne,
-      muenzen: [], augen: [], blicke: [], tresore: [], boersen: [], funken: [], zahlen: [],
+      muenzen: [], augen: [], blicke: [], tresore: [], boersen: [], funken: [], zahlen: [], reisen: [],
       laderaum: 0, verwahrt: 0, boerse: 0, boerseVerloren: 0, gestoppt: false, verlorenTreffer: 0, verlorenRaupe: 0, amEnde: 0,
       gespawnt: 0, fang: 0, gefressen: 0, bisse: 0, bissLeuchten: 0, schluss: 0, zSeit: 0,
+      // basis: Stück je Level, gesamt: dazu die neuen Aktien der Raupe. koerbe: Körbe im Laderaum, korbZahl: Körbe im Level,
+      // depotKoerbe: Körbe im Depot, antraege: Anträge an Bord, neu und neuGefangen: neue Aktien der Raupe
+      basis: L.stueck || MUENZEN, gesamt: L.stueck || MUENZEN, koerbe: 0, korbZahl: 0, depotKoerbe: 0, antraege: 0, neu: 0, neuGefangen: 0,
+      antragZeiten: (L.antrag || []).slice(), spuckZeiten: (L.spucken || []).slice(),
       raupe: L.raupe ? { aktiv: false, warte: 3, schlaeft: false, x: 0, y: 0, y0: 0, s: 0, welle: 0, phase: 0, glieder: 0, spur: [], teile: [],
         durchgaenge: 0, kaut: 0, weg: 0 } : null,
       naechstesAuge: 9, augenZahl: 0, schuesse: 0, boerseZahl: 0, trefferZahl: 0,
@@ -578,11 +619,15 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
     w.t += dt;
     w.bissLeuchten = Math.max(0, w.bissLeuchten - dt);
 
-    while (w.gespawnt < MUENZEN && w.t >= 3 + w.gespawnt * 4.8) {
-      const y = 16 + z() * 92;
-      w.muenzen.push({ x: B + 8, y, y0: y, vx: -(30 + z() * 12), phase: z() * 6.3, gefangen: false, weg: false });
+    // Takt so, dass das letzte Stück nach etwa 100 Sekunden kommt (bei 21 Stück alle 4,8 s)
+    while (w.gespawnt < w.basis && w.t >= 3 + w.gespawnt * 100.8 / w.basis) {
+      const y = 16 + z() * 92, korb = L.korb && w.gespawnt % L.korb === 2;
+      w.muenzen.push({ x: B + 8, y, y0: y, vx: korb ? -(24 + z() * 6) : -(30 + z() * 12), phase: z() * 6.3, gefangen: false, weg: false,
+        art: korb ? 'korb' : '' });
+      if (korb) { w.korbZahl++; sagen('korb', { einmal: 'korb' }); }
       w.gespawnt++;
     }
+    if (w.antragZeiten.length && w.t >= w.antragZeiten[0]) antragKommt();
     if (w.tresorZeiten.length && w.t >= w.tresorZeiten[0]) {
       w.tresorZeiten.shift();
       w.tresore.push({ x: B + 4, y: 18 + z() * 72, sperre: 0, blitz: 0 });
@@ -591,8 +636,8 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
     if (w.boerseZeiten.length && w.t >= w.boerseZeiten[0]) {
       w.boerseZeiten.shift();
       // Die Börse macht es bequem: Sie kommt ungefähr auf der Höhe des UFOs
-      const y = u.y + RUMPF_Y + 2 - BOERSE_H / 2 + (z() - .5) * 24;
-      w.boersen.push({ x: B + 4, y: Math.max(4, Math.min(H - BOERSE_H - 4, y)), sperre: 0, blitz: 0 });
+      const hoehe = lagerBild().height, y = u.y + RUMPF_Y + 2 - hoehe / 2 + (z() - .5) * 24;
+      w.boersen.push({ x: B + 4, y: Math.max(4, Math.min(H - hoehe - 4, y)), sperre: 0, blitz: 0 });
       const n = w.boerseZahl++;
       sagen('boerse', { nr: n === 0 ? 0 : 1 + (n - 1) % 2, wichtig: n === 0 });
     }
@@ -618,7 +663,7 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
     for (const m of w.muenzen) {
       if (m.gefangen) {
         const dx = sx - m.x, dy = u.y + RUMPF_Y + 1 - m.y, d = Math.hypot(dx, dy);
-        if (d < 4) { m.weg = true; w.laderaum++; KLANG.sammeln(); continue; }
+        if (d < 4) { m.weg = true; einladen(m); continue; }
         const v = Math.min(d, 130 * dt);
         m.x += dx / d * v; m.y += dy / d * v; w.fang = .15;
         continue;
@@ -627,11 +672,13 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
       m.phase += dt * 2.2;
       m.y = m.y0 + Math.sin(m.phase) * 3;
       const dy = m.y - sy;
-      if (kreisTrifftUfo(m.x, m.y, 5, boxen)) { m.weg = true; w.laderaum++; KLANG.sammeln(); }
-      else if (dy >= -2 && dy <= 36 && Math.abs(m.x - sx) <= 7 + dy * .25) m.gefangen = true;
+      const gross = m.art === 'korb' ? 3 : 0;
+      if (kreisTrifftUfo(m.x, m.y, 5 + gross, boxen)) { m.weg = true; einladen(m); }
+      else if (dy >= -2 - gross && dy <= 36 && Math.abs(m.x - sx) <= 7 + gross + dy * .25) m.gefangen = true;
       if (m.x < -10) m.weg = true;
     }
     w.muenzen = w.muenzen.filter(m => !m.weg);
+    if (L.verwaessern) spuckenSchritt();
 
     // Tresor: Berührung bringt den ganzen Laderaum in die eigene Verwahrung
     for (const tr of w.tresore) {
@@ -639,11 +686,17 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
       tr.sperre = Math.max(0, tr.sperre - dt);
       tr.blitz = Math.max(0, tr.blitz - dt);
       if (w.laderaum > 0 && !tr.sperre && boxen.some(q => ueberlappt(q, { x: tr.x, y: tr.y, b: TRESOR_B, h: TRESOR_H }))) {
-        w.verwahrt += w.laderaum;
-        w.zahlen.push({ text: '+' + w.laderaum, x: tr.x + TRESOR_B / 2, y: tr.y - 7, farbe: '#00ffcc', zeit: 1.2 });
-        w.laderaum = 0; tr.sperre = .6; tr.blitz = .3;
+        // Körbe nimmt das Register nicht, ohne Antrag (Level 3 der Aktien) trägt es nicht ein: beides bleibt im Laderaum
+        const n = w.laderaum - w.koerbe;
+        if (!n) { if (!tr.gesagt) { tr.gesagt = true; sagen('korbRegister', { wichtig: true }); } continue; }
+        if (L.antrag && !w.antraege) { if (!tr.gesagt) { tr.gesagt = true; sagen('zu', { wichtig: true }); KLANG.stoss(); } continue; }
+        if (L.antrag) w.antraege--;
+        w.verwahrt += n;
+        w.zahlen.push({ text: '+' + n, x: tr.x + TRESOR_B / 2, y: tr.y - 7, farbe: '#00ffcc', zeit: 1.2 });
+        w.laderaum = w.koerbe; tr.sperre = .6; tr.blitz = .3;
         KLANG.verwahren();
         sagen('verwahrt', { einmal: 'verwahrt' });
+        if (w.koerbe) sagen('korbRegister', { einmal: 'korbRegister' });
       }
     }
     w.tresore = w.tresore.filter(tr => tr.x > -TRESOR_B - 2);
@@ -653,16 +706,20 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
       bo.x -= 28 * dt;
       bo.sperre = Math.max(0, bo.sperre - dt);
       bo.blitz = Math.max(0, bo.blitz - dt);
-      if (w.laderaum > 0 && !w.gestoppt && !bo.sperre
-        && boxen.some(q => ueberlappt(q, { x: bo.x, y: bo.y + GIEBEL, b: BOERSE_B, h: BOERSE_H - GIEBEL }))) {
+      if (w.laderaum > 0 && !w.gestoppt && !bo.sperre && boxen.some(q => ueberlappt(q, lagerBox(bo)))) {
         w.boerse += w.laderaum;
-        w.zahlen.push({ text: '+' + w.laderaum, x: bo.x + BOERSE_B / 2, y: bo.y - 7, farbe: '#ffd54a', zeit: 1.2 });
+        const box = lagerBox(bo);
+        w.zahlen.push({ text: '+' + w.laderaum, x: box.x + box.b / 2, y: bo.y - 7, farbe: '#ffd54a', zeit: 1.2 });
+        if (L.kette) ketteBeginnen(bo, w.laderaum);
+        if (w.koerbe) sagen('korbDepot', { einmal: 'korbDepot' });
+        w.depotKoerbe += w.koerbe; w.koerbe = 0;
         w.laderaum = 0; bo.sperre = .6; bo.blitz = .3;
         KLANG.boerse();
         sagen('gutgeschrieben', { einmal: 'gutgeschrieben' });
       }
     }
-    w.boersen = w.boersen.filter(bo => bo.x > -BOERSE_B - 2);
+    w.boersen = w.boersen.filter(bo => bo.x > -lagerBild().width - 2);
+    if (L.kette) ketteSchritt(dt);
     if (L.stopp && !w.gestoppt && w.t >= L.stopp) {
       w.gestoppt = true;
       w.boerseVerloren = w.boerse;
@@ -792,13 +849,27 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
     }
   }
 
+  // Etwas ist im Laderaum angekommen: Münze, Aktie, Korb (zählt mit, merkt sich aber, dass er nur ins Depot passt) oder ein
+  // Antrag (kommt nicht in den Laderaum)
+  function einladen(m) {
+    if (m.art === 'antrag') {
+      w.antraege++;
+      ton([660, 990], { dauer: .1, art: 'triangle', laut: .06, abstand: .07 });
+      sagen('antragDa', { einmal: 'antragDa' });
+      return;
+    }
+    w.laderaum++;
+    if (m.art === 'korb') w.koerbe++;
+    if (m.neu) w.neuGefangen++;
+    KLANG.sammeln();
+  }
   // Der ganze Laderaum fliegt als Funken davon; gibt zurück, wie viele Münzen es waren
   function laderaumVerlieren(durchRaupe) {
     const u = w.ufo, n = w.laderaum;
     if (!n) return 0;
     if (durchRaupe) w.verlorenRaupe += n;
     else w.verlorenTreffer += n;
-    w.laderaum = 0;
+    w.laderaum = 0; w.koerbe = 0;
     for (let i = 0; i < Math.min(n, 10); i++) {
       const wi = w.z() * Math.PI * 2;
       w.funken.push({ x: u.x + UFO_B / 2, y: u.y + RUMPF_Y, vx: Math.cos(wi) * 60, vy: Math.sin(wi) * 60 - 20, zeit: .9 });
@@ -817,8 +888,8 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
   // Die Raupe erwischt das UFO (Kopf oder Glied): Laderaum weg, und sie frisst Flugzeit. Danach kaut sie kurz.
   function biss() {
     w.ufo.schutz = 1.6;
-    w.gefressen = Math.min(w.gefressen + BISS, DAUER - w.t);
-    w.bisse++; w.raupe.kaut = 1; w.bissLeuchten = 1.2;
+    if (!w.L.verwaessern) { w.gefressen = Math.min(w.gefressen + BISS, DAUER - w.t); w.bissLeuchten = 1.2; }
+    w.bisse++; w.raupe.kaut = 1;
     const n = laderaumVerlieren(true);
     KLANG.biss();
     if (n) sagen('bissLaderaum', { wichtig: true });
@@ -830,8 +901,8 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
     g.fillRect(x, y, b, 1); g.fillRect(x, y + h - 1, b, 1); g.fillRect(x, y, 1, h); g.fillRect(x + b - 1, y, 1, h);
   }
   // Tresor und Börse: Rahmen leuchtet, solange Münzen im Laderaum sind; kurzer heller Schein beim Abladen (nicht über dem Giebel)
-  function zielZeichnen(o, bild, farbe, leuchtet, puls, oben) {
-    const x = Math.round(o.x), y = Math.round(o.y), b = bild.width, h = bild.height;
+  function zielZeichnen(o, bild, farbe, leuchtet, puls, oben, b = bild.width) {
+    const x = Math.round(o.x), y = Math.round(o.y), h = bild.height;
     if (leuchtet) {
       g.globalAlpha = puls;
       g.fillStyle = farbe;
@@ -850,17 +921,19 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
   }
   // Raupe: hinten anfangen, damit der Kopf vorn liegt. Beine wechseln alle 6 Pixel Weg (bei „Bewegung reduzieren“ nicht),
   // beim Kauen wechselt das Maul. Schläft sie, steigen zwei Zs auf (bei „Bewegung reduzieren“ stehen sie still).
+  // Inflationsraupe (rosa) oder Verwässerungsraupe (grün, Aktien)
+  const raupenBild = n => BILD[(w.L.verwaessern ? 'vraupe_' : 'raupe_') + n];
   function raupeZeichnen() {
     const r = w.raupe;
     if (!r || !r.aktiv) return;
-    const ruhe = ruhig.matches, bein = ruhe || r.schlaeft ? 0 : ((r.weg / 6) | 0) % 2;
+    const ruhe = ruhig.matches, bein = ruhe || r.schlaeft ? 0 : ((r.weg / 6) | 0) % 2, rb = raupenBild;
     for (let k = r.teile.length - 1; k >= 0; k--) {
       const t = r.teile[k];
-      g.drawImage((k + bein) % 2 ? BILD.raupe_glied_2 : BILD.raupe_glied, Math.round(t.x) - 7, Math.round(t.y) - 7);
+      g.drawImage(rb((k + bein) % 2 ? 'glied_2' : 'glied'), Math.round(t.x) - 7, Math.round(t.y) - 7);
     }
-    let kopf = BILD.raupe_kopf;
-    if (r.schlaeft) kopf = BILD.raupe_kopf_schlaeft;
-    else if (r.kaut) kopf = ruhe || ((r.kaut * 8) | 0) % 2 ? BILD.raupe_kopf_zu : BILD.raupe_kopf;
+    let kopf = rb('kopf');
+    if (r.schlaeft) kopf = rb('kopf_schlaeft');
+    else if (r.kaut) kopf = ruhe || ((r.kaut * 8) | 0) % 2 ? rb('kopf_zu') : rb('kopf');
     const kx = Math.round(r.x), ky = Math.round(r.y);
     g.drawImage(kopf, kx - 11, ky - 17);
     if (r.schlaeft) {
@@ -878,11 +951,19 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
     g.fillRect(0, 0, B, H);
     for (const s of w.sterne) { g.fillStyle = s.nah ? '#ffffff' : '#5b7398'; g.fillRect(s.x | 0, s.y | 0, 1, 1); }
 
-    for (const tr of w.tresore) zielZeichnen(tr, BILD.tresor, '#00ffcc', w.laderaum > 0, puls, 1);
-    for (const bo of w.boersen) zielZeichnen(bo, BILD.boerse, '#ffd54a', w.laderaum > 0 && !w.gestoppt, puls, GIEBEL + 2);
+    const nimmt = w.laderaum - w.koerbe > 0 && (!w.L.antrag || w.antraege > 0);
+    for (const tr of w.tresore) zielZeichnen(tr, zielBild(), '#00ffcc', nimmt, puls, 1);
+    // Beim Depot leuchtet nur der Broker, dort lädt das UFO ab
+    for (const bo of w.boersen) zielZeichnen(bo, lagerBild(), '#ffd54a', w.laderaum > 0 && !w.gestoppt, puls, w.L.kette ? 2 : GIEBEL + 2,
+      w.L.kette ? DEPOT_STATION : BOERSE_B);
+    if (w.L.kette) ketteZeichnen();
     raupeZeichnen();
 
-    for (const m of w.muenzen) g.drawImage(BILD.muenze, Math.round(m.x - 5), Math.round(m.y - 5));
+    const ob = objektBild(), ox = ob.width >> 1, oy = ob.height >> 1;
+    for (const m of w.muenzen) {
+      const bild = m.art ? BILD[m.art] : ob;
+      g.drawImage(bild, Math.round(m.x - (bild.width >> 1)), Math.round(m.y - (bild.height >> 1)));
+    }
 
     const ux = Math.round(u.x), uy = Math.round(u.y);
     if (zustand !== 'titel' && zustand !== 'karte') {
@@ -916,7 +997,7 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
 
     for (const f of w.funken) {
       g.globalAlpha = Math.max(0, f.zeit / .9);
-      g.drawImage(BILD.muenze, Math.round(f.x - 5), Math.round(f.y - 5));
+      g.drawImage(ob, Math.round(f.x - ox), Math.round(f.y - oy));
     }
     for (const q of w.zahlen) {
       g.globalAlpha = Math.min(1, q.zeit * 2);
@@ -940,7 +1021,7 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
   function anzeigen(immer) {
     const rest = Math.max(0, Math.ceil(DAUER - w.t - w.gefressen)), zeit = `${(rest / 60) | 0}:${String(rest % 60).padStart(2, '0')}`;
     const bt = bordText(), leuchtet = w.bissLeuchten > 0;
-    const neu = [sprache, w.nr, w.laderaum, w.verwahrt, w.boerse, w.gestoppt, zeit, w.gefressen, leuchtet, tonAn, musikNr, zustand, bt.text, bt.an].join('|');
+    const neu = [sprache, w.nr, w.laderaum, w.verwahrt, w.boerse, w.gestoppt, w.gesamt, zeit, w.gefressen, leuchtet, tonAn, musikNr, zustand, bt.text, bt.an].join('|');
     if (neu === zuletzt && !immer) return;
     zuletzt = neu;
     $('laderaum').textContent = w.laderaum;
@@ -950,7 +1031,8 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
     $('w-boerse').classList.toggle('gestoppt', w.gestoppt);
     $('boerse').textContent = w.gestoppt ? T().gesperrt : w.boerse;
     $('zeit').textContent = zeit;
-    $('zeitbalken').hidden = !w.raupe;
+    $('zeitbalken').hidden = !w.raupe || !!w.L.verwaessern;
+    $('gesamt').textContent = w.gesamt;
     $('zb-rest').style.width = (rest / DAUER * 100).toFixed(2) + '%';
     $('zb-biss').style.width = (w.gefressen / DAUER * 100).toFixed(2) + '%';
     $('w-zeit').classList.toggle('gebissen', leuchtet);
@@ -985,7 +1067,7 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
     $('k-los').focus();
   }
   function kartenTexte() {
-    $('kt-nr').textContent = f(T().levelVon, { n: levelNr + 1, m: LEVEL.length });
+    $('kt-nr').textContent = f(T().levelVon, { n: levelNr + 1, m: LEVEL().length });
     $('kt-name').textContent = T().level[levelNr].name;
     $('kt-text').textContent = T().level[levelNr].karte;
   }
@@ -1038,16 +1120,21 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
     w.t = DAUER;
     w.amEnde = w.laderaum;
     w.laderaum = 0;
-    ergebnisse[levelNr] = w.verwahrt;
+    w.koerbe = 0;
+    ergebnisse[levelNr] = { v: w.verwahrt, m: w.gesamt };
     const L = w.L, v = w.verwahrt;
-    const nicht = MUENZEN - v - w.verlorenTreffer - w.verlorenRaupe - w.amEnde - w.boerseVerloren;
+    // Was in der Börse lag, ist nach dem Stopp verloren; im Depot (stoppt nie) liegt es noch. Beides ist eingesammelt.
+    const nicht = w.gesamt - v - w.verlorenTreffer - w.verlorenRaupe - w.amEnde - w.boerse;
     $('e-verwahrt').textContent = v;
     $('e-treffer').textContent = w.verlorenTreffer;
     $('e-z-boerse').hidden = !L.stopp;
     $('e-boerse').textContent = w.boerseVerloren;
+    $('e-z-depot').hidden = !(L.boerse.length && !L.stopp);
+    $('e-depot').textContent = w.boerse;
     $('e-z-raupe').hidden = !L.raupe;
     $('e-raupe-muenzen').textContent = w.verlorenRaupe;
     $('e-raupe').hidden = !L.raupe;
+    $('e-raupe-bild').replaceChildren(raupenBild('kopf_schlaeft'));
     $('e-laderaum').textContent = w.amEnde;
     $('e-verpasst').textContent = Math.max(0, nicht);
     $('e-gesamt').hidden = levelNr === 0;
@@ -1058,13 +1145,21 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
     $('k-naechstes').focus();
   }
   function bilanzTexte() {
-    const t = T(), v = w.verwahrt, letztes = levelNr === LEVEL.length - 1, summe = ergebnisse.reduce((s, x) => s + (x || 0), 0);
+    const t = T(), v = w.verwahrt, letztes = levelNr === LEVEL().length - 1, lt = t.level[levelNr];
+    const summe = ergebnisse.reduce((s, x) => s + (x ? x.v : 0), 0), alle = ergebnisse.reduce((s, x) => s + (x ? x.m : 0), 0);
+    // Zeilen, die ein Level anders sagen kann (Depot mit Körben, Dispoaktien)
+    $('e-von').textContent = f(lt.inVerwahrung || t.inVerwahrung, { m: w.gesamt });
+    $('e-depot-text').textContent = lt.bilanzDepot || t.bilanzDepot;
     $('e-titel').textContent = letztes ? t.flugBeendet : f(t.geschafft, { n: levelNr + 1 });
     // Kurz vor Schluss frisst sie nur den Rest der Zeit (Bruchteil einer Sekunde), deshalb gerundet
-    $('e-raupe-text').textContent = w.bisse ? f(t.raupeGefressen, { n: Math.round(w.gefressen) }) : t.raupeLeer;
-    $('e-satz').textContent = t.satz[v === MUENZEN ? 0 : v >= 15 ? 1 : v >= 8 ? 2 : 3];
+    $('e-raupe-text').textContent = w.L.verwaessern ? f(w.neu && w.neuGefangen >= w.neu ? t.raupeNeuAlle : t.raupeNeu, { n: w.neu, g: w.neuGefangen })
+      : w.bisse ? f(t.raupeGefressen, { n: Math.round(w.gefressen) }) : t.raupeLeer;
+    // Satz nach dem Anteil an dem, was ins Register passt (Körbe nie), Stufen wie bei 21 Münzen: alle, ab 15, ab 8. Mit heim zählt
+    // alles, was im Register oder im Depot ankam, und das Level hat eigene Sätze.
+    const heim = w.L.heim, n = heim ? v + w.boerse : v, moeglich = heim ? w.gesamt : w.gesamt - w.korbZahl, a = n / moeglich;
+    $('e-satz').textContent = (lt.satz || t.satz)[n >= moeglich ? 0 : a >= 15 / 21 ? 1 : a >= 8 / 21 ? 2 : 3];
     $('e-wissen').textContent = t.level[levelNr].wissen;
-    $('e-gesamt').textContent = f(letztes ? t.gesamtAlle : t.gesamtBisher, { n: summe, m: MUENZEN * (letztes ? LEVEL.length : levelNr + 1) });
+    $('e-gesamt').textContent = f(letztes ? t.gesamtAlle : t.gesamtBisher, { n: summe, m: alle });
     $('k-naechstes').textContent = letztes ? t.zurAufloesung : f(t.weiterZu, { n: levelNr + 2 });
     $('k-nochmal').textContent = f(t.nochmal, { n: levelNr + 1 });
   }
@@ -1086,7 +1181,8 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
     const pfote = tp >= 0 && tp < 1.2 ? stufe(PFOTE, tp)[1] : 0;
     sz.clearRect(0, 0, S.b, S.h);
     if (szeneBild.complete && szeneBild.naturalWidth) sz.drawImage(szeneBild, 0, 0);
-    sz.drawImage(BILD.tresor, 10, S.boden - BILD.tresor.height);
+    const ziel = BILD[LEVEL()[0].ziel || 'tresor'];
+    sz.drawImage(ziel, 10, S.boden - ziel.height);
     if (t < A_FALL) sz.drawImage(BILD.becher, S.bex + (pfote > 6 && tp < .6 ? pfote - 6 : 0), S.ky - 5);
     else if (t < A_FALL + .4) { const st = stufe(BECHER_FALL, t - A_FALL); sz.drawImage(BILD.becher, S.bex + st[1], S.ky - 5 + st[2]); }
     else { sz.drawImage(BILD.pfuetze, 146, S.boden - 1); sz.drawImage(BILD.becher_liegt, 153, S.boden - 5); }
@@ -1100,8 +1196,29 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
     sz.drawImage(BILD.alien, S.ax, S.boden - BILD.alien.height - BILD.alien_beine.height);
     sz.drawImage(BILD.alien_beine, S.ax, S.boden - BILD.alien_beine.height);
   }
+  // Sätze und Links der Mission: je Satz Kopf und Text, je Link Text und Ziel. Der Link auf die Crew steht fest in der Vorlage.
+  function aufloesungTexte() {
+    const t = T(), li = ([kopf, text]) => {
+      const e = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span');
+      b.textContent = kopf; s.textContent = text; e.append(b, ' ', s);
+      return e;
+    };
+    const a = ([text, ziel]) => {
+      const e = document.createElement('a');
+      e.href = ziel; e.textContent = text; e.target = '_blank'; e.rel = 'noopener'; e.className = 'mission-link';
+      return e;
+    };
+    $('a-lehren').replaceChildren(...t.lehren.map(li));
+    for (const [id, liste] of [['a-weiter', t.weiterlesen], ['a-buecher', t.buecher]]) {
+      const p = $(id);
+      p.querySelectorAll('.mission-link').forEach(e => e.remove());
+      p.firstElementChild.after(...liste.map(a));
+      p.hidden = p.querySelectorAll('a').length === 0;
+    }
+  }
   function aufloesung() {
     zustand = 'aufloesung';
+    aufloesungTexte();
     w.aZeit = 0; w.bord.liste = []; w.bord.jetzt = null;
     $('bord-vorlesen').textContent = '';
     zeigen('aufloesung');
@@ -1153,6 +1270,8 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
     $('k-sprache').lang = sprache === 'de' ? 'en' : 'de';
     if (zustand === 'karte') { kartenTexte(); ladeText(); }
     if (zustand === 'ende') bilanzTexte();
+    if (zustand === 'aufloesung') aufloesungTexte();
+    missionsKnoepfe();
     if (w.bord.jetzt) $('bord-vorlesen').textContent = meldung(w.bord.jetzt);
     anzeigen(true);
   }
@@ -1161,10 +1280,44 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
     texteSetzen();
   }
 
-  $('k-start').addEventListener('click', () => { tonBereit(); ergebnisse.length = 0; karte(0); });
+  // Titel: Bei einer Mission heißt der Knopf „Losfliegen“, bei mehreren trägt jeder den Namen seiner Mission. „Andere Mission“
+  // in der Auflösung führt zurück zum Titel.
+  function missionsKnoepfe() {
+    const mehrere = SICHTBAR.length > 1, wahl = $('missionswahl');
+    $('k-andere').hidden = !mehrere;
+    if (!mehrere) return;
+    wahl.querySelectorAll('.k-mission').forEach(e => e.remove());
+    const name = m => f(T().missionKnopf, { name: texteFuer(sprache, m).name });
+    $('k-start').textContent = name(SICHTBAR[0]);
+    for (const m of SICHTBAR.slice(1)) {
+      const k = document.createElement('button');
+      k.className = 'k-mission'; k.textContent = name(m);
+      k.addEventListener('click', () => missionStarten(m));
+      wahl.append(k);
+    }
+  }
+  function missionStarten(m) {
+    tonBereit();
+    mission = m;
+    ergebnisse.length = 0;
+    texteSetzen();
+    karte(0);
+  }
+  function zumTitel() {
+    zustand = 'titel';
+    musik.pause();
+    mission = SICHTBAR[0];
+    w = neueWelt(0);
+    texteSetzen();
+    zeigen('titel');
+    anzeigen(true);
+    $('k-start').focus();
+  }
+  $('k-start').addEventListener('click', () => missionStarten(SICHTBAR.length > 1 ? SICHTBAR[0] : mission));
+  $('k-andere').addEventListener('click', zumTitel);
   $('k-los').addEventListener('click', losfliegen);
   $('k-naechstes').addEventListener('click', () => {
-    if (levelNr < LEVEL.length - 1) karte(levelNr + 1);
+    if (levelNr < LEVEL().length - 1) karte(levelNr + 1);
     else aufloesung();
   });
   $('k-vorn').addEventListener('click', () => { ergebnisse.length = 0; karte(0); });
@@ -1192,6 +1345,71 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
     zeichnen();
     requestAnimationFrame(rahmen);
   }
+    // ---------------------------------------------------------------- Mission Aktien (bauen.py setzt diesen Teil in spiel.js ein)
+  // Verwahrkette (Level 1): Lädt das UFO am Depot ab, hüpfen die Aktien vom Broker über die Depotbank zum Zentralverwahrer. Kommen
+  // sie dort an, sagt Kerstin einmal, wessen Name jetzt im Register steht. Die Aktien zählen weiter im Depot, verloren geht nichts.
+  const HUEPFER = .7;   // Sekunden je Station
+  function ketteBeginnen(bo, n) {
+    w.reisen.push({ bo, n: Math.min(n, 3), s: 0 });
+  }
+  function ketteSchritt(dt) {
+    for (const r of w.reisen) {
+      r.s += dt / HUEPFER;
+      if (r.s >= 2 && !r.da) {
+        r.da = true;
+        r.bo.blitzEnde = .3;
+        sagen('kette', { einmal: 'kette' });
+      }
+    }
+    w.reisen = w.reisen.filter(r => r.s < 2.4 && w.boersen.includes(r.bo));
+    for (const bo of w.boersen) bo.blitzEnde = Math.max(0, (bo.blitzEnde || 0) - dt);
+  }
+  // Die kleinen Aktien hüpfen in einem Bogen über die Kettenglieder, mehrere leicht versetzt hintereinander
+  function ketteZeichnen() {
+    const bild = BILD.aktie_klein;
+    // Kurzer heller Schein am Zentralverwahrer, wenn die Aktien ankommen
+    g.fillStyle = 'rgba(255, 255, 255, .5)';
+    for (const bo of w.boersen) if (bo.blitzEnde) g.fillRect(Math.round(bo.x) + 2 * DEPOT_SCHRITT + 1, Math.round(bo.y) + 3, DEPOT_STATION - 2, lagerBild().height - 4);
+    for (const r of w.reisen) {
+      for (let i = 0; i < r.n; i++) {
+        const s = Math.max(0, Math.min(2, r.s - i * .18));
+        if (r.s - i * .18 < 0) continue;
+        const bogen = s >= 2 ? 0 : Math.sin((s % 1) * Math.PI) * 9;
+        const x = r.bo.x + DEPOT_STATION / 2 + s * DEPOT_SCHRITT - bild.width / 2, y = r.bo.y + 3 - bogen;
+        g.globalAlpha = r.s >= 2 ? Math.max(0, 1 - (r.s - 2) / .4) : 1;
+        g.drawImage(bild, Math.round(x), Math.round(y));
+      }
+    }
+    g.globalAlpha = 1;
+  }
+
+  // Antrag (Level 3, Schweizer Namenaktien): fliegt wie eine Aktie heran, kurz bevor ein Register kommt. Erst mit ihm trägt das
+  // Register ein, je Eintrag einer. Ohne Antrag bleiben die Aktien im Laderaum oder gehen als Dispoaktien ins Depot.
+  function antragKommt() {
+    w.antragZeiten.shift();
+    const y = 18 + w.z() * 88;
+    w.muenzen.push({ x: B + 8, y, y0: y, vx: -34, phase: w.z() * 6.3, gefangen: false, weg: false, art: 'antrag' });
+    sagen('antrag', { einmal: 'antrag' });
+  }
+
+  // Verwässerungsraupe (Level 3): Zu den Zeiten in L.spucken gibt sie SPUCK_ZAHL neue Aktien aus, sobald sie vor dem UFO im Bild ist.
+  // Die Gesamtzahl wächst für alle. Wer die neuen Aktien fängt und einträgt, behält seinen Anteil (Bezugsrecht), sonst wird er kleiner.
+  const SPUCK_ZAHL = 3;
+  KLANG.spucken = () => ton([300, 420, 560], { dauer: .09, art: 'triangle', laut: .06, abstand: .08 });
+  function spuckenSchritt() {
+    const r = w.raupe, u = w.ufo;
+    if (!w.spuckZeiten.length || w.t < w.spuckZeiten[0] || !r.aktiv || r.schlaeft || r.x > B - 16 || r.x < u.x + UFO_B + 40) return;
+    w.spuckZeiten.shift();
+    for (let i = 0; i < SPUCK_ZAHL; i++) {
+      const y = Math.max(14, Math.min(H - 14, r.y + (i - 1) * 14));
+      w.muenzen.push({ x: r.x - 14, y, y0: y, vx: -(40 + i * 5), phase: w.z() * 6.3, gefangen: false, weg: false, art: '', neu: true });
+    }
+    w.gesamt += SPUCK_ZAHL; w.neu += SPUCK_ZAHL;
+    w.zahlen.push({ text: '+' + SPUCK_ZAHL, x: r.x - 6, y: r.y - 24, farbe: '#3fcf6c', zeit: 1.2 });
+    KLANG.spucken();
+    sagen(w.neu === SPUCK_ZAHL ? 'spucken' : 'spuckenWieder', { wichtig: w.neu === SPUCK_ZAHL });
+  }
+
   texteSetzen();
   requestAnimationFrame(rahmen);
 
@@ -1201,11 +1419,17 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
   function autopilot() {
     const u = w.ufo, cx = u.x + UFO_B / 2, cy = u.y + RUMPF_Y;
     let ziel = null;
-    if (w.laderaum >= 3 || (w.laderaum > 0 && w.t > 95)) {
-      const ziele = [...w.tresore.map(t => ({ x: t.x, y: t.y, b: TRESOR_B, h: TRESOR_H })),
-        ...(testBoerse && !w.gestoppt ? w.boersen.map(t => ({ x: t.x, y: t.y + GIEBEL, b: BOERSE_B, h: BOERSE_H - GIEBEL })) : [])];
+    // Register nur mit Aktien (Körbe nimmt es nicht) und, wo nötig, mit Antrag; ins Depot passt alles
+    const offen = !w.L.antrag || w.antraege > 0, lad = testBoerse ? w.laderaum : offen ? w.laderaum - w.koerbe : 0;
+    if (lad >= 3 || (lad > 0 && w.t > 95)) {
+      const ziele = [...(offen && w.laderaum > w.koerbe ? w.tresore : []).map(t => ({ x: t.x, y: t.y, b: TRESOR_B, h: TRESOR_H })),
+        ...(testBoerse && !w.gestoppt ? w.boersen.map(lagerBox) : [])];
       const tr = ziele.filter(t => t.x + t.b > cx - 20).sort((a, b) => a.x - b.x)[0];
       if (tr) ziel = { x: tr.x + tr.b / 2, y: tr.y + tr.h / 2 };
+    }
+    if (!ziel && w.L.antrag && !w.antraege) {
+      const a = w.muenzen.find(q => q.art === 'antrag' && !q.gefangen && q.x > cx - 5);
+      if (a) ziel = { x: Math.min(a.x - 20, 120), y: a.y - 22 };
     }
     if (!ziel) {
       const m = w.muenzen.filter(q => !q.gefangen && q.x > cx - 5).sort((a, b) => a.x - b.x)[0];
@@ -1237,6 +1461,10 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
     // ein Auge zielt mit stehender Linie und eine Börse ist ganz im Bild (für das Prüfbild von Level 2)
     zieltBeiBoerse: () => w.augen.some(a => a.zielt && a.zielt < ZIEL_FEST && a.x < B - 20)
       && w.boersen.some(b => b.x > 4 && b.x < B - BOERSE_B - 4),
+    // Aktien auf dem Weg durch die Verwahrkette, das ganze Depot im Bild (Prüfbild)
+    kette: () => w.reisen.length > 0 && w.boersen.some(b => b.x > 4 && b.x < B - lagerBild().width - 4),
+    // neue Aktien der Verwässerungsraupe im Bild, die Raupe dahinter (Prüfbild)
+    neueAktien: () => w.muenzen.some(m => m.neu && m.x < B - 30) && w.raupe && w.raupe.aktiv,
     zielt: () => w.augen.some(a => a.zielt && a.zielt < ZIEL_FEST),
     // die Raupe ganz im Bild (für die Prüfbilder von Level 3), und der Schluss mit der schlafenden Raupe
     raupeImBild: () => w.raupe && w.raupe.aktiv && w.raupe.x < B - 30 && w.raupe.teile.length && w.raupe.teile[w.raupe.teile.length - 1].x < B - 8,
@@ -1247,7 +1475,11 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
     welt: () => w,
     zustand: () => zustand,
     sprache: () => sprache,
-    texte: () => TEXTE,
+    // Texte beider Sprachen für die laufende Mission (gemeinsame und die der Mission gemischt, wie T())
+    texte: () => ({ de: texteFuer('de', mission), en: texteFuer('en', mission) }),
+    mission: () => mission,
+    missionen: () => SICHTBAR.slice(),
+    zuMission: m => missionStarten(m),
     // Beide Sprachen gleich aufgebaut (prüft auch bauen.py), jedes data-t und data-h hat einen Text
     textePruefen() {
       const fehler = [];
@@ -1258,7 +1490,11 @@ window.SZENE = {"b":160,"h":62,"boden":54,"ax":36,"cx":110,"cy":30,"ky":40,"bex"
         for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) vergleich(a[k], b[k], pfad ? `${pfad}.${k}` : k);
       };
       vergleich(TEXTE.de, TEXTE.en, '');
-      for (const a of ['t', 'h']) for (const el of document.querySelectorAll(`[data-${a}]`)) if (typeof TEXTE.de[el.dataset[a]] !== 'string') fehler.push(`data-${a} ${el.dataset[a]} fehlt`);
+      for (const m of SICHTBAR) {
+        const t = texteFuer('de', m);
+        for (const a of ['t', 'h']) for (const el of document.querySelectorAll(`[data-${a}]`)) if (typeof t[el.dataset[a]] !== 'string') fehler.push(`${m}: data-${a} ${el.dataset[a]} fehlt`);
+        if (t.level.length !== MISSIONEN[m].length) fehler.push(`${m}: Texte für ${t.level.length} Level, im Spiel ${MISSIONEN[m].length}`);
+      }
       return fehler;
     },
     // Auflösung vorspulen (Kerstins Sätze, Miu und der Becher); szene() sagt, ob die Kulisse geladen ist
