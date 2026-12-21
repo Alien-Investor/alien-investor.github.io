@@ -25,8 +25,13 @@
     .top-nav { padding: 10px 0; font-size: 0.9em; }
     .back-links { margin-top: 40px; text-align: center; display: flex; flex-direction: column; gap: 10px; }
     footer { margin-top: 60px; padding: 20px; font-size: 0.85em; color: #666; border-top: 1px solid #222; text-align: center; }
+    .video-wrapper { display: flex; justify-content: center; margin: 2em 0; }
+    .video-container { position: relative; width: 100%; max-width: 560px; padding-bottom: 31.25%; height: 0; border: 1px solid #00ffcc; border-radius: 8px; overflow: hidden; box-shadow: 0 0 15px rgba(0, 255, 204, 0.1); }
+    @media (max-width: 600px) { .video-container { padding-bottom: 56.25%; } }
+    .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
   </style>
   <link rel="stylesheet" href="/tank-knopf.css?v=5a7d9687">
+  <link rel="stylesheet" href="/yt-zwei-klick.css">
 </head>
 <body>
   <div class="top-nav"><a href="index.html"><svg class="ai-i ai-i-links" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Zurück zur Zentrale</a></div>
@@ -55,7 +60,7 @@
       <li><strong>Work Profile verwalten:</strong> Profil einfach an/aus schalten.</li>
       <li><strong>Apps klonen:</strong> Eine App duplizieren für separaten Login und Daten.</li>
       <li><strong>Apps einfrieren (Freeze):</strong> Apps schlafen legen, um Hintergrundaktivität zu stoppen.</li>
-      <li><strong>Auto-Freeze:</strong> Reduziert Tracking/Akkuverbrauch automatisch bei Display aus.</li>
+      <li><strong>Auto-Freeze:</strong> Friert ausgewählte Apps beim Sperren des Handys automatisch wieder ein, wenn du sie über Shelter gestartet hast. Das schaltest du in Shelter erst ein.</li>
       <li><strong>File Shuttle:</strong> Dateien zwischen den Profilen hin- und herschieben.</li>
       <li><strong>Daten-Trennung:</strong> Getrennte Container für Logins und lokale Daten.</li>
     </ul>
@@ -71,12 +76,12 @@
       <li><strong>Social Media (X/TikTok/Insta):</strong> Nur im Work Profile, das bei Nichtgebrauch aus bleibt.</li>
       <li><strong>Zweitkonten:</strong> Zwei Telegram-Accounts oder E-Mail-Logins durch Klonen.</li>
       <li><strong>Banking separat:</strong> Strikte Trennung von Alltags- und Finanz-Apps.</li>
-      <li><strong>Google Play Dienste (GrapheneOS):</strong> Google-abhängige Apps konzentriert in den Work-Container bündeln.</li>
+      <li><strong>Google Play Dienste (GrapheneOS):</strong> Google-abhängige Apps in einem eigenen Bereich bündeln. Für neue Setups nimm dafür den Private Space, siehe Abschnitt 8.</li>
       <li><strong>„Big Brother Apps“:</strong> Apps mit aggressivem Tracking einkäfigen.</li>
     </ul>
 
     <h2>5. Für wen geeignet / für wen nicht</h2>
-    <p><strong>Geeignet für:</strong> Leute, die problematische Apps brauchen, aber privat sauber bleiben wollen; Nutzer von Zweitkonten; GrapheneOS-User für Google-Isolation.</p>
+    <p><strong>Geeignet für:</strong> Leute, die problematische Apps brauchen, aber privat sauber bleiben wollen; Nutzer von Zweitkonten.</p>
     <p><strong>Nicht geeignet für:</strong> Nutzer, die maximal harte Trennung wollen (hier User Profiles prüfen) oder Leute, die mehrere unabhängige Container parallel brauchen.</p>
 
     <h2>6. Vorteile und Nachteile</h2>
@@ -85,30 +90,61 @@
 
     <h2>7. GrapheneOS-spezifisch: Was ist „sinnvoll“?</h2>
     <p>
-      In der GrapheneOS-Community wird oft empfohlen: User Profiles > Work Profile für maximale Trennung. Shelter ist jedoch eine Komfortlösung für Apps, die dauerhaft Benachrichtigungen liefern sollen, ohne ständig den ganzen Nutzer zu wechseln. Viele setzen Sandboxed Google Play gezielt in Shelter ein.
+      In der GrapheneOS-Community wird oft empfohlen: User Profiles > Work Profile für maximale Trennung. Shelter ist jedoch eine Komfortlösung für Apps, die dauerhaft Benachrichtigungen liefern sollen, ohne ständig den ganzen Nutzer zu wechseln. Viele setzen Sandboxed Google Play gezielt in Shelter ein. Heute gibt es dafür auch den Private Space, siehe Abschnitt 8.
     </p>
 
-    <h2>8. Setup-Guide: Ein sinnvolles Shelter-Setup</h2>
+    <h2>8. Private Space statt Shelter?</h2>
+    <p>
+      Seit Android 15 gehört ein abgetrennter Bereich zum System: der Private Space, auf Deutsch „Vertrauliches Profil“. GrapheneOS hat ihn im Oktober 2024 ausdrücklich als Ersatz für ein Arbeitsprofil empfohlen, das eine App wie Shelter verwaltet. Die Gründe: Er ist besser ins System eingebunden, trennt besser, und keine fremde App bekommt so viel Kontrolle über das Profil.
+    </p>
+    <p><strong>Das spricht für den Private Space:</strong></p>
+    <ul>
+      <li>Du brauchst keine Zusatz-App.</li>
+      <li>Ein Tipp auf „Sperren“ stoppt alle Apps darin, auch Google Play.</li>
+      <li>Google Play kann dort in seinem eigenen Bereich laufen. Du installierst es im Private Space über den App Store von GrapheneOS. Nutzen können es nur die Apps darin.</li>
+    </ul>
+    <p><strong>Das spricht für Shelter:</strong></p>
+    <ul>
+      <li>Shelter friert einzelne Apps auf Wunsch automatisch wieder ein, wenn du dein Handy sperrst. Von Hand deaktivieren kannst du einzelne Apps auf GrapheneOS auch ohne Shelter, in der App-Info.</li>
+    </ul>
+    <p><strong>Zwei Dinge solltest du beim Private Space wissen:</strong></p>
+    <ul>
+      <li>Ab Werk sperrt er sich jedes Mal, wenn du dein Handy sperrst. Dann kommen keine Meldungen mehr. Willst du sie auch bei gesperrtem Handy, stell „Vertrauliches Profil automatisch sperren“ auf „Nur nach einem Neustart des Geräts“. Nach jedem Neustart öffnest du ihn einmal selbst.</li>
+      <li>Das VPN aus deinem Hauptprofil gilt dort nicht. Willst du eins, installierst du die VPN-App im Private Space noch einmal. Ein Arbeitsprofil mit Shelter hat ebenfalls seine eigene VPN-Einstellung.</li>
+    </ul>
+    <p>
+      <strong>Unser Rat:</strong> Fängst du auf GrapheneOS neu an, nimm den Private Space. Läuft dein Shelter schon und du nutzt das automatische Einfrieren, kannst du dabei bleiben. Für die strengste Trennung bleibt ein eigenes Nutzerprofil die beste Wahl.
+    </p>
+    <p>Wie du den Private Space einrichtest, zeigt unser Video:</p>
+    <div class="video-wrapper">
+      <div class="video-container">
+        <div class="yt2" data-yt="oLmePm8y-n8" data-title="GrapheneOS Private Space einrichten: Google Play auf Knopfdruck aus">
+          <a class="yt2-start" href="https://www.youtube.com/watch?v=oLmePm8y-n8" target="_blank" rel="noopener" aria-label="Video abspielen: GrapheneOS Private Space einrichten: Google Play auf Knopfdruck aus (lädt YouTube)"><img src="/video-vorschau/oLmePm8y-n8.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+          <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+        </div>
+      </div>
+    </div>
+
+    <h2>9. Setup-Guide: Ein sinnvolles Shelter-Setup</h2>
     <ol>
       <li>Shelter via F-Droid installieren.</li>
       <li>Work Profile in Shelter erstellen.</li>
       <li>Apps klonen oder im Work Profile neu installieren.</li>
       <li>Permissions minimieren (Kontakte im Work Profile leer lassen).</li>
       <li>Freeze für Apps nutzen, die nicht ständig laufen müssen.</li>
-      <li>Shortcut für schnelles An/Aus des Work Profiles anlegen.</li>
     </ol>
 
-    <h2>9. Risiken & typische Fallstricke</h2>
+    <h2>10. Risiken & typische Fallstricke</h2>
     <p>
-      Shelter ist kein Unsichtbarkeitsmantel. Tracking im Work Profile bleibt Tracking. Da Shelter Admin-Rechte braucht, muss die App aus vertrauenswürdiger Quelle kommen. Bei Deinstallation immer erst das Profil über die App entfernen.
+      Shelter ist kein Unsichtbarkeitsmantel. Tracking im Work Profile bleibt Tracking. Da Shelter Admin-Rechte braucht, muss die App aus vertrauenswürdiger Quelle kommen. Willst du Shelter entfernen, sichere zuerst deine Daten aus dem Arbeitsprofil, denn sie gehen dabei verloren. Lösch dann das Arbeitsprofil in den Android-Einstellungen und deinstalliere danach die App.
     </p>
 
-    <h2>10. Fazit</h2>
+    <h2>11. Fazit</h2>
     <p>
-      Shelter ist ein praktisches Werkzeug, um Apps einzukäfigen. Es bietet getrennte Daten und einen schnellen Aus-Schalter. Für GrapheneOS ist es eine Komfortlösung; für maximale Isolation bleibt das User Profile der Goldstandard.
+      Shelter ist ein praktisches Werkzeug, um Apps einzukäfigen. Es bietet getrennte Daten und einen schnellen Aus-Schalter. Für GrapheneOS ist es eine Komfortlösung; für maximale Isolation bleibt das User Profile der Goldstandard. Fängst du auf GrapheneOS neu an, nimm besser den Private Space.
     </p>
 
-    <h2>11. Best-Practices-Checkliste (kurz und hart)</h2>
+    <h2>12. Best-Practices-Checkliste (kurz und hart)</h2>
     <ul>
       <li>Nur Trennungs-Apps ins Work Profile.</li>
       <li>Kontakte im Work Profile leer halten.</li>
@@ -185,5 +221,6 @@
     <p class="aff-hinweis" style="font-size:0.8em; color:#888; margin-top:10px;">* Affiliate-Link (Werbung): Wenn du ihn nutzt, erhalte ich eine Vergütung.</p>
   </footer>
   <script src="/lang-switcher.js"></script>
+  <script src="/yt-zwei-klick.js" defer></script>
 </body>
 </html>
