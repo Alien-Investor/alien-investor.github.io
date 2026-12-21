@@ -2,13 +2,14 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <title>⚰️ Service Corporation International (SCI) – Die Industrialisierung der Endlichkeit | Alien Investor</title>
+  <title>Service Corporation International (SCI) – Der Tod ist sicher, das Wachstum nicht | Alien Investor</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Aktienanalyse SCI (Service Corporation International): Wie der Marktführer im Deathcare-Sektor demografische Zwangsläufigkeit in Cashflow verwandelt.">
+  <meta name="description" content="Aktienanalyse Service Corporation International (SCI) nach den Q3-Zahlen 2026: gesenkte Prognose, KGV 18,7, 5,2 Mrd. USD Schulden, 17 Mrd. USD Vorsorge-Backlog und weniger Bestattungen. Einordnung aus Eigentümer-Sicht.">
+  <link rel="alternate" hreflang="en" href="/en/sci-aktienanalyse.html">
   <style>
     body { background-color: #000; color: #fff; font-family: Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: auto; padding: 0 15px 20px 15px; }
     h1, h2, h3 { color: #00ffcc; }
-    h1 { margin-top: 40px; text-align: center; }
+    h1 { margin-top: 40px; text-align: center; overflow-wrap: break-word; hyphens: auto; }
     a { color: #00ffcc; text-decoration: none; transition: all 0.2s ease; }
     a:hover { color: #fff; text-shadow: 0 0 8px #00ffcc; }
     code { background-color: #111; padding: 0.2em 0.4em; border-radius: 4px; color: #0f0; font-family: monospace; }
@@ -16,8 +17,6 @@
     .byline { margin-top: -0.8em; margin-bottom: 2em; color: #ccc; font-style: italic; text-align: center; }
     blockquote { border-left: 3px solid #00ffcc; margin: 2em 0; padding: 0.5em 1em; color: #ddd; background: #050505; font-style: italic; }
     .box { border: 1px solid #00ffcc; background: #050505; padding: 1.5em; border-radius: 8px; margin: 2em 0; box-shadow: 0 0 10px rgba(0, 255, 204, 0.1); }
-    .recommendation-box { margin: 2em 0; padding: 1em; border: 1px dashed #00ffcc; border-radius: 8px; text-align: center; background-color: #050505; }
-    .recommendation-box h3 { margin-top: 0; font-size: 1.1em; color: #00ffcc; }
     .like-button { margin: 3em 0; display: flex; align-items: center; justify-content: center; gap: 1em; }
     .like-button button { background: #000; color: #00ffcc; border: 1px solid #00ffcc; padding: 0.6em 1.2em; border-radius: 8px; cursor: pointer; font-weight: bold; transition: all 0.2s ease; }
     .like-button button:hover { background: #00ffcc; color: #000; box-shadow: 0 0 15px #00ffcc; }
@@ -27,6 +26,175 @@
     footer { margin-top: 60px; padding: 20px; font-size: 0.85em; color: #666; border-top: 1px solid #222; text-align: center; }
     ul { padding-left: 1.2em; }
     li { margin-bottom: 0.5em; }
+
+    /* Analyzer Screenshot */
+    .analyzer-img { width: 100%; border-radius: 8px; border: 1px solid #1a1a1a; margin: 1.5em 0; display: block; cursor: zoom-in; transition: border-color 0.2s; }
+    .analyzer-img:hover { border-color: #00ffcc; }
+    .img-caption { font-size: 0.82em; color: #666; text-align: center; margin-top: -1em; margin-bottom: 1.5em; font-style: italic; }
+    .img-caption .zoom-hint { color: #00ffcc; opacity: 0.5; font-style: normal; font-size: 0.9em; }
+
+    /* Kennzahlen-Tabelle */
+    .kpi-table { width: 100%; border-collapse: collapse; margin: 1.5em 0; font-size: 0.95em; }
+    .kpi-table th { background: #050505; color: #00ffcc; border-bottom: 1px solid #00ffcc; padding: 8px 12px; text-align: left; }
+    .kpi-table td { padding: 7px 12px; border-bottom: 1px solid #111; }
+    .kpi-table tr:last-child td { border-bottom: none; }
+    .kpi-table .val { color: #00ffcc; font-weight: bold; font-family: monospace; }
+
+    /* Ampel Scorecard */
+    .ampel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 1.5em 0; }
+    @media (max-width: 480px) { .ampel-grid { grid-template-columns: 1fr; } }
+    .ampel-item { background: #050505; border: 1px solid #1a1a1a; border-radius: 6px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; }
+    .ampel-item .label { font-size: 0.88em; color: #ccc; }
+    .ampel-item .value { font-family: monospace; font-size: 0.9em; color: #fff; margin: 0 8px; }
+    .badge { font-size: 0.72em; font-weight: bold; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+    .badge-gut      { background: #003d1a; color: #00cc66; border: 1px solid #00cc66; }
+    .badge-stark    { background: #003d1a; color: #00ff88; border: 1px solid #00ff88; }
+    .badge-negativ  { background: #3d0000; color: #ff4444; border: 1px solid #ff4444; }
+    .badge-teuer    { background: #3d2000; color: #ffaa00; border: 1px solid #ffaa00; }
+    .badge-gering   { background: #1a1a00; color: #cccc00; border: 1px solid #cccc00; }
+    .badge-rueck    { background: #001a3d; color: #44aaff; border: 1px solid #44aaff; }
+    .badge-na       { background: #1a1a1a; color: #888; border: 1px solid #444; }
+
+    /* Wettbewerber-Tabelle */
+    .comp-table { width: 100%; border-collapse: collapse; margin: 1.5em 0; font-size: 0.9em; }
+    .comp-table th { background: #050505; color: #00ffcc; border-bottom: 1px solid #00ffcc; padding: 8px 10px; text-align: left; font-size: 0.85em; }
+    .comp-table td { padding: 8px 10px; border-bottom: 1px solid #111; }
+    .comp-table .highlight { color: #00ffcc; font-weight: bold; }
+    .comp-table tr:last-child td { border-bottom: none; }
+
+    /* Chart Container */
+    .chart-wrap { background: #050505; border: 1px solid #1a1a1a; border-radius: 8px; padding: 1.5em 1em 1em 1em; margin: 1.5em 0; overflow-x: auto; }
+    .chart-title { font-size: 0.85em; color: #888; text-align: center; margin-bottom: 0.8em; font-family: monospace; letter-spacing: 1px; text-transform: uppercase; }
+    .chart-legend { display: flex; gap: 1.5em; justify-content: center; margin-top: 0.8em; font-size: 0.8em; color: #aaa; }
+    .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+    /* AKTIE-SCI-CSS-ANFANG (erzeugt von ~/Skripte/website-grafik, nicht von Hand ändern) */
+    .sc-hero { display:block; width:100%; max-width:720px; height:auto; margin:0 auto 1.6em; overflow:visible; }
+    .sc-linien { filter:drop-shadow(0 0 3px rgba(0,255,204,0.4)); }
+    .sc-linien path { fill:none; stroke:#00ffcc; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .sc-linien .sc-voll { fill:#04110f; }
+    .sc-erde { fill:url(#sc-erde); }
+    .sc-mond { fill:#1d2f33; stroke:#c8d4dc; stroke-width:1.2; opacity:.75; }
+    .sc-linien .sc-stein { stroke:#c8d4dc; stroke-width:1.8; fill:#0a1517; }
+    .sc-linien .sc-baum { stroke:#2c7d76; }
+    .sc-linien .sc-krone { stroke:#2c7d76; fill:#061a17; }
+    .sc-linien .sc-glocke { stroke:#ffcc44; stroke-width:1.6; fill:#3a2b05; }
+    .sc-linien .sc-glas { stroke:#c8d4dc; stroke-width:1.8; }
+    .sc-linien .sc-uhr { stroke:#c8d4dc; stroke-width:1.6; }
+    .sc-gras path { fill:none; stroke:#2c7d76; stroke-width:1.1; stroke-linecap:round; }
+    .sc-glanz { fill:none; stroke:#fff; stroke-width:1.4; stroke-linecap:round; opacity:.28; }
+    .sc-sand { fill:#ffcc44; opacity:.9; transform-box:fill-box; transform-origin:50% 100%; }
+    .sc-so-a { transform:scaleY(0); }
+    .sc-so-b { transform:scaleY(.86); }
+    .sc-su-b { transform:scaleY(.3); }
+    .sc-fenster { fill:#ffd873; stroke:#ffcc44; stroke-width:1.2; filter:drop-shadow(0 0 5px rgba(255,204,68,0.8)); }
+    .sc-muenze { fill:#3a2b05; stroke:#ffcc44; stroke-width:1.6; }
+    .sc-a0, .sc-a1, .sc-a2, .sc-a3, .sc-a4, .sc-a5, .sc-a6, .sc-a7 { opacity:0; }
+    .sc-deckel-a path, .sc-deckel-b path { fill:#1c2b2e; stroke:#c8d4dc; stroke-width:1.6; }
+    .sc-deckel-a { transform-origin:172px 174px; transform:rotate(62deg); }
+    .sc-deckel-b { transform-origin:260px 174px; }
+    .sc-schloss { filter:drop-shadow(0 0 4px rgba(0,255,204,0.6)); }
+    .sc-buegel { fill:none; stroke:#00ffcc; stroke-width:2; }
+    .sc-koerper { fill:#00ffcc; }
+    .sc-schein { fill:url(#sc-warm); }
+    .sc-gehaeuse { fill:#1a1503; stroke:#ffcc44; stroke-width:1.3; stroke-linejoin:round; }
+    .sc-flamme { fill:#ffe08a; }
+    .sc-stock { stroke:#c8d4dc; stroke-width:1.8; stroke-linecap:round; }
+    .sc-wimpel { fill:#00ffcc; stroke:#00ffcc; stroke-width:1.2; stroke-linejoin:round; }
+    .sc-holz { fill:none; stroke:#b98a52; stroke-width:2; stroke-linecap:round; }
+    .sc-tuch { fill:none; stroke:#ff8844; stroke-width:3.4; stroke-linecap:round; }
+    .sc-leib { fill:none; stroke:#3db86a; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+    .sc-krawatte path { fill:#ff3344; stroke:#7a0d18; stroke-width:.5; stroke-linejoin:round; }
+    .sc-becher { fill:rgba(0,255,204,0.18); stroke:#00ffcc; stroke-width:1.1; stroke-linejoin:round; stroke-linecap:round; }
+    .sc-steht, .sc-imufo, .sc-strahl { opacity:0; }
+    .sc-flug { transform:translate(520px,52px) scale(0.72); }
+    .sc-ufo { filter:drop-shadow(0 0 7px rgba(0,255,204,0.55)); }
+    @media (prefers-reduced-motion: no-preference) {
+      .sc-linien path[pathLength] { stroke-dasharray:1 2; animation:sc-zeichnen 1s ease-out both; }
+      @keyframes sc-zeichnen { 0% { stroke-dashoffset:1.02; opacity:0; } 8% { opacity:1; } 100% { stroke-dashoffset:0; opacity:1; } }
+      @keyframes sc-ein { from { opacity:0; } to { opacity:1; } }
+      @keyframes sc-aus { from { opacity:1; } to { opacity:0; } }
+      @keyframes sc-flirren { 0% { opacity:0; } 20% { opacity:.9; } 40% { opacity:.25; } 60% { opacity:1; } 80% { opacity:.45; } 100% { opacity:.8; } }
+      .sc-gras, .sc-mond { animation:sc-ein .8s ease-out 0.70s both; }
+      .sc-erde { animation:sc-ein .6s ease-out 0.20s both; }
+      .sc-mond { animation-name:sc-mond; }
+      .sc-glanz, .sc-deckel-a path, .sc-deckel-b path { animation:sc-ein .4s ease-out 1.40s both; }
+      .sc-imufo { animation:sc-aus .25s ease-in 2.50s both; }
+      .sc-strahl { animation:sc-strahl 1.1s ease-out 2.30s both; }
+      .sc-steht { animation:sc-steht 3.80s linear 2.50s both; }
+      .sc-fahne { transform-origin:384px 193.3px; animation:sc-stecken .45s ease-out 3.30s both; }
+      .sc-deckel-b { animation:sc-zu .4s ease-in 5.40s both; }
+      .sc-schloss { transform-box:fill-box; transform-origin:center; animation:sc-plopp .4s ease-out 5.75s both; }
+      .sc-stuhl { transform-origin:0 0; animation:sc-klappen .45s ease-out 5.70s both; }
+      .sc-liegt { animation:sc-ein .25s ease-out 6.10s both; }
+      .sc-antl { transform-origin:10.300px 3px; animation:sc-wackl .7s ease-in-out 6.40s 2; }
+      .sc-antr { transform-origin:25.700px 3px; animation:sc-wackr .7s ease-in-out 6.40s 2; }
+      .sc-so-b { animation:sc-sob 4s linear 5.70s both; }
+      .sc-su-b { animation:sc-sub 4s linear 5.70s both; }
+      .sc-so-a { animation:sc-soa 1.70s linear 5.90s both; }
+      .sc-su-a { animation:sc-sua 1.70s linear 5.90s both; }
+      .sc-schein, .sc-flamme { animation:sc-ein .5s ease-out 7.60s both; }
+      .sc-gehaeuse { animation:sc-ein .5s ease-out 1.10s both; }
+      .sc-deckel-a { animation:sc-auf .4s ease-out 7.90s both; }
+      .sc-fenster { animation:sc-fenster .7s ease-out 9.00s both; }
+      .sc-n0 { animation:sc-rein0 .75s linear 3.90s both; }
+      .sc-n1 { animation:sc-rein1 .75s linear 4.01s both; }
+      .sc-n2 { animation:sc-rein2 .75s linear 4.12s both; }
+      .sc-n3 { animation:sc-rein3 .75s linear 4.23s both; }
+      .sc-n4 { animation:sc-rein4 .75s linear 4.34s both; }
+      .sc-n5 { animation:sc-rein5 .75s linear 4.45s both; }
+      .sc-n6 { animation:sc-rein6 .75s linear 4.56s both; }
+      .sc-n7 { animation:sc-rein7 .75s linear 4.67s both; }
+      .sc-a0 { animation:sc-raus0 .8s linear 8.90s both; }
+      .sc-a1 { animation:sc-raus1 .8s linear 8.80s both; }
+      .sc-a2 { animation:sc-raus2 .8s linear 8.70s both; }
+      .sc-a3 { animation:sc-raus3 .8s linear 8.60s both; }
+      .sc-a4 { animation:sc-raus4 .8s linear 8.50s both; }
+      .sc-a5 { animation:sc-raus5 .8s linear 8.40s both; }
+      .sc-a6 { animation:sc-raus6 .8s linear 8.30s both; }
+      .sc-a7 { animation:sc-raus7 .8s linear 8.20s both; }
+      .sc-flug { animation:sc-flug 3.00s linear 1.40s both; }
+      @keyframes sc-mond { from { opacity:0; } to { opacity:.75; } }
+      @keyframes sc-strahl { 0% { opacity:0; } 20% { opacity:.9; } 75% { opacity:.9; } 100% { opacity:0; } }
+      @keyframes sc-steht { 0% { opacity:0; transform:translateY(-104px); } 6% { opacity:1; } 18% { transform:none; } 95% { opacity:1; transform:none; } 100% { opacity:0; transform:translateX(20px); } }
+      @keyframes sc-stecken { 0% { opacity:0; transform:translateY(-26px); } 60% { opacity:1; transform:translateY(3px); } 80% { transform:rotate(5deg); } 100% { opacity:1; transform:none; } }
+      @keyframes sc-zu { 0% { transform:rotate(62deg); } 100% { transform:none; } }
+      @keyframes sc-auf { from { transform:none; } to { transform:rotate(62deg); } }
+      @keyframes sc-plopp { 0% { opacity:0; transform:scale(.3); } 65% { opacity:1; transform:scale(1.25); } 100% { opacity:1; transform:none; } }
+      @keyframes sc-klappen { 0% { opacity:0; transform:scale(.25,.1); } 60% { opacity:1; transform:scale(1.05,1.1); } 100% { opacity:1; transform:none; } }
+      @keyframes sc-sob { from { transform:none; } to { transform:scaleY(.86); } }
+      @keyframes sc-sub { from { transform:scaleY(0); } to { transform:scaleY(.3); } }
+      @keyframes sc-soa { from { transform:scaleY(.35); } to { transform:scaleY(0); } }
+      @keyframes sc-sua { from { transform:scaleY(.75); } to { transform:none; } }
+      @keyframes sc-fenster { from { fill:#0b1618; filter:none; } to { fill:#ffd873; } }
+      @keyframes sc-wackl { 50% { transform:rotate(-12deg); } }
+      @keyframes sc-wackr { 50% { transform:rotate(12deg); } }
+      @keyframes sc-rein0 { 0% { opacity:0; transform:translate(161px,-46px); } 8% { opacity:1; } 25% { transform:translate(113px,-81px); } 50% { transform:translate(53px,-84px); } 72% { transform:translate(9px,-50px); } 100% { opacity:1; transform:none; } }
+      @keyframes sc-rein1 { 0% { opacity:0; transform:translate(152px,-46px); } 8% { opacity:1; } 25% { transform:translate(106px,-81px); } 50% { transform:translate(50px,-84px); } 72% { transform:translate(0px,-50px); } 100% { opacity:1; transform:none; } }
+      @keyframes sc-rein2 { 0% { opacity:0; transform:translate(143px,-46px); } 8% { opacity:1; } 25% { transform:translate(100px,-81px); } 50% { transform:translate(47px,-84px); } 72% { transform:translate(-9px,-50px); } 100% { opacity:1; transform:none; } }
+      @keyframes sc-rein3 { 0% { opacity:0; transform:translate(156px,-38px); } 8% { opacity:1; } 25% { transform:translate(110px,-73px); } 50% { transform:translate(52px,-76px); } 72% { transform:translate(4px,-42px); } 100% { opacity:1; transform:none; } }
+      @keyframes sc-rein4 { 0% { opacity:0; transform:translate(148px,-38px); } 8% { opacity:1; } 25% { transform:translate(103px,-73px); } 50% { transform:translate(49px,-76px); } 72% { transform:translate(-4px,-42px); } 100% { opacity:1; transform:none; } }
+      @keyframes sc-rein5 { 0% { opacity:0; transform:translate(161px,-30px); } 8% { opacity:1; } 25% { transform:translate(113px,-65px); } 50% { transform:translate(53px,-68px); } 72% { transform:translate(9px,-34px); } 100% { opacity:1; transform:none; } }
+      @keyframes sc-rein6 { 0% { opacity:0; transform:translate(152px,-30px); } 8% { opacity:1; } 25% { transform:translate(106px,-65px); } 50% { transform:translate(50px,-68px); } 72% { transform:translate(0px,-34px); } 100% { opacity:1; transform:none; } }
+      @keyframes sc-rein7 { 0% { opacity:0; transform:translate(143px,-30px); } 8% { opacity:1; } 25% { transform:translate(100px,-65px); } 50% { transform:translate(47px,-68px); } 72% { transform:translate(-9px,-34px); } 100% { opacity:1; transform:none; } }
+      @keyframes sc-raus0 { 0% { opacity:1; transform:none; } 30% { transform:translate(9px,-60px); } 55% { transform:translate(-40px,-70px); } 90% { opacity:1; } 100% { opacity:0; transform:translate(-81px,-6px); } }
+      @keyframes sc-raus1 { 0% { opacity:1; transform:none; } 30% { transform:translate(0px,-60px); } 55% { transform:translate(-45px,-70px); } 90% { opacity:1; } 100% { opacity:0; transform:translate(-90px,-6px); } }
+      @keyframes sc-raus2 { 0% { opacity:1; transform:none; } 30% { transform:translate(-9px,-60px); } 55% { transform:translate(-50px,-70px); } 90% { opacity:1; } 100% { opacity:0; transform:translate(-99px,-6px); } }
+      @keyframes sc-raus3 { 0% { opacity:1; transform:none; } 30% { transform:translate(4px,-52px); } 55% { transform:translate(-43px,-62px); } 90% { opacity:1; } 100% { opacity:0; transform:translate(-86px,2px); } }
+      @keyframes sc-raus4 { 0% { opacity:1; transform:none; } 30% { transform:translate(-4px,-52px); } 55% { transform:translate(-47px,-62px); } 90% { opacity:1; } 100% { opacity:0; transform:translate(-94px,2px); } }
+      @keyframes sc-raus5 { 0% { opacity:1; transform:none; } 30% { transform:translate(9px,-44px); } 55% { transform:translate(-40px,-54px); } 90% { opacity:1; } 100% { opacity:0; transform:translate(-81px,10px); } }
+      @keyframes sc-raus6 { 0% { opacity:1; transform:none; } 30% { transform:translate(0px,-44px); } 55% { transform:translate(-45px,-54px); } 90% { opacity:1; } 100% { opacity:0; transform:translate(-90px,10px); } }
+      @keyframes sc-raus7 { 0% { opacity:1; transform:none; } 30% { transform:translate(-9px,-44px); } 55% { transform:translate(-50px,-54px); } 90% { opacity:1; } 100% { opacity:0; transform:translate(-99px,10px); } }
+      @keyframes sc-flug { 0.0%{transform:translate(740.0px,-50.0px) rotate(0.0deg) scale(0.72)}3.3%{transform:translate(728.5px,-46.3px) rotate(-4.4deg) scale(0.72)}6.7%{transform:translate(697.6px,-36.4px) rotate(-7.7deg) scale(0.72)}10.0%{transform:translate(652.9px,-22.0px) rotate(-9.9deg) scale(0.72)}13.3%{transform:translate(599.9px,-5.0px) rotate(-11.0deg) scale(0.72)}16.7%{transform:translate(544.1px,13.0px) rotate(-11.0deg) scale(0.72)}20.0%{transform:translate(491.1px,30.0px) rotate(-9.9deg) scale(0.72)}23.3%{transform:translate(446.4px,44.4px) rotate(-7.7deg) scale(0.72)}26.7%{transform:translate(415.5px,54.3px) rotate(-4.4deg) scale(0.72)}30.0%{transform:translate(404.0px,58.0px) rotate(-0.6deg) scale(0.72)}33.3%{transform:translate(404.0px,58.0px) rotate(0.0deg) scale(0.72)}36.7%{transform:translate(404.0px,58.0px) rotate(0.0deg) scale(0.72)}40.0%{transform:translate(404.0px,58.0px) rotate(-0.0deg) scale(0.72)}43.3%{transform:translate(404.0px,58.0px) rotate(0.0deg) scale(0.72)}46.7%{transform:translate(404.0px,58.0px) rotate(0.0deg) scale(0.72)}50.0%{transform:translate(404.0px,58.0px) rotate(0.0deg) scale(0.72)}53.3%{transform:translate(404.0px,58.0px) rotate(0.0deg) scale(0.72)}56.7%{transform:translate(404.0px,58.0px) rotate(0.0deg) scale(0.72)}60.0%{transform:translate(404.0px,58.0px) rotate(0.0deg) scale(0.72)}63.3%{transform:translate(404.0px,58.0px) rotate(0.0deg) scale(0.72)}66.7%{transform:translate(404.0px,58.0px) rotate(0.2deg) scale(0.72)}70.0%{transform:translate(407.2px,57.8px) rotate(1.2deg) scale(0.72)}73.3%{transform:translate(416.1px,57.4px) rotate(2.2deg) scale(0.72)}76.7%{transform:translate(429.1px,56.7px) rotate(2.9deg) scale(0.72)}80.0%{transform:translate(444.8px,55.9px) rotate(3.3deg) scale(0.72)}83.3%{transform:translate(462.0px,55.0px) rotate(3.5deg) scale(0.72)}86.7%{transform:translate(479.2px,54.1px) rotate(3.3deg) scale(0.72)}90.0%{transform:translate(494.9px,53.3px) rotate(2.9deg) scale(0.72)}93.3%{transform:translate(507.9px,52.6px) rotate(2.2deg) scale(0.72)}96.7%{transform:translate(516.8px,52.2px) rotate(1.2deg) scale(0.72)}100.0%{transform:translate(520.0px,52.0px) rotate(0.0deg) scale(0.72)} }
+      .sc-lichter circle { animation:sc-blink 1.2s ease-in-out 7; }
+      .sc-lichter circle:nth-child(2) { animation-delay:0.15s; }
+      .sc-lichter circle:nth-child(3) { animation-delay:0.30s; }
+      .sc-lichter circle:nth-child(4) { animation-delay:0.45s; }
+      .sc-lichter circle:nth-child(5) { animation-delay:0.60s; }
+      .sc-lichter circle:nth-child(6) { animation-delay:0.75s; }
+      .sc-lichter circle:nth-child(7) { animation-delay:0.90s; }
+      @keyframes sc-blink { 50% { opacity:.2; } }
+    }
+    /* AKTIE-SCI-CSS-ENDE */
   </style>
   <link rel="stylesheet" href="/tank-knopf.css?v=5a7d9687">
 </head>
@@ -36,232 +204,480 @@
     <a href="index.html"><svg class="ai-i ai-i-links" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Zurück zur Zentrale</a>
   </div>
 
-  <h1>Service Corporation International (SCI) – Die Industrialisierung der Endlichkeit</h1>
-  <p class="byline"><em>von Alien Investor – Stand: Dezember 2025</em></p>
+  <h1>Service Corporation <span style="hyphens:none; -webkit-hyphens:none;">International</span> (SCI)<br><span style="font-size:0.6em; color:#aaa;">Der Tod ist sicher, das Wachstum nicht</span></h1>
+  <p class="byline"><em>von Alien Investor – Stand: 21. Dezember 2026, nach den Zahlen zum dritten Quartal (ersetzt die Analyse vom Dezember 2025)</em></p>
+  <!-- AKTIE-SCI-ANFANG -->
+  <svg class="sc-hero" viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animierte Grafik: Ein Alien steigt aus seinem UFO, steckt auf einem ruhigen Friedhofshügel ein Fähnchen und zahlt seine Bestattung im Voraus. Die Münzen landen in einem verschlossenen Glas mit Sanduhr, das Alien legt sich in einen Liegestuhl. An einem zweiten Glas ist die Sanduhr abgelaufen, eine Laterne geht an, und erst jetzt wandern die Münzen daraus zur Kapelle.">
+    <defs><radialGradient id="sc-haut" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#3db86a"/><stop offset=".7" stop-color="#1a6635"/><stop offset="1" stop-color="#0a2016"/></radialGradient><linearGradient id="sc-rumpf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7474"/><stop offset=".5" stop-color="#2a3a3c"/><stop offset="1" stop-color="#0d1616"/></linearGradient><radialGradient id="sc-glas" cx="50%" cy="85%" r="80%"><stop offset="0" stop-color="#5fffe0" stop-opacity=".5"/><stop offset=".6" stop-color="#14413c" stop-opacity=".75"/><stop offset="1" stop-color="#0a1a1e" stop-opacity=".85"/></radialGradient><linearGradient id="sc-strahl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fffe8" stop-opacity=".55"/><stop offset="1" stop-color="#00ffcc" stop-opacity=".06"/></linearGradient><linearGradient id="sc-boden" gradientUnits="userSpaceOnUse" x1="0" x2="288" y1="0" y2="0"><stop offset="0" stop-color="#00ffcc" stop-opacity="0"/><stop offset=".4" stop-color="#00ffcc" stop-opacity=".5"/><stop offset="1" stop-color="#00ffcc" stop-opacity=".5"/></linearGradient><linearGradient id="sc-erde" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="172" y2="246"><stop offset="0" stop-color="#0a2a25"/><stop offset="1" stop-color="#0a2a25" stop-opacity="0"/></linearGradient><radialGradient id="sc-warm"><stop offset="0" stop-color="#ffcc44" stop-opacity=".55"/><stop offset="1" stop-color="#ffcc44" stop-opacity="0"/></radialGradient></defs>
+    <path class="sc-mond" d="M196 30A19 19 0 1 0 214 58A15.500 15.500 0 0 1 196 30Z"/>
+    <path d="M0 228.5H288" stroke="url(#sc-boden)" stroke-width="1.500"/>
+    <path class="sc-erde" d="M286 228C350 228 366 184 446 178C520 172 590 178 640 192V250H286Z"/><g class="sc-linien"><path pathLength="1" d="M286 228C350 228 366 184 446 178C520 172 590 178 640 192" style="animation-delay:0.20s"/><path class="sc-stein" pathLength="1" d="M499 176.7V158.7A9 9 0 0 1 517 158.7V176.7" style="animation-delay:0.70s"/><path class="sc-stein" pathLength="1" d="M504 160.7H512M504 164.7H512" style="animation-delay:1.00s"/><path class="sc-stein" pathLength="1" d="M537 178.1V160.1A9 9 0 0 1 555 160.1V178.1" style="animation-delay:0.85s"/><path class="sc-stein" pathLength="1" d="M542 162.1H550M542 166.1H550" style="animation-delay:1.15s"/><path class="sc-baum" pathLength="1" d="M599 184.6Q601 167.6 598 153.6M605 184.6Q604 165.6 608 151.6" style="animation-delay:0.50s"/><path class="sc-krone" pathLength="1" d="M582 157.6Q568 145.6 580 131.6Q582 111.6 603 111.6Q624 111.6 626 131.6Q637 145.6 623 157.6Q602 165.6 582 157.6Z" style="animation-delay:0.70s"/></g><g class="sc-gras"><path d="M352 209.5q-2-5-4-7M352 209.5q1-6 3-9"/><path d="M464 176.8q-2-5-4-7M464 176.8q1-6 3-9"/><path d="M528 176.1q-2-5-4-7M528 176.1q1-6 3-9"/><path d="M574 179.6q-2-5-4-7M574 179.6q1-6 3-9"/><path d="M624 187.9q-2-5-4-7M624 187.9q1-6 3-9"/></g>
+    <g class="sc-laterne"><circle class="sc-schein" cx="491" cy="168.8" r="17"/><path class="sc-gehaeuse" d="M487 175.8V165.8L491 161.8L495 165.8V175.8Z"/><path class="sc-flamme" d="M491 173.8q-2.500-2.500 0-6.500q2.500 4 0 6.500Z"/></g>
+    <g class="sc-linien"><path class="sc-voll" pathLength="1" d="M30 228V172L64.0 146L98 172V228Z" style="animation-delay:0.20s"/><path pathLength="1" d="M24 176L64.0 142L104 176" style="animation-delay:0.40s"/><path class="sc-voll" pathLength="1" d="M53.0 148V118H75.0V148" style="animation-delay:0.50s"/><path class="sc-voll" pathLength="1" d="M49.0 118L64.0 94L79.0 118Z" style="animation-delay:0.60s"/><path class="sc-glocke" pathLength="1" d="M59.0 137Q60.0 126 64.0 126Q68.0 126 69.0 137ZM64.0 137v2.500" style="animation-delay:0.80s"/><path pathLength="1" d="M54.0 228V204A10 10 0 0 1 74.0 204V228" style="animation-delay:0.70s"/></g><path class="sc-fenster" d="M37 198V186A5 5 0 0 1 47 186V198Z"/><path class="sc-fenster" d="M81 198V186A5 5 0 0 1 91 186V198Z"/><circle class="sc-fenster" cx="64.0" cy="168" r="5.500"/>
+    <circle class="sc-muenze sc-a0" cx="145" cy="220" r="4.200"/><circle class="sc-muenze sc-a1" cx="154" cy="220" r="4.200"/><circle class="sc-muenze sc-a2" cx="163" cy="220" r="4.200"/><circle class="sc-muenze sc-a3" cx="149.5" cy="212" r="4.200"/><circle class="sc-muenze sc-a4" cx="158.5" cy="212" r="4.200"/><circle class="sc-muenze sc-a5" cx="145" cy="204" r="4.200"/><circle class="sc-muenze sc-a6" cx="154" cy="204" r="4.200"/><circle class="sc-muenze sc-a7" cx="163" cy="204" r="4.200"/>
+    <g class="sc-linien"><path class="sc-glas" pathLength="1" d="M139 174V179Q134 181 134 187V223Q134 227 139 227H169Q174 227 174 223V187Q174 181 169 179V174" style="animation-delay:0.90s"/></g><path class="sc-glanz" d="M139 191V216"/><g class="sc-deckel-a"><path d="M138 168H170A2 2 0 0 1 172 170V173A2 2 0 0 1 170 175H138A2 2 0 0 1 136 173V170A2 2 0 0 1 138 168Z"/></g>
+    <g class="sc-linien"><path class="sc-uhr" pathLength="1" d="M181 195H199M181 227H199" style="animation-delay:1.20s"/><path class="sc-uhr" pathLength="1" d="M183 195V200Q183 207 188.8 211Q183 215 183 222V227M197 195V200Q197 207 191.2 211Q197 215 197 222V227" style="animation-delay:1.30s"/></g><path class="sc-sand sc-so-a" d="M185 199H195V202Q194 207 190 210Q186 207 185 202Z"/><path class="sc-sand sc-su-a" d="M184.5 225.5Q185 220 190 218Q195 220 195.5 225.5Z"/>
+    <circle class="sc-muenze sc-n0" cx="233" cy="220" r="4.200"/><circle class="sc-muenze sc-n1" cx="242" cy="220" r="4.200"/><circle class="sc-muenze sc-n2" cx="251" cy="220" r="4.200"/><circle class="sc-muenze sc-n3" cx="237.5" cy="212" r="4.200"/><circle class="sc-muenze sc-n4" cx="246.5" cy="212" r="4.200"/><circle class="sc-muenze sc-n5" cx="233" cy="204" r="4.200"/><circle class="sc-muenze sc-n6" cx="242" cy="204" r="4.200"/><circle class="sc-muenze sc-n7" cx="251" cy="204" r="4.200"/>
+    <g class="sc-linien"><path class="sc-glas" pathLength="1" d="M227 174V179Q222 181 222 187V223Q222 227 227 227H257Q262 227 262 223V187Q262 181 257 179V174" style="animation-delay:1.10s"/></g><path class="sc-glanz" d="M227 191V216"/><g class="sc-deckel-b"><path d="M226 168H258A2 2 0 0 1 260 170V173A2 2 0 0 1 258 175H226A2 2 0 0 1 224 173V170A2 2 0 0 1 226 168Z"/></g>
+    <g class="sc-schloss"><path class="sc-buegel" d="M238.0 177V173a4 4 0 0 1 8 0V177"/><path class="sc-koerper" d="M237.5 177H246.5A2 2 0 0 1 248.5 179V185A2 2 0 0 1 246.5 187H237.5A2 2 0 0 1 235.5 185V179A2 2 0 0 1 237.5 177Z"/></g>
+    <g class="sc-linien"><path class="sc-uhr" pathLength="1" d="M269 195H287M269 227H287" style="animation-delay:1.40s"/><path class="sc-uhr" pathLength="1" d="M271 195V200Q271 207 276.8 211Q271 215 271 222V227M285 195V200Q285 207 279.2 211Q285 215 285 222V227" style="animation-delay:1.50s"/></g><path class="sc-sand sc-so-b" d="M273 199H283V202Q282 207 278 210Q274 207 273 202Z"/><path class="sc-sand sc-su-b" d="M272.5 225.5Q273 220 278 218Q283 220 283.5 225.5Z"/>
+    <path class="sc-strahl" fill="url(#sc-strahl)" d="M392 66L380 185.7H428L416 66Z"/>
+    <g class="sc-fahne"><path class="sc-stock" d="M384 194.3V159.3"/><path class="sc-wimpel" d="M384 159.3L366 165.3L384 171.3Z"/></g>
+    <g transform="translate(432 180.5)"><g class="sc-stuhl"><path class="sc-holz" d="M-24-9L20-9M22-32L-6 0M-18-9L-22 0M4-9L20 0"/><path class="sc-tuch" d="M-24-10Q-6-4 4-10Q13-16 22-32"/></g><g class="sc-liegt"><path class="sc-leib" d="M10-19Q2-11-6-11L-16-15L-25-12M8-15Q0-9-8-10L-24-17"/><path class="sc-leib" d="M10-19L-1-19L-4-23"/><path class="sc-becher" d="M-8-31L-6.500-23H-1.500L0-31ZM-3-31L1-37"/><g class="sc-krawatte" transform="translate(9 -20.5) rotate(58) scale(1.1)"><path d="M-1.300 2.200L-2.800 8.200L0 11.200L2.800 8.200L1.300 2.200Z"/><path d="M-2.300-.6H2.300L1.300 2.200H-1.300Z"/></g><g transform="translate(9-44) rotate(14) scale(.55)"><g stroke="#00ffcc" stroke-linecap="round" fill="none"><g class="sc-antl"><path d="M10.32 2.980L0.6-5.200" stroke-width="1.5"/><circle cx="0.6" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/></g><g class="sc-antr"><path d="M25.68 2.980L35.4-5.200" stroke-width="1.5"/><circle cx="35.4" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/></g><path fill="url(#sc-haut)" stroke-width=".9" d="M1.640 16.040A16.360 16.040 0 0 1 34.360 16.040C34.360 22.240 23.250 36 18 36C12.750 36 1.640 22.240 1.640 16.040Z"/><path fill="#001a0e" stroke-width=".6" d="M5.410 15.840A6.550 3.520 32 0 0 9.100 22.290A6.550 3.520 32 0 0 16.510 22.780A6.550 3.520 32 0 0 12.830 16.330A6.550 3.520 32 0 0 5.410 15.840ZM19.490 22.780A6.550 3.520-32 0 0 26.900 22.290A6.550 3.520-32 0 0 30.590 15.840A6.550 3.520-32 0 0 23.170 16.330A6.550 3.520-32 0 0 19.490 22.780Z"/><circle cx="9.490" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/><circle cx="26.510" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/></g></g></g></g>
+    <g class="sc-steht"><g transform="translate(404 185.7)"><path class="sc-leib" d="M-4-15Q-6-7-5-4L-5 0M4-15Q6-7 5-4L5 0M-4-15H4M-5-5H5"/><path class="sc-leib" d="M-4-13L-11-10M4-13L10-8"/><g class="sc-krawatte" transform="translate(0 -14.5) rotate(0) scale(1.0)"><path d="M-1.300 2.200L-2.800 8.200L0 11.200L2.800 8.200L1.300 2.200Z"/><path d="M-2.300-.6H2.300L1.300 2.200H-1.300Z"/></g><g transform="translate(-9.900-34) scale(.55)"><g stroke="#00ffcc" stroke-linecap="round" fill="none"><path d="M10.320 2.980L.6-5.200M25.680 2.980L35.400-5.200" stroke-width="1.5"/><circle cx=".6" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/><circle cx="35.400" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/><path fill="url(#sc-haut)" stroke-width=".9" d="M1.640 16.040A16.360 16.040 0 0 1 34.360 16.040C34.360 22.240 23.250 36 18 36C12.750 36 1.640 22.240 1.640 16.040Z"/><path fill="#001a0e" stroke-width=".6" d="M5.410 15.840A6.550 3.520 32 0 0 9.100 22.290A6.550 3.520 32 0 0 16.510 22.780A6.550 3.520 32 0 0 12.830 16.330A6.550 3.520 32 0 0 5.410 15.840ZM19.490 22.780A6.550 3.520-32 0 0 26.900 22.290A6.550 3.520-32 0 0 30.590 15.840A6.550 3.520-32 0 0 23.170 16.330A6.550 3.520-32 0 0 19.490 22.780Z"/><circle cx="9.490" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/><circle cx="26.510" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/></g></g></g></g>
+    <g class="sc-flug"><g class="sc-ufo"><path d="M-27-2A27 37 0 0 1 27-2Z" fill="url(#sc-glas)"/><g transform="translate(-13-27.500) scale(.72)"><g class="sc-imufo"><g stroke="#00ffcc" stroke-linecap="round" fill="none"><path d="M10.320 2.980L.6-5.200M25.680 2.980L35.400-5.200" stroke-width="1.5"/><circle cx=".6" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/><circle cx="35.400" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/><path fill="url(#sc-haut)" stroke-width=".9" d="M1.640 16.040A16.360 16.040 0 0 1 34.360 16.040C34.360 22.240 23.250 36 18 36C12.750 36 1.640 22.240 1.640 16.040Z"/><path fill="#001a0e" stroke-width=".6" d="M5.410 15.840A6.550 3.520 32 0 0 9.100 22.290A6.550 3.520 32 0 0 16.510 22.780A6.550 3.520 32 0 0 12.830 16.330A6.550 3.520 32 0 0 5.410 15.840ZM19.490 22.780A6.550 3.520-32 0 0 26.900 22.290A6.550 3.520-32 0 0 30.590 15.840A6.550 3.520-32 0 0 23.170 16.330A6.550 3.520-32 0 0 19.490 22.780Z"/><circle cx="9.490" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/><circle cx="26.510" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/></g></g></g><path d="M-27-2A27 37 0 0 1 27-2" fill="none" stroke="#00ffcc" stroke-width="1.400"/><path d="M-19-14Q-16-26-7-31" fill="none" stroke="#d8fff6" stroke-width="1.600" stroke-linecap="round" opacity=".55"/><ellipse cy="10" rx="34" ry="6" fill="#16221f" stroke="#00ffcc" stroke-width=".8"/><ellipse cy="2" rx="62" ry="9.500" fill="url(#sc-rumpf)" stroke="#00ffcc" stroke-width="1.300"/><path d="M-50-1Q0-8 50-1" fill="none" stroke="#d8fff6" stroke-width=".8" opacity=".35"/><g class="sc-lichter" fill="#fff"><circle cx="-45" cy="4.2" r="2.1"/><circle cx="-30" cy="6.4" r="2.1"/><circle cx="-15" cy="7.6" r="2.1"/><circle cx="0" cy="8" r="2.1"/><circle cx="15" cy="7.6" r="2.1"/><circle cx="30" cy="6.4" r="2.1"/><circle cx="45" cy="4.2" r="2.1"/></g></g></g>
+  </svg>
+  <!-- AKTIE-SCI-ENDE -->
 
   <article id="content">
+
     <p>
-      In einer Welt voller KI-Hype und volatiler Tech-Trends ist Service Corporation International (SCI) eine Anomalie.
-      Es ist die Monetarisierung der einzigen biologischen Garantie: der Sterblichkeit.
-      Für den analytisch orientierten Eigentümer ist dieses Unternehmen kein morbides Kuriosum, sondern ein
-      faszinierendes ökonomisches Konstrukt, das demografische Zwangsläufigkeit in Cashflow transformiert.
+      Gestorben wird immer. Mit diesem Satz lässt sich Service Corporation International (SCI) leicht für eine sichere Sache halten, und auch meine Analyse vom Dezember 2025 klang stellenweise so. Das Jahr 2026 hat das korrigiert. In den ersten neun Monaten organisierte der größte Bestatter Nordamerikas an vergleichbaren Standorten gut 3 % weniger Beerdigungen und Trauerfeiern als im Vorjahr. Ende Oktober senkte SCI die Gewinnprognose, am nächsten Tag fiel die Aktie um 8,7 %. Heute kostet sie 75,15 USD, das 18,7-Fache des Jahresgewinns. Das entspricht genau dem Median der letzten zehn Jahre. Die Frage für Eigentümer lautet: Ist das ein fairer Preis für ein stabiles Geschäft oder ein voller Preis für ein Wachstum, das gerade ausbleibt?
     </p>
 
     <blockquote>
-      „Vertrau niemandem – auch nicht mir. Schau dir die Zahlen an, denke selbst, und entscheide dann,
-      ob SCI in dein eigenes Freiheits-Setup passt.“ <svg style="width:0.85em;height:1.1em;vertical-align:-0.2em;filter:drop-shadow(0 0 4px #00ffcc88);" viewBox="-4 -14 44 51" xmlns="http://www.w3.org/2000/svg" aria-label="Alien" role="img"><line x1="10.32" y1="2.98" x2="0.6" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="0.6" cy="-5.2" r="3" fill="#00ffcc"/><line x1="25.68" y1="2.98" x2="35.4" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="35.4" cy="-5.2" r="3" fill="#00ffcc"/><path fill="url(#ai-head-8f6288)" stroke="#00ffcc" stroke-width="0.8" d="M1.64 16.04A16.36 16.04 0 0 1 34.36 16.04C34.36 22.24 23.25 36 18 36C12.75 36 1.64 22.24 1.64 16.04Z"/><path fill="#001a0e" stroke="#00ffcc" stroke-width="0.5" d="M5.41 15.84A6.55 3.52 32 0 0 9.1 22.29A6.55 3.52 32 0 0 16.51 22.78A6.55 3.52 32 0 0 12.83 16.33A6.55 3.52 32 0 0 5.41 15.84ZM19.49 22.78A6.55 3.52 -32 0 0 26.9 22.29A6.55 3.52 -32 0 0 30.59 15.84A6.55 3.52 -32 0 0 23.17 16.33A6.55 3.52 -32 0 0 19.49 22.78Z"/><circle cx="9.49" cy="17.35" r="0.9" fill="#00ffcc"/><circle cx="26.51" cy="17.35" r="0.9" fill="#00ffcc"/></svg>
+      „Auf der Erde bezahlt man seine letzte Reise gern im Voraus. Vernünftige Reisende fragen vorher, wer das Geld so lange verwahrt.“ <svg style="width:0.85em;height:1.1em;vertical-align:-0.2em;filter:drop-shadow(0 0 4px #00ffcc88);" viewBox="-4 -14 44 51" xmlns="http://www.w3.org/2000/svg" aria-label="Alien" role="img"><line x1="10.32" y1="2.98" x2="0.6" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="0.6" cy="-5.2" r="3" fill="#00ffcc"/><line x1="25.68" y1="2.98" x2="35.4" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="35.4" cy="-5.2" r="3" fill="#00ffcc"/><path fill="url(#ai-head-footer)" stroke="#00ffcc" stroke-width="0.8" d="M1.64 16.04A16.36 16.04 0 0 1 34.36 16.04C34.36 22.24 23.25 36 18 36C12.75 36 1.64 22.24 1.64 16.04Z"/><path fill="#001a0e" stroke="#00ffcc" stroke-width="0.5" d="M5.41 15.84A6.55 3.52 32 0 0 9.1 22.29A6.55 3.52 32 0 0 16.51 22.78A6.55 3.52 32 0 0 12.83 16.33A6.55 3.52 32 0 0 5.41 15.84ZM19.49 22.78A6.55 3.52 -32 0 0 26.9 22.29A6.55 3.52 -32 0 0 30.59 15.84A6.55 3.52 -32 0 0 23.17 16.33A6.55 3.52 -32 0 0 19.49 22.78Z"/><circle cx="9.49" cy="17.35" r="0.9" fill="#00ffcc"/><circle cx="26.51" cy="17.35" r="0.9" fill="#00ffcc"/></svg>
     </blockquote>
 
-    <h2>1) Kurzüberblick: Der unumgängliche Marktführer</h2>
+    <!-- ═══════════════════════════════════════════════ -->
+    <h2>1) Kurzüberblick</h2>
+
+    <div class="table-scroll" style="overflow-x:auto">
+    <table class="kpi-table">
+      <thead><tr><th>Kennzahl</th><th>Wert</th></tr></thead>
+      <tbody>
+        <tr><td>Ticker</td><td class="val">SCI (NYSE), Mitglied im S&amp;P MidCap 400</td></tr>
+        <tr><td>Kurs (Schluss 21.12.2026)</td><td class="val">75,15 USD</td></tr>
+        <tr><td>Seit der letzten Analyse</td><td class="val">−1,0 % ohne Dividenden (Schluss 05.12.2025: 75,90 USD)</td></tr>
+        <tr><td>Spanne der letzten 52 Wochen</td><td class="val">68,41 bis 90,99 USD</td></tr>
+        <tr><td>Marktkapitalisierung</td><td class="val">~10,2 Mrd. USD</td></tr>
+        <tr><td>KGV (trailing)</td><td class="val">18,7 nach GAAP, 18,9 bereinigt¹</td></tr>
+        <tr><td>Umsatz (TTM bis 09/2026)</td><td class="val">4,42 Mrd. USD</td></tr>
+        <tr><td>Prognose 2026 (bereinigter Gewinn je Aktie)</td><td class="val">3,94 bis 4,04 USD (bis Oktober: 4,10 bis 4,30)</td></tr>
+        <tr><td>Finanzschulden (30.09.2026)</td><td class="val">5,17 Mrd. USD, netto rund das 3,7-Fache des EBITDA</td></tr>
+        <tr><td>Dividende 2026</td><td class="val">1,42 USD je Aktie, Rendite 1,9 %</td></tr>
+        <tr><td>Aktienrückkäufe (Jan.–Sept. 2026)</td><td class="val">319 Mio. USD</td></tr>
+        <tr><td>Sektor</td><td class="val">Bestattungen und Friedhöfe in den USA und Kanada</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:0.8em; color:#888;">¹ Eigene Rechnung: Gewinn je Aktie der letzten vier Quartale (Q4 2025 bis Q3 2026) nach GAAP 3,80 − 2,68 + 2,90 = 4,02 USD (Jahr 2025 minus neun Monate 2025 plus neun Monate 2026), bereinigt 1,14 + 0,97 + 0,90 + 0,97 = 3,98 USD. TTM = letzte zwölf Monate.</p>
+
     <p>
-      SCI ist der unangefochtene Marktführer im nordamerikanischen „Deathcare“-Sektor (Bestattung & Friedhöfe).
-      Das Unternehmen hat den Tod industrialisiert, standardisiert und durch Finanzengineering optimiert.
-    </p>
-    <ul>
-      <li><strong>Ticker:</strong> SCI (NYSE)</li>
-      <li><strong>Marktkapitalisierung:</strong> ca. 10,6–10,7 Mrd. USD (Stand: Dezember 2025)</li>
-      <li><strong>Marktstellung:</strong> „Kategorie-Killer“ in Nordamerika, profitiert vom „Silver Tsunami“ (alternde Babyboomer).</li>
-      <li><strong>Status:</strong> Kein zyklischer Wachstumswert, sondern ein defensiver Anker mit Immobilien-Burggraben.</li>
-    </ul>
-
-    <h2>2) Geschäftsmodell & Segmente: Die Architektur des Abschieds</h2>
-    <p>
-      Das Modell basiert auf zwei physischen Säulen und einem massiven finanziellen Überbau.
-      SCI monetarisiert den gesamten Zyklus des Lebensendes.
-    </p>
-    
-    
-
-    <h3>Das Bestattungssegment (Funeral)</h3>
-    <ul>
-      <li>
-        <strong>Markenstrategie:</strong> SCI operiert meist unter der Dachmarke „Dignity Memorial“, behält aber oft die Namen lokaler Familienbetriebe („Heritage Brands“), um Vertrauen zu nutzen.
-      </li>
-      <li>
-        <strong>Umsatz:</strong> Dienstleistung (Feier, Logistik) und Waren (Särge, Urnen).
-      </li>
-      <li>
-        <strong>Herausforderung:</strong> Der Trend geht zur Einäscherung (Cremation), die weniger Umsatz bringt als Erdbestattungen. SCI kontert dies mit Upselling (Events, Catering).
-      </li>
-    </ul>
-
-    <h3>Das Friedhofssegment (Cemetery) – Der wahre Moat</h3>
-    <ul>
-      <li>
-        <strong>Immobilien-Monopol:</strong> In Metropolen wie New York oder L.A. gibt es keine Genehmigungen für neue Friedhöfe. SCI besitzt das knappe Land.
-      </li>
-      <li>
-        <strong>Profitabilität:</strong> Extrem hohe operative Margen (ca. 34–35 %). Einmal erschlossen, kostet der Verkauf einer weiteren Urnennische fast nichts.
-      </li>
-      <li>
-        <strong>Combo-Strategie:</strong> Bestattungsinstitute direkt auf dem Friedhofsgelände maximieren die Kundenbindung und senken Kosten.
-      </li>
-    </ul>
-
-    <h3>Pre-Need (Vorsorge) – Die Finanzfestung</h3>
-    <p>
-      Kunden bezahlen ihre Beerdigung oft Jahre im Voraus. SCI sitzt auf einem Backlog von rund <strong>16 Milliarden USD</strong>.
-      Dieses Geld wird angelegt und arbeitet als „Float“ (ähnlich wie bei Versicherungen), noch bevor die Dienstleistung erbracht wird.
-      Ein Kunde mit Vorsorgevertrag ist faktisch vom Markt genommen – die Wechselrate ist minimal.
+      SCI betrieb Ende 2025 insgesamt 1.485 Bestattungshäuser und 500 Friedhöfe in 44 US-Staaten, acht kanadischen Provinzen, Washington D.C. und Puerto Rico. An 312 Standorten liegen beide auf demselben Gelände. Die bekannteste Marke heißt „Dignity Memorial“. Den eigenen Marktanteil in Nordamerika schätzt SCI auf rund 18 % des Branchenumsatzes, rund 72 % entfallen auf unabhängige Betriebe. SCI ist also mit Abstand die Nummer eins, aber weit von einem Monopol entfernt.
     </p>
 
-    <h2>3) Wachstum & Entwicklung</h2>
+    <h3>Was seit der letzten Analyse passiert ist</h3>
+
+    <div class="table-scroll" style="overflow-x:auto">
+    <table class="kpi-table">
+      <thead><tr><th>Datum</th><th>Ereignis</th><th>Kurs</th></tr></thead>
+      <tbody>
+        <tr><td>11.02.2026</td><td>Jahreszahlen 2025, erste Prognose für 2026: 4,05 bis 4,35 USD je Aktie (bereinigt)</td><td class="val">—</td></tr>
+        <tr><td>29.04.2026</td><td>Q1: 6,6 % weniger Kern-Bestattungen, im Vorjahr gab es eine starke Grippewelle</td><td class="val">—</td></tr>
+        <tr><td>06.05.2026</td><td>Der führende unabhängige Verwaltungsrat Marcus Watts bekommt keine Mehrheit der abgegebenen Stimmen</td><td class="val">—</td></tr>
+        <tr><td>11.06.2026</td><td>Rückkaufprogramm aufgestockt</td><td class="val">—</td></tr>
+        <tr><td>29.07.2026</td><td>Q2: Cashflow-Prognose angehoben, Gewinnprognose um dieselbe Mitte verengt</td><td class="val">—</td></tr>
+        <tr><td>28.10.2026</td><td>Q3: Gewinnprognose auf 3,94 bis 4,04 USD gesenkt</td><td class="val">29.10.: −8,7 % auf 75,17 USD</td></tr>
+        <tr><td>21.12.2026</td><td>Schlusskurs</td><td class="val">75,15 USD</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Drei Entwicklungen prägen das Jahr:</p>
+    <ul>
+      <li><strong>Weniger Bestattungen als geplant:</strong> Die Zahl der Kern-Bestattungen an vergleichbaren Standorten sank in jedem der letzten vier Quartale. Höhere Preise fangen das beim Umsatz auf, beim Gewinn nur zum Teil.</li>
+      <li><strong>Das Wachstumsziel ist verfehlt:</strong> SCI peilt langfristig 8 bis 12 % mehr Gewinn je Aktie pro Jahr an. Die Mitte der neuen Prognose bedeutet für 2026 nur 3,6 % [eigene Rechnung].</li>
+      <li><strong>Der Vorverkauf auf den Friedhöfen läuft:</strong> Im dritten Quartal verkaufte SCI dort Vorsorgeverträge für 369 Mio. USD, 4,8 % mehr als vor einem Jahr.</li>
+    </ul>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <h2>2) Geschäftsmodell &amp; Segmente</h2>
+
     <p>
-      Nach den verzerrenden „Excess Deaths“ der Pandemie-Jahre hat sich das Geschäft normalisiert.
+      SCI verdient auf zwei Wegen. Das <strong>Bestattungsgeschäft</strong> bringt mehr Umsatz, das <strong>Friedhofsgeschäft</strong> mehr Gewinn: 2025 kamen 44 % des Umsatzes und 57 % des Bruttogewinns von den Friedhöfen [eigene Rechnung].
+    </p>
+
+    <div class="table-scroll" style="overflow-x:auto">
+    <table class="kpi-table">
+      <thead><tr><th>Segment</th><th>Q3 2026</th><th>Q3 2025</th><th>Jan.–Sept. 2026</th><th>Jan.–Sept. 2025</th><th>Jahr 2025</th></tr></thead>
+      <tbody>
+        <tr><td>Bestattung: Umsatz</td><td class="val">602,6</td><td class="val">574,1</td><td class="val">1.838,0</td><td class="val">1.804,9</td><td class="val">2.405,5</td></tr>
+        <tr><td>Bestattung: Bruttogewinn</td><td class="val">104,9 (17,4 %)</td><td class="val">99,6 (17,3 %)</td><td class="val">349,2 (19,0 %)</td><td class="val">369,6 (20,5 %)</td><td class="val">495,8 (20,6 %)</td></tr>
+        <tr><td>Friedhof: Umsatz</td><td class="val">504,6</td><td class="val">484,0</td><td class="val">1.469,0</td><td class="val">1.392,8</td><td class="val">1.903,7</td></tr>
+        <tr><td>Friedhof: Bruttogewinn</td><td class="val">167,4 (33,2 %)</td><td class="val">165,9 (34,3 %)</td><td class="val">483,0 (32,9 %)</td><td class="val">458,8 (32,9 %)</td><td class="val">644,3 (33,8 %)</td></tr>
+        <tr><td><strong>Umsatz gesamt</strong></td><td class="val">1.107,3</td><td class="val">1.058,1</td><td class="val">3.307,0</td><td class="val">3.197,7</td><td class="val">4.309,2</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:0.8em; color:#888;">Mio. USD, in Klammern die Bruttomarge. Quelle: SCI-Pressemitteilung zum dritten Quartal 2026 (28.10.2026) und Geschäftsbericht (10-K) 2025. Rundungsdifferenzen möglich.</p>
+
+    <h3>Vorsorge: Wem nützt das Geld, das im Voraus bezahlt wird?</h3>
+
+    <p>
+      Viele Kunden regeln ihre Bestattung zu Lebzeiten. Ende 2025 hatte SCI noch nicht erfüllte Vorsorgeverträge über <strong>17,0 Mrd. USD</strong> in den Büchern. In meiner alten Analyse habe ich dieses Geld mit dem „Float“ einer Versicherung verglichen, also mit fremdem Geld, das der Konzern für sich arbeiten lässt. Das war irreführend. Der Backlog ist künftiger Umsatz, kein Guthaben:
     </p>
     <ul>
-      <li>
-        <strong>Trend:</strong> Organisches Wachstum kehrt zurück. Im Q3 2025 stieg der Umsatz um 4,4 %.
-      </li>
-      <li>
-        <strong>Pricing Power:</strong> Auch wenn die reinen Volumina (Sterbefälle) sich stabilisieren, kann SCI die Preise anheben. Der Umsatz pro Bestattung steigt trotz Inflation.
-      </li>
-      <li>
-        <strong>Der Silver Tsunami:</strong> Die Babyboomer erreichen nun das Alter statistisch steigender Sterblichkeit. Das garantiert eine strukturell wachsende Nachfrage bis ca. 2040.
-      </li>
+      <li><strong>8,3 Mrd. USD</strong> gehören zu Verträgen, für die das Recht des jeweiligen Bundesstaats Treuhandkonten vorschreibt. An das Geld in der Treuhand kommt SCI in der Regel erst, wenn die Leistung erbracht ist, oder bei einer Stornierung. Was nicht in die Treuhand muss, behält SCI und nutzt es im laufenden Geschäft, Ende 2025 waren das rund 1,4 Mrd. USD.</li>
+      <li><strong>8,7 Mrd. USD</strong> stecken in Policen bei fremden Versicherern. Dieser Teil steht nicht einmal in der Bilanz. SCI bekommt dafür beim Abschluss eine Provision, 2025 zusammen 292 Mio. USD.</li>
     </ul>
-
-    <h2>4) Profitabilität & Bilanz: Die Leverage-Maschine</h2>
     <p>
-      SCI ist aggressiver finanziert als konservative Holdings, nutzt aber die extreme Vorhersehbarkeit seiner Cashflows.
+      Ein Unterschied ist wichtig: Eine Bestattung zählt erst als Umsatz, wenn sie stattfindet. Ein Grabplatz dagegen zählt schon beim Verkauf, sobald die Fläche entwickelt ist. Grabstein und Beisetzung zählen wieder erst, wenn sie geliefert oder erbracht sind. Im dritten Quartal wanderte gut die Hälfte des Friedhofs-Vorverkaufs in den Backlog.
     </p>
-    <ul>
-      <li>
-        <strong>Margen:</strong> Operative Marge im Konzern stabil bei 22–23 %. Das Friedhofsgeschäft ist der Rendite-Treiber.
-      </li>
-      <li>
-        <strong>Verschuldung:</strong> Nettoverschuldung/EBITDA liegt bei ca. 3,6x bis 3,7x. Das ist hoch, wird aber aufgrund der Krisenfestigkeit des Geschäftsmodells („Gestorben wird immer“) vom Markt akzeptiert.
-      </li>
-      <li>
-        <strong>Cashflow-Allokation:</strong> Der Cashflow fließt primär in Dividenden und aggressive Aktienrückkäufe, um den Gewinn pro Aktie zu hebeln.
-      </li>
-    </ul>
 
-    <h2>5) Strategische Themen & Digitalisierung</h2>
-    <ul>
-      <li>
-        <strong>Projekt „Beacon“:</strong> Ein Salesforce-basiertes Tablet-System für den Vertrieb. Es standardisiert Verkaufsgespräche und erleichtert massives Upselling (z.B. teurere Särge visuell präsentieren).
-      </li>
-      <li>
-        <strong>Antwort auf Einäscherung:</strong> SCI verkauft zunehmend „Permanent Memorialization“ (Glasnischen, Gedenkbänke) für Urnen, um den fehlenden Sarg-Umsatz auszugleichen.
-      </li>
-      <li>
-        <strong>Bedrohung (FTC Funeral Rule):</strong> Die US-Behörden planen, Bestatter zu zwingen, Preise transparent online zu stellen. Das könnte die Margen unter Druck setzen, wenn Kunden leichter vergleichen können.
-      </li>
-    </ul>
+    <a href="img/sci/sci-diagramm-vorsorge.png" target="_blank" title="Vollbild öffnen"><img src="img/sci/sci-diagramm-vorsorge.png" alt="Diagramm: Der Weg des Vorsorgegelds bei SCI, vom Kunden über Treuhand, Versicherung, Grabplatz und Dauergrabpflege bis zum Umsatz" class="analyzer-img"></a>
+    <p class="img-caption">Der Weg des Vorsorgegelds: Bei Treuhand und Versicherung bucht SCI den Umsatz erst nach der Leistung (die Provision des Versicherers schon beim Abschluss), beim entwickelten Grabplatz schon beim Verkauf. <span class="zoom-hint"><svg class="ai-i ai-i-extern" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg> Zum Vergrößern klicken</span></p>
 
+    <p>
+      Die Treuhandkonten sind trotzdem gut für SCI. Am 30.09.2026 lagen in allen Treuhandkonten 8,3 Mrd. USD, davon 2,5 Mrd. für die Dauergrabpflege. Ende 2025 waren rund 60 % in Aktien und 26 % in Anleihen angelegt. Steigen die Märkte, bringt der Vertrag später mehr ein. 2025 lag die Rendite bei 15,1 %, in den ersten neun Monaten 2026 bei 6,2 %, im dritten Quartal bei −0,7 %. Die Kehrseite: Reicht das Geld am Ende nicht, muss SCI die Lücke womöglich aus dem laufenden Geschäft füllen. Ein Teil des Gewinns hängt damit am Aktienmarkt, den man bei einem Bestatter nicht erwartet.
+    </p>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <h2>3) Wachstum &amp; Entwicklung</h2>
+
+    <div class="chart-wrap">
+      <div class="chart-title">Gewinn je Aktie 2019 – 2025 und letzte zwölf Monate (USD, verwässert)</div>
+      <svg viewBox="0 0 720 222" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:720px; display:block; margin:0 auto;">
+        <line x1="40" y1="190" x2="710" y2="190" stroke="#222" stroke-width="1"/><text x="34" y="194" text-anchor="end" fill="#444" font-size="11" font-family="monospace">0</text>
+        <line x1="40" y1="160" x2="710" y2="160" stroke="#1a1a1a" stroke-width="1"/><text x="34" y="164" text-anchor="end" fill="#444" font-size="11" font-family="monospace">1</text>
+        <line x1="40" y1="130" x2="710" y2="130" stroke="#1a1a1a" stroke-width="1"/><text x="34" y="134" text-anchor="end" fill="#444" font-size="11" font-family="monospace">2</text>
+        <line x1="40" y1="100" x2="710" y2="100" stroke="#1a1a1a" stroke-width="1"/><text x="34" y="104" text-anchor="end" fill="#444" font-size="11" font-family="monospace">3</text>
+        <line x1="40" y1="70" x2="710" y2="70" stroke="#1a1a1a" stroke-width="1"/><text x="34" y="74" text-anchor="end" fill="#444" font-size="11" font-family="monospace">4</text>
+        <line x1="40" y1="40" x2="710" y2="40" stroke="#1a1a1a" stroke-width="1"/><text x="34" y="44" text-anchor="end" fill="#444" font-size="11" font-family="monospace">5</text>
+        <rect x="50" y="133.0" width="33" height="57.0" fill="#00ffcc" fill-opacity="0.25" stroke="#00ffcc" stroke-width="1" rx="3"/><text x="66" y="127.0" text-anchor="middle" fill="#00ffcc" font-size="11" font-family="monospace" font-weight="bold">1,90</text>
+        <rect x="87" y="130.3" width="33" height="59.7" fill="#ffaa00" fill-opacity="0.15" stroke="#ffaa00" stroke-width="1" stroke-dasharray="4,3" rx="3"/><text x="104" y="124.3" text-anchor="middle" fill="#ffaa00" font-size="11" font-family="monospace">1,99</text>
+        <text x="85" y="210" text-anchor="middle" fill="#666" font-size="12" font-family="monospace">2019</text>
+        <rect x="133" y="102.7" width="33" height="87.3" fill="#00ffcc" fill-opacity="0.25" stroke="#00ffcc" stroke-width="1" rx="3"/><text x="149" y="96.7" text-anchor="middle" fill="#00ffcc" font-size="11" font-family="monospace" font-weight="bold">2,91</text>
+        <rect x="170" y="103.6" width="33" height="86.4" fill="#ffaa00" fill-opacity="0.15" stroke="#ffaa00" stroke-width="1" stroke-dasharray="4,3" rx="3"/><text x="187" y="97.6" text-anchor="middle" fill="#ffaa00" font-size="11" font-family="monospace">2,88</text>
+        <text x="168" y="210" text-anchor="middle" fill="#666" font-size="12" font-family="monospace">2020</text>
+        <rect x="216" y="52.9" width="33" height="137.1" fill="#00ffcc" fill-opacity="0.25" stroke="#00ffcc" stroke-width="1" rx="3"/><text x="232" y="46.9" text-anchor="middle" fill="#00ffcc" font-size="11" font-family="monospace" font-weight="bold">4,57</text>
+        <rect x="253" y="48.4" width="33" height="141.6" fill="#ffaa00" fill-opacity="0.15" stroke="#ffaa00" stroke-width="1" stroke-dasharray="4,3" rx="3"/><text x="270" y="42.4" text-anchor="middle" fill="#ffaa00" font-size="11" font-family="monospace">4,72</text>
+        <text x="251" y="210" text-anchor="middle" fill="#666" font-size="12" font-family="monospace">2021</text>
+        <rect x="299" y="76.0" width="33" height="114.0" fill="#00ffcc" fill-opacity="0.25" stroke="#00ffcc" stroke-width="1" rx="3"/><text x="315" y="70.0" text-anchor="middle" fill="#00ffcc" font-size="11" font-family="monospace" font-weight="bold">3,80</text>
+        <rect x="336" y="84.1" width="33" height="105.9" fill="#ffaa00" fill-opacity="0.15" stroke="#ffaa00" stroke-width="1" stroke-dasharray="4,3" rx="3"/><text x="353" y="78.1" text-anchor="middle" fill="#ffaa00" font-size="11" font-family="monospace">3,53</text>
+        <text x="334" y="210" text-anchor="middle" fill="#666" font-size="12" font-family="monospace">2022</text>
+        <rect x="382" y="85.9" width="33" height="104.1" fill="#00ffcc" fill-opacity="0.25" stroke="#00ffcc" stroke-width="1" rx="3"/><text x="398" y="79.9" text-anchor="middle" fill="#00ffcc" font-size="11" font-family="monospace" font-weight="bold">3,47</text>
+        <rect x="419" y="84.1" width="33" height="105.9" fill="#ffaa00" fill-opacity="0.15" stroke="#ffaa00" stroke-width="1" stroke-dasharray="4,3" rx="3"/><text x="436" y="78.1" text-anchor="middle" fill="#ffaa00" font-size="11" font-family="monospace">3,53</text>
+        <text x="417" y="210" text-anchor="middle" fill="#666" font-size="12" font-family="monospace">2023</text>
+        <rect x="465" y="84.1" width="33" height="105.9" fill="#00ffcc" fill-opacity="0.25" stroke="#00ffcc" stroke-width="1" rx="3"/><text x="481" y="78.1" text-anchor="middle" fill="#00ffcc" font-size="11" font-family="monospace" font-weight="bold">3,53</text>
+        <rect x="502" y="84.1" width="33" height="105.9" fill="#ffaa00" fill-opacity="0.15" stroke="#ffaa00" stroke-width="1" stroke-dasharray="4,3" rx="3"/><text x="519" y="78.1" text-anchor="middle" fill="#ffaa00" font-size="11" font-family="monospace">3,53</text>
+        <text x="500" y="210" text-anchor="middle" fill="#666" font-size="12" font-family="monospace">2024</text>
+        <rect x="548" y="74.5" width="33" height="115.5" fill="#00ffcc" fill-opacity="0.25" stroke="#00ffcc" stroke-width="1" rx="3"/><text x="564" y="68.5" text-anchor="middle" fill="#00ffcc" font-size="11" font-family="monospace" font-weight="bold">3,85</text>
+        <rect x="585" y="76.0" width="33" height="114.0" fill="#ffaa00" fill-opacity="0.15" stroke="#ffaa00" stroke-width="1" stroke-dasharray="4,3" rx="3"/><text x="602" y="70.0" text-anchor="middle" fill="#ffaa00" font-size="11" font-family="monospace">3,80</text>
+        <text x="583" y="210" text-anchor="middle" fill="#666" font-size="12" font-family="monospace">2025</text>
+        <rect x="631" y="70.6" width="33" height="119.4" fill="#00ffcc" fill-opacity="0.25" stroke="#00ffcc" stroke-width="2" rx="3"/><text x="647" y="64.6" text-anchor="middle" fill="#00ffcc" font-size="11" font-family="monospace" font-weight="bold">3,98</text>
+        <rect x="668" y="69.4" width="33" height="120.6" fill="#ffaa00" fill-opacity="0.15" stroke="#ffaa00" stroke-width="1" stroke-dasharray="4,3" rx="3"/><text x="685" y="63.4" text-anchor="middle" fill="#ffaa00" font-size="11" font-family="monospace">4,02</text>
+        <text x="666" y="210" text-anchor="middle" fill="#666" font-size="12" font-family="monospace">TTM 09/26</text>
+      </svg>
+      <div class="chart-legend">
+        <span><span class="legend-dot" style="background:#00ffcc;"></span>Bereinigt</span>
+        <span><span class="legend-dot" style="background:#ffaa00;"></span>GAAP</span>
+      </div>
+    </div>
+
+    <div class="table-scroll" style="overflow-x:auto">
+    <table class="kpi-table">
+      <thead><tr><th>Jahr</th><th>Umsatz</th><th>Nettogewinn</th><th>Gewinn je Aktie (GAAP)</th><th>Gewinn je Aktie (bereinigt)</th><th>Free Cashflow</th><th>Dividende je Aktie</th></tr></thead>
+      <tbody>
+        <tr><td>2019</td><td class="val">3.231 Mio.</td><td class="val">370 Mio.</td><td class="val">1,99 USD</td><td class="val">1,90 USD</td><td class="val">389 Mio.</td><td class="val">0,72 USD</td></tr>
+        <tr><td>2020</td><td class="val">3.512 Mio.</td><td class="val">516 Mio.</td><td class="val">2,88 USD</td><td class="val">2,91 USD</td><td class="val">582 Mio.</td><td class="val">0,78 USD</td></tr>
+        <tr><td>2021</td><td class="val">4.143 Mio.</td><td class="val">803 Mio.</td><td class="val">4,72 USD</td><td class="val">4,57 USD</td><td class="val">617 Mio.</td><td class="val">0,88 USD</td></tr>
+        <tr><td>2022</td><td class="val">4.109 Mio.</td><td class="val">565 Mio.</td><td class="val">3,53 USD</td><td class="val">3,80 USD</td><td class="val">456 Mio.</td><td class="val">1,02 USD</td></tr>
+        <tr><td>2023</td><td class="val">4.100 Mio.</td><td class="val">537 Mio.</td><td class="val">3,53 USD</td><td class="val">3,47 USD</td><td class="val">507 Mio.</td><td class="val">1,12 USD</td></tr>
+        <tr><td>2024</td><td class="val">4.186 Mio.</td><td class="val">519 Mio.</td><td class="val">3,53 USD</td><td class="val">3,53 USD</td><td class="val">571 Mio.</td><td class="val">1,20 USD</td></tr>
+        <tr><td>2025</td><td class="val">4.309 Mio.</td><td class="val">543 Mio.</td><td class="val">3,80 USD</td><td class="val">3,85 USD</td><td class="val">554 Mio.</td><td class="val">1,30 USD</td></tr>
+        <tr><td>TTM bis 09/2026</td><td class="val">4.419 Mio.</td><td class="val">561 Mio.</td><td class="val">4,02 USD</td><td class="val">3,98 USD</td><td class="val">681 Mio.</td><td class="val">1,40 USD</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:0.8em; color:#888;">Quellen: SCI-Geschäftsberichte und Pressemitteilungen, Daten der US-Börsenaufsicht SEC. Beträge in USD, gerundet. Free Cashflow = operativer Cashflow minus die Position „Capital expenditures“ [eigene Rechnung]. Nicht abgezogen sind der Bau der neuen Konzernzentrale und Grundstückskäufe, in den letzten zwölf Monaten zusammen rund 126 Mio. USD. SCI selbst zieht nur die Erhaltungsinvestitionen ab und kommt auf höhere Werte. TTM = eigene Rechnung.</p>
+
+    <p>
+      Die Pandemie hat die Zahlen 2020 und 2021 nach oben verzerrt. Den Gewinn je Aktie von 2021 hat SCI bis heute nicht wieder erreicht. Und der Anstieg seit 2022 kommt nicht vom Nettogewinn: Der war 2025 niedriger als 2022, der Gewinn je Aktie höher, weil es weniger Aktien gibt. Seit 2019 sank die durchschnittliche verwässerte Aktienzahl um 23 % auf 142,7 Mio. Rückkäufe sind für Eigentümer etwas wert, aber sie ersetzen keine Kunden.
+    </p>
+
+    <p>
+      <strong>Das dritte Quartal im Detail:</strong> Der Umsatz stieg um 5 % auf 1.107 Mio. USD, der bereinigte Gewinn je Aktie um 11 % auf 0,97 USD. Nach GAAP waren es 1,03 USD, darin stecken 11,2 Mio. USD Gewinn aus Veräußerungen, vor Steuern. Die Zahl der Kern-Bestattungen sank um 0,5 %, der Durchschnittserlös stieg um 2,8 % auf 6.835 USD. Für ein Quartal mit gesenkter Prognose klingt das ordentlich. Der Haken liegt im Vergleich zum Plan.
+    </p>
+
+    <p>
+      <strong>Warum die Prognose fiel:</strong> Im Februar hatte SCI mit 4,05 bis 4,35 USD je Aktie gerechnet, jetzt sind es 3,94 bis 4,04 USD. Laut Management kosteten weniger Bestattungen als erwartet rund 0,18 bis 0,20 USD je Aktie. Rund 0,10 USD kamen aus höheren Fixkosten, etwa für die Krankenversicherung der Beschäftigten, Werbung und Treibstoff, weitere 0,05 USD aus der Vergütung im Vertrieb. Die Treuhanderträge der Friedhöfe halfen mit 0,12 USD. Ohne den guten Aktienmarkt wäre die Senkung also größer ausgefallen.
+    </p>
+
+    <a href="img/sci/sci-fairer-wert.png" target="_blank" title="Vollbild öffnen"><img src="img/sci/sci-fairer-wert.png" alt="Alien Analyzer: Fairer Wert, Kurs- und Gewinnverlauf Service Corporation International über 10 Jahre" class="analyzer-img"></a>
+    <p class="img-caption">Alien Analyzer V2, Fairer-Wert-Tab (21.12.2026): Der Kurs (weiß) liegt genau auf der gestrichelten Linie, die den Gewinn mit dem Median-KGV von 18,7 seit 01/2017 multipliziert. Der Buckel 2021/22 kommt vom Pandemiegewinn. „Fair bewertet“ ist hier eine Modellrechnung, kein Urteil über die Zukunft. <span class="zoom-hint"><svg class="ai-i ai-i-extern" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg> Zum Vergrößern klicken</span></p>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <h2>4) Profitabilität &amp; Bilanz</h2>
+
+    <a href="img/sci/sci-qualitaetscheck.png" target="_blank" title="Vollbild öffnen"><img src="img/sci/sci-qualitaetscheck.png" alt="Alien Analyzer: Qualitätscheck &amp; Ampel-Bilanz Service Corporation International" class="analyzer-img"></a>
+    <p class="img-caption">Alien Analyzer V2, Qualitätscheck (21.12.2026, Bilanzstand 30.09.2026): ordentliche Ertragskraft, wenig Eigenkapital, viele Schulden. <span class="zoom-hint"><svg class="ai-i ai-i-extern" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg> Zum Vergrößern klicken</span></p>
+
+    <!-- Ampel Scorecard -->
+    <div class="ampel-grid">
+      <div class="ampel-item">
+        <span class="label">KGV (trailing)</span>
+        <span class="value">18,7</span>
+        <span class="badge badge-gering">WIE IM SCHNITT</span>
+      </div>
+      <div class="ampel-item">
+        <span class="label">Gewinn je Aktie 2026 (Prognose)</span>
+        <span class="value">+3,6 %</span>
+        <span class="badge badge-teuer">UNTER DEM ZIEL</span>
+      </div>
+      <div class="ampel-item">
+        <span class="label">Kern-Bestattungen, vergleichbar (9 Monate)</span>
+        <span class="value">−3,1 %</span>
+        <span class="badge badge-negativ">SINKEND</span>
+      </div>
+      <div class="ampel-item">
+        <span class="label">Vorverkauf Friedhof (Q3)</span>
+        <span class="value">+4,8 %</span>
+        <span class="badge badge-gut">WÄCHST</span>
+      </div>
+      <div class="ampel-item">
+        <span class="label">Bruttomarge Friedhof (9 Monate)</span>
+        <span class="value">32,9 %</span>
+        <span class="badge badge-gut">STABIL</span>
+      </div>
+      <div class="ampel-item">
+        <span class="label">Bruttomarge Bestattung (9 Monate)</span>
+        <span class="value">19,0 %</span>
+        <span class="badge badge-teuer">GESUNKEN</span>
+      </div>
+      <div class="ampel-item">
+        <span class="label">Schulden/EBITDA (netto)</span>
+        <span class="value">~3,7</span>
+        <span class="badge badge-teuer">HOCH</span>
+      </div>
+      <div class="ampel-item">
+        <span class="label">Free Cashflow (TTM)</span>
+        <span class="value">681 Mio. USD</span>
+        <span class="badge badge-gering">MIT STEUEREFFEKT</span>
+      </div>
+      <div class="ampel-item">
+        <span class="label">Quartalsdividende</span>
+        <span class="value">+5,9 %</span>
+        <span class="badge badge-gut">ERHÖHT</span>
+      </div>
+      <div class="ampel-item">
+        <span class="label">Aktienzahl 2019–2025</span>
+        <span class="value">−23 %</span>
+        <span class="badge badge-rueck">RÜCKKÄUFE</span>
+      </div>
+    </div>
+
+    <p>
+      <strong>Zur Datenbasis:</strong> Die Werte im Screenshot passen zum Quartalsbericht vom 30.09.2026. Vier davon täuschen aber. Die <strong>Eigenkapitalquote</strong> von 8,2 % und das <strong>Debt/Equity</strong> von 3,28 sind verzerrt, weil SCI über Jahre mehr an die Aktionäre ausgeschüttet hat als verdient. Bei der Eigenkapitalquote kommt dazu, dass in der Bilanzsumme von 19,1 Mrd. USD auch die gebundenen Treuhandgelder stecken. Die <strong>Eigenkapitalrendite</strong> von 35,7 % sieht aus demselben Grund glänzend aus, weil sie durch wenig Eigenkapital teilt. Und das <strong>Gewinnwachstum</strong> von 2,5 % pro Jahr ist der Gewinn je Aktie seit 2022, also mit Hilfe der Rückkäufe.
+    </p>
+
+    <p>
+      <strong>Schulden:</strong> SCI schuldete am 30.09.2026 insgesamt 5,17 Mrd. USD bei 173 Mio. USD Kasse. Ende 2020 waren es 3,74 Mrd. Netto entspricht das rund dem 3,7-Fachen des EBITDA. Damit liegt SCI in der eigenen Zielspanne von 3,5 bis 4,0 und unter der Grenze von 5,0 im Kreditvertrag. Rund 79 % der Schulden sind fest verzinst, im Schnitt kostet das geliehene Geld 4,88 %. Für ein Geschäft mit stetigen Einnahmen ist das tragbar, aber es ist viel.
+    </p>
+    <p>
+      2027 werden zwei Anleihen fällig, zusammen 687 Mio. USD: 137 Mio. im April und 550 Mio. im Dezember. Der freie Kreditrahmen von 1,51 Mrd. USD deckt beides ab. Spannend ist der Preis: Die große Anleihe kostet heute 4,625 % Zinsen. Neues Geld wäre wohl teurer: Die SCI-Anleihe bis 2032 mit 5,75 % Zinsen notierte Ende September unter ihrem Nennwert. Bei 6,5 % wären es rund 10 Mio. USD mehr im Jahr, knapp 6 Cent je Aktie nach Steuern [SCHÄTZUNG, eigene Rechnung]. Das ist tragbar, kostet aber ein Stück vom Wachstum.
+    </p>
+
+    <p>
+      <strong>Wohin das Geld floss:</strong> Von 2021 bis 2025 gab SCI 3,31 Mrd. USD an die Aktionäre zurück, 2,47 Mrd. über Rückkäufe und 0,83 Mrd. als Dividende. Der Nettogewinn dieser Jahre lag bei 2,97 Mrd., der Free Cashflow bei 2,71 Mrd. [eigene Rechnung]. Dazu kamen Übernahmen. Die Lücke füllten zusätzliche Schulden. Anders gesagt: Ein Teil der Rückkäufe war geliehen.
+    </p>
+    <p>
+      <strong>Cashflow genauer hingeschaut:</strong> In den ersten neun Monaten 2026 stieg der operative Cashflow von 730 auf 869 Mio. USD, ein Plus von 139 Mio. Der größte Posten ist echt: Von Kunden und Versicherern kamen 133 Mio. USD mehr herein, dagegen standen 62 Mio. mehr für Löhne und Rechnungen. Rund die Hälfte des Anstiegs wiederholt sich aber nicht ohne Weiteres: SCI zahlte 49 Mio. USD weniger Steuern, vor allem dank gekaufter Steuergutschriften aus einem Solarprojekt, und 21 Mio. weniger für einen Umbau im Konzern. Der Preis der Steuergutschriften, in diesem Zeitraum 41 Mio. USD, steht an anderer Stelle der Rechnung und fehlt im Free Cashflow.
+    </p>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <h2>5) Strategische Themen</h2>
+
+    <p>
+      <strong>Demografie, ohne Garantie:</strong> 2025 hatte ich geschrieben, die Alterung der Babyboomer garantiere wachsende Nachfrage bis etwa 2040. Das war falsch formuliert, garantiert ist nichts. In den USA starben 2023 rund 3,09 Mio. Menschen, 2024 rund 3,07 Mio. und 2025 rund 3,10 Mio. Das ist fast Stillstand auf höherem Niveau als vor der Pandemie (2019: 2,85 Mio.). Die ältesten Babyboomer wurden 2026 achtzig. SCI selbst verweist auf eine Projektion, nach der die Zahl der Menschen ab 75 in den USA von 22,7 Mio. (2020) auf 39,5 Mio. (2040) steigt. Beim Volumen rechnet das Unternehmen vorerst mit Stagnation und erst gegen Ende des Jahrzehnts und in den 2030er-Jahren mit 1 bis 2 % Wachstum pro Jahr. Der Rückenwind ist plausibel, aber er ist noch nicht da.
+    </p>
+    <p>
+      <strong>Einäscherung:</strong> Bei SCI endeten im dritten Quartal 65,0 % aller Bestattungen mit einer Einäscherung, die Einäscherungsmarke SCI Direct eingerechnet. Der US-Bestatterverband NFDA erwartet für die USA 64,3 % in diesem Jahr und 79,3 % im Jahr 2045. Für SCI heißt das weniger Umsatz je Fall. Der Konzern hält dagegen mit Preisen, Trauerfeiern und Urnenplätzen auf den eigenen Friedhöfen. Dass der Durchschnittserlös trotz steigender Quote zulegt, zeigt, dass das bisher funktioniert.
+    </p>
+    <p>
+      <strong>Ausblick 2027:</strong> Eine Prognose gibt es noch nicht, sie soll Mitte Februar kommen. CEO Thomas Ryan sagte im Oktober, er glaube, dass SCI 2027 wieder in die Spanne von 8 bis 12 % zurückkehrt, bei gleich vielen oder etwas mehr Bestattungen. Zur Einordnung [eigene Rechnung]: 2023 sank der bereinigte Gewinn je Aktie um 8,7 %, 2024 stieg er um 1,7 %, 2025 um 9,1 %, für 2026 sind es laut Prognose 3,6 %. In vier Jahren lag SCI also einmal in der eigenen Zielspanne.
+    </p>
+    <p>
+      <strong>Streit um die Mitsprache:</strong> Auf der Hauptversammlung im Mai 2026 stimmten 69,8 Mio. Aktien gegen Marcus Watts, den führenden unabhängigen Verwaltungsrat, und 53,8 Mio. für ihn. Laut SCI ging es den befragten Großaktionären nicht um seine Eignung, sondern um Änderungen an der Unternehmensführung, für die er als Vorsitzender des zuständigen Ausschusses die Gegenstimmen bekam. Welche Änderungen das waren, nennt SCI nicht. Bekannt ist: Seit August 2025 braucht mindestens 3 % der Aktien, wer im Namen der Gesellschaft klagen will. Watts bot seinen Rücktritt an, der Verwaltungsrat lehnte im Juli ab und will weiter mit den Aktionären sprechen. Für einen Eigentümer ist das kein gutes Zeichen: Die Mehrheit der Stimmen sagte Nein, und Watts blieb im Amt.
+    </p>
+    <p>
+      <strong>Aktienverkauf des Konzernchefs:</strong> Ryan verkaufte am 31. Juli 2026, zwei Tage nach den Halbjahreszahlen, 253.391 Aktien für rund 21,6 Mio. USD. Sie stammten aus Optionen, die im Februar 2027 verfallen wären. Vor Steuern blieben ihm davon rund 10,8 Mio. USD. Seine direkt gehaltenen rund 1,0 Mio. Aktien behielt er.
+    </p>
+    <p>
+      <strong>Analysten:</strong> Sieben Analysten erwarten laut stockanalysis.com im Schnitt 4,00 USD Gewinn je Aktie für 2026 und 4,33 USD für 2027. Die Kursziele reichen von 85 bis 100 USD, im Schnitt 91 USD (Stand Dezember 2026). Das sind fremde Schätzungen, keine Tatsachen. Auch die Prognose vom Februar hatte sich als zu hoch erwiesen.
+    </p>
+
+    <!-- ═══════════════════════════════════════════════ -->
     <h2>6) Bewertung im Kontext</h2>
-    <p>
-      SCI ist kein Schnäppchen, sondern ein „Quality Compounder“.
-    </p>
-    <ul>
-      <li>
-        <strong>KGV (P/E, TTM):</strong> Mit ca. 20–21x handelt SCI mit einem massiven Aufschlag gegenüber dem kleineren Konkurrenten Carriage Services (ca. 13–14x).
-      </li>
-      <li>
-        <strong>Warum das Premium?</strong> Investoren zahlen für Größe, Liquidität und vor allem das unreplizierbare Immobilien-Portfolio in den Großstädten.
-      </li>
-      <li>
-        <strong>Einordnung:</strong> Analysten sehen aufgrund der stabilen Cashflows und des Pre-Need-Backlogs oft einen „Fair Value“ deutlich über dem aktuellen Kurs.
-      </li>
-    </ul>
 
-        <!-- ALIEN ANALYZER PROMO -->
+    <a href="img/sci/sci-multiples.png" target="_blank" title="Vollbild öffnen"><img src="img/sci/sci-multiples.png" alt="Alien Analyzer: Multiples KGV KBV KUV KCV Service Corporation International" class="analyzer-img"></a>
+    <p class="img-caption">Alien Analyzer V2, Multiples-Tab (21.12.2026): Das KGV schwankte seit 2018 grob zwischen 13 und 25 und steht jetzt mit 18,7 auf seinem Median. Das Kurs-Cashflow-Verhältnis (KCV) liegt mit 9,4 deutlich unter seinem Median von 12,4. <span class="zoom-hint"><svg class="ai-i ai-i-extern" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg> Zum Vergrößern klicken</span></p>
+
+    <div class="chart-wrap">
+      <div class="chart-title">KGV im Vergleich (Dezember 2026, trailing, GAAP)</div>
+      <svg viewBox="0 0 680 180" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:680px; display:block; margin:0 auto;">
+        <line x1="150" y1="14" x2="150" y2="158" stroke="#222" stroke-width="1"/><text x="150" y="173" text-anchor="middle" fill="#444" font-size="11" font-family="monospace">0</text>
+        <line x1="250" y1="14" x2="250" y2="158" stroke="#1a1a1a" stroke-width="1"/><text x="250" y="173" text-anchor="middle" fill="#444" font-size="11" font-family="monospace">5</text>
+        <line x1="350" y1="14" x2="350" y2="158" stroke="#1a1a1a" stroke-width="1"/><text x="350" y="173" text-anchor="middle" fill="#444" font-size="11" font-family="monospace">10</text>
+        <line x1="450" y1="14" x2="450" y2="158" stroke="#1a1a1a" stroke-width="1"/><text x="450" y="173" text-anchor="middle" fill="#444" font-size="11" font-family="monospace">15</text>
+        <line x1="550" y1="14" x2="550" y2="158" stroke="#1a1a1a" stroke-width="1"/><text x="550" y="173" text-anchor="middle" fill="#444" font-size="11" font-family="monospace">20</text>
+        <text x="10" y="40" fill="#aaa" font-size="13" font-family="monospace">SCI heute</text><rect x="150" y="26" width="374" height="18" fill="#00ffcc" opacity="0.35" rx="3"/><text x="532" y="40" fill="#00ffcc" font-size="12" font-family="monospace" font-weight="bold">18,7</text>
+        <text x="10" y="86" fill="#aaa" font-size="13" font-family="monospace">SCI Median</text><rect x="150" y="72" width="374" height="18" fill="#ffaa00" opacity="0.35" rx="3"/><text x="532" y="86" fill="#ffaa00" font-size="12" font-family="monospace" font-weight="bold">18,7</text>
+        <text x="10" y="132" fill="#aaa" font-size="13" font-family="monospace">Carriage</text><rect x="150" y="118" width="222" height="18" fill="#666" opacity="0.35" rx="3"/><text x="380" y="132" fill="#999" font-size="12" font-family="monospace" font-weight="bold">11,1</text>
+      </svg>
+      <div class="chart-legend">
+        <span><span class="legend-dot" style="background:#00ffcc;"></span>SCI, Kurs 21.12.2026</span>
+        <span><span class="legend-dot" style="background:#ffaa00;"></span>Median der Monatswerte seit 01/2017 (Alien Analyzer)</span>
+        <span><span class="legend-dot" style="background:#666;"></span>Carriage Services, der nächstliegende Vergleich an der US-Börse</span>
+      </div>
+    </div>
+
+    <p>Drei Blickwinkel auf denselben Kurs von 75,15 USD [Einschätzung mit eigenen Rechnungen, keine Tatsachen]:</p>
+    <ul>
+      <li><strong>Gegen die eigene Geschichte: durchschnittlich.</strong> KGV 18,7, Median 18,7. Auf die Mitte der Prognose für 2026 gerechnet sind es 18,8. Ein Abschlag für das ausbleibende Wachstum ist darin nicht zu erkennen, allerdings lag das KGV von Anfang 2024 bis zum Frühjahr 2026 fast durchgehend über 20.</li>
+      <li><strong>Gegen den Cashflow: günstiger als üblich.</strong> Das KCV von 9,4 liegt am unteren Rand der letzten zehn Jahre. Ein Teil davon ist der Steuereffekt aus Abschnitt 4. Rechnet man die 49 Mio. USD niedrigeren Steuern heraus, sind es knapp 10, immer noch klar unter dem Median.</li>
+      <li><strong>Gegen den Wettbewerber: teurer.</strong> Carriage Services kostet nur das 11-Fache des Gewinns. Der Konzern ist beim Umsatz aber nur rund ein Zehntel so groß und hat seine eigene Prognose im November kräftig gesenkt.</li>
+    </ul>
+    <p>
+      Der Analyzer nennt SCI „fair bewertet“. Das stimmt für die Annahme, dass die nächsten Jahre so werden wie die letzten zehn. Bei einem KGV von rund 19 und 3,6 % Wachstum ist die Aktie nicht billig. Wer 8 bis 12 % Wachstum unterstellt, kommt zu einem anderen Ergebnis. Genau diese Annahme muss SCI 2027 erst belegen. Bemerkenswert ist noch: Das Unternehmen selbst kaufte seine Aktien 2025 im Schnitt zu 79,15 USD und in den ersten neun Monaten 2026 zu 79,22 USD zurück, also teurer als zum heutigen Kurs.
+    </p>
+
     <div class="box" style="border-color: #00ffcc; background: #020d0a;">
       <p style="margin: 0 0 0.5em 0; font-size: 0.8em; color: #00ffcc; font-family: monospace; letter-spacing: 1px; text-transform: uppercase;">Tool-Tipp</p>
-      <p style="margin: 0 0 0.6em 0;"><strong>Die Kennzahlen in dieser Analyse stammen aus dem Alien Analyzer V2</strong> — dem eigenen Screening-Tool für Aktien. Fairer Wert, Multiples, Dividenden und Qualitätscheck auf einen Blick. Kostenlos, kein Login, kein Abo.</p>
+      <p style="margin: 0 0 0.6em 0;"><strong>Die Screenshots in dieser Analyse stammen aus dem Alien Analyzer V2</strong> — dem eigenen Screening-Tool für Aktien. Fairer Wert, Multiples, Dividenden und Qualitätscheck auf einen Blick. Kostenlos, kein Login, kein Abo.</p>
       <p style="margin: 0; font-size: 0.95em;"><a href="https://api.alien-investor.org/alien-analyzer-v2.html?lang=de"><strong>Alien Analyzer V2</strong></a> — Ticker eingeben, analysieren.</p>
     </div>
 
-<h2>7) Wettbewerb & Burggraben</h2>
+    <h2>7) Wettbewerbsumfeld &amp; Moat</h2>
+
+    <div class="table-scroll" style="overflow-x:auto">
+    <table class="comp-table">
+      <thead>
+        <tr><th>Unternehmen</th><th>Modell</th><th>Umsatz 2025</th><th>KGV</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="highlight">Service Corporation International</td><td>1.485 Bestattungshäuser, 500 Friedhöfe</td><td class="highlight">4,31 Mrd. USD</td><td class="highlight">18,7</td></tr>
+        <tr><td>Carriage Services (CSV)</td><td>Bestattungshäuser und Friedhöfe in den USA</td><td>0,42 Mrd. USD</td><td>~11</td></tr>
+        <tr><td>Weitere Ketten (z. B. Park Lawn)</td><td>nicht an der Börse</td><td>[NICHT VERFÜGBAR]</td><td>—</td></tr>
+        <tr><td>Unabhängige Betriebe</td><td>rund 75 % der US-Bestattungshäuser sind in Familien- oder Privatbesitz (NFDA)</td><td>rund 72 % des Branchenumsatzes (SCI-Schätzung, USA und Kanada)</td><td>—</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:0.8em; color:#888;">Quellen: Geschäftsberichte, SCI-Präsentation Februar 2026, NFDA, stockanalysis.com (Kurse 21.12.2026).</p>
+
     <p>
-      Der Markt ist seltsam: Einerseits dominiert SCI, andererseits sind 80 % der Bestatter immer noch kleine Familienbetriebe.
+      <strong>Der Burggraben liegt im Boden.</strong> SCI unterscheidet im Geschäftsbericht selbst: Bei Bestattungshäusern sind die Eintrittshürden niedrig bis mittel, bei Friedhöfen hoch, wegen des Landes und der Genehmigungen. SCI besitzt rund 36.000 Acres Friedhofsland, etwa 146 Quadratkilometer, davon sind rund zwei Drittel entwickelt. Einen Friedhof mit gewachsenem Bestand baut niemand schnell nach, und Familien kehren oft an den Ort zurück, an dem ihre Angehörigen liegen.
     </p>
-    <ul>
-      <li>
-        <strong>Hauptkonkurrent:</strong> Carriage Services (CSV) – deutlich kleiner und volatiler.
-      </li>
-      <li>
-        <strong>Private Equity:</strong> Investoren lieben die stabilen Cashflows und kaufen aggressiv Bestatter auf, was die Übernahmepreise für SCI treibt.
-      </li>
-      <li>
-        <strong>Der Moat:</strong> Ein lokaler Bestatter kann vielleicht billiger sein, aber er kann keinen Friedhof mitten in New York City bauen. SCI besitzt das Land bereits.
-      </li>
-    </ul>
+    <p>
+      <strong>Eine Korrektur in eigener Sache:</strong> In der alten Fassung stand, SCI besitze das Land für Friedhöfe mitten in New York City. Das ist falsch. Im Bundesstaat New York betreibt SCI 54 Bestattungshäuser und keinen einzigen Friedhof, weil das dortige Recht Friedhöfe und Bestatter trennt. Der Burggraben ist also regional: stark in Texas, Kalifornien und Florida, wo viele Häuser und Friedhöfe liegen, schwächer, wo SCI nur bestattet.
+    </p>
 
-    <h2>8) Kundenperspektive: Der „Starbucks“ des Todes</h2>
-    <ul>
-      <li>
-        <strong>Das Versprechen:</strong> Konsistenz, Professionalität und Übertragbarkeit der Vorsorge (Umzug von NY nach Florida? Kein Problem).
-      </li>
-      <li>
-        <strong>Die Kritik:</strong> SCI gilt als teuer. Verbraucherschützer kritisieren oft aggressives Upselling und Intransparenz bei Preisen.
-      </li>
-      <li>
-        <strong>Fazit:</strong> Kunden zahlen einen Premium-Aufschlag für die Marke und das „Rundum-Sorglos-Paket“ in einer emotionalen Ausnahmesituation.
-      </li>
-    </ul>
+    <!-- ═══════════════════════════════════════════════ -->
+    <h2>8) Kundenperspektive</h2>
 
+    <p>
+      Angehörige entscheiden in einer Ausnahmesituation und vergleichen selten Preise. Genau deshalb schauen Verbraucherschützer hin. Eine Untersuchung zweier US-Verbraucherverbände vom März 2017 fand bei SCI im Median 47 % höhere Preise für eine volle Bestattung und 72 % höhere für eine einfache Einäscherung als bei unabhängigen Häusern. Die Zahlen sind fast zehn Jahre alt und stammen aus wenigen Ballungsräumen, eine neuere landesweite Erhebung habe ich nicht gefunden.
+    </p>
+    <p>
+      Schwerer wiegt der Vergleich mit dem Bundesstaat Kalifornien vom Mai 2024: SCI zahlte 23 Mio. USD Strafe und musste Kunden Geld erstatten. Laut Klage hatte der Konzern beim Verkauf von Vorsorge-Einäscherungen über das Recht auf Rückzahlung getäuscht und Kundengeld nicht vollständig in Treuhand gelegt. Ein Fehlverhalten räumte SCI nicht ein. Aktuelle, unabhängige Daten zur Kundenzufriedenheit im ganzen Konzern liegen mir nicht vor. [NICHT VERFÜGBAR]
+    </p>
+
+    <!-- ═══════════════════════════════════════════════ -->
     <h2>9) Mitarbeiterperspektive</h2>
-    <ul>
-      <li>
-        <strong>Vertrieb (Sales):</strong> Hoher Leistungsdruck, getrieben durch Quoten und digitale Überwachung („Beacon“). Ein hartes Pflaster.
-      </li>
-      <li>
-        <strong>Operativ:</strong> Oft hohe emotionale Belastung und Berichte über Unterbesetzung. Dafür bietet der Konzern Benefits und Karrierewege, die kleine Familienbetriebe nicht haben.
-      </li>
-    </ul>
 
-    <h2>10) Chancen & Risiken</h2>
-    <p><strong>Die Chancen (Bull Case):</strong></p>
-    <ul>
-      <li>Demografischer Automatismus bis 2040 (steigende Sterbezahlen).</li>
-      <li>Monetarisierung des 16-Mrd.-USD Backlogs (Inflation hedge).</li>
-      <li>Stille Reserven im Immobilien-Portfolio (Friedhöfe in City-Lagen).</li>
-    </ul>
-    <p><strong>Die Risiken (Bear Case):</strong></p>
-    <ul>
-      <li><strong>Regulierung (FTC):</strong> Preistransparenz könnte zur Margen-Erosion führen.</li>
-      <li><strong>Zinsen:</strong> Bei hohem Leverage (Schulden) reagiert SCI empfindlich auf ein „Higher-for-longer“ Zinsumfeld bei Refinanzierungen.</li>
-      <li><strong>Reputation:</strong> Ein großer Skandal würde die Marke „Dignity“ empfindlich treffen.</li>
-    </ul>
+    <p>
+      Ende 2025 arbeiteten 25.187 Menschen für SCI, davon 7.318 in Teilzeit. Rund 2,2 % sind gewerkschaftlich vertreten. Der Vertrieb bekommt seit diesem Jahr ein neues Vergütungsmodell mit höheren garantierten Löhnen, was den Gewinn 2026 belastet. Systematische, unabhängige Daten zur Zufriedenheit der Beschäftigten liegen für diese Analyse nicht vor. [NICHT VERFÜGBAR]
+    </p>
 
-    <h2>11) Alien-Fazit <svg style="width:1.6em;height:0.8em;vertical-align:-0.1em;filter:drop-shadow(0 0 4px #00ffcc88);" viewBox="0 0 72 36" xmlns="http://www.w3.org/2000/svg" aria-label="UFO" role="img"><path d="M 22 16 A 14 10 0 0 1 50 16 Z" fill="url(#ufo-dome-8f6288)" stroke="#00ffcc" stroke-width="0.4" opacity="0.9"/><ellipse cx="36" cy="18" rx="34" ry="5" fill="url(#ufo-body-8f6288)" stroke="#00ffcc" stroke-width="0.4"/><ellipse cx="36" cy="20.5" rx="26" ry="2.2" fill="#0c1416"/><ellipse cx="36" cy="22" rx="20" ry="3" fill="#1a2628" stroke="#00ffcc" stroke-width="0.3" opacity="0.8"/><circle cx="20" cy="20.5" r="1.3" fill="#fff"/><circle cx="27" cy="21.2" r="1.3" fill="#fff"/><circle cx="34" cy="21.6" r="1.3" fill="#fff"/><circle cx="41" cy="21.6" r="1.3" fill="#fff"/><circle cx="48" cy="21.2" r="1.3" fill="#fff"/><circle cx="55" cy="20.5" r="1.3" fill="#fff"/></svg></h2>
+    <!-- ═══════════════════════════════════════════════ -->
+    <h2>10) Chancen &amp; Risiken</h2>
+
+    <div class="chart-wrap">
+      <div class="chart-title">Chancen &amp; Risiken im Überblick</div>
+      <svg viewBox="0 0 680 270" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:680px; display:block; margin:0 auto;">
+        <text x="170" y="22" text-anchor="middle" fill="#00cc66" font-size="12" font-family="monospace" letter-spacing="2">CHANCEN</text><line x1="20" y1="28" x2="320" y2="28" stroke="#00cc66" stroke-width="1" opacity="0.4"/>
+        <rect x="20" y="38" width="300" height="48" fill="#001a0d" rx="5" stroke="#00cc66" stroke-width="0.5" opacity="0.7"/><text x="32" y="57" fill="#00cc66" font-size="12" font-family="monospace" font-weight="bold">Alterung der Babyboomer</text><text x="32" y="74" fill="#777" font-size="10" font-family="Arial">75+ in den USA: Projektion +74 % bis 2040</text>
+        <rect x="20" y="95" width="300" height="48" fill="#001a0d" rx="5" stroke="#00cc66" stroke-width="0.5" opacity="0.7"/><text x="32" y="114" fill="#00cc66" font-size="12" font-family="monospace" font-weight="bold">Vorsorge-Backlog 17 Mrd. USD</text><text x="32" y="131" fill="#777" font-size="10" font-family="Arial">künftiger Umsatz, vertraglich vereinbart</text>
+        <rect x="20" y="152" width="300" height="48" fill="#001a0d" rx="5" stroke="#00cc66" stroke-width="0.5" opacity="0.7"/><text x="32" y="171" fill="#00cc66" font-size="12" font-family="monospace" font-weight="bold">Friedhöfe schwer nachzubauen</text><text x="32" y="188" fill="#777" font-size="10" font-family="Arial">Land und Genehmigungen als Hürde</text>
+        <rect x="20" y="209" width="300" height="48" fill="#001a0d" rx="5" stroke="#00cc66" stroke-width="0.5" opacity="0.7"/><text x="32" y="228" fill="#00cc66" font-size="12" font-family="monospace" font-weight="bold">Weniger Aktien</text><text x="32" y="245" fill="#777" font-size="10" font-family="Arial">verwässert −23 % von 2019 bis 2025</text>
+        <text x="510" y="22" text-anchor="middle" fill="#ff4444" font-size="12" font-family="monospace" letter-spacing="2">RISIKEN</text><line x1="360" y1="28" x2="660" y2="28" stroke="#ff4444" stroke-width="1" opacity="0.4"/>
+        <rect x="360" y="38" width="300" height="48" fill="#1a0000" rx="5" stroke="#ff4444" stroke-width="0.5" opacity="0.7"/><text x="372" y="57" fill="#ff4444" font-size="12" font-family="monospace" font-weight="bold">Weniger Bestattungen</text><text x="372" y="74" fill="#777" font-size="10" font-family="Arial">vergleichbar, Kerngeschäft: −3,1 % (9 Monate)</text>
+        <rect x="360" y="95" width="300" height="48" fill="#1a0000" rx="5" stroke="#ff4444" stroke-width="0.5" opacity="0.7"/><text x="372" y="114" fill="#ff4444" font-size="12" font-family="monospace" font-weight="bold">Schulden 5,2 Mrd. USD</text><text x="372" y="131" fill="#777" font-size="10" font-family="Arial">687 Mio. davon werden 2027 fällig</text>
+        <rect x="360" y="152" width="300" height="48" fill="#1a0000" rx="5" stroke="#ff4444" stroke-width="0.5" opacity="0.7"/><text x="372" y="171" fill="#ff4444" font-size="12" font-family="monospace" font-weight="bold">Trend zur Einäscherung</text><text x="372" y="188" fill="#777" font-size="10" font-family="Arial">weniger Umsatz je Fall</text>
+        <rect x="360" y="209" width="300" height="48" fill="#1a0000" rx="5" stroke="#ff4444" stroke-width="0.5" opacity="0.7"/><text x="372" y="228" fill="#ff4444" font-size="12" font-family="monospace" font-weight="bold">Ruf und Regulierung</text><text x="372" y="245" fill="#777" font-size="10" font-family="Arial">Vergleich in Kalifornien 2024, 23 Mio. USD Strafe</text>
+      </svg>
+    </div>
+
     <p>
-      Service Corporation International ist ein <strong>finanzieller Leichenwagen</strong>: Nicht schnell, nicht sexy, aber unaufhaltsam, zuverlässig und mit riesiger Ladekapazität für Cashflow.
+      <strong>Volumen:</strong> Das größte Risiko ist zugleich das am schwersten steuerbare. SCI kann Preise erhöhen, aber keine Kunden schaffen. Bleibt die Zahl der Bestattungen flach und steigen Löhne und Krankenversicherung weiter, drückt das auf die Marge. 2026 hat gezeigt, wie das aussieht. Das Management glaubt, den Marktanteil 2026 gehalten zu haben. Unabhängig prüfen lässt sich das kaum.
     </p>
     <p>
-      <strong>Qualität:</strong> Exzellent dank des Immobilien-Burggrabens.<br>
-      <strong>Sicherheit:</strong> Die Nachfrage ist so sicher wie der Tod, aber die Bilanz ist aggressiv auf Rendite getrimmt (Financial Engineering).
+      <strong>Regulierung:</strong> Die US-Behörde FTC hat 2022 erwogen, Bestatter zu Preisangaben im Internet zu verpflichten, und 2023 einen Workshop dazu abgehalten. Einen Regelvorschlag gab es bis Dezember 2026 nicht. Meine Formulierung von 2025, die Behörde plane einen Zwang, ging zu weit. Käme eine solche Pflicht, würde der Preisvergleich leichter. Für den Anbieter mit den höheren Preisen wäre das eher ein Nachteil.
     </p>
     <p>
-      Für den rationalen Investor, der Zynismus mit Rendite paaren kann und Inflationsschutz sucht, ist SCI ein solider Basis-Wert. Wer jedoch Angst vor Schuldenbergen hat oder ethische Bedenken bei der strikten Kommerzialisierung von Trauer hegt, sollte Abstand halten.
+      <strong>Finanzierung:</strong> Ein Teil des Gewinns je Aktie stammt aus Rückkäufen, die SCI in den vergangenen Jahren zum Teil mit Schulden bezahlt hat. Das funktioniert, solange Zinsen und Kreditwürdigkeit mitspielen. Steigen die Zinsen oder sinkt das EBITDA, schrumpft der Spielraum. Ein Kursrutsch an der Börse trifft SCI dazu über die Treuhandkonten.
     </p>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <h2>11) Alien-Fazit <svg style="width:1.6em;height:0.8em;vertical-align:-0.1em;filter:drop-shadow(0 0 4px #00ffcc88);" viewBox="0 0 72 36" xmlns="http://www.w3.org/2000/svg" aria-label="UFO" role="img"><defs><radialGradient id="ufo-dome-sci" cx="50%" cy="80%" r="60%"><stop offset="0%" stop-color="#5fffe0"/><stop offset="60%" stop-color="#1a3a38"/><stop offset="100%" stop-color="#0a1a1e"/></radialGradient><linearGradient id="ufo-body-sci" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a5a5a"/><stop offset="50%" stop-color="#2a3638"/><stop offset="100%" stop-color="#101818"/></linearGradient></defs><path d="M 22 16 A 14 10 0 0 1 50 16 Z" fill="url(#ufo-dome-sci)" stroke="#00ffcc" stroke-width="0.4" opacity="0.9"/><ellipse cx="36" cy="18" rx="34" ry="5" fill="url(#ufo-body-sci)" stroke="#00ffcc" stroke-width="0.4"/><ellipse cx="36" cy="20.5" rx="26" ry="2.2" fill="#0c1416"/><ellipse cx="36" cy="22" rx="20" ry="3" fill="#1a2628" stroke="#00ffcc" stroke-width="0.3" opacity="0.8"/><circle cx="20" cy="20.5" r="1.3" fill="#fff"/><circle cx="27" cy="21.2" r="1.3" fill="#fff"/><circle cx="34" cy="21.6" r="1.3" fill="#fff"/><circle cx="41" cy="21.6" r="1.3" fill="#fff"/><circle cx="48" cy="21.2" r="1.3" fill="#fff"/><circle cx="55" cy="20.5" r="1.3" fill="#fff"/></svg></h2>
+
+    <a href="img/sci/sci-dividenden.png" target="_blank" title="Vollbild öffnen"><img src="img/sci/sci-dividenden.png" alt="Alien Analyzer: Dividendenrendite und Dividendenwachstum Service Corporation International" class="analyzer-img"></a>
+    <p class="img-caption">Alien Analyzer V2, Dividenden-Tab (21.12.2026): Die Dividende stieg in fünf Jahren im Schnitt um 10 % pro Jahr, zuletzt von 0,34 auf 0,36 USD je Quartal. <span class="zoom-hint"><svg class="ai-i ai-i-extern" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg> Zum Vergrößern klicken</span></p>
+
+    <p>
+      SCI bleibt ein solides Geschäft. Die Nachfrage verschwindet nicht, die Friedhöfe sind schwer zu kopieren, und der Vorverkauf dort wächst. Dividende zahlt SCI seit 2005, zuletzt gut ein Drittel des bereinigten Gewinns.
+    </p>
+    <p>
+      Meine alte Analyse war trotzdem zu freundlich. Sicher ist der Tod, aber nicht, wann und bei wem er Umsatz bringt. Das Vorsorgegeld ist zum größten Teil gebunden. Der Gewinn je Aktie wuchs seit 2022 dank weniger Aktien, und die wurden zum Teil mit Schulden bezahlt. Zum heutigen Kurs ist SCI so bewertet wie im Median der letzten zehn Jahre, wächst aber langsamer, als das Management verspricht. Dazu kommt ein Verwaltungsrat, der sein führendes unabhängiges Mitglied trotz der Mehrheit der Nein-Stimmen im Amt hält.
+    </p>
+    <p>
+      Woran ich SCI 2027 messe: am Ausblick Mitte Februar und ob er 8 % oder mehr verspricht, an der Zahl der Bestattungen im ersten Quartal, wenn der Vergleich mit dem schwachen Vorjahr leicht ist, am Zins für die Anleihe, die im Dezember 2027 fällig wird, und an der nächsten Hauptversammlung.
+    </p>
+    <p>
+      Noch ein Satz für echte Eigentümer: Das Aktienregister führt Computershare. Einen Plan zum Direktkauf oder zur Wiederanlage der Dividende bietet SCI nach eigenen Angaben nicht an.
+    </p>
+
+    <blockquote>
+      „Der Tod kommt pünktlich. Das Wachstum hat sich verspätet, und auf dem Fahrplan steht nur ein Versprechen.“ <svg style="width:0.85em;height:1.1em;vertical-align:-0.2em;filter:drop-shadow(0 0 4px #00ffcc88);" viewBox="-4 -14 44 51" xmlns="http://www.w3.org/2000/svg" aria-label="Alien" role="img"><line x1="10.32" y1="2.98" x2="0.6" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="0.6" cy="-5.2" r="3" fill="#00ffcc"/><line x1="25.68" y1="2.98" x2="35.4" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="35.4" cy="-5.2" r="3" fill="#00ffcc"/><path fill="url(#ai-head-footer)" stroke="#00ffcc" stroke-width="0.8" d="M1.64 16.04A16.36 16.04 0 0 1 34.36 16.04C34.36 22.24 23.25 36 18 36C12.75 36 1.64 22.24 1.64 16.04Z"/><path fill="#001a0e" stroke="#00ffcc" stroke-width="0.5" d="M5.41 15.84A6.55 3.52 32 0 0 9.1 22.29A6.55 3.52 32 0 0 16.51 22.78A6.55 3.52 32 0 0 12.83 16.33A6.55 3.52 32 0 0 5.41 15.84ZM19.49 22.78A6.55 3.52 -32 0 0 26.9 22.29A6.55 3.52 -32 0 0 30.59 15.84A6.55 3.52 -32 0 0 23.17 16.33A6.55 3.52 -32 0 0 19.49 22.78Z"/><circle cx="9.49" cy="17.35" r="0.9" fill="#00ffcc"/><circle cx="26.51" cy="17.35" r="0.9" fill="#00ffcc"/></svg>
+    </blockquote>
+
+    <p style="font-size:0.8em; color:#888;">
+      Datenstand und Quellen: Kurse bis Schluss 21.12.2026 (NYSE, über stockanalysis.com und Yahoo Finance). Analyzer-Screenshots vom 21.12.2026 (Yahoo-Finance-Basis). Zahlen aus den SCI-Pressemitteilungen zum vierten Quartal 2025 (11.02.2026) und zum ersten bis dritten Quartal 2026, dem Geschäftsbericht (10-K) 2025, dem Quartalsbericht (10-Q) zum 30.09.2026, der Investorenpräsentation vom Februar 2026 und Mitteilungen an die SEC (8-K, Form 4). Aussagen des Managements aus Mitschriften Dritter zur Telefonkonferenz vom 29.10.2026 und zu Investorenkonferenzen im November 2026. Sterbefälle: CDC/NCHS. Einäscherung und Branchenstruktur: National Funeral Directors Association. Preisvergleich: Funeral Consumers Alliance und Consumer Federation of America, März 2017. Kalifornien: Mitteilung des Generalstaatsanwalts, Mai 2024. Regulierung: Federal Register. Analysten: stockanalysis.com, Dezember 2026. Mit [SCHÄTZUNG] oder [eigene Rechnung] markierte Werte sind eigene Rechnungen oder fremde Prognosen, keine Tatsachen.
+    </p>
+
   </article>
 
-  <div class="offenlegung" style="font-size:0.9em; color:#bbb; border-left:3px solid #00ffcc; padding:10px 14px; margin:24px 0;"><strong>Offenlegung (Stand 22.10.2026):</strong> Analyse veröffentlicht am 05.12.2025 um 23:15 Uhr. Ich halte Aktien von Service Corporation International. Eine geschäftliche Beziehung zu Service Corporation International habe ich nicht. Bewertungen, Fair Value und Kursziele sind meine Einschätzung, keine Tatsachen. Mit * markierte Links sind Affiliate-Links (Werbung). So entstehen meine Analysen: <a href="/analyse-methodik.html">Methodik</a>.</div>
+
+  <div class="offenlegung" style="font-size:0.9em; color:#bbb; border-left:3px solid #00ffcc; padding:10px 14px; margin:24px 0;"><strong>Offenlegung (Stand 21.12.2026):</strong> Analyse veröffentlicht am 05.12.2025 um 23:15 Uhr, komplett überarbeitet am 21.12.2026 um 22:57 Uhr. Ich halte Aktien von Service Corporation International, mir nahestehende Personen halten keine. Eine geschäftliche Beziehung zu Service Corporation International habe ich nicht. Bewertungen, Fair Value und Kursziele sind meine Einschätzung, keine Tatsachen. Mit * markierte Links sind Affiliate-Links (Werbung). So entstehen meine Analysen: <a href="/analyse-methodik.html">Methodik</a>.</div>
+
+  <!-- Disclaimer -->
+  <div class="box" style="border-color: #333; border-style: dashed;">
+    <p style="font-size: 0.88em; color: #888; margin: 0;">
+      <strong style="color: #aaa;">Hinweis:</strong> Diese Analyse ist keine Finanz-, Steuer- oder Rechtsberatung — nur eine Einordnung der Zahlen aus Alien-Perspektive. Alle Angaben nach bestem Wissen, ohne Gewähr. Investitionsentscheidungen liegen in eigener Verantwortung.
+    </p>
+  </div>
+
+  <!-- Tools Box -->
   <div class="box">
     <h3>Tools für echte Eigentümer</h3>
     <p style="font-size:0.95em;">
-      Tools, die ich selbst nutze – für Bitcoin-Selbstverwahrung und digitale Souveränität:
+      Tools, die ich selbst nutze — für Bitcoin-Selbstverwahrung und digitale Souveränität:
     </p>
     <ul>
       <li>
         <svg style="width:0.7em;height:1em;vertical-align:-0.15em;filter:drop-shadow(0 0 3px #00ffcc88);" viewBox="0 0 24 36" xmlns="http://www.w3.org/2000/svg" aria-label="Blitz" role="img"><polygon points="14,2 4,20 12,20 10,34 20,16 12,16" fill="#00ffcc" opacity="0.9" stroke="#00ffcc" stroke-width="0.5" stroke-linejoin="round"/></svg> <strong>Bitcoin kaufen in Europa – 21bitcoin:</strong><br>
-        Bitcoin-only App aus Europa, ideal für DCA und regelmäßiges sats stapeln – ohne Shitcoins.<br>
-        Mit dem Code <strong>ALIENINVESTOR</strong> erhältst du dauerhaft 0,2&nbsp;Prozentpunkte Gebührenreduktion
-        auf Sofort- und Sparplankäufe.<br>
+        Bitcoin-only App aus Europa, ideal für DCA und regelmäßiges Sats stapeln — ohne Shitcoins.<br>
+        Mit dem Code <strong>ALIENINVESTOR</strong> erhältst du dauerhaft 0,2 Prozentpunkte Gebührenreduktion auf Sofort- und Sparplankäufe.<br>
         <svg style="width:0.8em;height:0.8em;vertical-align:-0.1em;filter:drop-shadow(0 0 3px #00ffcc88);" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10,2 L11.5,8.5 L18,10 L11.5,11.5 L10,18 L8.5,11.5 L2,10 L8.5,8.5 Z" fill="#00ffcc" opacity="0.85"/></svg> <a href="https://alien-investor.org/21bitcoin" target="_blank">https://alien-investor.org/21bitcoin</a><sup class="aff" title="Affiliate-Link (Werbung)">*</sup>
       </li>
       <li>
         <svg class="ai-i ai-i-bitcoin" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em;color:#00ffcc;filter:drop-shadow(0 0 3px #00ffcc88)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h5.5a3.5 3.5 0 0 1 0 7H8zM8 12h6.5a3.5 3.5 0 0 1 0 7H8zM6 5h2M6 19h2M10 2.8V5M13 2.8V5M10 19v2.2M13 19v2.2"/></svg> <strong>Bitcoin in Selbstverwahrung:</strong><br>
-        Hardware-Wallet statt Börsenkonto. Ich nutze die BitBox – es gibt die klassische BitBox02 und die neue
-        BitBox für iPhone (Nova).<br>
+        Hardware-Wallet statt Börsenkonto. Ich nutze die BitBox — es gibt die klassische BitBox02 und die neue BitBox für iPhone (Nova).<br>
         <svg style="width:0.8em;height:0.8em;vertical-align:-0.1em;filter:drop-shadow(0 0 3px #00ffcc88);" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10,2 L11.5,8.5 L18,10 L11.5,11.5 L10,18 L8.5,11.5 L2,10 L8.5,8.5 Z" fill="#00ffcc" opacity="0.85"/></svg> <a href="https://alien-investor.org/bitbox" target="_blank">https://alien-investor.org/bitbox</a><sup class="aff" title="Affiliate-Link (Werbung)">*</sup>
       </li>
       <li>
         <svg style="width:1em;height:1em;vertical-align:-0.15em;filter:drop-shadow(0 0 3px #00ffcc88);" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-label="Satellitenschüssel" role="img"><path d="M4 24 A16 16 0 0 1 20 8" fill="#00ffcc" fill-opacity="0.06" stroke="#00ffcc" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="8" r="2.8" fill="#00ffcc"/><line x1="20" y1="8" x2="28" y2="4" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><path d="M15 13 A6 6 0 0 1 21 7" fill="none" stroke="#00ffcc" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/><path d="M12 16 A9 9 0 0 1 21 7" fill="none" stroke="#00ffcc" stroke-width="0.9" stroke-linecap="round" opacity="0.45"/></svg> <strong>Privacy &amp; Mail:</strong><br>
-        Für E-Mail, VPN und Cloud nutze ich Proton – datensparsam und ohne Big-Tech-Abhängigkeit.<br>
+        Für E-Mail, VPN und Cloud nutze ich Proton — datensparsam und ohne Big-Tech-Abhängigkeit.<br>
         <svg style="width:0.8em;height:0.8em;vertical-align:-0.1em;filter:drop-shadow(0 0 3px #00ffcc88);" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10,2 L11.5,8.5 L18,10 L11.5,11.5 L10,18 L8.5,11.5 L2,10 L8.5,8.5 Z" fill="#00ffcc" opacity="0.85"/></svg> <a href="https://alien-investor.org/proton" target="_blank">https://alien-investor.org/proton</a><sup class="aff" title="Affiliate-Link (Werbung)">*</sup>
       </li>
     </ul>
@@ -275,7 +691,7 @@
   </div>
 
   <div class="like-button">
-    <button id="likeButton"><svg style="width:0.85em;height:1.1em;vertical-align:-0.2em;filter:drop-shadow(0 0 4px #00ffcc88);" viewBox="-4 -14 44 51" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="10.32" y1="2.98" x2="0.6" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="0.6" cy="-5.2" r="3" fill="#00ffcc"/><line x1="25.68" y1="2.98" x2="35.4" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="35.4" cy="-5.2" r="3" fill="#00ffcc"/><path fill="url(#ai-head-8f6288)" stroke="#00ffcc" stroke-width="0.8" d="M1.64 16.04A16.36 16.04 0 0 1 34.36 16.04C34.36 22.24 23.25 36 18 36C12.75 36 1.64 22.24 1.64 16.04Z"/><path fill="#001a0e" stroke="#00ffcc" stroke-width="0.5" d="M5.41 15.84A6.55 3.52 32 0 0 9.1 22.29A6.55 3.52 32 0 0 16.51 22.78A6.55 3.52 32 0 0 12.83 16.33A6.55 3.52 32 0 0 5.41 15.84ZM19.49 22.78A6.55 3.52 -32 0 0 26.9 22.29A6.55 3.52 -32 0 0 30.59 15.84A6.55 3.52 -32 0 0 23.17 16.33A6.55 3.52 -32 0 0 19.49 22.78Z"/><circle cx="9.49" cy="17.35" r="0.9" fill="#00ffcc"/><circle cx="26.51" cy="17.35" r="0.9" fill="#00ffcc"/></svg> Gefällt mir</button>
+    <button id="likeButton"><svg style="width:0.85em;height:1.1em;vertical-align:-0.2em;filter:drop-shadow(0 0 4px #00ffcc88);" viewBox="-4 -14 44 51" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="10.32" y1="2.98" x2="0.6" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="0.6" cy="-5.2" r="3" fill="#00ffcc"/><line x1="25.68" y1="2.98" x2="35.4" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="35.4" cy="-5.2" r="3" fill="#00ffcc"/><path fill="url(#ai-head-footer)" stroke="#00ffcc" stroke-width="0.8" d="M1.64 16.04A16.36 16.04 0 0 1 34.36 16.04C34.36 22.24 23.25 36 18 36C12.75 36 1.64 22.24 1.64 16.04Z"/><path fill="#001a0e" stroke="#00ffcc" stroke-width="0.5" d="M5.41 15.84A6.55 3.52 32 0 0 9.1 22.29A6.55 3.52 32 0 0 16.51 22.78A6.55 3.52 32 0 0 12.83 16.33A6.55 3.52 32 0 0 5.41 15.84ZM19.49 22.78A6.55 3.52 -32 0 0 26.9 22.29A6.55 3.52 -32 0 0 30.59 15.84A6.55 3.52 -32 0 0 23.17 16.33A6.55 3.52 -32 0 0 19.49 22.78Z"/><circle cx="9.49" cy="17.35" r="0.9" fill="#00ffcc"/><circle cx="26.51" cy="17.35" r="0.9" fill="#00ffcc"/></svg> Gefällt mir</button>
     <span id="likeMsg" style="color:#888; font-size:0.9em;"></span>
   </div>
 
@@ -298,6 +714,7 @@
     })();
   </script>
 
+
   <div class="back-links">
     <a href="aktien-analysen.html" style="font-size: 1.1em;"><svg style="width:0.9em;height:0.9em;vertical-align:-0.12em;filter:drop-shadow(0 0 2px #00ffcc88);" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="7" y1="3" x2="7" y2="7" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><rect x="4" y="7" width="6" height="9" rx="1" fill="#00ffcc"/><line x1="7" y1="16" x2="7" y2="21" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><line x1="16" y1="7" x2="16" y2="11" stroke="#00cc88" stroke-width="1.5" stroke-linecap="round"/><rect x="13" y="11" width="6" height="12" rx="1" fill="none" stroke="#00cc88" stroke-width="1.5"/><line x1="16" y1="23" x2="16" y2="27" stroke="#00cc88" stroke-width="1.5" stroke-linecap="round"/><line x1="25" y1="4" x2="25" y2="9" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><rect x="22" y="9" width="6" height="11" rx="1" fill="#00ffcc"/><line x1="25" y1="20" x2="25" y2="26" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/></svg> Zurück zu den Aktienanalysen</a>
     <a href="blog.html" style="font-size: 1.1em;"><svg class="ai-i ai-i-links" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Zurück zum Blog</a>
@@ -311,19 +728,16 @@
         <svg style="width:0.7em;height:1em;vertical-align:-0.15em;filter:drop-shadow(0 0 3px #00ffcc88);" viewBox="0 0 24 36" xmlns="http://www.w3.org/2000/svg" aria-label="Energie" role="img"><polygon points="14,2 4,20 12,20 10,34 20,16 12,16" fill="#00ffcc" opacity="0.9" stroke="#00ffcc" stroke-width="0.5" stroke-linejoin="round"/></svg> Energie aufladen
         <span style="font-size: 0.6em; color: #888; font-weight: normal; vertical-align: middle;">(Spenden)</span>
       </h3>
-      
       <a href="spenden.html" class="tank-knopf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5.500A2.500 2.500 0 0 1 6.500 3H11.500A2.500 2.500 0 0 1 14 5.500V21M2.500 21H15.500M7 6.500H11V10.500H7Z"/><path d="M14 12.500H15.500A2 2 0 0 1 17.500 14.500V17A1.900 1.900 0 0 0 21.300 17V9L18 5.700M21.300 9.500H19.500A1.500 1.500 0 0 1 18 8V5.700"/></svg><span>Treibstoff für das Mutterschiff senden</span></a>
-      
       <p style="color:#888; font-size: 0.95em; line-height: 1.5; margin-top: 20px; max-width: 600px; margin-left: auto; margin-right: auto;">
-        Danke für deine Unterstützung – für freie Inhalte, Finanzsouveränität und den außerirdischen Widerstand! <svg style="width:1.6em;height:0.8em;vertical-align:-0.1em;filter:drop-shadow(0 0 4px #00ffcc88);" viewBox="0 0 72 36" xmlns="http://www.w3.org/2000/svg" aria-label="UFO" role="img"><defs><radialGradient id="ufo-dome-8f6288" cx="50%" cy="80%" r="60%"><stop offset="0%" stop-color="#5fffe0"/><stop offset="60%" stop-color="#1a3a38"/><stop offset="100%" stop-color="#0a1a1e"/></radialGradient><linearGradient id="ufo-body-8f6288" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a5a5a"/><stop offset="50%" stop-color="#2a3638"/><stop offset="100%" stop-color="#101818"/></linearGradient></defs><path d="M 22 16 A 14 10 0 0 1 50 16 Z" fill="url(#ufo-dome-8f6288)" stroke="#00ffcc" stroke-width="0.4" opacity="0.9"/><ellipse cx="36" cy="18" rx="34" ry="5" fill="url(#ufo-body-8f6288)" stroke="#00ffcc" stroke-width="0.4"/><ellipse cx="36" cy="20.5" rx="26" ry="2.2" fill="#0c1416"/><ellipse cx="36" cy="22" rx="20" ry="3" fill="#1a2628" stroke="#00ffcc" stroke-width="0.3" opacity="0.8"/><circle cx="20" cy="20.5" r="1.3" fill="#fff"/><circle cx="27" cy="21.2" r="1.3" fill="#fff"/><circle cx="34" cy="21.6" r="1.3" fill="#fff"/><circle cx="41" cy="21.6" r="1.3" fill="#fff"/><circle cx="48" cy="21.2" r="1.3" fill="#fff"/><circle cx="55" cy="20.5" r="1.3" fill="#fff"/></svg>
+        Danke für deine Unterstützung – für freie Inhalte, Finanzsouveränität und den außerirdischen Widerstand! <svg style="width:1.6em;height:0.8em;vertical-align:-0.1em;filter:drop-shadow(0 0 4px #00ffcc88);" viewBox="0 0 72 36" xmlns="http://www.w3.org/2000/svg" aria-label="UFO" role="img"><defs><radialGradient id="ufo-dome-footer" cx="50%" cy="80%" r="60%"><stop offset="0%" stop-color="#5fffe0"/><stop offset="60%" stop-color="#1a3a38"/><stop offset="100%" stop-color="#0a1a1e"/></radialGradient><linearGradient id="ufo-body-footer" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a5a5a"/><stop offset="50%" stop-color="#2a3638"/><stop offset="100%" stop-color="#101818"/></linearGradient></defs><path d="M 22 16 A 14 10 0 0 1 50 16 Z" fill="url(#ufo-dome-footer)" stroke="#00ffcc" stroke-width="0.4" opacity="0.9"/><ellipse cx="36" cy="18" rx="34" ry="5" fill="url(#ufo-body-footer)" stroke="#00ffcc" stroke-width="0.4"/><ellipse cx="36" cy="20.5" rx="26" ry="2.2" fill="#0c1416"/><ellipse cx="36" cy="22" rx="20" ry="3" fill="#1a2628" stroke="#00ffcc" stroke-width="0.3" opacity="0.8"/><circle cx="20" cy="20.5" r="1.3" fill="#fff"/><circle cx="27" cy="21.2" r="1.3" fill="#fff"/><circle cx="34" cy="21.6" r="1.3" fill="#fff"/><circle cx="41" cy="21.6" r="1.3" fill="#fff"/><circle cx="48" cy="21.2" r="1.3" fill="#fff"/><circle cx="55" cy="20.5" r="1.3" fill="#fff"/></svg>
       </p>
   </div>
 
   <footer>
     <p><svg style="width:1em;height:1em;vertical-align:-0.15em;filter:drop-shadow(0 0 3px #00ffcc88);" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-label="Kontakt" role="img"><circle cx="18" cy="20" r="2" fill="#00ffcc"/><path d="M12 18 A7 7 0 0 1 24 18" fill="none" stroke="#00ffcc" stroke-width="1.2" stroke-linecap="round"/><path d="M8 14 A12 12 0 0 1 28 14" fill="none" stroke="#00ffcc" stroke-width="1" stroke-linecap="round" opacity="0.7"/><path d="M4 10 A17 17 0 0 1 32 10" fill="none" stroke="#00ffcc" stroke-width="0.8" stroke-linecap="round" opacity="0.45"/><line x1="18" y1="22" x2="18" y2="32" stroke="#00ffcc" stroke-width="1.2" stroke-linecap="round"/><line x1="13" y1="32" x2="23" y2="32" stroke="#00ffcc" stroke-width="1.2" stroke-linecap="round"/></svg> Kontakt: <a href="mailto:kontakt@alien-investor.org">kontakt@alien-investor.org</a> <span style="color:#666; font-size:0.85em;">·</span> <a href="/kontakt@alien-investor.org/pubkey.asc.key" download="kontakt-alien-investor-pubkey.asc" style="color:#555; font-size:0.8em; text-decoration:none;" title="PGP Public Key für verschlüsselte Nachrichten">PGP Key</a> · <a href="https://www.mein.online-impressum.de/alien-investor/" target="_blank" rel="noopener" style="color:#555; font-size:0.8em; text-decoration:none;">Impressum</a> · <a href="/datenschutz.html" class="datenschutz-link" style="color:#555; font-size:0.8em; text-decoration:none;">Datenschutz</a> · <a href="/lizenzen.html" class="lizenzen-link" style="color:#555; font-size:0.8em; text-decoration:none;">Lizenzen</a></p>
-    
     <p style="margin-top: 20px;">
-      <svg style="width:0.85em;height:1.1em;vertical-align:-0.2em;filter:drop-shadow(0 0 4px #00ffcc88);" viewBox="-4 -14 44 51" xmlns="http://www.w3.org/2000/svg" aria-label="Alien" role="img"><defs><radialGradient id="ai-head-8f6288" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#3db86a"/><stop offset="70%" stop-color="#1a6635"/><stop offset="100%" stop-color="#0a2016"/></radialGradient></defs><line x1="10.32" y1="2.98" x2="0.6" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="0.6" cy="-5.2" r="3" fill="#00ffcc"/><line x1="25.68" y1="2.98" x2="35.4" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="35.4" cy="-5.2" r="3" fill="#00ffcc"/><path fill="url(#ai-head-8f6288)" stroke="#00ffcc" stroke-width="0.8" d="M1.64 16.04A16.36 16.04 0 0 1 34.36 16.04C34.36 22.24 23.25 36 18 36C12.75 36 1.64 22.24 1.64 16.04Z"/><path fill="#001a0e" stroke="#00ffcc" stroke-width="0.5" d="M5.41 15.84A6.55 3.52 32 0 0 9.1 22.29A6.55 3.52 32 0 0 16.51 22.78A6.55 3.52 32 0 0 12.83 16.33A6.55 3.52 32 0 0 5.41 15.84ZM19.49 22.78A6.55 3.52 -32 0 0 26.9 22.29A6.55 3.52 -32 0 0 30.59 15.84A6.55 3.52 -32 0 0 23.17 16.33A6.55 3.52 -32 0 0 19.49 22.78Z"/><circle cx="9.49" cy="17.35" r="0.9" fill="#00ffcc"/><circle cx="26.51" cy="17.35" r="0.9" fill="#00ffcc"/></svg> <strong>Haftungsausschluss:</strong><br><br>
+      <svg style="width:0.85em;height:1.1em;vertical-align:-0.2em;filter:drop-shadow(0 0 4px #00ffcc88);" viewBox="-4 -14 44 51" xmlns="http://www.w3.org/2000/svg" aria-label="Alien" role="img"><defs><radialGradient id="ai-head-footer" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#3db86a"/><stop offset="70%" stop-color="#1a6635"/><stop offset="100%" stop-color="#0a2016"/></radialGradient></defs><line x1="10.32" y1="2.98" x2="0.6" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="0.6" cy="-5.2" r="3" fill="#00ffcc"/><line x1="25.68" y1="2.98" x2="35.4" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="35.4" cy="-5.2" r="3" fill="#00ffcc"/><path fill="url(#ai-head-footer)" stroke="#00ffcc" stroke-width="0.8" d="M1.64 16.04A16.36 16.04 0 0 1 34.36 16.04C34.36 22.24 23.25 36 18 36C12.75 36 1.64 22.24 1.64 16.04Z"/><path fill="#001a0e" stroke="#00ffcc" stroke-width="0.5" d="M5.41 15.84A6.55 3.52 32 0 0 9.1 22.29A6.55 3.52 32 0 0 16.51 22.78A6.55 3.52 32 0 0 12.83 16.33A6.55 3.52 32 0 0 5.41 15.84ZM19.49 22.78A6.55 3.52 -32 0 0 26.9 22.29A6.55 3.52 -32 0 0 30.59 15.84A6.55 3.52 -32 0 0 23.17 16.33A6.55 3.52 -32 0 0 19.49 22.78Z"/><circle cx="9.49" cy="17.35" r="0.9" fill="#00ffcc"/><circle cx="26.51" cy="17.35" r="0.9" fill="#00ffcc"/></svg> <strong>Haftungsausschluss:</strong><br><br>
       Dieser Artikel stellt keine Finanz-, Steuer- oder Rechtsberatung dar.<br>
       Ich teile hier meine persönliche Alien-Meinung – unabhängig, rebellisch und frei.<br>
       Investieren ist mit Risiken verbunden – du kannst Geld verlieren. Prüfe Informationen selbst
