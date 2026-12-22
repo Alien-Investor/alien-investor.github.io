@@ -237,7 +237,7 @@
       </li>
       <li>
         <strong>Gehärtete Standardbibliothek (libc) &amp; hardened_malloc:</strong>
-        Fehler in Speichermanagement und C-Bibliotheken sind ein klassischer Angriffsvektor.
+        Speicherfehler sind ein klassischer Angriffsvektor.
         GrapheneOS nutzt einen speziell gehärteten Speicher-Allocator, der Speicherfehler
         schneller aufdeckt und Exploit-Ketten erschwert.
       </li>
@@ -263,7 +263,7 @@
         kann auf die vorherige, funktionierende Partition zurückgerollt werden.
       </li>
       <li>
-        Sicherheitsupdates werden extrem schnell eingespielt – oft gleichauf oder sogar schneller als Google.
+        Kritische Sicherheitslücken schließt GrapheneOS oft früher als Google, statt auf den monatlichen Patch-Zyklus zu warten.
       </li>
     </ul>
 
@@ -275,7 +275,7 @@
     <ul>
       <li>USB-C nimmt im gesperrten Zustand keine neuen Verbindungen an, die Datenleitungen sind abgeschaltet: kein Datenzugriff, keine „Forensik“ per Kabel. Laden geht weiter.</li>
       <li>NFC und Bluetooth sind ab Werk aus. Kontaktloses Bezahlen per NFC funktioniert nur bei entsperrtem Gerät.</li>
-      <li>Debugging-Schnittstellen und unnötige Systemdienste sind standardmäßig deaktiviert.</li>
+      <li>Natives Debugging (ptrace) ist für alle mitgelieferten Apps gesperrt, für selbst installierte Apps kannst du es ebenfalls sperren.</li>
     </ul>
     <p>
       Das ist wie ein Bitcoin-Setup ohne offenen Remote-Access: weniger Bequemlichkeit für Angreifer,
@@ -289,7 +289,7 @@
     <ul>
       <li>
         <strong>PIN-Scrambling:</strong> Schaltest du es ein, mischt GrapheneOS die Ziffern auf dem PIN-Pad bei jedem Entsperren neu.
-        Shoulder-Surfer und Kameras können so viel schwerer Muster erkennen.
+        Wer nur deine Fingerbewegung sieht, erfährt so nicht deine PIN. Gegen eine Kamera, die den Bildschirm selbst filmt, hilft das nicht.
       </li>
       <li>
         <strong>Duress-PIN und Duress-Passwort:</strong> Zusätzlich zu deinem echten Code legst du eine Notfall-PIN
@@ -298,8 +298,8 @@
         in denen du unter Zwang stehst.
       </li>
       <li>
-        <strong>Lange Passwörter:</strong> GrapheneOS erlaubt PINs und Passwörter mit bis zu 128 Zeichen und
-        kombiniert Fingerabdruck optional mit zusätzlicher PIN. Brute-Force wird damit praktisch sinnlos.
+        <strong>Lange Passwörter:</strong> GrapheneOS erlaubt PINs und Passwörter mit bis zu 128 Zeichen.
+        Ein langes, zufälliges Passwort lässt sich praktisch nicht durchprobieren. Im Alltag entsperrst du mit Fingerabdruck und einer kurzen zweiten PIN.
       </li>
     </ul>
     <p>
@@ -335,7 +335,7 @@
       </li>
       <li>
         <strong>Storage Scopes:</strong> Eine App sieht neben ihren eigenen Dateien nur die Dateien und Ordner, die du ihr freigibst.
-        Die App glaubt, sie sieht alles – in Wahrheit sieht sie nur, was du dem Scope zuweist.
+        Die App glaubt, sie hätte die Berechtigung. Sie sieht nur, was du dem Scope zuweist.
       </li>
       <li>
         <strong>Contact Scopes:</strong> Apps bekommen ein leeres oder minimales Adressbuch, statt dein

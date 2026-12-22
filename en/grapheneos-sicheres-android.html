@@ -240,7 +240,7 @@
       </li>
       <li>
         <strong>Hardened standard library (libc) &amp; hardened_malloc:</strong>
-        Bugs in memory management and C libraries are a classic attack vector.
+        Memory errors are a classic attack vector.
         GrapheneOS uses a specially hardened memory allocator that surfaces memory errors
         faster and makes exploit chains harder to build.
       </li>
@@ -265,7 +265,7 @@
         the device can roll back to the previous, working partition.
       </li>
       <li>
-        Security updates are applied extremely fast — often on par with or even faster than Google.
+        GrapheneOS often closes critical vulnerabilities earlier than Google instead of waiting for the monthly patch cycle.
       </li>
     </ul>
 
@@ -277,7 +277,7 @@
     <ul>
       <li>When locked, the USB-C port accepts no new connections and the data lines are switched off: no data access, no "forensics" via cable. Charging continues.</li>
       <li>NFC and Bluetooth are off by default. Contactless payment via NFC only works on an unlocked device.</li>
-      <li>Debugging interfaces and unnecessary system services are disabled by default.</li>
+      <li>Native debugging (ptrace) is blocked for all bundled apps, and you can block it for apps you install yourself as well.</li>
     </ul>
     <p>
       It's like a Bitcoin setup without open remote access: less convenience for attackers,
@@ -291,7 +291,7 @@
     <ul>
       <li>
         <strong>PIN scrambling:</strong> If you turn it on, GrapheneOS reshuffles the digits on the PIN pad on every unlock attempt.
-        Shoulder surfers and cameras have a much harder time picking up patterns.
+        Anyone who only sees your finger movements does not learn your PIN this way. It does not help against a camera that films the screen itself.
       </li>
       <li>
         <strong>Duress PIN and duress password:</strong> In addition to your real code, you set an emergency PIN
@@ -299,8 +299,8 @@
         unreadable, installed eSIMs are deleted, then the device powers off. Meant for situations where you're under coercion.
       </li>
       <li>
-        <strong>Long passphrases:</strong> GrapheneOS supports PINs and passwords of up to 128 characters and
-        optionally combines fingerprint with an additional PIN. Brute-force becomes practically pointless.
+        <strong>Long passphrases:</strong> GrapheneOS supports PINs and passwords of up to 128 characters.
+        A long, random password is practically impossible to guess by trying. In everyday use you unlock with your fingerprint and a short second PIN.
       </li>
     </ul>
     <p>
@@ -336,7 +336,7 @@
       </li>
       <li>
         <strong>Storage Scopes:</strong> Besides its own files, an app only sees the files and folders you grant it.
-        The app thinks it sees everything — in reality it only sees what you assign to the scope.
+        The app believes it has the permission. It only sees what you assign to the scope.
       </li>
       <li>
         <strong>Contact Scopes:</strong> Apps receive an empty or minimal address book, instead of
