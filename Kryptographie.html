@@ -236,10 +236,28 @@ if [ -z "${ORDNERNAME:-}" ]; then
   exit 1
 fi
 
+case "$ORDNERNAME" in
+  */*) echo "❌ Bitte nur den Namen eines Ordners direkt in $HOME eingeben, ohne Schrägstrich."; exit 1 ;;
+esac
+
 SRC="$HOME/$ORDNERNAME"
 if [ ! -d "$SRC" ]; then
   echo "❌ Ordner nicht gefunden: $SRC"
   exit 1
+fi
+
+# Verknüpfung auflösen, sonst packt tar nur den Verweis
+SRC="$(realpath -- "$SRC")"
+
+# Zählen, was ins Archiv kommt. Verknüpfungen im Ordner packt tar nur als Verweis, ohne Inhalt.
+N_FILES="$(find "$SRC" -type f 2>/dev/null | wc -l || true)"
+N_LINKS="$(find "$SRC" -type l 2>/dev/null | wc -l || true)"
+if [ "$N_FILES" -eq 0 ]; then
+  echo "❌ Keine Datei gefunden in: $SRC"
+  exit 1
+fi
+if [ "$N_LINKS" -gt 0 ]; then
+  echo "Achtung, Verknüpfungen im Ordner: $N_LINKS. Ihr Inhalt kommt nicht ins Archiv."
 fi
 
 # Zielpfad unterscheiden (PC vs. Termux)
@@ -253,10 +271,10 @@ fi
 
 ZIEL="$OUTDIR/Verschlüsselt_${ORDNERNAME}.tar.gz.gpg"
 if [ -f "$ZIEL" ]; then
-  ZIEL="$OUTDIR/Verschlüsselt_${ORDNERNAME}_$(date +%F_%H%M).tar.gz.gpg"
+  ZIEL="$OUTDIR/Verschlüsselt_${ORDNERNAME}_$(date +%F_%H%M%S).tar.gz.gpg"
 fi
 
-echo "📦 Packe &amp; verschlüssele → $ZIEL"
+echo "📦 Packe &amp; verschlüssele $SRC (Dateien: $N_FILES) → $ZIEL"
 
 # Packen und verschlüsseln im Stream (kein Klartext-Zwischenschritt)
 # S2K-Härtung:
@@ -264,7 +282,7 @@ echo "📦 Packe &amp; verschlüssele → $ZIEL"
 #   --s2k-digest-algo SHA512   → SHA512 als Hash (stärker als der ältere Standard SHA1)
 #   --s2k-count 65011712       → Höchstwert: 65.011.712 Bytes werden gehasht
 #   --no-symkey-cache          → Passwort wird nicht im GPG-Agenten gecacht
-tar -C "$HOME" -cf - -- "$ORDNERNAME" \
+tar -C "$(dirname "$SRC")" -cf - -- "$(basename "$SRC")" \
   | gzip -9 \
   | gpg --symmetric \
       --cipher-algo AES256 \
@@ -273,7 +291,8 @@ tar -C "$HOME" -cf - -- "$ORDNERNAME" \
       --s2k-count 65011712 \
       --compress-level 0 \
       --no-symkey-cache \
-      -o "$ZIEL"
+      -o "$ZIEL" \
+  || { rm -f -- "$ZIEL"; echo "❌ Packen oder Verschlüsseln fehlgeschlagen."; exit 1; }
 
 # Prüfsumme mit relativem Namen
 ( cd "$(dirname "$ZIEL")" && sha256sum "$(basename "$ZIEL")" > "$(basename "$ZIEL").sha256" )
@@ -285,6 +304,7 @@ fi
 
 echo "✅ Fertig: $(basename "$ZIEL")"
 echo "🧩 SHA256-Datei: $(basename "$ZIEL").sha256"
+echo "Dateien im Archiv: $N_FILES. Bevor du das Original löschst: vergleichen und einmal zur Probe entschlüsseln."
 </code></pre>
 
     <h2>3. Teil 2: Der Schlüssel (Entschlüsselung)</h2>
@@ -324,6 +344,7 @@ NAME="${NAME%.gpg}"
 CAND=(
   "$HOME/${NAME}.gpg"
   "$HOME/Downloads/${NAME}.gpg"
+  "$HOME/storage/downloads/${NAME}.gpg"
   "$PWD/${NAME}.gpg"
 )
 INPUT=""
