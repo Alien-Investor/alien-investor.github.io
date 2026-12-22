@@ -44,7 +44,7 @@
   <article id="content">
 
     <p>
-      Dein ISP sieht alles. Jede Domain, die du aufrufst. Jede IP-Verbindung.
+      Dein ISP sieht, mit welchen Servern du dich verbindest, und wann.
       Ein VPN verschiebt das Problem nur — du vertraust jetzt dem VPN-Anbieter statt deinem ISP.
       Tor löst das Problem anders.
     </p>
@@ -124,14 +124,13 @@
 
     <p>
       <strong>Standard</strong> reicht für normales anonymes Surfen — Tor schützt bereits auf Netzwerkebene.<br>
-      <strong>Safer</strong> empfiehlt sich auf unbekannten Sites oder in zensierten Netzwerken.<br>
+      <strong>Safer</strong> empfiehlt sich auf unbekannten Sites.<br>
       <strong>Safest</strong> ist für Journalisten, Aktivisten, <code>.onion</code>-Nutzung — die meisten modernen Seiten laden dann nicht mehr vollständig.
     </p>
 
     <h3>Fehler, die Anonymität kosten</h3>
     <ul>
       <li><strong>In persönliche Konten einloggen</strong> — Google, Social Media, E-Mail: sofort enttarnt</li>
-      <li><strong>Vollbild-Modus</strong> — Fenstermaße sind Fingerprint-Daten</li>
       <li><strong>Erweiterungen installieren</strong> — jede Extension macht den Browser einzigartig</li>
       <li><strong>Dateien öffnen</strong> — können nach Hause telefonieren und die echte IP verraten</li>
       <li><strong>Torrents</strong> — leaken fast immer die echte IP</li>
@@ -173,7 +172,7 @@
       <strong>Power-User-Modus</strong> (Mehr <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Orbot-Einstellungen <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Allgemein) belässt den VPN-Slot frei. Orbot stellt dann nur lokale Proxys bereit (SOCKS auf Port 9050), die eine App selbst unterstützen muss.
       Dadurch kann Orbot gleichzeitig mit Mullvad oder ProtonVPN laufen.
       Das ergibt "Tor over VPN": Der ISP sieht nur die VPN-Verbindung,
-      der VPN-Anbieter sieht nur Tor-Traffic, kein einzelner Punkt kennt beides.
+      der VPN-Anbieter sieht von den Apps mit eingetragenem Proxy nur Tor-Traffic. Die Verbindungen aller anderen Apps sieht er wie sonst auch.
     </p>
 
     <h3>Setup auf GrapheneOS</h3>
@@ -181,7 +180,7 @@
     <p>
       Download-Empfehlung: <strong>F-Droid</strong> mit dem Guardian Project Repository.
       In F-Droid auf der Startseite oben das Paket-Symbol antippen (dahinter liegen die Paketquellen) und dort das offizielle Repository des Guardian Project hinzufügen,
-      dann Orbot von dort installieren. Alternativ APK direkt von guardianproject.info.
+      dann Orbot von dort installieren. Alternativ die APK aus den GitHub-Releases des Projekts (guardianproject/orbot-android).
     </p>
 
     <p>Empfohlene Einstellungen nach Installation:</p>
@@ -222,14 +221,14 @@
       <tbody>
         <tr><td><strong>obfs4</strong></td><td>Zufälliges Rauschen</td><td>Standard-Bridge, blockiert Erkennung</td></tr>
         <tr><td><strong>Snowflake</strong></td><td>WebRTC-Videoaufruf</td><td>Sehr schwer zu blockieren</td></tr>
-        <tr><td><strong>meek</strong></td><td>HTTPS zu Azure/Google</td><td>Letzter Ausweg — langsam</td></tr>
+        <tr><td><strong>meek</strong></td><td>HTTPS zu einer großen Website</td><td>Letzter Ausweg — langsam</td></tr>
         <tr><td><strong>WebTunnel</strong></td><td>WebSocket-HTTPS</td><td>Neuester Transport, tarnt als normale Site</td></tr>
       </tbody>
     </table>
     </div>
 
     <p>
-      Wichtig: Bridges nur nutzen wenn Tor tatsächlich blockiert ist.
+      Bridges brauchst du, wenn Tor blockiert ist oder dein ISP nicht ohne Weiteres sehen soll, dass du Tor nutzt.
       In freien Netzwerken sind direkte Verbindungen schneller und
       verbrauchen keine Bridge-Ressourcen, die zensierte Nutzer brauchen.
     </p>
@@ -252,7 +251,7 @@
         <tr><td>Recherche mit hohem Schutzbedarf</td><td>Tor Browser + Safest</td></tr>
         <tr><td>Wallet mit Tor-Einstellung (BitBox)</td><td>Orbot Power-User-Modus</td></tr>
         <tr><td>Wallet / App ohne Proxy-Einstellung</td><td>Orbot VPN-Modus</td></tr>
-        <tr><td>Messenger anonym (Telegram, Molly, SimpleX)</td><td>Orbot Power-User-Modus</td></tr>
+        <tr><td>Messenger mit eigener Proxy-Einstellung (SimpleX)</td><td>Orbot Power-User-Modus</td></tr>
         <tr><td>Normales Surfen auf GrapheneOS</td><td>Vanadium (nicht Tor — zu langsam)</td></tr>
       </tbody>
     </table>
@@ -280,8 +279,8 @@
     <ul>
       <li><strong>Exit-Node-Traffic:</strong> Der Exit Node sieht unverschlüsselten HTTP-Traffic. Immer HTTPS-Seiten nutzen.</li>
       <li><strong>Dass du Tor nutzt, bleibt sichtbar:</strong> Dein ISP sieht, dass du Tor verwendest — nur nicht was. Bei Bedarf: Bridges.</li>
-      <li><strong>Traffic-Korrelation:</strong> Wenn ein mächtiger Angreifer beide Enden überwacht, kann er theoretisch Verbindungen herstellen.</li>
-      <li><strong>Nutzerfehler:</strong> Login, Vollbild, Downloads — kein Netzwerk schützt gegen eigene Fehler.</li>
+      <li><strong>Traffic-Korrelation:</strong> Wenn ein mächtiger Angreifer beide Enden überwacht, kann er versuchen, den Traffic an beiden Enden über Zeitmuster einander zuzuordnen.</li>
+      <li><strong>Nutzerfehler:</strong> Login, Downloads — kein Netzwerk schützt gegen eigene Fehler.</li>
     </ul>
 
     <blockquote>
