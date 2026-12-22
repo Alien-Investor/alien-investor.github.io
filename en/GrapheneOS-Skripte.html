@@ -243,6 +243,8 @@ need() { command -v "$1" &gt;/dev/null 2&gt;&amp;1 || die "Required tool missing
 need tar
 need gpg
 need sha256sum
+need find
+need realpath
 
 # Determine output directory based on system
 OUT_DIR="$HOME"
@@ -280,6 +282,18 @@ esac
 [ -e "$SRC" ] || die "Path not found: $SRC"
 [ -d "$SRC" ] || die "Not a directory: $SRC"
 
+# Resolve symlinks: ~/storage/dcim is only a link, tar would otherwise pack just the link
+SRC="$(realpath -- "$SRC")"
+case "$(realpath -- "$OUT_DIR")/" in
+  "$SRC"/*) die "The output folder is inside this folder. Please choose a subfolder." ;;
+esac
+
+# Count what the script really sees. tar packs links only as references, without their content.
+N_FILES="$(find "$SRC" -type f 2&gt;/dev/null | wc -l || true)"
+N_LINKS="$(find "$SRC" -type l 2&gt;/dev/null | wc -l || true)"
+[ "$N_FILES" -gt 0 ] || die "No file found in $SRC. Wrong folder, or Termux lacks storage access."
+[ "$N_LINKS" -eq 0 ] || printf "Warning, links in the folder: %s. Their content does not go into the archive.\n" "$N_LINKS"
+
 BASE="$(basename "$SRC")"
 BASE_SAFE="${BASE// /_}"
 OUT_FILE="$OUT_DIR/Encrypted_${BASE_SAFE}.tar.gz.gpg"
@@ -289,7 +303,7 @@ if [ -e "$OUT_FILE" ]; then
   OUT_FILE="$OUT_DIR/Encrypted_${BASE_SAFE}_$(date +%Y-%m-%d_%H-%M-%S).tar.gz.gpg"
 fi
 
-printf "📦 Packing &amp; encrypting → %s\n" "$OUT_FILE"
+printf "📦 Packing &amp; encrypting (files: %s) → %s\n" "$N_FILES" "$OUT_FILE"
 
 # Archive + encrypt without plaintext intermediate file
 # S2K hardening: stronger key derivation against brute-force
@@ -302,13 +316,14 @@ tar -C "$(dirname "$SRC")" -cz -- "$BASE" \
       --s2k-count 65011712 \
       --no-symkey-cache \
       -o "$OUT_FILE" \
-  || die "gpg failed"
+  || { rm -f -- "$OUT_FILE"; die "packing or encrypting failed"; }
 
 # Write checksum
 sha256sum "$OUT_FILE" &gt; "${OUT_FILE}.sha256"
 
-printf "✅ Done:\n   %s\n   %s\n   Location: %s\n" \
-  "$(basename "$OUT_FILE")" "$(basename "${OUT_FILE}.sha256")" "$OUT_DIR"</code></pre>
+printf "✅ Done:\n   %s\n   %s\n   Location: %s\n   Files: %s\n" \
+  "$(basename "$OUT_FILE")" "$(basename "${OUT_FILE}.sha256")" "$OUT_DIR" "$N_FILES"
+printf "Before you delete the original: compare the number and decrypt once as a test.\n"</code></pre>
 
     <p><em>(Save in nano with CTRL+O, Enter, then CTRL+X)</em></p>
 
@@ -354,6 +369,7 @@ fi
 if [ -z "$INPUT" ]; then
   VARIANTS=("${NAME}" "${NAME}.gpg" "${NAME}.pgp" "${NAME}.gpg.pgp" "Encrypted_${NAME}.gpg" "Encrypted_${NAME}.tar.gz.gpg")
   for v in "${VARIANTS[@]}"; do
+    if [[ "$v" == /* &amp;&amp; -f "$v" ]]; then INPUT="$v"; break; fi
     if [ -f "$PWD/$v" ]; then INPUT="$PWD/$v"; break; fi
     if [ -f "$DL_DIR/$v" ]; then INPUT="$DL_DIR/$v"; break; fi
   done

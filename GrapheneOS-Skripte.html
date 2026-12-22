@@ -240,6 +240,8 @@ need() { command -v "$1" &gt;/dev/null 2&gt;&amp;1 || die "Benötigtes Programm 
 need tar
 need gpg
 need sha256sum
+need find
+need realpath
 
 # Zielausgabe je nach System bestimmen
 OUT_DIR="$HOME"
@@ -277,6 +279,18 @@ esac
 [ -e "$SRC" ] || die "Pfad nicht gefunden: $SRC"
 [ -d "$SRC" ] || die "Das ist keine Ordner-Struktur: $SRC"
 
+# Verknüpfungen auflösen: ~/storage/dcim ist nur ein Symlink, tar würde sonst nur ihn packen
+SRC="$(realpath -- "$SRC")"
+case "$(realpath -- "$OUT_DIR")/" in
+  "$SRC"/*) die "Der Ausgabe-Ordner liegt in diesem Ordner. Bitte einen Unterordner wählen." ;;
+esac
+
+# Zählen, was das Skript wirklich sieht. Verknüpfungen packt tar nur als Verweis, ohne Inhalt.
+N_FILES="$(find "$SRC" -type f 2&gt;/dev/null | wc -l || true)"
+N_LINKS="$(find "$SRC" -type l 2&gt;/dev/null | wc -l || true)"
+[ "$N_FILES" -gt 0 ] || die "Keine Datei in $SRC gefunden. Falscher Ordner, oder Termux fehlt der Speicherzugriff."
+[ "$N_LINKS" -eq 0 ] || printf "Achtung, Verknüpfungen im Ordner: %s. Ihr Inhalt kommt nicht ins Archiv.\n" "$N_LINKS"
+
 BASE="$(basename "$SRC")"
 BASE_SAFE="${BASE// /_}"
 OUT_FILE="$OUT_DIR/Verschlüsselt_${BASE_SAFE}.tar.gz.gpg"
@@ -286,7 +300,7 @@ if [ -e "$OUT_FILE" ]; then
   OUT_FILE="$OUT_DIR/Verschlüsselt_${BASE_SAFE}_$(date +%Y-%m-%d_%H-%M-%S).tar.gz.gpg"
 fi
 
-printf "📦 Packe &amp; verschlüssele → %s\n" "$OUT_FILE"
+printf "📦 Packe &amp; verschlüssele (Dateien: %s) → %s\n" "$N_FILES" "$OUT_FILE"
 
 # Archivieren + Verschlüsseln ohne Klartext-Zwischendatei
 # S2K-Härtung: stärkere Schlüsselableitung gegen Brute-Force
@@ -299,13 +313,14 @@ tar -C "$(dirname "$SRC")" -cz -- "$BASE" \
       --s2k-count 65011712 \
       --no-symkey-cache \
       -o "$OUT_FILE" \
-  || die "gpg fehlgeschlagen"
+  || { rm -f -- "$OUT_FILE"; die "Packen oder Verschlüsseln fehlgeschlagen"; }
 
 # Prüfsumme schreiben
 sha256sum "$OUT_FILE" &gt; "${OUT_FILE}.sha256"
 
-printf "✅ Fertig:\n   %s\n   %s\n   Standort: %s\n" \
-  "$(basename "$OUT_FILE")" "$(basename "${OUT_FILE}.sha256")" "$OUT_DIR"</code></pre>
+printf "✅ Fertig:\n   %s\n   %s\n   Standort: %s\n   Dateien: %s\n" \
+  "$(basename "$OUT_FILE")" "$(basename "${OUT_FILE}.sha256")" "$OUT_DIR" "$N_FILES"
+printf "Bevor du das Original löschst: Anzahl vergleichen und einmal zur Probe entschlüsseln.\n"</code></pre>
     
     <p><em>(Speichern in nano mit STRG+O, Enter, dann STRG+X)</em></p>
 
@@ -351,6 +366,7 @@ fi
 if [ -z "$INPUT" ]; then
   VARIANTS=("${NAME}" "${NAME}.gpg" "${NAME}.pgp" "${NAME}.gpg.pgp" "Verschlüsselt_${NAME}.gpg" "Verschlüsselt_${NAME}.tar.gz.gpg")
   for v in "${VARIANTS[@]}"; do
+    if [[ "$v" == /* &amp;&amp; -f "$v" ]]; then INPUT="$v"; break; fi
     if [ -f "$PWD/$v" ]; then INPUT="$PWD/$v"; break; fi
     if [ -f "$DL_DIR/$v" ]; then INPUT="$DL_DIR/$v"; break; fi
   done
