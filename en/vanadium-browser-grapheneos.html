@@ -109,7 +109,7 @@
     <p>
       For WebAssembly, Vanadium uses the <strong>DrumBrake interpreter</strong> instead —
       previously exclusive to Microsoft Edge, now integrated into Vanadium.
-      WebAssembly runs securely without dynamic code generation.
+      WebAssembly runs without dynamic code generation.
     </p>
     <p>
       <strong>Important nuance:</strong> JIT is disabled by default in the browser.
@@ -143,7 +143,7 @@
 
     <p>
       This is what truly sets Vanadium apart.
-      Most browsers need manual configuration to be secure.
+      With many browsers, you have to set the strict values yourself.
       With Vanadium, the right settings are active from the start:
     </p>
 
@@ -161,7 +161,7 @@
         <tr><td>Hyperlink auditing</td><td>Blocked</td></tr>
         <tr><td>WebGPU</td><td>Blocked (attack surface reduction)</td></tr>
         <tr><td>Do Not Track</td><td>Enabled</td></tr>
-        <tr><td>WebRTC IP handling</td><td>Most private value</td></tr>
+        <tr><td>WebRTC IP handling</td><td>"Disable non-proxied UDP", the strictest level</td></tr>
         <tr><td>Accept-Language header</td><td>Reduced</td></tr>
         <tr><td>Battery API</td><td>Always shows 100% / charging (fingerprint protection)</td></tr>
       </tbody>
@@ -193,7 +193,7 @@
     </ul>
 
     <blockquote>
-      The most important rule: change as little as possible. Every deviation from the default makes you more unique — not more anonymous.
+      The most important rule: change as little as possible. Every deviation a website can notice makes you more unique, not more anonymous.
     </blockquote>
 
     <h2>Recommended Settings</h2>
@@ -202,7 +202,7 @@
     <ul>
       <li>
         <strong>Safe Browsing <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> leave on "No protection" (default).</strong>
-        The other two levels rely on Google, and users report that standard protection does not work in Vanadium.
+        The other two levels rely on Google.
         With "No protection", Vanadium does not warn you about known scam sites. Hardening helps against attacks, but not against a fake banking site. What helps there is a password manager that only suggests your password where the address matches.
       </li>
       <li>
@@ -234,7 +234,7 @@
       <li>
         <strong>JavaScript JIT <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> leave disabled (default).</strong>
         If a specific web app absolutely requires JIT,
-        enable it only for that site via the drop-down menu in the address bar.
+        enable it only for that site: tap the icon to the left of the address, then "Permissions" and "JavaScript JIT".
       </li>
       <li>
         <strong>Ads (built-in content filter) <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> leave enabled (default).</strong>
@@ -308,7 +308,7 @@
         <tr><th>Situation</th><th>Recommendation</th></tr>
       </thead>
       <tbody>
-        <tr><td>Online banking, crypto wallets</td><td>Vanadium — strict isolation protects session tokens</td></tr>
+        <tr><td>Online banking, crypto wallets</td><td>Vanadium: Strict Site Isolation makes session tokens harder to reach</td></tr>
         <tr><td>Sensitive logins (email, cloud)</td><td>Vanadium — strong exploit protection; tracking is irrelevant (you're logged in)</td></tr>
         <tr><td>Unknown or suspicious links</td><td>Vanadium — JIT-less + MTE make exploits harder</td></tr>
         <tr><td>Social media, news without login</td><td>Vanadium Incognito — or Tor Browser for maximum anonymity</td></tr>

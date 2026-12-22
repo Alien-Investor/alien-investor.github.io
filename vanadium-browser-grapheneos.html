@@ -109,7 +109,7 @@
     <p>
       Für WebAssembly nutzt Vanadium stattdessen den <strong>DrumBrake-Interpreter</strong> —
       bisher exklusiv in Microsoft Edge verfügbar, jetzt in Vanadium integriert.
-      WebAssembly läuft damit sicher ohne dynamische Codegenerierung.
+      WebAssembly läuft damit ohne dynamische Codegenerierung.
     </p>
     <p>
       <strong>Wichtige Nuance:</strong> Im Browser ist JIT standardmäßig aus.
@@ -143,7 +143,7 @@
 
     <p>
       Das ist der Teil, der Vanadium wirklich auszeichnet.
-      Die meisten Browser müssen manuell konfiguriert werden, um sicher zu sein.
+      Bei vielen Browsern stellst du die strengen Werte erst selbst ein.
       Bei Vanadium sind die richtigen Einstellungen von Anfang an aktiv:
     </p>
 
@@ -161,7 +161,7 @@
         <tr><td>Hyperlink Auditing</td><td>Gesperrt</td></tr>
         <tr><td>WebGPU</td><td>Gesperrt (Angriffsfläche)</td></tr>
         <tr><td>Do Not Track</td><td>Aktiviert</td></tr>
-        <tr><td>WebRTC IP Handling</td><td>Privatester Wert</td></tr>
+        <tr><td>WebRTC IP Handling</td><td>„Disable non-proxied UDP“, die strengste Stufe</td></tr>
         <tr><td>Accept-Language Header</td><td>Reduziert</td></tr>
         <tr><td>Battery API</td><td>Zeigt immer 100 % / lädt (Fingerprint-Schutz)</td></tr>
       </tbody>
@@ -193,7 +193,7 @@
     </ul>
 
     <blockquote>
-      Die wichtigste Regel: Wenig verändern. Jede Abweichung vom Standard macht dich einzigartiger — nicht anonymer.
+      Die wichtigste Regel: Wenig verändern. Jede Abweichung, die eine Website bemerken kann, macht dich einzigartiger, nicht anonymer.
     </blockquote>
 
     <h2>Sinnvolle Einstellungen</h2>
@@ -202,7 +202,7 @@
     <ul>
       <li>
         <strong>Safe Browsing <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> „Kein Schutz" lassen (Standard).</strong>
-        Die beiden anderen Stufen setzen auf Google, und der Standardschutz funktioniert laut Nutzerberichten in Vanadium nicht.
+        Die beiden anderen Stufen setzen auf Google.
         Mit „Kein Schutz“ warnt dich Vanadium nicht vor bekannten Betrugsseiten. Die Härtung hilft gegen Angriffe, aber nicht gegen eine gefälschte Bankseite. Dort hilft ein Passwortmanager, der dein Passwort nur bei der passenden Adresse vorschlägt.
       </li>
       <li>
@@ -235,7 +235,7 @@
       <li>
         <strong>JavaScript JIT <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Standard lassen (aus).</strong>
         Falls eine bestimmte Web-App ohne JIT nicht funktioniert,
-        per Drop-down-Menü in der Adressleiste ausschließlich für diese Site freigeben.
+        nur für diese Seite freigeben: auf das Symbol links neben der Adresse tippen, dann „Berechtigungen“ und „JavaScript JIT“.
       </li>
       <li>
         <strong>Werbung (Ads) <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Standard lassen (aktiv).</strong>
@@ -309,7 +309,7 @@
         <tr><th>Situation</th><th>Empfehlung</th></tr>
       </thead>
       <tbody>
-        <tr><td>Online-Banking, Krypto-Wallets</td><td>Vanadium — Strict Isolation schützt Session-Tokens</td></tr>
+        <tr><td>Online-Banking, Krypto-Wallets</td><td>Vanadium: Strict Site Isolation erschwert den Zugriff auf Session-Tokens</td></tr>
         <tr><td>Sensible Logins (E-Mail, Cloud)</td><td>Vanadium — starker Exploit-Schutz, Tracking irrelevant (du bist eingeloggt)</td></tr>
         <tr><td>Unbekannte oder verdächtige Links</td><td>Vanadium — JIT-los + MTE erschweren Exploits</td></tr>
         <tr><td>Social Media, News ohne Login</td><td>Vanadium im Inkognito — oder Tor Browser für maximale Anonymität</td></tr>
