@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Videos zum Buch, Band 1: GrapheneOS | Alien Investor</title>
+  <link rel="alternate" hreflang="de" href="/videos-band1.html">
+  <link rel="alternate" hreflang="en" href="/en/videos-band1.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Zehn Videos zum Buch „GrapheneOS: Android im Überwachungszeitalter“, geordnet nach Kapiteln: Technik, Installation, Einstellungen, Berechtigungen, App-Quellen, Browser, Messenger, Obtainium und Private Space.">
+  <link rel="canonical" href="/videos-band1.html">
+  <style>
+    body { background-color:#000; color:#fff; font-family:Arial,sans-serif; line-height:1.6; max-width:800px; margin:auto; padding:0 15px 20px 15px; }
+    h1,h2,h3 { color:#00ffcc; }
+    h1 { margin-top:40px; text-align:center; }
+    a { color:#00ffcc; text-decoration:none; transition:all 0.2s ease; }
+    a:hover { color:#fff; text-shadow:0 0 8px #00ffcc; }
+    code { background-color:#111; padding:0.2em 0.4em; border-radius:4px; color:#0f0; font-family:monospace; word-break:break-all; }
+    em { color:#ccc; }
+    .byline { margin-top:-0.8em; margin-bottom:2em; color:#ccc; font-style:italic; text-align:center; }
+    .top-nav { padding:10px 0; font-size:0.9em; }
+    .back-links { margin-top:40px; text-align:center; display:flex; flex-direction:column; gap:10px; }
+    footer { margin-top:60px; padding:20px; font-size:0.85em; color:#666; border-top:1px solid #222; text-align:center; }
+
+    .vliste { list-style:none; padding:0; margin:1em 0 2.5em; border:1px solid #00ffcc; border-radius:8px; background:#050505; }
+    .vliste li + li { border-top:1px solid #16332d; }
+    .vliste a { display:flex; align-items:baseline; gap:0.8em; padding:0.65em 1em; }
+    .vk { flex:0 0 6em; color:#888; font-size:0.9em; }
+    .vt { flex:1; }
+    .vd { color:#888; font-size:0.9em; white-space:nowrap; }
+    .vid { margin:0 0 2.2em; padding:1.2em 1.4em; border:1px solid rgba(0,255,204,0.25); border-radius:8px; background:#050505; scroll-margin-top:14px; }
+    .vid:target { border-color:#00ffcc; box-shadow:0 0 16px rgba(0,255,204,0.35); }
+    .vid h2 { margin:0 0 0.7em; font-size:1.3em; line-height:1.35; }
+    .vkap { margin:0 0 0.3em; color:#999; font-size:0.9em; }
+    .vbox { position:relative; padding-bottom:56.25%; height:0; border-radius:8px; overflow:hidden; border:1px solid rgba(0,255,204,0.25); background:#000; }
+    .vkorr { border-left:3px solid #ffb300; padding:0.2em 0 0.2em 0.9em; color:#ddd; font-size:0.95em; }
+    .vlinks { margin-bottom:0; display:flex; flex-wrap:wrap; gap:0.4em 1.6em; }
+    .buch { display:flex; gap:1.2em; align-items:center; border:1px solid #00ffcc; border-radius:8px; background:#050505; padding:1.2em 1.4em; margin:2.5em 0; }
+    .buch img { width:84px; height:auto; flex:none; border-radius:4px; }
+    .buch p { margin:0 0 0.6em; } .buch p:last-child { margin:0; }
+    @media (max-width: 480px) {
+      .vid { padding:1em 0.9em; }
+      .vliste a { flex-wrap:wrap; gap:0 0.8em; }
+      .vk { flex:1 1 auto; } .vliste .vd { order:2; } .vt { order:3; flex:1 0 100%; }
+    }
+
+    /* --- STERNENHIMMEL --- */
+    .stars-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(ellipse at top, #0a0f1e 0%, #000 60%);
+      z-index: -2;
+    }
+    .stars-bg::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-image:
+        radial-gradient(1px 1px at 10% 15%, #fff, transparent),
+        radial-gradient(1px 1px at 25% 40%, #fff, transparent),
+        radial-gradient(1px 1px at 40% 20%, #fff, transparent),
+        radial-gradient(2px 2px at 55% 60%, #00ffcc, transparent),
+        radial-gradient(1px 1px at 70% 35%, #fff, transparent),
+        radial-gradient(1px 1px at 85% 75%, #fff, transparent),
+        radial-gradient(1px 1px at 15% 80%, #fff, transparent),
+        radial-gradient(1px 1px at 35% 90%, #fff, transparent),
+        radial-gradient(1px 1px at 60% 10%, #fff, transparent),
+        radial-gradient(1px 1px at 90% 50%, #fff, transparent),
+        radial-gradient(1px 1px at 5% 55%, #fff, transparent),
+        radial-gradient(2px 2px at 75% 25%, #00ffcc, transparent);
+      animation: twinkle 6s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0.4; } 100% { opacity: 0.9; }
+    }
+
+    /* --- STERNENNEBEL --- */
+    .nebula {
+      position: fixed;
+      top: -10%; left: -10%;
+      width: 120%; height: 120%;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 900px 260px at 30% 35%, rgba(90, 30, 140, 0.22), transparent 60%),
+        radial-gradient(ellipse 1100px 200px at 70% 55%, rgba(0, 140, 180, 0.18), transparent 60%),
+        radial-gradient(ellipse 500px 180px at 50% 45%, rgba(180, 60, 140, 0.10), transparent 60%),
+        radial-gradient(circle 140px at 32% 36%, rgba(255, 255, 255, 0.10), transparent 70%),
+        radial-gradient(circle 120px at 68% 56%, rgba(0, 255, 204, 0.08), transparent 70%);
+      transform: rotate(-18deg);
+      filter: blur(30px);
+      opacity: 0.85;
+      animation: nebula-pulse 14s ease-in-out infinite alternate;
+      mix-blend-mode: screen;
+    }
+    @keyframes nebula-pulse {
+      0%   { opacity: 0.55; transform: rotate(-18deg) scale(1); }
+      50%  { opacity: 0.85; transform: rotate(-17deg) scale(1.04); }
+      100% { opacity: 0.65; transform: rotate(-19deg) scale(1.02); }
+    }
+
+    /* --- STERNSCHNUPPEN --- */
+    .shooting-star {
+      position: fixed;
+      width: 2px; height: 2px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.7);
+      z-index: -1;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .shooting-star::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 120px; height: 1px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.8), rgba(0,255,204,0.4), transparent);
+      transform: translateX(-120px);
+    }
+    .shooting-star.s1 { top: 12%; left: -5%; animation: shoot1 11s linear infinite; animation-delay: 3s; }
+    .shooting-star.s2 { top: 28%; left: -5%; animation: shoot2 17s linear infinite; animation-delay: 9s; }
+    .shooting-star.s3 { top: 50%; left: -5%; animation: shoot3 23s linear infinite; animation-delay: 15s; }
+    @keyframes shoot1 {
+      0%   { transform: translate(0, 0) rotate(15deg); opacity: 0; }
+      6%   { opacity: 1; }
+      16%  { transform: translate(110vw, 20vh) rotate(15deg); opacity: 0; }
+      100% { transform: translate(110vw, 20vh) rotate(15deg); opacity: 0; }
+    }
+    @keyframes shoot2 {
+      0%   { transform: translate(0, 0) rotate(22deg); opacity: 0; }
+      4%   { opacity: 1; }
+      14%  { transform: translate(115vw, 30vh) rotate(22deg); opacity: 0; }
+      100% { transform: translate(115vw, 30vh) rotate(22deg); opacity: 0; }
+    }
+    @keyframes shoot3 {
+      0%   { transform: translate(0, 0) rotate(10deg); opacity: 0; }
+      6%   { opacity: 1; }
+      18%  { transform: translate(115vw, 15vh) rotate(10deg); opacity: 0; }
+      100% { transform: translate(115vw, 15vh) rotate(10deg); opacity: 0; }
+    }
+
+    /* --- UFO --- */
+    .ufo {
+      position: fixed;
+      top: 38%;
+      right: -80px;
+      width: 72px; height: 36px;
+      z-index: -1;
+      filter: drop-shadow(0 0 8px rgba(0, 255, 204, 0.55));
+      animation: ufo-fly 55s linear infinite;
+      animation-delay: 25s;
+      pointer-events: none;
+      opacity: 0;
+    }
+    @keyframes ufo-fly {
+      0%   { transform: translate(0, 0);           opacity: 0; }
+      2%   {                                       opacity: 1; }
+      10%  { transform: translate(-30vw, -3vh); }
+      22%  { transform: translate(-70vw, 2vh); }
+      34%  { transform: translate(-110vw, -2vh);   opacity: 1; }
+      37%  { transform: translate(-120vw, -2vh);   opacity: 0; }
+      100% { transform: translate(-120vw, -2vh);   opacity: 0; }
+    }
+    .ufo-light { animation: ufo-blink 1.2s infinite; transform-origin: center; }
+    .ufo-light:nth-child(1) { animation-delay: 0.0s; }
+    .ufo-light:nth-child(2) { animation-delay: 0.15s; }
+    .ufo-light:nth-child(3) { animation-delay: 0.30s; }
+    .ufo-light:nth-child(4) { animation-delay: 0.45s; }
+    .ufo-light:nth-child(5) { animation-delay: 0.60s; }
+    .ufo-light:nth-child(6) { animation-delay: 0.75s; }
+    @keyframes ufo-blink {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.25; }
+    }
+    /* Wer am Gerät weniger Bewegung eingestellt hat, sieht die Seite still */
+    @media (prefers-reduced-motion: reduce) {
+      .stars-bg::before, .nebula, .shooting-star, .ufo, .ufo-light { animation: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="/yt-zwei-klick.css">
+  <link rel="stylesheet" href="/tank-knopf.css?v=5a7d9687">
+</head>
+<body>
+
+  <div class="stars-bg"></div>
+  <div class="nebula"></div>
+  <div class="shooting-star s1"></div>
+  <div class="shooting-star s2"></div>
+  <div class="shooting-star s3"></div>
+
+  <svg class="ufo" viewBox="0 0 72 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="ufo-dome" cx="50%" cy="80%" r="60%">
+        <stop offset="0%" stop-color="#5fffe0"/>
+        <stop offset="60%" stop-color="#1a3a38"/>
+        <stop offset="100%" stop-color="#0a1a1e"/>
+      </radialGradient>
+      <linearGradient id="ufo-body" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#4a5a5a"/>
+        <stop offset="50%" stop-color="#2a3638"/>
+        <stop offset="100%" stop-color="#101818"/>
+      </linearGradient>
+    </defs>
+    <path d="M 22 16 A 14 10 0 0 1 50 16 Z" fill="url(#ufo-dome)" stroke="#00ffcc" stroke-width="0.4" opacity="0.9"/>
+    <ellipse cx="36" cy="18" rx="34" ry="5" fill="url(#ufo-body)" stroke="#00ffcc" stroke-width="0.4"/>
+    <ellipse cx="36" cy="20.5" rx="26" ry="2.2" fill="#0c1416"/>
+    <ellipse cx="36" cy="22" rx="20" ry="3" fill="#1a2628" stroke="#00ffcc" stroke-width="0.3" opacity="0.8"/>
+    <circle class="ufo-light" cx="20" cy="20.5" r="1.3" fill="#fff"/>
+    <circle class="ufo-light" cx="27" cy="21.2" r="1.3" fill="#fff"/>
+    <circle class="ufo-light" cx="34" cy="21.6" r="1.3" fill="#fff"/>
+    <circle class="ufo-light" cx="41" cy="21.6" r="1.3" fill="#fff"/>
+    <circle class="ufo-light" cx="48" cy="21.2" r="1.3" fill="#fff"/>
+    <circle class="ufo-light" cx="55" cy="20.5" r="1.3" fill="#fff"/>
+  </svg>
+
+  <div class="top-nav">
+    <a href="/index.html"><svg class="ai-i ai-i-links" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Zurück zur Zentrale</a>
+  </div>
+
+  <h1>Videos zum Buch, Band 1</h1>
+  <p class="byline"><em>Zehn Videos zu „GrapheneOS: Android im Überwachungszeitalter“, geordnet nach Kapiteln.</em></p>
+
+  <article id="content">
+
+    <p>
+      Zu neun Kapiteln des Buches gibt es ein Video, zu Kapitel 10 sogar zwei. Jedes Video steht hier beim Kapitel, zu dem es gehört.
+      Drehen wir eines neu, tauschen wir es an dieser Stelle aus.
+    </p>
+    <p>
+      Die Seite lädt zuerst nur Vorschaubilder von dieser Website. YouTube kommt erst ins Spiel, wenn du auf ein Video klickst.
+    </p>
+
+    <!-- VIDEOS-ANFANG (videos-seite/bauen.py im Ebook-Repo, nicht von Hand ändern) -->
+    <h2 id="liste">Alle Videos auf einen Blick</h2>
+    <ol class="vliste">
+      <li><a href="#technik"><span class="vk">Kapitel 2</span> <span class="vt">Was GrapheneOS technisch leistet</span> <span class="vd">12:48 Min.</span></a></li>
+      <li><a href="#installation"><span class="vk">Kapitel 4</span> <span class="vt">Installation</span> <span class="vd">7:10 Min.</span></a></li>
+      <li><a href="#grundkonfiguration"><span class="vk">Kapitel 5</span> <span class="vt">Grundkonfiguration</span> <span class="vd">13:59 Min.</span></a></li>
+      <li><a href="#berechtigungen"><span class="vk">Kapitel 7</span> <span class="vt">Berechtigungen und Sandbox</span> <span class="vd">10:39 Min.</span></a></li>
+      <li><a href="#app-quellen"><span class="vk">Kapitel 8</span> <span class="vt">App-Strategie und Vertrauen</span> <span class="vd">12:24 Min.</span></a></li>
+      <li><a href="#vanadium"><span class="vk">Kapitel 9</span> <span class="vt">Browser: Vanadium für den Alltag, Tor für Spezialfälle</span> <span class="vd">12:15 Min.</span></a></li>
+      <li><a href="#white-noise"><span class="vk">Kapitel 10</span> <span class="vt">White Noise</span> <span class="vd">11:32 Min.</span></a></li>
+      <li><a href="#simplex-threema"><span class="vk">Kapitel 10</span> <span class="vt">SimpleX und Threema Libre</span> <span class="vd">11:59 Min.</span></a></li>
+      <li><a href="#obtainium"><span class="vk">Kapitel 11</span> <span class="vt">Obtainium</span> <span class="vd">13:12 Min.</span></a></li>
+      <li><a href="#private-space"><span class="vk">Kapitel 15</span> <span class="vt">Private Space</span> <span class="vd">13:41 Min.</span></a></li>
+    </ol>
+
+    <section class="vid" id="technik">
+      <p class="vkap">Kapitel 2: Was GrapheneOS technisch leistet</p>
+      <h2>GrapheneOS erklärt: Was es technisch anders macht als normales Android</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="0EZ9II1jlsA" data-title="GrapheneOS erklärt: Was es technisch anders macht als normales Android">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=0EZ9II1jlsA" target="_blank" rel="noopener" aria-label="Video abspielen: GrapheneOS erklärt: Was es technisch anders macht als normales Android (lädt YouTube)"><img src="/video-vorschau/0EZ9II1jlsA.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Was GrapheneOS weglässt, was es hinzufügt und wie das Handy bei jedem Start die ganze Kette prüft. Dazu die Schalter, mit denen du bestimmst, was eine App sieht. <span class="vd">12:48 Min.</span></p>
+      <p class="vlinks"><span><a href="/grapheneos-sicheres-android.html">Artikel zum Nachlesen</a></span><span><a href="https://www.youtube.com/watch?v=0EZ9II1jlsA" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+
+    <section class="vid" id="installation">
+      <p class="vkap">Kapitel 4: Installation</p>
+      <h2>GrapheneOS installieren: Dein Pixel, deine Regeln</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="64eV2ih23fk" data-title="GrapheneOS installieren: Dein Pixel, deine Regeln">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=64eV2ih23fk" target="_blank" rel="noopener" aria-label="Video abspielen: GrapheneOS installieren: Dein Pixel, deine Regeln (lädt YouTube)"><img src="/video-vorschau/64eV2ih23fk.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Wie du dein Pixel vorbereitest und worauf du beim Web-Installer achtest. <span class="vd">7:10 Min.</span></p>
+      <p class="vkorr"><strong>Korrektur zu 1:02:</strong> Im Video heißt es, beim Öffnen des Bootloaders erlösche oft die Herstellergarantie. Das ist zu pauschal. Das Entsperren ist beim Pixel offiziell von Google vorgesehen und lässt sich rückgängig machen. Vor einem Garantiefall setzt du das Pixel auf Stock zurück, dabei werden alle Daten gelöscht.</p>
+      <p class="vlinks"><span><a href="/grapheneos-installation.html">Artikel zum Nachlesen</a></span><span><a href="https://www.youtube.com/watch?v=64eV2ih23fk" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+
+    <section class="vid" id="grundkonfiguration">
+      <p class="vkap">Kapitel 5: Grundkonfiguration</p>
+      <h2>GrapheneOS einrichten: 7 Einstellungen nach der Installation</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="oCg0ODNNJ1k" data-title="GrapheneOS einrichten: 7 Einstellungen nach der Installation">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=oCg0ODNNJ1k" target="_blank" rel="noopener" aria-label="Video abspielen: GrapheneOS einrichten: 7 Einstellungen nach der Installation (lädt YouTube)"><img src="/video-vorschau/oCg0ODNNJ1k.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Sieben Einstellungen, die du nach der Installation durchgehst: vom automatischen Neustart über Passwort, Duress und Kill Switch bis zum Backup mit Seedvault. <span class="vd">13:59 Min.</span></p>
+      <p class="vlinks"><span><a href="/GrapheneOS-Custom.html">Artikel zum Nachlesen</a></span><span><a href="https://www.youtube.com/watch?v=oCg0ODNNJ1k" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+
+    <section class="vid" id="berechtigungen">
+      <p class="vkap">Kapitel 7: Berechtigungen und Sandbox</p>
+      <h2>GrapheneOS Berechtigungen einstellen: Netzwerk, Dateien, Kontakte</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="NoxLVxRjLxw" data-title="GrapheneOS Berechtigungen einstellen: Netzwerk, Dateien, Kontakte">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=NoxLVxRjLxw" target="_blank" rel="noopener" aria-label="Video abspielen: GrapheneOS Berechtigungen einstellen: Netzwerk, Dateien, Kontakte (lädt YouTube)"><img src="/video-vorschau/NoxLVxRjLxw.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Wie die Sandbox funktioniert, welche Schalter jedes Android hat und welche GrapheneOS dazugibt. Und was du tust, wenn nach einem Nein etwas nicht mehr geht. <span class="vd">10:39 Min.</span></p>
+      <p class="vlinks"><span><a href="/grapheneos-sandbox.html">Artikel zum Nachlesen</a></span><span><a href="https://www.youtube.com/watch?v=NoxLVxRjLxw" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+
+    <section class="vid" id="app-quellen">
+      <p class="vkap">Kapitel 8: App-Strategie und Vertrauen</p>
+      <h2>GrapheneOS Apps installieren: Welcher Quelle kannst du trauen?</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="Lo5WEpZMySc" data-title="GrapheneOS Apps installieren: Welcher Quelle kannst du trauen?">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=Lo5WEpZMySc" target="_blank" rel="noopener" aria-label="Video abspielen: GrapheneOS Apps installieren: Welcher Quelle kannst du trauen? (lädt YouTube)"><img src="/video-vorschau/Lo5WEpZMySc.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Die Wege zur App, vom App Store von GrapheneOS über Accrescent, Obtainium und den Zapstore bis zu F-Droid, Aurora und dem Play Store in der Sandbox. Dazu fünf Fragen vor jeder App. <span class="vd">12:24 Min.</span></p>
+      <p class="vlinks"><span><a href="/grapheneos-app-stores.html">Artikel zum Nachlesen</a></span><span><a href="https://www.youtube.com/watch?v=Lo5WEpZMySc" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+
+    <section class="vid" id="vanadium">
+      <p class="vkap">Kapitel 9: Browser: Vanadium für den Alltag, Tor für Spezialfälle</p>
+      <h2>Vanadium auf GrapheneOS: Sicher ja, anonym nein</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="Kfg2aypAuG4" data-title="Vanadium auf GrapheneOS: Sicher ja, anonym nein">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=Kfg2aypAuG4" target="_blank" rel="noopener" aria-label="Video abspielen: Vanadium auf GrapheneOS: Sicher ja, anonym nein (lädt YouTube)"><img src="/video-vorschau/Kfg2aypAuG4.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Was Vanadium abwehrt, was jede Website trotzdem über dich erfährt und welche vier Einstellungen du prüfen solltest. <span class="vd">12:15 Min.</span></p>
+      <p class="vlinks"><span><a href="/vanadium-browser-grapheneos.html">Artikel zum Nachlesen</a></span><span><a href="https://www.youtube.com/watch?v=Kfg2aypAuG4" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+
+    <section class="vid" id="white-noise">
+      <p class="vkap">Kapitel 10: White Noise, SimpleX &amp; Threema Libre</p>
+      <h2>White Noise Messenger erklärt: Chatten ohne Telefonnummer</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="YB_j7L1W7iU" data-title="White Noise Messenger erklärt: Chatten ohne Telefonnummer">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=YB_j7L1W7iU" target="_blank" rel="noopener" aria-label="Video abspielen: White Noise Messenger erklärt: Chatten ohne Telefonnummer (lädt YouTube)"><img src="/video-vorschau/YB_j7L1W7iU.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Verschlüsselt chatten über viele Relays statt einer Zentrale: wie White Noise arbeitet, was die App kann und wo sie noch Grenzen hat. Stand November 2026. <span class="vd">11:32 Min.</span></p>
+      <p class="vlinks"><span><a href="/white-noise-messenger-warum-signal-nicht-reicht-und-nostr-die-zukunft-ist.html">Artikel zum Nachlesen</a></span><span><a href="https://www.youtube.com/watch?v=YB_j7L1W7iU" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+
+    <section class="vid" id="simplex-threema">
+      <p class="vkap">Kapitel 10: White Noise, SimpleX &amp; Threema Libre</p>
+      <h2>SimpleX und Threema Libre: Messenger ohne Google auf GrapheneOS</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="LAXxE0z5tX4" data-title="SimpleX und Threema Libre: Messenger ohne Google auf GrapheneOS">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=LAXxE0z5tX4" target="_blank" rel="noopener" aria-label="Video abspielen: SimpleX und Threema Libre: Messenger ohne Google auf GrapheneOS (lädt YouTube)"><img src="/video-vorschau/LAXxE0z5tX4.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Zwei Messenger ohne Telefonnummer: wie SimpleX ganz ohne Kennung auskommt, wie du beide ohne Play Store beziehst und wie du Threema Libre mit Bitcoin oder bar bezahlst. <span class="vd">11:59 Min.</span></p>
+      <p class="vlinks"><span><a href="https://www.youtube.com/watch?v=LAXxE0z5tX4" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+
+    <section class="vid" id="obtainium">
+      <p class="vkap">Kapitel 11: Obtainium</p>
+      <h2>Obtainium einrichten: Apps direkt vom Entwickler auf GrapheneOS</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="bOqqz5yhEPc" data-title="Obtainium einrichten: Apps direkt vom Entwickler auf GrapheneOS">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=bOqqz5yhEPc" target="_blank" rel="noopener" aria-label="Video abspielen: Obtainium einrichten: Apps direkt vom Entwickler auf GrapheneOS (lädt YouTube)"><img src="/video-vorschau/bOqqz5yhEPc.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Obtainium sicher installieren, die erste App hinzufügen, den Fingerabdruck prüfen und eine Wartezeit für Updates setzen. <span class="vd">13:12 Min.</span></p>
+      <p class="vlinks"><span><a href="/Obtainium.html">Artikel zum Nachlesen</a></span><span><a href="https://www.youtube.com/watch?v=bOqqz5yhEPc" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+
+    <section class="vid" id="private-space">
+      <p class="vkap">Kapitel 15: Praxis-Setups: Nutzerprofile für jeden Anwendungsfall</p>
+      <h2>GrapheneOS Private Space einrichten: Google Play auf Knopfdruck aus</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="oLmePm8y-n8" data-title="GrapheneOS Private Space einrichten: Google Play auf Knopfdruck aus">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=oLmePm8y-n8" target="_blank" rel="noopener" aria-label="Video abspielen: GrapheneOS Private Space einrichten: Google Play auf Knopfdruck aus (lädt YouTube)"><img src="/video-vorschau/oLmePm8y-n8.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Google Play und Apps, denen du nicht traust, in einen eigenen Bereich legen und mit einem Tipp abschalten. Dazu drei Lücken, die du schließt, und was besser draußen bleibt. <span class="vd">13:41 Min.</span></p>
+      <p class="vlinks"><span><a href="/shelter-android-guide.html">Artikel zum Nachlesen</a></span><span><a href="https://www.youtube.com/watch?v=oLmePm8y-n8" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+    <!-- VIDEOS-ENDE -->
+
+    <div class="buch">
+      <img src="/grapheneos-handbuch-cover.jpg" alt="Cover von „GrapheneOS: Android im Überwachungszeitalter“" width="84" height="110" loading="lazy">
+      <div>
+        <p>Das Buch dazu: <em>GrapheneOS: Android im Überwachungszeitalter</em>, Band 1 der Reihe. Bei Amazon oder direkt und DRM-frei, beides auf der <a href="/buecher.html#band1">Bücherseite</a>.</p>
+        <p>Auch zum Buch: <a href="/werkstatt-band1.html">Werkstatt-Blätter zum Ausdrucken</a> und <a href="/quiz-band1.html">das Quiz</a>.</p>
+      </div>
+    </div>
+
+  </article>
+
+  <div class="back-links">
+    <a href="/blog.html" style="font-size:1.1em;"><svg class="ai-i ai-i-links" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Zurück zur Blog-Übersicht</a>
+    <a href="/index.html" style="font-size:1.1em;"><svg class="ai-i ai-i-links" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Zurück zur Zentrale</a>
+  </div>
+
+  <hr style="border-color:#222; margin:3em 0;">
+
+  <div style="margin-top:40px; margin-bottom:40px; text-align:center;">
+    <h3 style="margin-bottom:15px;">
+      <svg style="width:0.7em;height:1em;vertical-align:-0.15em;filter:drop-shadow(0 0 3px #00ffcc88);" viewBox="0 0 24 36" xmlns="http://www.w3.org/2000/svg" aria-label="Energie" role="img"><polygon points="14,2 4,20 12,20 10,34 20,16 12,16" fill="#00ffcc" opacity="0.9" stroke="#00ffcc" stroke-width="0.5" stroke-linejoin="round"/></svg> Energie aufladen
+      <span style="font-size:0.6em; color:#888; font-weight:normal; vertical-align:middle;">(Spenden)</span>
+    </h3>
+    <a href="/spenden.html" class="tank-knopf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5.500A2.500 2.500 0 0 1 6.500 3H11.500A2.500 2.500 0 0 1 14 5.500V21M2.500 21H15.500M7 6.500H11V10.500H7Z"/><path d="M14 12.500H15.500A2 2 0 0 1 17.500 14.500V17A1.900 1.900 0 0 0 21.300 17V9L18 5.700M21.300 9.500H19.500A1.500 1.500 0 0 1 18 8V5.700"/></svg><span>Treibstoff für das Mutterschiff senden</span></a>
+  </div>
+
+  <footer>
+    <p><strong>Haftungsausschluss:</strong><br><br>
+      Dieser Artikel stellt keine Finanz-, Steuer- oder Rechtsberatung dar.<br>
+      Ich teile hier meine persönliche Alien-Meinung – unabhängig, rebellisch und frei.<br>
+      Investieren ist mit Risiken verbunden. Denke selbst, vertraue niemandem und handle auf eigene Verantwortung.
+    </p>
+    <p class="impressum-link" style="font-size:0.8em; margin-top:10px;"><a href="https://www.mein.online-impressum.de/alien-investor/" target="_blank" rel="noopener" style="color:#555; text-decoration:none;">Impressum</a> · <a href="/datenschutz.html" class="datenschutz-link" style="color:#555; text-decoration:none;">Datenschutz</a> · <a href="/lizenzen.html" class="lizenzen-link" style="color:#555; text-decoration:none;">Lizenzen</a></p>
+  </footer>
+
+  <script src="/lang-switcher.js"></script>
+  <script src="/yt-zwei-klick.js" defer></script>
+</body>
+</html>
