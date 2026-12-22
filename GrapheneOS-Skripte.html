@@ -267,12 +267,19 @@ case "$INPUT" in
   /storage/emulated/0/Download/*)
     SRC="$HOME/storage/downloads/${INPUT#/storage/emulated/0/Download/}" ;;
   /*) SRC="$INPUT" ;;
+  ./*|../*) SRC="$PWD/$INPUT" ;;
   *)
-    if [ -d "$HOME/storage/downloads/$INPUT" ]; then
-      SRC="$HOME/storage/downloads/$INPUT"
-    else
-      SRC="$HOME/$INPUT"
-    fi
+    # Gleicher Name an mehreren Orten: nicht raten, sonst landet eine alte Fassung im Archiv
+    SRC=""
+    for d in "$HOME/storage/downloads/$INPUT" "$HOME/$INPUT" "$PWD/$INPUT"; do
+      [ -d "$d" ] || continue
+      if [ -z "$SRC" ]; then
+        SRC="$d"
+      elif ! [ "$SRC" -ef "$d" ]; then
+        die "Den Ordner gibt es mehrfach: $SRC und $d. Bitte genauer angeben: storage/downloads/$INPUT, ~/$INPUT oder den vollen Pfad."
+      fi
+    done
+    [ -n "$SRC" ] || SRC="$HOME/$INPUT"
     ;;
 esac
 
@@ -281,6 +288,7 @@ esac
 
 # Verknüpfungen auflösen: ~/storage/dcim ist nur ein Symlink, tar würde sonst nur ihn packen
 SRC="$(realpath -- "$SRC")"
+printf "Ordner: %s\n" "$SRC"
 case "$(realpath -- "$OUT_DIR")/" in
   "$SRC"/*) die "Der Ausgabe-Ordner liegt in diesem Ordner. Bitte einen Unterordner wählen." ;;
 esac
@@ -320,7 +328,7 @@ sha256sum "$OUT_FILE" &gt; "${OUT_FILE}.sha256"
 
 printf "✅ Fertig:\n   %s\n   %s\n   Standort: %s\n   Dateien: %s\n" \
   "$(basename "$OUT_FILE")" "$(basename "${OUT_FILE}.sha256")" "$OUT_DIR" "$N_FILES"
-printf "Bevor du das Original löschst: Anzahl vergleichen und einmal zur Probe entschlüsseln.\n"</code></pre>
+printf "Bevor du das Original löschst: Anzahl vergleichen und einmal zur Probe in einem anderen Ordner entschlüsseln.\n"</code></pre>
     
     <p><em>(Speichern in nano mit STRG+O, Enter, dann STRG+X)</em></p>
 
@@ -372,7 +380,24 @@ if [ -z "$INPUT" ]; then
   done
 fi
 
+# Mit Namen: Gibt es dazu Fassungen mit Zeitstempel, nicht raten, sonst kommt eine alte zurück
+if [ -n "$NAME" ] &amp;&amp; [ "${INPUT##*/}" != "${NAME##*/}" ]; then
+  shopt -s nullglob
+  DATED=("$DL_DIR/Verschlüsselt_${NAME}_"[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]_*.gpg "$DL_DIR/Verschlüsselt_${NAME}_"[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]_*.pgp)
+  if ! [ "$PWD" -ef "$DL_DIR" ]; then
+    DATED+=("$PWD/Verschlüsselt_${NAME}_"[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]_*.gpg "$PWD/Verschlüsselt_${NAME}_"[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]_*.pgp)
+  fi
+  shopt -u nullglob
+  if [ "${#DATED[@]}" -gt 0 ]; then
+    printf "Zu diesem Namen gibt es Archive mit Zeitstempel:\n"
+    [ -z "$INPUT" ] || printf "   %s\n" "$INPUT"
+    printf "   %s\n" "${DATED[@]}"
+    die "Bitte den vollen Dateinamen angeben."
+  fi
+fi
+
 [ -n "$INPUT" ] || die "Quelldatei nicht gefunden."
+[ -z "$NAME" ] || printf "Datei: %s\n" "$INPUT"
 
 # SHA256 prüfen
 SHA_CANDIDATE_1="${INPUT}.sha256"
