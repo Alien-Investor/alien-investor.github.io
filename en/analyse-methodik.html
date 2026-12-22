@@ -42,7 +42,7 @@
   </div>
 
   <h1>How my analyses are made</h1>
-  <p class="byline">by Alien Investor · as of 19 Dec 2026</p>
+  <p class="byline">by Alien Investor · as of 23 Dec 2026</p>
 
   <article id="content">
 
@@ -287,7 +287,7 @@
         fewer than three consecutive annual earnings figures or the median is above 60, the P/E row in the quality check
         shows no average either, and the P/E light then follows the sector P/E. For royalty companies the sector P/E does
         not fit, so the light then shows a gray "N/A".
-        Until 4 November 2026 the median only covered the Yahoo Finance years, even for companies filing with the SEC: for SAP 38.2 instead of 29.7, for AT&amp;T 11.2 instead of 9.1 (as of 4 November 2026). Until 2 November 2026
+        Until 4 November 2026 the median only covered the Yahoo Finance years, even for companies filing with the SEC: for SAP 38.2 instead of 29.7 (as of 4 November 2026). Until 2 November 2026
         it divided earlier years' annual earnings by today's share count: for companies buying back shares, earnings per
         share of earlier years came out too high and the P/E median too low; for companies issuing new shares, the other
         way round. Until 1 November 2026 the analyzer usually calculated earnings before the first annual figure backwards
@@ -342,7 +342,7 @@
         towards book value. Bank P/B ratios were therefore often
         too low, at HSBC for example 1.5 instead of 1.7.</li>
       <li><strong>Dividend yield:</strong> The analyzer divides the dividends of the last twelve months by the current price;
-        for the yield line it divides the dividends of the twelve months up to the end of each month by that month's price.
+        for the yield line it divides the dividends of the twelve months up to the end of each month by that month's price (exception: spin-offs, see below).
         The ex-date counts. So that a payment shifted by a few days does not drop out of the window, the window reaches back
         a quarter of the usual gap between two payments further (median of the last three years). If a payment in the window
         is followed by another one about a year later, only the newer one counts: a quarterly payer thus gets four payments,
@@ -381,6 +381,19 @@
         top of that it requested dividends in monthly steps, in which Yahoo Finance was missing the payments of whole years.
         Both together: Main Street Capital 1.8 instead of 7.7%, Itaú ADR 1.2 instead of 7.9%. The Petrobras ADR came to 4.9
         instead of 6.7%.</li>
+      <li><strong>Spin-offs:</strong> When a company distributes stakes in a subsidiary or another company it holds shares in to its shareholders, Yahoo Finance lowers
+        the earlier prices for some stocks, but not earnings, book value, sales and cash flow per share. P/E, P/B, P/S and P/CF before
+        the spin-off, and their averages, would then be too low. Since 23 December 2026 the analyzer has kept a fixed list with date and
+        factor for these cases. The factor is the actual closing price divided by the lowered price of the same day (share splits and consolidations factored out). The analyzer divides
+        the per-share values from the time before by it. If Yahoo Finance did not lower the old dividends as well, it also divides
+        them for the yield line. Dividend growth and the bars stay as they are. The current yield only changes if the spin-off was within
+        the last twelve months. Sales and cash flow are left
+        unchanged where the sources already report a year without the part distributed. P/S and P/CF for those years then describe the
+        company without that part. The list covers 27 securities, among them AT&amp;T, Continental, Comcast, Pfizer, Novartis, Unilever, Sony, Tencent, BHP and
+        Anglo American. For AT&amp;T the average P/E rose from 9.1 to 10.7 as a result, and "33% above fair value" became "≈ fairly
+        valued" at +13%; for Continental "74% above" became "34% above fair value" (price data from 19 December 2026). The list is not
+        complete: it only contains verified cases of around 2% or more. For other stocks with a spin-off, General Electric or 3M for example, P/E, P/B,
+        P/S and P/CF from the time before can still be too low and the old dividend yield too high.</li>
       <li><strong>Earnings quality:</strong> If a large part of earnings does not come from operations, for example
         from investments, interest or asset sales, P/E, return on equity, PEG and fair value look too favourable. The
         analyzer measures what share of pre-tax income over the last twelve months is not part of operating income
