@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <title>Vanadium: Der sicherste Browser auf Android — und warum er das kann | Alien Investor</title>
+  <title>Vanadium auf GrapheneOS: Sicher ja, anonym nein | Alien Investor</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Vanadium ist nicht nur ein Browser — er ist das System-WebView von GrapheneOS, tief ins OS integriert, vollständig entgoogelt und mit Hardening-Maßnahmen, die kein anderer mobiler Browser erreicht.">
+  <meta name="description" content="Was der Browser von GrapheneOS abwehrt, was jede Website trotzdem über dich erfährt und welche Einstellungen du prüfen solltest. Dazu: wann der Tor Browser besser passt.">
   <link rel="canonical" href="/vanadium-browser-grapheneos.html">
   <link rel="alternate" hreflang="en" href="/en/vanadium-browser-grapheneos.html">
   <style>
@@ -43,8 +43,8 @@
 <body>
   <div class="top-nav"><a href="index.html"><svg class="ai-i ai-i-links" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Zurück zur Zentrale</a></div>
 
-  <h1>Vanadium: Der sicherste Browser auf Android</h1>
-  <p class="byline"><em>von Alien Investor · Mai 2026</em></p>
+  <h1>Vanadium auf GrapheneOS: Sicher ja, anonym nein</h1>
+  <p class="byline"><em>von Alien Investor · Mai 2026, aktualisiert Dezember 2026</em></p>
 
   <article id="content">
 
@@ -56,9 +56,6 @@
         </div>
       </div>
     </div>
-    <p style="text-align: center; font-size: 0.9em; color: #bbb; margin-top: -1em;">
-      <em>In diesem Video zeige ich dir, warum Vanadium der sicherste Browser auf Android ist.</em>
-    </p>
 
     <p>
       Jeder Browser hinterlässt Spuren. Nicht nur lokal — sondern im Netz.
@@ -70,7 +67,7 @@
       Vanadium ist GrapheneOS' Antwort auf dieses Problem.
       Kein Marketing-Browser. Keine umbenannte Chromium-Kopie mit Privatmodus-Icon.
       Sondern ein tief ins Betriebssystem integriertes Sicherheitswerkzeug —
-      mit Hardening-Maßnahmen, die kein anderer mobiler Browser erreicht.
+      mit Härtungen, die über das normale Chromium hinausgehen.
     </p>
 
     <blockquote>
@@ -107,7 +104,7 @@
       JIT-Compiler sind einer der häufigsten Angriffsvektoren in modernen Browsern —
       sie generieren dynamisch ausführbaren Code im Speicher,
       was für komplexe Exploit-Chains ausgenutzt wird.
-      Ohne JIT fällt diese gesamte Angriffskategorie weg.
+      Google schätzt: Rund die Hälfte der bekannten, ausgenutzten Fehler in Chromes JavaScript-Engine V8 wäre ohne die optimierenden Compiler entschärft gewesen. Die Hälfte, nicht alle.
     </p>
     <p>
       Für WebAssembly nutzt Vanadium stattdessen den <strong>DrumBrake-Interpreter</strong> —
@@ -116,7 +113,7 @@
     </p>
     <p>
       <strong>Wichtige Nuance:</strong> Im Browser ist JIT standardmäßig aus.
-      Im WebView — also für Webinhalte in anderen Apps — ist JIT standardmäßig an,
+      Im WebView selbst installierter Apps ist JIT standardmäßig an,
       kann aber global oder pro App deaktiviert werden.
     </p>
 
@@ -131,8 +128,8 @@
     <h3>Strict Site Isolation</h3>
     <p>
       Jede Website läuft in einem eigenen, isolierten Prozess, auch eingebettete Inhalte fremder Seiten (iframes).
-      Das verhindert Seitenkanal-Angriffe wie Spectre und blockiert Cross-Site-Datenzugriffe —
-      kein Tab kann die Session-Tokens oder Cookies eines anderen auslesen.
+      Das schützt gegen Seitenkanal-Angriffe wie Spectre und macht es deutlich schwerer,
+      aus einem Tab an die Session-Tokens oder Cookies eines anderen zu kommen. Eine Garantie ist es nicht.
     </p>
 
     <h3>Post-Quantum-Kryptografie</h3>
@@ -181,8 +178,9 @@
 
     <p>
       Vanadium setzt nicht auf aktives Fingerprint-Spoofing, sondern auf <strong>Crowd Blending</strong>:
-      Alle Vanadium-Nutzer teilen ähnliche Pixel-Hardware und identische Standardeinstellungen.
-      Das Ziel: Möglichst alle Vanadium-Instanzen sollen im Netz gleich aussehen, damit der Einzelne in der Masse untertaucht. Wie gut das gelingt, hängt auch davon ab, wie viele Menschen Vanadium nutzen.
+      Nutzer mit demselben Pixel-Modell und denselben Versionen von System und Browser sollen im Netz gleich aussehen.
+      Es gibt also nicht eine große Masse, sondern viele Gruppen. Das Modell lässt sich an Bildschirmauflösung und Leistung erkennen. Das Projekt schreibt selbst, sein Schutz vor Fingerprinting sei in einem sehr frühen Stadium.
+      Deine IP-Adresse, deine Zeitzone und deine Sprache sieht eine Website weiterhin.
     </p>
     <p>
       Konkret umgesetzt durch:
@@ -204,8 +202,8 @@
     <ul>
       <li>
         <strong>Safe Browsing <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> „Kein Schutz" lassen (Standard).</strong>
-        Die Optionen „Standardschutz" und „Erweitertes Safe Browsing" gleichen besuchte Seiten mit Googles Servern ab, beim erweiterten Schutz auch mit vollständigen Adressen.
-        Vanadiums strukturelle Härtung schützt effektiver als ein URL-Abgleich mit Google-Datenbanken.
+        Die beiden anderen Stufen setzen auf Google, und der Standardschutz funktioniert laut Nutzerberichten in Vanadium nicht.
+        Mit „Kein Schutz“ warnt dich Vanadium nicht vor bekannten Betrugsseiten. Die Härtung hilft gegen Angriffe, aber nicht gegen eine gefälschte Bankseite. Dort hilft ein Passwortmanager, der dein Passwort nur bei der passenden Adresse vorschlägt.
       </li>
       <li>
         <strong>„Open external links in incognito“ <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> aktivieren</strong> (der Schalter heißt auch auf deutschen Geräten englisch).
@@ -213,8 +211,9 @@
         deine Browser-Session bleibt unberührt.
       </li>
       <li>
-        <strong>„Close tabs on exit“ <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> aktivieren.</strong>
-        Offene Tabs werden beim Schließen des Browsers nicht gespeichert.
+        <strong>„Close tabs on exit“ <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> nur bei Bedarf aktivieren.</strong>
+        Der Schalter schließt nur die Tabs. Cookies, Anmeldungen und Verlauf bleiben, die löschst du unter „Browserdaten löschen“.
+        Schreibst du oft lange Texte im Browser, lässt du ihn besser aus: Nutzer berichten, dass sich auch beim Wechsel auf dunkles Design oder in den Energiesparmodus alle Tabs schließen.
       </li>
       <li>
         <strong>Suchvorschläge verbessern <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> deaktivieren.</strong>
@@ -223,7 +222,7 @@
       </li>
       <li>
         <strong>WebRTC IP Handling Policy <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> auf „Disable non-proxied UDP“ lassen.</strong>
-        Vanadium setzt diesen Wert bereits auf das privateste Niveau — P2P-Verbindungen, die die echte IP leaken könnten, sind blockiert.
+        Das ist die strengste Stufe und die Werkseinstellung von Vanadium. Steht dort „Default“, ist das lockerer.
       </li>
       <li>
         <strong>Referrer-Informationen <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> reduzieren oder deaktivieren</strong> für cross-origin Links,
@@ -245,14 +244,14 @@
       </li>
       <li>
         <strong>Individuelle Berechtigungen:</strong>
-        Standort, Kamera und Mikrofon sind standardmäßig auf „Nicht zugelassen" gesetzt — Benachrichtigungen auf „Zuerst fragen".
-        Nach einmaliger Nutzung wieder entziehen — nicht dauerhaft erlauben.
+        Standort, Kamera, Mikrofon und Benachrichtigungen erlaubst du nur der Seite, die sie braucht.
+        Nach einmaliger Nutzung wieder entziehen, nicht dauerhaft erlauben. Was gerade gilt, siehst du unter „Website-Einstellungen“.
       </li>
     </ul>
 
     <h3>WebView-Einstellungen für Apps</h3>
     <p>
-      Unter <strong>Einstellungen <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Apps <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Vanadium</strong> (oder im GrapheneOS-Systemmenü)
+      Unter <strong>Einstellungen <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Datenschutz &amp; Sicherheit <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Exploit protection <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> WebView JIT</strong>
       lässt sich der JavaScript JIT für den WebView global deaktivieren.
       Zusätzlich gibt es pro App eine eigene Toggle-Option.
       Für Apps, die keine komplexen Web-Apps laden, ist das eine sinnvolle Härtungsmaßnahme.
@@ -286,11 +285,11 @@
         <tr><td>OS-Hardening</td><td><svg class="ai-i ai-i-haken" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg> (GrapheneOS)</td><td>—</td><td>—</td><td>—</td></tr>
         <tr><td>JIT-los by Default</td><td><svg class="ai-i ai-i-haken" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td>—</td><td>—</td><td>—</td></tr>
         <tr><td>MTE im Browser</td><td><svg class="ai-i ai-i-haken" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td>—</td><td>—</td><td>—</td></tr>
-        <tr><td>Entgoogelt</td><td>vollständig</td><td>weitgehend</td><td><svg class="ai-i ai-i-haken" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td>—</td></tr>
-        <tr><td>Strict Site Isolation</td><td><svg class="ai-i ai-i-haken" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="ai-i ai-i-haken" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td>begrenzt</td><td><svg class="ai-i ai-i-haken" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td></tr>
-        <tr><td>Erweiterungen</td><td>— (bewusst)</td><td><svg class="ai-i ai-i-haken" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="ai-i ai-i-haken" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="ai-i ai-i-haken" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td></tr>
+        <tr><td>Entgoogelt</td><td>vollständig</td><td>weitgehend</td><td>teilweise</td><td>—</td></tr>
+        <tr><td>Strict Site Isolation</td><td><svg class="ai-i ai-i-haken" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td>teilweise</td><td>begrenzt</td><td>teilweise</td></tr>
+        <tr><td>Erweiterungen</td><td>— (bewusst)</td><td>experimentell</td><td><svg class="ai-i ai-i-haken" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td>—</td></tr>
         <tr><td>Ad-Blocker</td><td>integriert</td><td>Shields</td><td>mit uBlock</td><td>—</td></tr>
-        <tr><td>Post-Quantum-Krypto</td><td><svg class="ai-i ai-i-haken" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="ai-i ai-i-haken" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td>teilweise</td><td><svg class="ai-i ai-i-haken" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td></tr>
+        <tr><td>Post-Quantum-Krypto</td><td><svg class="ai-i ai-i-haken" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="ai-i ai-i-haken" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="ai-i ai-i-haken" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="ai-i ai-i-haken" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td></tr>
         <tr><td>Fingerprint-Resistenz</td><td>Crowd Blending</td><td>begrenzt</td><td>begrenzt</td><td>—</td></tr>
       </tbody>
     </table>
@@ -311,8 +310,8 @@
       </thead>
       <tbody>
         <tr><td>Online-Banking, Krypto-Wallets</td><td>Vanadium — Strict Isolation schützt Session-Tokens</td></tr>
-        <tr><td>Sensible Logins (E-Mail, Cloud)</td><td>Vanadium — maximaler Exploit-Schutz, Tracking irrelevant (du bist eingeloggt)</td></tr>
-        <tr><td>Unbekannte oder verdächtige Links</td><td>Vanadium — JIT-los + MTE = härteste Exploit-Bedingungen</td></tr>
+        <tr><td>Sensible Logins (E-Mail, Cloud)</td><td>Vanadium — starker Exploit-Schutz, Tracking irrelevant (du bist eingeloggt)</td></tr>
+        <tr><td>Unbekannte oder verdächtige Links</td><td>Vanadium — JIT-los + MTE erschweren Exploits</td></tr>
         <tr><td>Social Media, News ohne Login</td><td>Vanadium im Inkognito — oder Tor Browser für maximale Anonymität</td></tr>
         <tr><td>Web-App statt nativer App</td><td>Vanadium — PWA läuft in Sandbox, kein System-Zugriff</td></tr>
         <tr><td>Allgemeines Surfen</td><td>Vanadium, als WebView härtet er auch Webinhalte in Apps</td></tr>
@@ -323,13 +322,12 @@
     <h2>Fazit</h2>
 
     <p>
-      Vanadium ist der sicherste mobile Browser, der existiert.
-      Aber er ist das nur auf GrapheneOS — weil er ohne die OS-Integration
-      (MTE, gehärteter Systemunterbau, Sandbox-Architektur) nur ein härteres Chromium wäre.
+      Vanadium ist auf GrapheneOS stark gegen Angriffe gehärtet. Unsichtbar macht er dich nicht.
+      Ein Teil dieser Stärke kommt aus dem gehärteten System darunter. Willst du anonym surfen, nimmst du den Tor Browser.
     </p>
     <p>
-      Das Wichtigste: Die Standardeinstellungen sind die besten Einstellungen.
-      Crowd Blending funktioniert nur, wenn alle Vanadium-Nutzer gleich aussehen.
+      Das Wichtigste: Lass die Standardeinstellungen weitgehend, wie sie sind.
+      Crowd Blending funktioniert nur, wenn die Nutzer in deiner Gruppe gleich aussehen.
       Nutze ihn. Verändere ihn nicht mehr als nötig. Lass ihn seine Arbeit tun.
     </p>
     <p>
