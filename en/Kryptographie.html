@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <title>The Digital Bunker: Sovereignty via Bash Script | Alien Investor</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Build your own encryption tools with 50 lines of Bash. GPG, AES256, and Linux — auditable, secure, and without cloud dependency.">
+  <meta name="description" content="Build your own encryption tools with two Bash scripts. GPG, AES256, and Linux — auditable, secure, and without cloud dependency.">
   <link rel="canonical" href="/en/Kryptographie.html">
   <link rel="alternate" hreflang="de" href="/Kryptographie.html">
   <style>
@@ -167,7 +167,7 @@
 
   <article id="content">
     <p>
-      <strong>Build your own encryption tools with 50 lines of Bash.</strong>
+      <strong>Build your own encryption tools with two Bash scripts.</strong>
     </p>
     <p>
       Real privacy is built on transparency, not on shiny apps or black boxes.
@@ -192,6 +192,15 @@
       They work on your high-end Linux desktop and even on your smartphone (via Termux).
     </p>
 
+    <div class="box">
+      <h3>Update December 2026: Both Scripts Revised</h3>
+      <p>If the folder you entered was itself only a link, for example to a second drive, only that link went into the archive so far, not the files. This is fixed. The script now points out links inside a folder.</p>
+      <p>If you have such an archive, look inside before you delete originals:</p>
+      <pre><code>gpg --quiet --no-symkey-cache --decrypt ~/Encrypted_Documents.tar.gz.gpg | tar -tzv</code></pre>
+      <p>If you see only lines with an arrow (<code>Documents -&gt; ...</code>) and no files, encrypt the folder again with the new script and then delete the old archive. If you get an error message, for example after a wrong password, try again. Unpacking on the same computer does not help with checking, because the link leads to your originals there.</p>
+      <p>To switch, delete the old scripts first, create both again with the code on this page and make them executable: <code>chmod +x encrypt-folder.sh decrypt-folder.sh</code>. Archives with your files stay readable.</p>
+    </div>
+
     <h3>Why use scripts?</h3>
     <ul>
       <li><strong>Auditability:</strong> You can read every line. No hidden backdoors.</li>
@@ -213,7 +222,7 @@
       <h3>OpSec Note</h3>
       <p>
         These scripts use symmetric encryption. Security depends entirely on the strength of your passphrase.
-        Use a long random passphrase that you don't use anywhere else, for example six or more dice words from the EFF list or at least 20 random characters.
+        Use a long random passphrase that you don't use anywhere else, for example six or more dice words from the EFF long wordlist or at least 20 random characters.
       </p>
     </div>
 
@@ -227,7 +236,7 @@
 # Output: ~/Encrypted_&lt;folder&gt;.tar.gz.gpg (+ .sha256)
 #
 # S2K hardening: SHA512 + AES256 + maximum hash effort (65011712 bytes)
-# → every guess costs the maximum computation everywhere.
+# → same amount of hashing per guess, no matter which device encrypted.
 
 set -Eeuo pipefail
 umask 077
@@ -301,12 +310,12 @@ tar -C "$(dirname "$SRC")" -cf - -- "$(basename "$SRC")" \
 
 # Optional desktop notification (Linux only)
 if command -v notify-send >/dev/null 2>&1; then
-  notify-send "✅ Encrypted" "Archive: $(basename "$ZIEL")"
+  notify-send "✅ Encrypted" "Archive: $(basename "$ZIEL")" || true
 fi
 
 echo "✅ Done: $(basename "$ZIEL")"
 echo "🧩 SHA256 file: $(basename "$ZIEL").sha256"
-echo "Files in the archive: $N_FILES. Before you delete the original: compare and decrypt once as a test."
+echo "Files in the folder: $N_FILES. Before you delete the original: compare and decrypt once as a test."
 </code></pre>
 
     <h2>3. Part 2: The Key (Decryption)</h2>
@@ -354,6 +363,7 @@ for p in "${CAND[@]}"; do
   [ -f "$p" ] && INPUT="$p" && break
 done
 [ -n "$INPUT" ] || die "Not found: ${NAME}.gpg (in ~ or ~/Downloads)."
+echo "File: $INPUT"
 
 # Targets
 OUT_TAR="$HOME/${NAME}"                                # e.g. ~/Encrypted_SAP.tar.gz
@@ -411,15 +421,15 @@ case "$MODE" in
     mkdir -p "$RESTORE"
     echo "📦 Extracting to: $RESTORE"
     decrypt_to_tar
-    command -v notify-send >/dev/null && notify-send "✅ Extracted" "$RESTORE"
+    command -v notify-send >/dev/null && notify-send "✅ Extracted" "$RESTORE" || true
     echo "✅ Done: $RESTORE"
     ;;
   T|t|*)
     # Default: write decrypted .tar.gz to HOME
-    [ -f "$OUT_TAR" ] && rm -f "$OUT_TAR"
+    [ -e "$OUT_TAR" ] && die "File already exists: $OUT_TAR. Please move or delete it first."
     echo "📝 Writing: $OUT_TAR"
     decrypt_to_file
-    command -v notify-send >/dev/null && notify-send "✅ Decrypted" "$OUT_TAR"
+    command -v notify-send >/dev/null && notify-send "✅ Decrypted" "$OUT_TAR" || true
     echo "✅ Done: $OUT_TAR"
     ;;
 esac

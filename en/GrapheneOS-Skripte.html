@@ -184,9 +184,18 @@
       An archive you encrypt on your Tuxedo laptop must be openable on your GrapheneOS phone — and vice versa.
     </p>
 
+    <div class="box">
+      <h3>Update December 2026: Both Scripts Revised</h3>
+      <p>If you entered an entry such as <code>storage/dcim</code> or <code>storage/pictures</code> itself as the folder in Termux, only a link went into the archive so far, not the files. This is fixed. Ordinary folders, such as one inside Downloads, do not have this flaw.</p>
+      <p>If you have such an archive, look inside before you delete originals:</p>
+      <pre><code>gpg --quiet --no-symkey-cache --decrypt ~/storage/downloads/Encrypted_dcim.tar.gz.gpg | tar -tzv</code></pre>
+      <p>If you see only lines with an arrow (<code>dcim -&gt; ...</code>) and no files, encrypt the folder again with the new script and then delete the old archive. If you get an error message, for example after a wrong password, try again. Unpacking on the same phone does not help with checking, because the link leads to your originals there.</p>
+      <p>To switch, delete the old files first, otherwise the old code stays in the file: <code>rm ~/Skripte/encrypt-folder.sh ~/Skripte/decrypt-folder.sh</code> (<code>~/Scripts</code> if you follow the book). Then create both again and make them executable, the command is below. Archives with your files stay readable.</p>
+    </div>
+
     <h2>1. Preparation: Getting Termux Ready</h2>
     <p>
-      On GrapheneOS, install Termux via <strong>F-Droid</strong>, not via the Play Store and not via the Zapstore. GrapheneOS advises against F-Droid, but for Termux there is no better way. Termux only runs in the main profile, not in another user profile, the Private Space or a work profile. According to the Termux project, the GitHub build, which the Zapstore points to, is signed with a publicly known test key. The Play Store version is, according to the project, an experimental branch with missing features.<br>
+      On GrapheneOS, install Termux via <strong>F-Droid</strong>, not via the Play Store and not via the Zapstore. GrapheneOS advises against F-Droid, but of the sources the Termux project names, we consider it the best choice. Termux only runs in the main profile, not in another user profile, the Private Space or a work profile. According to the Termux project, the GitHub build, which the Zapstore points to, is signed with a publicly known test key. The Play Store version is, according to the project, an experimental branch with missing features.<br>
       Once you have the black terminal in front of you, update the packages and install the necessary tools. This is the foundation.
     </p>
     <p>Type the following commands one after another:</p>
@@ -229,7 +238,7 @@ pkg install termux-tools tar gnupg</code></pre>
 # PC (Linux): output to $HOME
 #
 # S2K hardening: SHA512 + AES256 + maximum hash effort (65011712 bytes)
-# → every guess costs the same on every device, at the highest S2K effort OpenPGP allows.
+# → same amount of hashing per guess, no matter which device encrypted. Highest count GnuPG accepts.
 
 set -Eeuo pipefail
 umask 077
@@ -385,12 +394,12 @@ fi
 
 # With a name: if there are versions with a timestamp, do not guess, or an old one comes back
 if [ -n "$NAME" ] &amp;&amp; [ "${INPUT##*/}" != "${NAME##*/}" ]; then
-  shopt -s nullglob
+  shopt -s nullglob nocaseglob
   DATED=("$DL_DIR/Encrypted_${NAME}_"[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]_*.gpg "$DL_DIR/Encrypted_${NAME}_"[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]_*.pgp)
   if ! [ "$PWD" -ef "$DL_DIR" ]; then
     DATED+=("$PWD/Encrypted_${NAME}_"[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]_*.gpg "$PWD/Encrypted_${NAME}_"[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]_*.pgp)
   fi
-  shopt -u nullglob
+  shopt -u nullglob nocaseglob
   if [ "${#DATED[@]}" -gt 0 ]; then
     printf "There are archives with a timestamp for this name:\n"
     [ -z "$INPUT" ] || printf "   %s\n" "$INPUT"
@@ -455,7 +464,8 @@ fi</code></pre>
       <li>Start the script: <code>~/Skripte/encrypt-folder.sh</code></li>
       <li>Type the folder name: <code>Finances</code></li>
       <li><strong>Result:</strong> Your regular Downloads folder now contains <code>Encrypted_Finances.tar.gz.gpg</code> and the checksum.</li>
-      <li>Want to test/decrypt it? Just run <code>~/Skripte/decrypt-folder.sh</code>. The decrypted files will be in the Termux home directory (see step 3).</li>
+      <li>Want to decrypt it? Run <code>~/Skripte/decrypt-folder.sh</code>. The decrypted files will be in the Termux home directory (see step 3).</li>
+      <li>To test it, use a new, empty folder: <code>mkdir ~/bunker-test && cd ~/bunker-test && ~/Skripte/decrypt-folder.sh</code>. If it already exists, the command stops, so choose another name. Delete the test folder afterwards, it holds your data unencrypted.</li>
     </ol>
 
     <h3>Scenario B: Decrypt Data from PC (The Real Case)</h3>

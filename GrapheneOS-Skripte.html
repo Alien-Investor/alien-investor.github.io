@@ -181,9 +181,18 @@
       Ein Archiv, das du auf deinem Tuxedo-Laptop verschlüsselst, muss auf deinem GrapheneOS-Phone zu öffnen sein – und umgekehrt.
     </p>
 
+    <div class="box">
+      <h3>Update Dezember 2026: beide Skripte überarbeitet</h3>
+      <p>Wer in Termux einen Eintrag wie <code>storage/dcim</code> oder <code>storage/pictures</code> direkt als Ordner angegeben hat, bekam bisher nur eine Verknüpfung ins Archiv, nicht die Dateien. Das ist behoben. Normale Ordner, zum Beispiel in Downloads, haben diesen Fehler nicht.</p>
+      <p>Hast du so ein Archiv, sieh hinein, bevor du Originale löschst:</p>
+      <pre><code>gpg --quiet --no-symkey-cache --decrypt ~/storage/downloads/Verschlüsselt_dcim.tar.gz.gpg | tar -tzv</code></pre>
+      <p>Stehen dort nur Zeilen mit einem Pfeil (<code>dcim -&gt; ...</code>) und keine Dateien, verschlüssele den Ordner mit dem neuen Skript noch einmal und lösche danach das alte Archiv. Bei einer Fehlermeldung, etwa nach einem falschen Passwort, versuch es noch einmal. Entpacken auf demselben Handy hilft beim Prüfen nicht, die Verknüpfung führt dort zu deinen Originalen.</p>
+      <p>Zum Umsteigen lösche zuerst die alten Dateien, sonst bleibt der alte Code mit drin: <code>rm ~/Skripte/encrypt-folder.sh ~/Skripte/decrypt-folder.sh</code>. Lege dann beide neu an und mach sie ausführbar, der Befehl steht unten. Archive mit deinen Dateien bleiben lesbar.</p>
+    </div>
+
     <h2>1. Die Vorbereitung: Termux startklar machen</h2>
     <p>
-      Auf GrapheneOS installierst du Termux über <strong>F-Droid</strong>, nicht über den Play Store und nicht über den Zapstore. GrapheneOS rät von F-Droid zwar ab, für Termux gibt es aber keinen besseren Weg. Termux läuft nur im Hauptprofil, nicht in einem weiteren Nutzerprofil, im Private Space oder in einem Arbeitsprofil. Die Fassung auf GitHub, auf die der Zapstore verweist, ist laut Termux-Projekt mit einem öffentlich bekannten Testschlüssel signiert. Die Play-Store-Fassung ist nach Angaben des Projekts ein experimenteller Zweig mit fehlenden Funktionen.<br>
+      Auf GrapheneOS installierst du Termux über <strong>F-Droid</strong>, nicht über den Play Store und nicht über den Zapstore. GrapheneOS rät von F-Droid zwar ab, von den Quellen, die das Termux-Projekt nennt, halten wir es aber für die beste Wahl. Termux läuft nur im Hauptprofil, nicht in einem weiteren Nutzerprofil, im Private Space oder in einem Arbeitsprofil. Die Fassung auf GitHub, auf die der Zapstore verweist, ist laut Termux-Projekt mit einem öffentlich bekannten Testschlüssel signiert. Die Play-Store-Fassung ist nach Angaben des Projekts ein experimenteller Zweig mit fehlenden Funktionen.<br>
       Sobald du das schwarze Terminal vor dir hast, aktualisieren wir die Pakete und installieren die nötigen Werkzeuge. Das ist das Fundament.
     </p>
     <p>Tippe folgende Befehle nacheinander ein:</p>
@@ -226,7 +235,7 @@ pkg install termux-tools tar gnupg</code></pre>
 # PC (Linux): Ausgabe nach $HOME
 #
 # S2K-Härtung: SHA512 + AES256 + höchster Hash-Aufwand (65011712 Bytes)
-# → jeder Rateversuch ist auf jedem Gerät gleich teuer, mit dem höchsten S2K-Aufwand, den OpenPGP zulässt.
+# → gleich viel Rechenarbeit je Rateversuch, egal welches Gerät verschlüsselt hat. Höchster Zähler, den GnuPG annimmt.
 
 set -Eeuo pipefail
 umask 077
@@ -382,12 +391,12 @@ fi
 
 # Mit Namen: Gibt es dazu Fassungen mit Zeitstempel, nicht raten, sonst kommt eine alte zurück
 if [ -n "$NAME" ] &amp;&amp; [ "${INPUT##*/}" != "${NAME##*/}" ]; then
-  shopt -s nullglob
+  shopt -s nullglob nocaseglob
   DATED=("$DL_DIR/Verschlüsselt_${NAME}_"[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]_*.gpg "$DL_DIR/Verschlüsselt_${NAME}_"[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]_*.pgp)
   if ! [ "$PWD" -ef "$DL_DIR" ]; then
     DATED+=("$PWD/Verschlüsselt_${NAME}_"[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]_*.gpg "$PWD/Verschlüsselt_${NAME}_"[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]_*.pgp)
   fi
-  shopt -u nullglob
+  shopt -u nullglob nocaseglob
   if [ "${#DATED[@]}" -gt 0 ]; then
     printf "Zu diesem Namen gibt es Archive mit Zeitstempel:\n"
     [ -z "$INPUT" ] || printf "   %s\n" "$INPUT"
@@ -452,7 +461,8 @@ fi</code></pre>
       <li>Starte das Skript: <code>~/Skripte/encrypt-folder.sh</code></li>
       <li>Tippe den Ordnernamen ein: <code>Finanzen</code></li>
       <li><strong>Ergebnis:</strong> In deinem normalen Download-Ordner liegen nun <code>Verschlüsselt_Finanzen.tar.gz.gpg</code> und die Checksumme.</li>
-      <li>Willst du sie testen/entschlüsseln? Führe einfach <code>~/Skripte/decrypt-folder.sh</code> aus. Die entschlüsselten Dateien liegen dann im Termux Home (siehe Schritt 3)</li>
+      <li>Willst du sie entschlüsseln? Führe <code>~/Skripte/decrypt-folder.sh</code> aus. Die entschlüsselten Dateien liegen dann im Termux Home (siehe Schritt 3).</li>
+      <li>Zum Testen nimm einen neuen, leeren Ordner: <code>mkdir ~/bunker-probe && cd ~/bunker-probe && ~/Skripte/decrypt-folder.sh</code>. Gibt es ihn schon, bricht der Befehl ab, dann wähle einen anderen Namen. Lösche den Test-Ordner danach, er enthält deine Daten unverschlüsselt.</li>
     </ol>
 
     <h3>Szenario B: Daten vom PC entschlüsseln (Der Ernstfall)</h3>
