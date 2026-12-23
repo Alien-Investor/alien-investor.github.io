@@ -98,6 +98,12 @@
       Der Tor Browser vereinheitlicht, was ihn verraten könnte, etwa den User-Agent, damit seine Nutzer in wenige große Gruppen fallen.
     </p>
 
+    <p>
+      GrapheneOS sieht ihn zwiespältig: Das Projekt nennt ihn derzeit den einzigen Browser mit einem Mindestmaß an Privatsphäre,
+      bemängelt aber seine schwache Sicherheit. Browser auf Firefox-Basis haben laut Projekt auf Android keine interne Sandbox.
+      Seine Stärke ist die Anonymität im Netz, nicht die Härtung gegen Angriffe.
+    </p>
+
     <h3>Was er mitbringt</h3>
     <ul>
       <li>Automatisches Tor-Routing ohne Setup — einfach starten und surfen</li>
@@ -116,16 +122,16 @@
       </thead>
       <tbody>
         <tr><td><strong>Standard</strong></td><td>Überall aktiv</td><td>Alle aktiv</td><td>Normal</td></tr>
-        <tr><td><strong>Safer</strong></td><td>Deaktiviert auf HTTP-Seiten</td><td>Manche deaktiviert</td><td>Click-to-play</td></tr>
-        <tr><td><strong>Safest</strong></td><td>Überall deaktiviert</td><td>Viele deaktiviert</td><td>Click-to-play</td></tr>
+        <tr><td><strong>Sicherer (Safer)</strong></td><td>Deaktiviert auf HTTP-Seiten</td><td>Manche deaktiviert</td><td>Click-to-play</td></tr>
+        <tr><td><strong>Am sichersten (Safest)</strong></td><td>Überall deaktiviert</td><td>Viele deaktiviert</td><td>Click-to-play</td></tr>
       </tbody>
     </table>
     </div>
 
     <p>
       <strong>Standard</strong> reicht für normales anonymes Surfen — Tor schützt bereits auf Netzwerkebene.<br>
-      <strong>Safer</strong> empfiehlt sich auf unbekannten Sites.<br>
-      <strong>Safest</strong> ist für Journalisten, Aktivisten, <code>.onion</code>-Nutzung — die meisten modernen Seiten laden dann nicht mehr vollständig.
+      <strong>Sicherer</strong> empfiehlt sich auf unbekannten Sites.<br>
+      <strong>Am sichersten</strong> ist für Journalisten, Aktivisten, <code>.onion</code>-Nutzung — die meisten modernen Seiten laden dann nicht mehr vollständig.
     </p>
 
     <h3>Fehler, die Anonymität kosten</h3>
@@ -158,7 +164,7 @@
         <tr><td><strong>Welche Apps</strong></td><td>Alle (Split-Tunneling)</td><td>Nur Apps mit Proxy-Support</td></tr>
         <tr><td><strong>VPN-Slot belegt</strong></td><td>Ja</td><td>Nein</td></tr>
         <tr><td><strong>+ VPN kombinierbar</strong></td><td>Nein (gleichzeitig)</td><td>Ja (Tor over VPN)</td></tr>
-        <tr><td><strong>Leak-Schutz</strong></td><td>Sehr stark</td><td>Vom App-Verhalten abhängig</td></tr>
+        <tr><td><strong>Leak-Schutz</strong></td><td>Stark, sobald der Kill Switch für Orbot an ist</td><td>Vom App-Verhalten abhängig</td></tr>
       </tbody>
     </table>
     </div>
@@ -178,15 +184,15 @@
     <h3>Setup auf GrapheneOS</h3>
 
     <p>
-      Download-Empfehlung: <strong>F-Droid</strong> mit dem Guardian Project Repository.
-      In F-Droid auf der Startseite oben das Paket-Symbol antippen (dahinter liegen die Paketquellen) und dort das offizielle Repository des Guardian Project hinzufügen,
-      dann Orbot von dort installieren. Alternativ die APK aus den GitHub-Releases des Projekts (guardianproject/orbot-android).
+      Download-Empfehlung: <strong>Obtainium</strong> mit den GitHub-Releases des Projekts (guardianproject/orbot-android).
+      Alternativ die F-Droid-App mit dem Repository des Guardian Project: auf der Startseite oben das Paket-Symbol antippen (dahinter liegen die Paketquellen),
+      dort das offizielle Repository hinzufügen und Orbot von dort installieren. Auch dann kommt die Datei vom Entwickler, nicht von F-Droid.
     </p>
 
     <p>Empfohlene Einstellungen nach Installation:</p>
     <ol>
       <li>VPN-Modus aktivieren</li>
-      <li>„Anwendungen auswählen“ öffnen <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> nur gewünschte Apps auswählen (z.B. Wallet, Messenger)</li>
+      <li>„Anwendungen auswählen“ öffnen <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> nur gewünschte Apps auswählen (Apps ohne eigene Proxy-Einstellung)</li>
       <li>Für maximalen Leak-Schutz: Einstellungen <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Netzwerk &amp; Internet <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> VPN <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Zahnrad bei Orbot <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> „Durchgehend aktives VPN“ und „Verbindungen ohne VPN blockieren“ aktivieren
         <br><em>(Achtung: Apps, die du nicht ausgewählt hast, haben dann gar kein Netz mehr. Sie laufen nicht über Tor, sie werden blockiert. Ein anderes VPN wie Mullvad läuft in diesem Profil nicht gleichzeitig.)</em></li>
       <li>Bridges aktivieren wenn Tor im Netzwerk blockiert wird</li>
@@ -201,7 +207,7 @@
       markierst du im VPN-Modus unter „Anwendungen auswählen“, dann läuft ihr gesamter Netzwerkverkehr über Tor.
     </p>
     <p>
-      So kommuniziert deine Wallet mit dem Node ohne dass dein ISP die Verbindung zurückverfolgen kann.
+      So kommuniziert deine Wallet mit dem Node ohne dass dein Internetanbieter das Ziel sieht.
       Keine IP-Adresse, die zu dir führt — nur anonymisierter Tor-Traffic.
     </p>
 
@@ -248,10 +254,10 @@
       <tbody>
         <tr><td>Anonym im Web surfen</td><td>Tor Browser</td></tr>
         <tr><td>.onion-Dienste besuchen</td><td>Tor Browser</td></tr>
-        <tr><td>Recherche mit hohem Schutzbedarf</td><td>Tor Browser + Safest</td></tr>
+        <tr><td>Recherche mit hohem Schutzbedarf</td><td>Tor Browser, Stufe „Am sichersten“</td></tr>
         <tr><td>Wallet mit Tor-Einstellung (BitBox)</td><td>Orbot Power-User-Modus</td></tr>
         <tr><td>Wallet / App ohne Proxy-Einstellung</td><td>Orbot VPN-Modus</td></tr>
-        <tr><td>Messenger mit eigener Proxy-Einstellung (SimpleX)</td><td>Orbot Power-User-Modus</td></tr>
+        <tr><td>Messenger mit eigener Proxy-Einstellung (SimpleX)</td><td>Orbot Power-User-Modus (Anrufe laufen nicht über Tor)</td></tr>
         <tr><td>Normales Surfen auf GrapheneOS</td><td>Vanadium (nicht Tor — zu langsam)</td></tr>
       </tbody>
     </table>

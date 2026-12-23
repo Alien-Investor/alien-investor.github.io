@@ -174,7 +174,7 @@
       Die meisten mobilen Lösungen sind „Blackboxes“. Du drückst einen Knopf, etwas passiert, und du hoffst, dass der Entwickler keinen Generalschlüssel hat. Das ist inakzeptabel.
     </p>
     <p>
-      Wir nutzen <strong>GrapheneOS</strong>, das einzige mobile Betriebssystem, das Sicherheitsarchitektur ernst nimmt. Und wir nutzen <strong>Termux</strong>, einen Terminal-Emulator, der dein Smartphone in einen vollwertigen Linux-Computer verwandelt.
+      Wir nutzen <strong>GrapheneOS</strong>, ein mobiles Betriebssystem, das Sicherheitsarchitektur ernst nimmt. Und wir nutzen <strong>Termux</strong>, einen Terminal-Emulator, der dein Smartphone in einen vollwertigen Linux-Computer verwandelt.
     </p>
     <p>
       Das Ziel: Ein Workflow. Zwei Geräte. Identische Mathematik.<br>
@@ -183,7 +183,7 @@
 
     <h2>1. Die Vorbereitung: Termux startklar machen</h2>
     <p>
-      Auf GrapheneOS installierst du Termux über <strong>F-Droid</strong>, nicht über den Play Store und nicht über den Zapstore. Die Fassung auf GitHub, auf die der Zapstore verweist, ist laut Termux-Projekt mit einem öffentlich bekannten Testschlüssel signiert. Die Play-Store-Fassung ist nach Angaben des Projekts ein experimenteller Zweig mit fehlenden Funktionen.<br>
+      Auf GrapheneOS installierst du Termux über <strong>F-Droid</strong>, nicht über den Play Store und nicht über den Zapstore. GrapheneOS rät von F-Droid zwar ab, für Termux gibt es aber keinen besseren Weg. Termux läuft nur im Hauptprofil, nicht in einem weiteren Nutzerprofil, im Private Space oder in einem Arbeitsprofil. Die Fassung auf GitHub, auf die der Zapstore verweist, ist laut Termux-Projekt mit einem öffentlich bekannten Testschlüssel signiert. Die Play-Store-Fassung ist nach Angaben des Projekts ein experimenteller Zweig mit fehlenden Funktionen.<br>
       Sobald du das schwarze Terminal vor dir hast, aktualisieren wir die Pakete und installieren die nötigen Werkzeuge. Das ist das Fundament.
     </p>
     <p>Tippe folgende Befehle nacheinander ein:</p>
@@ -196,7 +196,7 @@ pkg install termux-tools tar gnupg</code></pre>
     </p>
     <p>Führe aus:</p>
     <pre><code>termux-setup-storage</code></pre>
-    <p>Bestätige den Dialog auf dem Bildschirm („Zulassen“).</p>
+    <p>Bestätige den Dialog auf dem Bildschirm („Zulassen“). Termux braucht hier den echten Speicherzugriff. Mit Storage Scopes sieht es nur eigene und von dir freigegebene Dateien, alle anderen fehlen dann ohne Fehlermeldung im Archiv.</p>
     <p>Lege nun einen Ordner für deine Werkzeuge an:</p>
     <pre><code>mkdir -p ~/Skripte</code></pre>
 
@@ -335,7 +335,7 @@ printf "Bevor du das Original löschst: Anzahl vergleichen und einmal zur Probe 
     <h2>3. Teil 2: Der mobile Schlüssel (Entschlüsselung)</h2>
     <p>
       Unterwegs hast du oft ein Problem: Cloud-Dienste oder Downloads benennen Dateien um. Aus <code>Datei.gpg</code> wird plötzlich <code>Datei.gpg.pgp</code> oder <code>Datei (1).gpg</code>.<br>
-      Dieses Skript ist die „Cloud-Edition“. Es ist extrem robust, findet deine Datei auch bei falschen Endungen und prüft die SHA256-Summe.
+      Dieses Skript ist die „Cloud-Edition“. Es findet deine Datei auch bei falschen Endungen. Liegt die passende <code>.sha256</code>-Datei daneben, prüft es vor der Entschlüsselung die Prüfsumme. Hat ein Download den Namen verändert, etwa auf <code>Datei (1).gpg</code>, findet es sie nicht und überspringt die Prüfung mit einem Hinweis.
     </p>
 
     <p>Erstelle die Datei:</p>

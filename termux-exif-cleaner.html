@@ -126,7 +126,7 @@
 
   <article id="content">
     <p>
-      Jedes Foto, das du mit dem Smartphone aufnimmst, enthält unsichtbare Daten, direkt im Bild eingebettet. GPS-Koordinaten auf wenige Meter genau, Gerätemodell, Betriebssystemversion, Datum und Uhrzeit der Aufnahme. Im Fachjargon: EXIF-Metadaten.
+      Die meisten Kamera-Apps schreiben unsichtbare Daten direkt ins Bild. Die GrapheneOS Camera entfernt sie bei Fotos ab Werk. Zu diesen Daten gehören, je nach Einstellung, GPS-Koordinaten auf wenige Meter genau, Gerätemodell, Betriebssystemversion, Datum und Uhrzeit der Aufnahme. Im Fachjargon: EXIF-Metadaten.
     </p>
     <p>
       Wer ein Foto weitergibt, ohne diese Daten zu entfernen, gibt Aufenthaltsort, Gerät und Aufnahmezeitpunkt mit. Das gilt für Messenger, E-Mail, Nostr, eigene Server. Plattformen mit automatischer EXIF-Bereinigung sind die Ausnahme, nicht die Regel.
@@ -149,6 +149,7 @@
     </p>
 
     <h2>2. Vorbereitung: Python und Termux einrichten</h2>
+    <p>Termux läuft nur im Hauptprofil, nicht in einem weiteren Nutzerprofil, im Private Space oder in einem Arbeitsprofil.</p>
     <p>Falls noch nicht geschehen, richte zuerst den Zugriff auf den Gerätespeicher ein:</p>
     <pre><code>termux-setup-storage</code></pre>
     <p>Bestätige den Dialog ("Zulassen"). Dann Python und die Bibliothek Pillow installieren:</p>
@@ -160,7 +161,7 @@
 
     <h2>3. Das Skript: exif-cleaner.py</h2>
     <p>
-      Das Skript liest Bilder aus dem Downloads-Ordner, erstellt pixelgenaue Kopien ohne eingebettete Metadaten und speichert sie im Unterordner <code>bereinigt/</code>. Die Originaldateien bleiben unverändert.
+      Das Skript liest Bilder aus dem Downloads-Ordner, erstellt Kopien ohne eingebettete Metadaten (JPEG-Fotos werden dabei neu komprimiert, und weil auch die Drehangabe entfällt, können Hochkant-Fotos gedreht erscheinen) und speichert sie im Unterordner <code>bereinigt/</code>. Die Originaldateien bleiben unverändert.
     </p>
     <p>Datei erstellen:</p>
     <pre><code>nano ~/Skripte/exif-cleaner.py</code></pre>
@@ -236,12 +237,12 @@ if __name__ == "__main__":
     <h2>4. Das Skript ausführen</h2>
     <pre><code>python ~/Skripte/exif-cleaner.py</code></pre>
     <p>
-      Das Skript fragt nach einem Unterordner in <code>~/storage/downloads/</code>. Einfach Enter drücken, um alle Bilder im gesamten Downloads-Ordner zu bereinigen.
+      Das Skript fragt nach einem Unterordner in <code>~/storage/downloads/</code>. Einfach Enter drücken für den Downloads-Ordner selbst. Unterordner bearbeitet es nicht mit.
     </p>
     <p>Die bereinigten Kopien liegen danach unter:</p>
     <pre><code>~/storage/downloads/bereinigt/</code></pre>
     <p>
-      Unterstützte Formate: JPG, PNG, WebP, BMP, TIFF.
+      Unterstützte Formate: JPG, PNG, WebP, BMP, TIFF. Andere Formate wie HEIC, das iPhones nutzen, überspringt das Skript ohne Meldung.
     </p>
 
     <h2>5. Wie die Bereinigung funktioniert</h2>

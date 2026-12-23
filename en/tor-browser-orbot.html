@@ -99,6 +99,12 @@
       so that its users fall into a few large groups.
     </p>
 
+    <p>
+      GrapheneOS has mixed feelings about it: The project calls it the only browser with any semblance of privacy at the moment,
+      but criticizes its weak security. According to the project, Firefox-based browsers have no internal sandbox on Android.
+      Its strength is anonymity on the network, not hardening against attacks.
+    </p>
+
     <h3>What It Includes</h3>
     <ul>
       <li>Automatic Tor routing — start it and browse, no setup needed</li>
@@ -159,7 +165,7 @@
         <tr><td><strong>Which apps</strong></td><td>All (split-tunneling)</td><td>Only apps with proxy support</td></tr>
         <tr><td><strong>VPN slot occupied</strong></td><td>Yes</td><td>No</td></tr>
         <tr><td><strong>Combinable with VPN</strong></td><td>No (simultaneous)</td><td>Yes (Tor over VPN)</td></tr>
-        <tr><td><strong>Leak protection</strong></td><td>Very strong</td><td>Depends on app behavior</td></tr>
+        <tr><td><strong>Leak protection</strong></td><td>Strong once the kill switch is on for Orbot</td><td>Depends on app behavior</td></tr>
       </tbody>
     </table>
     </div>
@@ -179,15 +185,15 @@
     <h3>Setup on GrapheneOS</h3>
 
     <p>
-      Recommended download: <strong>F-Droid</strong> with the Guardian Project repository.
-      In F-Droid, tap the package icon at the top of the start page (it leads to the repositories) and add the official Guardian Project repository there,
-      then install Orbot from there. Alternatively, download the APK from the project's GitHub releases (guardianproject/orbot-android).
+      Recommended download: <strong>Obtainium</strong> with the project's GitHub releases (guardianproject/orbot-android).
+      Alternatively, use the F-Droid app with the Guardian Project repository: tap the package icon at the top of the start page (it leads to the repositories),
+      add the official repository there and install Orbot from it. Even then the file comes from the developer, not from F-Droid.
     </p>
 
     <p>Recommended settings after installation:</p>
     <ol>
       <li>Enable VPN mode</li>
-      <li>Open "Choose Apps" <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> select only the apps you want routed through Tor (e.g. wallet, messenger)</li>
+      <li>Open "Choose Apps" <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> select only the apps you want routed through Tor (apps without their own proxy setting)</li>
       <li>For maximum leak protection: Settings <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Network &amp; internet <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> VPN <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> gear icon next to Orbot <svg class="ai-i ai-i-rechts" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> enable "Always-on VPN" and "Block connections without VPN"
         <br><em>(Note: apps you did not select then have no network at all. They do not go through Tor, they are blocked. Another VPN such as Mullvad cannot run in this profile at the same time.)</em></li>
       <li>Enable Bridges if Tor is blocked on your network</li>
@@ -202,7 +208,7 @@
       can be marked in VPN mode under "Choose Apps", and then all their network traffic runs through Tor.
     </p>
     <p>
-      Your wallet communicates with the node without your ISP being able to trace the connection back to you.
+      Your wallet communicates with the node without your ISP seeing the destination.
       No IP address leading to you — only anonymized Tor traffic.
     </p>
 
@@ -252,7 +258,7 @@
         <tr><td>High-risk research (journalism, activism)</td><td>Tor Browser + Safest</td></tr>
         <tr><td>Wallet with a Tor setting (BitBox)</td><td>Orbot Power User Mode</td></tr>
         <tr><td>Wallet / app without a proxy setting</td><td>Orbot VPN mode</td></tr>
-        <tr><td>Messenger with its own proxy setting (SimpleX)</td><td>Orbot Power User Mode</td></tr>
+        <tr><td>Messenger with its own proxy setting (SimpleX)</td><td>Orbot Power User Mode (calls do not go through Tor)</td></tr>
         <tr><td>Everyday browsing on GrapheneOS</td><td>Vanadium (not Tor — too slow)</td></tr>
       </tbody>
     </table>
