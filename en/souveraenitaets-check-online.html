@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- CSP: kein Netz, kein fremder Code. Stil und Skript nur per Hash (build_quiz.py), Schriften vom eigenen Server. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XNmM1H04/p7DRreOzsDego0PqjOfddHVvk7vYwdFlxk='; style-src 'self' 'sha256-1AbmXyeibMcs0r4O4fTozevWGelHjmQCO4Bu1yWKkzg='; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XNmM1H04/p7DRreOzsDego0PqjOfddHVvk7vYwdFlxk='; style-src 'self' 'sha256-97TXOgYFZArFkDMF7aA2VXqPZGnBY/1jdBXlbezC5/M='; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Sovereignty Check online: 35 questions, your traffic light | Alien Investor</title>
 <meta name="description" content="What do you own? The Sovereignty Check in your browser: 35 questions in seven areas, a traffic light for each area and the first step. Runs only in your browser.">
@@ -107,6 +107,9 @@ a:hover{text-shadow:0 0 8px var(--neon-mid);}
 
 /* ===== Startseite: Runden ===== */
 .rounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 14px;}
+/* Ab vier Runden: höchstens zwei Spalten, „Alles“ darunter in voller Breite */
+.rounds.viele{grid-template-columns:repeat(auto-fit,minmax(max(210px,40%),1fr));}
+.rounds.viele .alle{grid-column:1/-1;}
 .round{display:flex;flex-direction:column;}
 .round .count{font-family:'Orbitron',sans-serif;font-size:1.6rem;font-weight:900;color:var(--neon);text-shadow:0 0 14px rgba(0,255,204,.5);line-height:1.1;}
 .round .count small{font-size:.7rem;letter-spacing:2px;color:var(--text-mid);font-weight:700;margin-left:6px;text-transform:uppercase;text-shadow:none;}
@@ -157,7 +160,7 @@ a:hover{text-shadow:0 0 8px var(--neon-mid);}
 .foot p+p{margin-top:8px;}
 
 /* ===== Übersicht aller Bände ===== */
-.bands{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 14px;}
+.bands{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 14px;}
 .band{display:flex;gap:14px;align-items:flex-start;}
 .band img{width:72px;height:auto;border:1px solid var(--border);border-radius:3px;flex:none;}
 .band .vol{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-mid);}

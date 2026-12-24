@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="de" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- CSP: kein Netz, kein fremder Code. Stil und Skript nur per Hash (build_quiz.py), Schriften vom eigenen Server. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uVhOkq2QB8tkqgigy1uhQLshBRLOh9uNWdsX5T6Rw2M='; style-src 'self' 'sha256-97TXOgYFZArFkDMF7aA2VXqPZGnBY/1jdBXlbezC5/M='; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>KI-Check online: 35 Fragen, deine Ampel | Alien Investor</title>
+<meta name="description" content="Was gibst du der KI preis? Der KI-Check im Browser: 35 Fragen in sieben Bereichen, eine Ampel je Bereich und der erste Schritt dazu. Läuft nur in deinem Browser.">
+<link rel="canonical" href="https://alien-investor.org/ki-check-online.html">
+<link rel="alternate" hreflang="de" href="https://alien-investor.org/ki-check-online.html">
+<link rel="alternate" hreflang="en" href="https://alien-investor.org/en/ki-check-online.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>/* quiz.css — Quiz zu den Büchern im App-Look der Alien-Investor-Apps.
+   Farben und Bausteine aus dem App-Design-Kit (~/.claude/skills/app-design/kit/app-theme.css, Stand 15.10.2026),
+   auf das Nötige gekürzt. Farben nur über Variablen, damit „Neon“ und „Soft“ mitziehen.
+   build_quiz.py setzt diese Datei als <style> in die Seite und trägt ihren Hash in die CSP ein. */
+
+:root{
+  --neon:#00ffcc; --neon-dim:rgba(0,255,204,.15); --neon-mid:rgba(0,255,204,.4);
+  --red:#ff4466; --red-dim:rgba(255,68,102,.12);
+  --orange:#ff8844;
+  --bg:#000; --card-bg:#050f0d; --border:rgba(0,255,204,.2);
+  --text:#cfeee6; --text-dim:#4a7a6d; --text-mid:#7ab8a8;
+}
+[data-theme="soft"]{
+  --neon:#00c8a0; --neon-dim:rgba(0,200,160,.15); --neon-mid:rgba(0,200,160,.35);
+  --bg:#0d1a2b; --card-bg:#0f2535; --border:rgba(0,200,160,.18);
+  --text:#d2ebe5; --text-dim:#5d8f82; --text-mid:#8ac8b8; --red:#e03355; --red-dim:rgba(224,51,85,.14);
+}
+[data-theme="soft"] body::after{opacity:.35;}
+
+/* ===== Grundlage: Sternenhimmel + Scanlines ===== */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{background:var(--bg);color:var(--text);font-family:'Share Tech Mono',monospace;min-height:100vh;overflow-x:hidden;position:relative;line-height:1.55;}
+body::before{content:'';position:fixed;inset:0;background-image:
+ radial-gradient(1px 1px at 10% 15%,rgba(0,255,204,.4) 0%,transparent 100%),
+ radial-gradient(1px 1px at 30% 40%,rgba(0,255,204,.25) 0%,transparent 100%),
+ radial-gradient(1px 1px at 55% 20%,rgba(0,255,204,.35) 0%,transparent 100%),
+ radial-gradient(1px 1px at 70% 60%,rgba(0,255,204,.2) 0%,transparent 100%),
+ radial-gradient(1px 1px at 85% 30%,rgba(0,255,204,.3) 0%,transparent 100%),
+ radial-gradient(1px 1px at 20% 75%,rgba(0,255,204,.2) 0%,transparent 100%),
+ radial-gradient(1px 1px at 45% 85%,rgba(0,255,204,.3) 0%,transparent 100%),
+ radial-gradient(1px 1px at 90% 80%,rgba(0,255,204,.25) 0%,transparent 100%);
+ pointer-events:none;z-index:0;}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.15) 2px,rgba(0,0,0,.15) 4px);pointer-events:none;z-index:1;}
+@media (hover:hover) and (pointer:fine){
+::-webkit-scrollbar{width:10px;height:10px;}
+::-webkit-scrollbar-track{background:rgba(0,255,204,.04);}
+::-webkit-scrollbar-thumb{background:var(--neon-mid);border:2px solid transparent;background-clip:padding-box;border-radius:6px;}
+::-webkit-scrollbar-thumb:hover{background:var(--neon);background-clip:padding-box;}
+::-webkit-scrollbar-button{display:none;}
+}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:var(--neon-mid) transparent;scrollbar-width:thin;}}
+.container{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:14px 16px 48px;}
+a{color:var(--neon);text-decoration:none;}
+a:hover{text-shadow:0 0 8px var(--neon-mid);}
+.hidden{display:none!important;}
+.center{text-align:center;}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.nojs .needs-js{display:none!important;}
+.sperre a,.sperre button{pointer-events:none;}   /* kurz nach Ansichtswechsel, siehe sperren() in quiz.js */
+:focus-visible{outline:2px solid var(--neon);outline-offset:2px;}
+
+/* ===== Leiste oben ===== */
+.topbar{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.78rem;letter-spacing:1px;margin-bottom:22px;}
+.topbar a{color:var(--text-mid);}
+.topbar a:hover{color:var(--neon);}
+.ai-i{vertical-align:-.125em;}
+
+/* ===== Kopf: Logo, Tagline, Sprach- und Darstellungs-Knopf ===== */
+.app-head{text-align:center;position:relative;margin-bottom:24px;}
+.header-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(400px,100%);height:100px;background:radial-gradient(ellipse,rgba(0,255,204,.08) 0%,transparent 70%);pointer-events:none;}
+.logo{font-family:'Orbitron',sans-serif;font-size:clamp(1.3rem,4vw,1.9rem);font-weight:900;letter-spacing:4px;text-transform:uppercase;color:var(--neon);text-shadow:0 0 20px rgba(0,255,204,.7),0 0 40px rgba(0,255,204,.3);
+ padding:0 52px;min-height:36px;display:flex;align-items:center;justify-content:center;}
+@media(max-width:520px){.logo{letter-spacing:2px;font-size:clamp(1rem,5vw,1.5rem);}}
+.tagline{font-size:.72rem;letter-spacing:3px;color:var(--text-dim);text-transform:uppercase;margin-top:6px;}
+.lang-btn,.theme-btn{position:absolute;top:0;height:36px;border:1px solid var(--neon-mid);background:var(--neon-dim);color:var(--neon);font-family:'Orbitron',sans-serif;font-weight:700;cursor:pointer;z-index:5;display:flex;align-items:center;justify-content:center;}
+.lang-btn{left:0;padding:0 10px;border-radius:18px;font-size:.7rem;letter-spacing:1px;}
+.theme-btn{right:0;width:36px;border-radius:50%;}
+.theme-btn .ic{width:18px;height:18px;}
+.lang-btn:hover,.theme-btn:hover{box-shadow:0 0 12px rgba(0,255,204,.45);text-shadow:none;}
+
+/* ===== Karten, Hinweise ===== */
+.card{background:var(--card-bg);border:1px solid var(--border);border-radius:4px;padding:18px;margin-bottom:16px;}
+.card p+p{margin-top:10px;}
+.card h2{font-family:'Orbitron',sans-serif;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;color:var(--neon);margin-bottom:12px;font-weight:700;}
+.card p,.card li{overflow-wrap:break-word;}
+.muted{color:var(--text-dim);font-size:.8rem;line-height:1.5;}
+.warn{border:1px solid rgba(255,136,68,.4);border-radius:4px;background:rgba(255,136,68,.06);padding:12px;color:var(--orange);font-size:.85rem;line-height:1.5;margin-bottom:16px;}
+.ok{border:1px solid var(--neon-mid);border-radius:4px;background:var(--neon-dim);padding:12px;color:var(--neon);font-size:.85rem;line-height:1.5;}
+.ok .ic{margin-right:6px;}
+.ic{width:1.1em;height:1.1em;vertical-align:-0.18em;display:inline-block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(0,255,204,.45));}
+
+/* ===== Knöpfe ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--neon-dim);border:1px solid var(--neon-mid);border-radius:4px;color:var(--neon);font-family:'Orbitron',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:2px;padding:11px 18px;cursor:pointer;text-transform:uppercase;transition:all .2s;text-decoration:none;}
+.btn:hover{background:rgba(0,255,204,.2);box-shadow:0 0 14px rgba(0,255,204,.4);text-shadow:none;}
+.btn.ghost{background:none;border-color:var(--border);color:var(--text-mid);}
+.btn.ghost:hover{border-color:var(--neon-mid);color:var(--neon);box-shadow:none;}
+.btn.sm{padding:7px 12px;font-size:.66rem;}
+.btn .ic{stroke-width:1.9;flex-shrink:0;}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+.actions.center{justify-content:center;}
+
+/* ===== Startseite: Runden ===== */
+.rounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 14px;}
+/* Ab vier Runden: höchstens zwei Spalten, „Alles“ darunter in voller Breite */
+.rounds.viele{grid-template-columns:repeat(auto-fit,minmax(max(210px,40%),1fr));}
+.rounds.viele .alle{grid-column:1/-1;}
+.round{display:flex;flex-direction:column;}
+.round .count{font-family:'Orbitron',sans-serif;font-size:1.6rem;font-weight:900;color:var(--neon);text-shadow:0 0 14px rgba(0,255,204,.5);line-height:1.1;}
+.round .count small{font-size:.7rem;letter-spacing:2px;color:var(--text-mid);font-weight:700;margin-left:6px;text-transform:uppercase;text-shadow:none;}
+.round p{flex:1;margin:8px 0 14px;font-size:.85rem;color:var(--text-mid);}
+.book{display:flex;gap:16px;align-items:center;}
+.book img{width:84px;height:auto;border:1px solid var(--border);border-radius:3px;flex:none;}
+.book p{font-size:.85rem;}
+
+/* ===== Frage ===== */
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-mid);margin-bottom:8px;}
+.qhead #q-runde{color:var(--neon);}
+.bar{height:4px;background:var(--neon-dim);border-radius:2px;overflow:hidden;margin-bottom:16px;}
+.bar>div{height:100%;width:0;background:var(--neon);box-shadow:0 0 10px var(--neon-mid);transition:width .3s;}
+.card .qtext{font-family:'Share Tech Mono',monospace;font-size:1.08rem;letter-spacing:0;text-transform:none;color:var(--text);line-height:1.5;margin-bottom:16px;font-weight:400;}
+.qtext:focus{outline:none;}
+.answers{display:grid;gap:10px;}
+.ans{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:'Share Tech Mono',monospace;font-size:.95rem;line-height:1.45;padding:12px 14px;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;}
+.ans:hover:not(:disabled){border-color:var(--neon-mid);background:var(--neon-dim);}
+.ans:disabled{cursor:default;}
+.ans-key{flex:none;width:26px;height:26px;border:1px solid var(--neon-mid);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-weight:700;font-size:.72rem;color:var(--neon);margin-top:-2px;}
+.ans-text{flex:1;min-width:0;overflow-wrap:break-word;}
+.ans.right{border-color:var(--neon);background:var(--neon-dim);box-shadow:0 0 12px var(--neon-mid);}
+.ans.right .ans-key{background:var(--neon);color:var(--bg);border-color:var(--neon);}
+.ans.wrong{border-color:var(--red);background:var(--red-dim);}
+.ans.wrong .ans-key{background:var(--red);color:var(--bg);border-color:var(--red);}
+.ans.dim{opacity:.45;}
+.feedback{margin-top:16px;border-radius:4px;padding:14px;font-size:.9rem;line-height:1.55;}
+.feedback.is-right{border:1px solid var(--neon-mid);background:var(--neon-dim);}
+.feedback.is-wrong{border:1px solid rgba(255,68,102,.45);background:var(--red-dim);}
+.fb-head{font-family:'Orbitron',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+.is-right .fb-head{color:var(--neon);}
+.is-wrong .fb-head{color:var(--red);}
+.fb-where{margin-top:8px;color:var(--text-mid);font-size:.82rem;}
+.fb-where b{color:var(--neon);font-weight:400;letter-spacing:1px;}
+.keys{margin-top:14px;}
+
+/* ===== Auswertung ===== */
+.score{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(2rem,9vw,3rem);color:var(--neon);text-shadow:0 0 20px rgba(0,255,204,.6);text-align:center;margin:6px 0 10px;}
+.result p#e-text{text-align:center;}
+.misses{padding-left:1.4em;display:grid;gap:12px;font-size:.88rem;}
+.misses li::marker{color:var(--neon);}
+.misses span{display:block;color:var(--text-mid);font-size:.8rem;margin-top:2px;}
+
+/* ===== Fuß ===== */
+.foot{text-align:center;color:var(--text-dim);font-size:.72rem;letter-spacing:.5px;margin-top:34px;line-height:1.8;}
+.foot a{color:var(--text-mid);}
+.foot a:hover{color:var(--neon);}
+.foot p+p{margin-top:8px;}
+
+/* ===== Übersicht aller Bände ===== */
+.bands{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 14px;}
+.band{display:flex;gap:14px;align-items:flex-start;}
+.band img{width:72px;height:auto;border:1px solid var(--border);border-radius:3px;flex:none;}
+.band .vol{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-mid);}
+.band>div{min-width:0;}
+.band h2{margin:4px 0 8px;font-size:.8rem;line-height:1.4;overflow-wrap:break-word;hyphens:manual;}
+.band.soon img{opacity:.45;filter:grayscale(.6);}
+.band.soon h2{color:var(--text-mid);}
+
+@media(max-width:420px){
+  .card{padding:15px;}
+  .ans{padding:11px 12px;font-size:.92rem;}
+  .book{flex-direction:column;align-items:flex-start;}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+
+/* check.css — Ergänzungen für den Souveränitäts-Check online. Grundlage ist quiz.css aus dem Quiz-Kit
+   (~/.claude/skills/ebook/quiz-kit/), check_online_bauen.py hängt diese Datei dahinter. Farben nur über Variablen. */
+:root{--yellow:#ffd23f;--yellow-dim:rgba(255,210,63,.12);}
+[data-theme="soft"]{--yellow:#e8b923;--yellow-dim:rgba(232,185,35,.14);}
+
+/* ===== Startseite ===== */
+.regeln{padding-left:1.3em;display:grid;gap:8px;font-size:.9rem;}
+.regeln li::marker{color:var(--neon);}
+.pdfhinweis{font-size:.85rem;color:var(--text-mid);}
+.mt14{margin-top:14px;}
+.mt8{margin-top:8px;}
+.start-actions{justify-content:center;margin:6px 0 18px;}
+
+/* ===== Bereich ===== */
+.bkopf{font-family:'Orbitron',sans-serif;font-size:1.05rem;letter-spacing:2px;text-transform:uppercase;color:var(--neon);margin:4px 0 10px;font-weight:700;}
+.bkopf:focus{outline:none;}
+.lead{color:var(--text-mid);font-size:.9rem;margin-bottom:6px;}
+.fragen{list-style:none;display:grid;gap:12px;margin-top:14px;}
+.fragen.aus{opacity:.4;}
+.frage{border:1px solid var(--border);border-radius:4px;padding:12px 14px;background:rgba(0,0,0,.3);}
+.ftext{font-size:.95rem;line-height:1.5;margin-bottom:10px;overflow-wrap:break-word;}
+.wahl{display:flex;gap:10px;}
+.jn{flex:1;min-height:42px;border:1px solid var(--border);border-radius:4px;background:none;color:var(--text-mid);font-family:'Orbitron',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;}
+.jn:hover:not(:disabled){border-color:var(--neon-mid);color:var(--neon);}
+.jn:disabled{cursor:default;}
+.jn.ja.an{border-color:var(--neon);background:var(--neon-dim);color:var(--neon);box-shadow:0 0 10px var(--neon-mid);}
+.jn.nein.an{border-color:var(--red);background:var(--red-dim);color:var(--red);}
+.skipzeile{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+#b-skip.an{border-color:var(--orange);color:var(--orange);}
+.skiptext{font-size:.8rem;color:var(--orange);flex-basis:100%;}
+.bnav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:18px;}
+.bnav .btn[disabled]{opacity:.5;cursor:default;box-shadow:none;}
+.bnav .spacer{flex:1;}
+
+/* ===== Auswertung ===== */
+.zusammen{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(1.1rem,5vw,1.6rem);color:var(--neon);text-shadow:0 0 16px rgba(0,255,204,.5);text-align:center;margin:4px 0 4px;letter-spacing:1px;}
+.zusammen:focus{outline:none;}
+.aus-text{text-align:center;color:var(--text-mid);font-size:.82rem;}
+.ampel{list-style:none;display:grid;gap:8px;margin-top:14px;}
+.zeile{width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:4px 0;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"p n w" "p s s";align-items:center;gap:4px 10px;font-size:.9rem;}
+.zeile .punkt{grid-area:p;}
+.zname{grid-area:n;}
+.zwert{grid-area:w;color:var(--text-mid);font-size:.8rem;text-align:right;}
+.segmente{grid-area:s;display:flex;gap:3px;}
+.seg{flex:1;height:5px;border-radius:2px;background:var(--neon-dim);}
+.punkt{display:inline-block;width:14px;height:14px;border-radius:50%;flex:none;border:2px solid var(--text-dim);}
+.z-rot .punkt,.k-rot .punkt{background:var(--red);border-color:var(--red);box-shadow:0 0 8px var(--red-dim);}
+.z-gelb .punkt,.k-gelb .punkt{background:var(--yellow);border-color:var(--yellow);box-shadow:0 0 8px var(--yellow-dim);}
+.z-gruen .punkt,.k-gruen .punkt{background:var(--neon);border-color:var(--neon);box-shadow:0 0 8px var(--neon-mid);}
+.z-rot .seg.voll{background:var(--red);}
+.z-gelb .seg.voll{background:var(--yellow);}
+.z-gruen .seg.voll{background:var(--neon);}
+.z-aus{color:var(--text-dim);}
+button.zeile{cursor:pointer;border-radius:3px;}
+button.zeile:hover .zname{color:var(--neon);}
+/* Zugeklappte Bereiche: eigenes <details>, Pfeil aus CSS statt Dreieck-Zeichen (alte Samsung-Geräte) */
+details.karte>summary{list-style:none;cursor:pointer;font-family:'Orbitron',sans-serif;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;color:var(--neon);font-weight:700;}
+details.karte>summary::-webkit-details-marker{display:none;}
+details.karte>summary::after{content:'';margin-left:auto;width:8px;height:8px;border-right:2px solid var(--neon-mid);border-bottom:2px solid var(--neon-mid);transform:rotate(45deg);transition:transform .2s;flex:none;}
+details.karte[open]>summary::after{transform:rotate(-135deg);}
+details.karte[open]>summary{margin-bottom:4px;}
+.karte{scroll-margin-top:12px;}
+.ktitel{min-width:0;overflow-wrap:break-word;}
+.startpunkt{font-size:1rem;color:var(--text);}
+.karte h3{font-family:'Orbitron',sans-serif;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-mid);margin:14px 0 6px;font-weight:700;}
+.khead{display:flex;align-items:center;gap:10px;}
+.k-rot{border-color:rgba(255,68,102,.45);}
+.k-gelb{border-color:rgba(255,210,63,.4);}
+.offenliste{padding-left:1.2em;display:grid;gap:6px;font-size:.88rem;color:var(--text-mid);}
+.offenliste li::marker{color:var(--red);}
+.k-gelb .offenliste li::marker{color:var(--yellow);}
+.empfliste{display:grid;gap:8px;}
+.empf{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;border:1px solid var(--border);border-radius:4px;padding:10px 12px;background:rgba(0,0,0,.3);color:var(--text);}
+.empf:hover{border-color:var(--neon-mid);background:var(--neon-dim);text-shadow:none;}
+.art{grid-row:span 2;align-self:start;font-family:'Orbitron',sans-serif;font-size:.58rem;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--neon-mid);border-radius:3px;padding:3px 6px;color:var(--neon);white-space:nowrap;margin-top:2px;}
+.art-buch{border-color:var(--border);color:var(--text-mid);}
+.art-angebot{border-color:rgba(255,136,68,.5);color:var(--orange);}
+.etitel{color:var(--neon);font-size:.92rem;overflow-wrap:break-word;}
+.etext{color:var(--text-mid);font-size:.82rem;overflow-wrap:break-word;}
+.gruen a{overflow-wrap:break-word;}
+.linkfeld{width:100%;margin-top:10px;background:rgba(0,0,0,.4);border:1px solid var(--neon-mid);border-radius:4px;color:var(--text);font-family:'Share Tech Mono',monospace;font-size:.8rem;padding:9px 10px;}
+.hinweis{font-size:.78rem;color:var(--text-dim);text-align:center;margin-top:18px;}
+@media(max-width:420px){
+  .zwert{font-size:.74rem;}
+  .art{grid-row:auto;justify-self:start;}
+  .empf{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <nav class="topbar"><a href="/index.html"><svg class="ai-i ai-i-links" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Zentrale</a><a href="/local-ai.html">Eigene Bord-KI</a><a href="/souveraenitaets-check-online.html">Souveränitäts-Check</a></nav>
+  <header class="app-head">
+    <div class="header-glow"></div>
+    <a class="lang-btn" href="/en/ki-check-online.html" hreflang="en" lang="en" title="English version">EN</a>
+    <button class="theme-btn needs-js" id="theme-btn" type="button" data-action="theme" aria-pressed="false" title="Darstellung wechseln (Neon oder Soft)" aria-label="Darstellung wechseln (Neon oder Soft)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+    <h1 class="logo">KI-Check</h1>
+    <p class="tagline">Online · 35 Fragen · 7 Bereiche</p>
+  </header>
+  <main>
+    <section id="v-start">
+      <div class="card">
+        <h2>Was gibst du der KI preis?</h2>
+        <p>KI spart Zeit, und du musst nicht darauf verzichten. Der Check zeigt dir in zehn Minuten, was du dabei aus der Hand gibst, wo die größte Lücke liegt und welcher Schritt zuerst kommt. Gefragt wird nur, was du tust. Gib hier keine Chats, Passwörter oder Daten ein. Ein Tipp auf Ja oder Nein genügt.</p>
+      </div>
+      <div class="card">
+        <h2>So funktioniert es</h2>
+        <ol class="regeln">
+        <li>Antworte bei jeder Frage mit Ja oder Nein. Ja nur, wenn es erledigt ist oder du es immer so machst. Weißt du es nicht, zählt das als Nein.</li>
+        <li>Kommt eine Situation bei dir nie vor, etwa weil keine KI deine Gespräche mitschreibt, antworte mit Ja.</li>
+        <li>Betrifft dich ein ganzer Bereich nicht, etwa weil deine KI keinen Zugriff auf Dateien oder Mails hat, wähle „Betrifft mich nicht“.</li>
+        <li>Am Ende bekommst du eine Ampel je Bereich: 5 Ja sind grün, 3 oder 4 gelb, 0 bis 2 rot. Dazu den ersten Schritt und passende Empfehlungen, darunter kostenlose Artikel und Apps.</li>
+        </ol>
+        <p class="ok mt14"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 9.5-4-1.2-7-5-7-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg>Der Check läuft nur in deinem Browser. Er sendet deine Antworten nicht und speichert nichts.</p>
+      </div>
+      <noscript><p class="warn">Der KI-Check braucht JavaScript. Er läuft trotzdem nur in deinem Browser und sendet nichts.</p></noscript>
+      <div class="actions start-actions"><button class="btn needs-js" type="button" data-action="start">Check starten</button></div>
+    </section>
+
+    <section id="v-bereich" class="hidden" aria-labelledby="b-name">
+      <div class="qhead"><span id="b-pos"></span></div>
+      <div class="bar" id="b-bar-wrap" role="progressbar" aria-valuemin="0" aria-valuenow="0" aria-valuemax="7"><div id="b-bar"></div></div>
+      <div class="card">
+        <h2 id="b-name" class="bkopf" tabindex="-1"></h2>
+        <p id="b-lead" class="lead"></p>
+        <ol id="b-fragen" class="fragen"></ol>
+        <div class="skipzeile">
+          <button id="b-skip" class="btn ghost sm" type="button" data-action="skip" aria-pressed="false">Betrifft mich nicht</button>
+          <p id="b-skip-text" class="skiptext hidden">Dieser Bereich zählt nicht mit. Tippe noch einmal, um ihn doch zu beantworten.</p>
+        </div>
+        <div class="bnav">
+          <button id="b-zurueck" class="btn ghost" type="button" data-action="zurueck">Zurück</button>
+          <span class="spacer"></span>
+          <button id="b-weiter" class="btn" type="button" data-action="weiter"></button>
+        </div>
+      </div>
+      <p class="center"><button class="btn ghost sm" type="button" data-action="abbrechen">Abbrechen</button></p>
+    </section>
+
+    <section id="v-ende" class="hidden">
+      <div class="card result">
+        <h2>Dein Ergebnis</h2>
+        <p id="e-geladen" class="ok hidden">Dieses Ergebnis stammt aus einem Link. Mit „Antworten ändern“ siehst du die Antworten dahinter.</p>
+        <p id="e-zusammen" class="zusammen" tabindex="-1"></p>
+        <p id="e-aus" class="aus-text"></p>
+        <ol id="e-ampel" class="ampel"></ol>
+      </div>
+      <div class="card">
+        <h2>Womit anfangen?</h2>
+        <p id="e-start" class="startpunkt"></p>
+        <p id="e-regel" class="muted mt8">Fang mit einem Bereich an, nicht mit allen: zuerst die roten, dann die gelben. Eine Ausnahme: Stand eine Seed Phrase oder ein Passwort, das noch gilt, in einem Chat mit einer KI in der Cloud, kommt das vor allem anderen. Haben mehrere dieselbe Farbe, beginne bei den Geheimnissen und der KI mit Zugriff, weil dort ein Fehler sofort Geld oder Daten kosten kann. Danach kommen die Daten anderer und deine eigenen. Mach den Check in drei Monaten noch einmal und vergleiche.</p>
+      </div>
+      <div id="e-karten"></div>
+      <div class="card">
+        <h2>Ergebnis aufheben</h2>
+        <p class="muted">Der Link enthält deine Antworten als Kürzel. Speicherst du ihn als Lesezeichen, kannst du in drei Monaten vergleichen. Wer den Link hat, sieht dein Ergebnis. Der Teil hinter dem # geht beim Öffnen nicht an den Server.</p>
+        <div class="actions"><button id="e-link-zeigen" class="btn sm" type="button" data-action="link">Link anzeigen</button></div>
+        <div id="e-link-box" class="hidden">
+          <input id="e-link" class="linkfeld" type="text" readonly aria-label="Ergebnis aufheben">
+          <div class="actions"><button id="e-kopieren" class="btn sm" type="button" data-action="kopieren">Link kopieren</button></div>
+        </div>
+      </div>
+      <div class="actions center">
+        <button class="btn" type="button" data-action="aendern">Antworten ändern</button>
+        <button class="btn ghost" type="button" data-action="neu">Neu starten</button>
+      </div>
+      <p class="hinweis">Keine Rechts- oder Datenschutzberatung. Ob du bestimmte Daten eingeben darfst, klärt ein Anwalt oder dein Datenschutzbeauftragter. Der Check zeigt dir, wo du nachfassen solltest.</p>
+    </section>
+  </main>
+  <footer class="foot">
+    <p>KI-Check von Alien Investor, Ausgabe Dezember 2026. Texte unter CC BY-SA 4.0. Fehler gefunden? Schreib an kontakt@alien-investor.org.</p>
+    <p class="impressum-link"><a href="/kostenlose-guides.html">Kostenlose Guides</a> · <a href="https://www.mein.online-impressum.de/alien-investor/" target="_blank" rel="noopener noreferrer">Impressum</a> · <a href="/datenschutz.html" class="datenschutz-link">Datenschutz</a> · <a href="/lizenzen.html" class="lizenzen-link">Lizenzen</a></p>
+  </footer>
+</div>
+<script type="application/json" id="check-daten">{"ui":{"pos":"Bereich {n} von {total}","ja":"Ja","nein":"Nein","offen":"Noch {n} offen","weiter":"Weiter","auswerten":"Zur Auswertung","zusammen":"{g} grün · {y} gelb · {r} rot","zusammen_skip":"{n} Bereich ausgelassen","zusammen_skip_n":"{n} Bereiche ausgelassen","von5":"{n} von 5","ausgelassen":"ausgelassen","ampel":["rot","gelb","grün"],"anfangen_bereich":"Dein Startpunkt: {b}","alles_gruen":"Alle beantworteten Bereiche sind grün. Mach den Check in drei Monaten noch einmal und vergleiche.","nichts":"Du hast alle Bereiche ausgelassen. Beantworte mindestens einen Bereich, dann zeigt dir der Check deinen Stand.","schritt_h":"Dein erster Schritt","empf_h":"Passt dazu","offen_h":"Bei dir noch offen","art":{"frei":"Kostenlos","app":"Kostenlose App","buch":"Buch","angebot":"Angebot"},"schon_gruen":"Schon grün. Zum Vertiefen: {t}","kopieren":"Link kopieren","kopiert":"Kopiert"},"bereiche":[{"name":"Deine Daten","lead":"Was du in eine KI in der Cloud eingibst, verlässt dein Gerät. Läuft das Modell auf deinem eigenen Rechner, ohne Cloud-Modell und Websuche, bleibt der Text dort.","fragen":["Bleiben Gesundheits-, Steuer- und Vertragsunterlagen aus jeder KI in der Cloud heraus?","Weißt du bei jeder KI, die du nutzt, ob sie auf deinem Gerät oder auf dem Server eines Anbieters rechnet?","Hast du nachgesehen, welche KI in Handy, Browser, Office und Mailprogramm eingebaut ist, und abgeschaltet, was du nicht brauchst und was sich abschalten lässt?","Prüfst du Screenshots und Dateien vor dem Hochladen darauf, was sonst noch darin steht?","Lässt du deinen Namen, deine Adresse und dein Geburtsdatum weg, wenn die Frage auch ohne sie funktioniert?"],"schritt":"Lass Gesundheits-, Steuer- und Vertragsunterlagen ab heute aus der Cloud-KI heraus. Probier dann ein Modell auf deinem eigenen Rechner aus, zuerst mit unwichtigen Texten. Reicht dir die Qualität, gib ihm die erste Aufgabe mit privaten Daten. Wie der Einstieg geht, zeigt der Artikel zur eigenen Bord-KI.","schritt_fragen":[0],"gruen":"Band 2, Kapitel 12 (Offline-KI und lokale Tools)","gruen_url":"/buecher.html#band2","empf":[{"art":"frei","titel":"Artikel: Deine eigene Bord-KI","text":"Ein Modell auf dem eigenen Rechner, mit Ollama und Open WebUI.","url":"/local-ai.html"},{"art":"buch","titel":"Band 2: Digitale Souveränität","text":"Kapitel 12 (Offline-KI und lokale Tools).","url":"/buecher.html#band2"}]},{"name":"Daten anderer","lead":"Mails, Verträge und Fotos betreffen oft Menschen, die nicht gefragt wurden. Gibst du nie etwas über andere ein, wähle „Betrifft mich nicht“.","fragen":["Ersetzt du Namen, Adressen und Kundennummern, bevor du einen Text über andere eingibst?","Bleibt alles heraus, wofür du Vertraulichkeit zugesagt hast oder beruflich zum Schweigen verpflichtet bist?","Bleiben Unterlagen deines Arbeitgebers und deiner Kunden aus deinem privaten KI-Konto heraus?","Schreibt eine KI ein Gespräch oder eine Videokonferenz nur mit, wenn alle Beteiligten vorher zugestimmt haben?","Lädst du Fotos oder Tonaufnahmen von anderen nur hoch, wenn sie zugestimmt haben?"],"schritt":"Leg dir feste Platzhalter zurecht, etwa „Kunde A“ und „Firma B“, und setz sie vor jedem Einfügen ein. Die echten Namen trägst du danach auf deinem Gerät wieder ein. Verrät schon der Zusammenhang, um wen es geht, beschreib den Fall allgemein. Was du vertraulich halten musst, gibst du auch mit Platzhaltern nicht ein.","schritt_fragen":[0],"gruen":"Band 2, Kapitel 12 (Offline-KI und lokale Tools)","gruen_url":"/buecher.html#band2","empf":[{"art":"frei","titel":"Artikel: Deine eigene Bord-KI","text":"Texte über andere auf dem eigenen Rechner bearbeiten.","url":"/local-ai.html"},{"art":"frei","titel":"Anleitung: EXIF-Cleaner","text":"Ort und Zeit aus Fotos entfernen, auf Android mit Termux.","url":"/termux-exif-cleaner.html"},{"art":"buch","titel":"Band 2: Digitale Souveränität","text":"Kapitel 12 (Offline-KI und lokale Tools).","url":"/buecher.html#band2"}]},{"name":"Einstellungen","lead":"Ob deine Eingaben zum Training neuer Modelle dienen, hängt bei vielen Diensten von einem Schalter ab. Nachsehen dauert ein paar Minuten.","fragen":["Hast du bei jeder KI, die du nutzt, nach dem Schalter fürs Training gesucht und ihn ausgeschaltet, wo es ihn gibt?","Hast du gelesen, was sich die KI dauerhaft über dich gemerkt hat, oder diese Funktion ausgeschaltet und das Gespeicherte gelöscht?","Hast du geprüft, welche deiner Chats über einen Link für andere lesbar sind, und alte Links gelöscht?","Löschst du Chats, die du nicht mehr brauchst, regelmäßig, oder ist der Verlauf ausgeschaltet?","Siehst du diese Einstellungen mindestens zweimal im Jahr durch?"],"schritt":"Öffne heute die Einstellungen der KI, die du am meisten nutzt. Such nach Training, Gedächtnis und geteilten Links und schalte ab, was du nicht brauchst. Lösch auch, was im Gedächtnis schon gespeichert ist, denn Abschalten allein entfernt es oft nicht. Der Schalter fürs Training wirkt für die Zukunft, nicht für das, was schon ins Training eingeflossen ist. Bewertest du eine Antwort mit Daumen hoch oder runter, kann der Chat bei manchen Diensten trotzdem ins Training gehen.","schritt_fragen":[0,1,2],"gruen":"Band 2, Kapitel 12 (Offline-KI und lokale Tools)","gruen_url":"/buecher.html#band2","empf":[{"art":"frei","titel":"Artikel: Deine eigene Bord-KI","text":"Auf dem eigenen Rechner bleibt der Verlauf bei dir.","url":"/local-ai.html"},{"art":"buch","titel":"Band 2: Digitale Souveränität","text":"Kapitel 12 (Offline-KI und lokale Tools).","url":"/buecher.html#band2"}]},{"name":"Konto","lead":"In deinem KI-Konto liegen oft Monate an Gesprächen. Wer hineinkommt, liest alles mit, was dort gespeichert ist.","fragen":["Hat das Konto ein Passwort, das du nirgends sonst benutzt, oder einen Passkey? (Meldest du dich über Google, Apple oder Microsoft an, gelten diese und die nächste Frage für dieses Konto. Kommt der Anmeldelink per Mail, gelten sie für dein Mailkonto.)","Braucht eine Anmeldung auf einem neuen Gerät mehr als ein Passwort, etwa einen Code aus einer App, einen Sicherheitsschlüssel oder einen Passkey?","Benutzt nur du dieses Konto?","Hast du nachgesehen, welche Geräte angemeldet und welche anderen Dienste mit dem Konto verbunden sind?","Weißt du bei jeder KI-App und jeder Browser-Erweiterung mit KI, wer sie herausgibt, und hast du entfernt, was du nicht zuordnen kannst?"],"schritt":"Fang mit dem Konto an, über das du dich anmeldest, oft ist das dein Mailkonto. Gib ihm ein eigenes Passwort aus einem Passwort-Manager und schalte den zweiten Faktor ein. Gibt es Wiederherstellungscodes, schreib sie auf Papier. Hat das KI-Konto ein eigenes Passwort, mach dort dasselbe.","schritt_fragen":[0,1],"gruen":"Band 1, Kapitel 17 (Aegis Authenticator und Zwei-Faktor-Authentifizierung)","gruen_url":"/buecher.html#band1","empf":[{"art":"app","titel":"Alien Pass","text":"Passwort-Manager für Android und Linux, offline und verschlüsselt.","url":"/alien-pass.html"},{"art":"buch","titel":"Band 1: GrapheneOS","text":"Kapitel 17 (Aegis Authenticator und Zwei-Faktor-Authentifizierung).","url":"/buecher.html#band1"}]},{"name":"Geheimnisse","lead":"Ein Passwort oder eine Seed Phrase, die in einem Chat mit einer KI in der Cloud stand, gilt nicht mehr als geheim. Den Chat zu löschen ändert daran nichts.","fragen":["Sind deine Chats frei von Passwörtern, PINs und Zugangsschlüsseln, auch in Screenshots?","Hast du jedes Passwort und jeden Schlüssel, der je in einem Chat mit einer KI in der Cloud stand, danach geändert oder gesperrt, und bei einer Seed Phrase deine Bitcoin auf eine neue Wallet umgezogen? (Stand dort nie etwas davon, antworte mit Ja.)","Bleibt deine Seed Phrase aus jeder KI heraus, auch als Foto und auch zum Prüfen?","Liest du Fehlermeldungen, Protokolle und Code durch, bevor du sie in einen Chat einfügst?","Lässt du Beträge, Kontonummern und Bitcoin-Adressen weg, wenn du eine KI nach Geld fragst?"],"schritt":"Stand deine Seed Phrase in einem Chat, fang damit an und zieh deine Bitcoin so bald wie möglich um: Prüf das Backup der alten Wallet, besonders bevor du ein Gerät zurücksetzt. Richte eine neue Wallet mit neuer Seed Phrase ein und prüf auch deren Backup. Gib die Wörter nur in der Wallet selbst ein, nie auf einer Webseite oder in einem Chat. Vergleich die Empfangsadresse, beim Hardware Wallet auf dessen Display, sende zuerst einen kleinen Betrag, dann den Rest. Behalte das alte Backup, bis alles angekommen ist. Danach durchsuch deine Chats nach „Passwort“, „PIN“, „Key“, „Token“ und „Seed“, aber nie nach dem Geheimnis selbst. Chats mit Bildern siehst du einzeln durch. Was du findest, änderst oder sperrst du zuerst beim Dienst. Erst dann löschst du geteilte Links, Einträge im Gedächtnis der KI und den Chat.","schritt_fragen":[0,1,2],"gruen":"Band 4 „Die eigene Bank“, Kapitel 5 (Backups aus Stahl)","gruen_url":"/buecher.html#band4","empf":[{"art":"frei","titel":"Guide Nr. 01: Bitcoin-Einsteiger-Guide","text":"Wallet einrichten und Seed Phrase sichern, Schritt für Schritt.","url":"/bitcoin-einsteiger-guide.html"},{"art":"app","titel":"Alien Pass","text":"Passwort-Manager für Android und Linux, offline und verschlüsselt.","url":"/alien-pass.html"},{"art":"buch","titel":"Band 4: Die eigene Bank","text":"Kapitel 5 (Backups aus Stahl).","url":"/buecher.html#band4"}]},{"name":"Ergebnisse","lead":"Eine KI kann falsche Angaben so überzeugend formulieren wie richtige. Und an das, was nur im Chat liegt, kommst du womöglich nicht mehr heran, wenn das Konto gesperrt ist.","fragen":["Prüfst du Zahlen, Namen und Zitate an der Quelle, bevor du einen KI-Text weitergibst?","Holst du bei Gesundheit, Recht, Steuern und Geldanlage eine zweite Auskunft ein, die nicht von einer KI kommt?","Liegen wichtige Ergebnisse und Vorlagen auch außerhalb des Chats, etwa als Datei auf deinem Rechner?","Könntest du morgen weiterarbeiten, wenn dein wichtigstes KI-Konto gesperrt wäre, und hast du den zweiten Weg schon ausprobiert?","Führst du Befehle aus einer KI-Antwort oder einem geteilten Chat nur aus, wenn du verstehst, was sie tun?"],"schritt":"Speichere heute die drei Ergebnisse aus deinen Chats, die du am schwersten ersetzen könntest, als Datei auf deinem Rechner. Schreib auf einen Zettel, womit du weiterarbeitest, wenn das Konto gesperrt ist, und probier es einmal aus.","schritt_fragen":[2,3],"gruen":"Band 2, Kapitel 13 (Dead Man's Switch und Disaster Prep)","gruen_url":"/buecher.html#band2","empf":[{"art":"frei","titel":"Artikel: Deine eigene Bord-KI","text":"Ein Modell auf dem eigenen Rechner als zweiter Weg.","url":"/local-ai.html"},{"art":"app","titel":"Alien Notes","text":"Vorlagen und Ergebnisse offline und verschlüsselt aufheben.","url":"/alien-notes.html"},{"art":"buch","titel":"Band 2: Digitale Souveränität","text":"Kapitel 13 (Dead Man's Switch und Disaster Prep).","url":"/buecher.html#band2"}]},{"name":"KI mit Zugriff","lead":"Manche KI liest deine Dateien und Mails, bedient den Browser oder führt Befehle aus. Ein Text von Fremden kann versteckte Anweisungen an sie enthalten. Nutzt du KI nur zum Chatten, wähle „Betrifft mich nicht“.","fragen":["Fragt sie dich, bevor sie etwas löscht, einen Befehl ausführt oder etwas verschickt?","Sind nur die Dienste verbunden, die sie für ihre Aufgabe braucht, und Bank und Depot gar nicht?","Arbeitet sie getrennt von Wallets, Passwörtern und privaten Unterlagen, etwa in einem eigenen Benutzerkonto oder auf einem anderen Rechner?","Kennst du die Herkunft jeder Erweiterung, die du ihr gegeben hast (Plugins, Skills, MCP-Server)?","Gibt es eine Sicherung, an die sie nicht herankommt, und hast du daraus schon einmal eine Datei zurückgeholt?"],"schritt":"Sieh nach, was sie ohne Rückfrage darf, und stell Löschen, Befehle und Verschicken wieder auf Nachfragen. Trenne danach jeden Dienst, den sie nicht braucht, auch in den Einstellungen des Dienstes selbst. Liegen Wallets oder Passwörter dort, wo sie arbeitet, gib ihr ein eigenes Benutzerkonto.","schritt_fragen":[0,1,2],"gruen":"Band 2, Kapitel 13 (Dead Man's Switch und Disaster Prep)","gruen_url":"/buecher.html#band2","empf":[{"art":"frei","titel":"Souveränitäts-Check","text":"Fragt auch nach Festplatte, Passwörtern und Backup deines Computers.","url":"/souveraenitaets-check-online.html"},{"art":"buch","titel":"Band 2: Digitale Souveränität","text":"Kapitel 13 (Dead Man's Switch und Disaster Prep).","url":"/buecher.html#band2"}]}],"vorrang":[4,6,1,0,3,2,5],"zuerst":[[4,1],[4,2]]}</script>
+<script>/* KI-Check online: läuft vollständig im Browser, sendet nichts und speichert nichts
+   (kein Cookie, kein localStorage, kein Netz). Fragen und Texte stehen im JSON-Block #check-daten.
+   check_online_bauen.py setzt dieses Skript in die Seite und trägt seinen Hash in die CSP ein.
+   Ergebnis-Link: #r1= und sieben Zeichen, je Bereich „x“ (ausgelassen) oder 0-9a-v (fünf Ja/Nein als Bits).
+   Er wird nur angezeigt, wenn man ihn anfordert, und beim Laden nur bei genau diesem Muster gelesen. */
+(function () {
+  'use strict';
+  var D = JSON.parse(document.getElementById('check-daten').textContent);
+  var T = D.ui, B = D.bereiche, N = B.length;
+  var ZEICHEN = '0123456789abcdefghijklmnopqrstuv';
+  var S = neu();   // {a: Antworten je Bereich [true|false|null x5], skip: [bool], i: aktueller Bereich}
+
+  function neu() {
+    return { a: B.map(function (b) { return b.fragen.map(function () { return null; }); }),
+             skip: B.map(function () { return false; }), i: 0, geladen: false };
+  }
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function fill(tpl, p) {
+    return tpl.replace(/\{(\w+)\}/g, function (m, k) { return p[k] != null ? String(p[k]) : m; });
+  }
+  function view(name) {
+    ['start', 'bereich', 'ende'].forEach(function (v) { $('v-' + v).classList.toggle('hidden', v !== name); });
+    window.scrollTo(0, 0);
+  }
+  // Nach einem Wechsel der Ansicht kurz keine Klicks (Doppelklick landet sonst auf dem neuen Element), wie im Quiz.
+  function sperren() {
+    var r = document.documentElement;
+    r.classList.add('sperre');
+    setTimeout(function () { r.classList.remove('sperre'); }, 350);
+  }
+
+  function offen(i) {
+    if (S.skip[i]) return 0;
+    return S.a[i].filter(function (x) { return x === null; }).length;
+  }
+  function jaZahl(i) { return S.a[i].filter(function (x) { return x === true; }).length; }
+  function stufe(i) {            // 0 rot, 1 gelb, 2 grün, -1 ausgelassen
+    if (S.skip[i]) return -1;
+    var n = jaZahl(i);
+    return n === 5 ? 2 : (n >= 3 ? 1 : 0);
+  }
+
+  // ===== Bereich beantworten =====
+  function zeigeBereich() {
+    var i = S.i, b = B[i];
+    $('b-pos').textContent = fill(T.pos, { n: i + 1, total: N });
+    $('b-name').textContent = b.name;
+    $('b-bar').style.width = (i / N * 100) + '%';
+    $('b-bar-wrap').setAttribute('aria-valuenow', String(i));
+    $('b-lead').textContent = b.lead;
+    var box = $('b-fragen');
+    box.textContent = '';
+    b.fragen.forEach(function (f, k) {
+      var li = el('li', 'frage');
+      li.appendChild(el('p', 'ftext', f));
+      var wahl = el('div', 'wahl');
+      wahl.setAttribute('role', 'group');
+      wahl.setAttribute('aria-label', f);
+      [[true, T.ja], [false, T.nein]].forEach(function (o) {
+        var btn = el('button', 'jn', o[1]);
+        btn.type = 'button';
+        btn.setAttribute('data-action', 'antwort');
+        btn.setAttribute('data-q', String(k));
+        btn.setAttribute('data-v', o[0] ? '1' : '0');
+        wahl.appendChild(btn);
+      });
+      li.appendChild(wahl);
+      box.appendChild(li);
+    });
+    aktualisieren();
+    $('b-name').focus({ preventScroll: true });
+  }
+
+  function aktualisieren() {
+    var i = S.i, skip = S.skip[i];
+    var knoepfe = $('b-fragen').querySelectorAll('.jn');
+    for (var k = 0; k < knoepfe.length; k++) {
+      var btn = knoepfe[k], q = +btn.getAttribute('data-q'), v = btn.getAttribute('data-v') === '1';
+      var an = S.a[i][q] === v;
+      btn.setAttribute('aria-pressed', an ? 'true' : 'false');
+      btn.classList.toggle('an', an);
+      btn.classList.toggle(v ? 'ja' : 'nein', true);
+      btn.disabled = skip;
+    }
+    $('b-fragen').classList.toggle('aus', skip);
+    var s = $('b-skip');
+    s.setAttribute('aria-pressed', skip ? 'true' : 'false');
+    s.classList.toggle('an', skip);
+    $('b-skip-text').classList.toggle('hidden', !skip);
+    var rest = offen(i), w = $('b-weiter');
+    w.disabled = rest > 0;
+    w.textContent = rest > 0 ? fill(T.offen, { n: rest }) : (i + 1 < N ? T.weiter : T.auswerten);
+    $('b-zurueck').classList.toggle('hidden', i === 0);
+  }
+
+  function antwort(btn) {
+    var q = +btn.getAttribute('data-q');
+    if (S.skip[S.i] || !(q >= 0 && q < 5)) return;
+    S.a[S.i][q] = btn.getAttribute('data-v') === '1';
+    aktualisieren();
+  }
+  function skip() { S.skip[S.i] = !S.skip[S.i]; aktualisieren(); }
+  function weiter() {
+    if (offen(S.i) > 0) return;
+    sperren();
+    if (S.i + 1 < N) { S.i++; zeigeBereich(); } else ende();
+  }
+  function zurueck() {
+    if (S.i === 0) return;
+    sperren();
+    S.i--;
+    zeigeBereich();
+  }
+
+  // ===== Auswertung =====
+  function link(item) {
+    var a = el('a', 'empf');
+    a.href = item.url;
+    a.appendChild(el('span', 'art art-' + item.art, T.art[item.art]));
+    a.appendChild(el('span', 'etitel', item.titel));
+    a.appendChild(el('span', 'etext', item.text));
+    return a;
+  }
+
+  function ende() {
+    view('ende');
+    var zahl = [0, 0, 0], aus = 0;
+    for (var i = 0; i < N; i++) { var s = stufe(i); if (s < 0) aus++; else zahl[s]++; }
+    $('e-geladen').classList.toggle('hidden', !S.geladen);
+    $('e-zusammen').textContent = fill(T.zusammen, { g: zahl[2], y: zahl[1], r: zahl[0] });
+    $('e-aus').textContent = aus ? fill(aus === 1 ? T.zusammen_skip : T.zusammen_skip_n, { n: aus }) : '';
+
+    // Ampel je Bereich
+    var liste = $('e-ampel');
+    liste.textContent = '';
+    B.forEach(function (b, i) {
+      var s = stufe(i), li = el('li');
+      var z = el(s < 0 ? 'div' : 'button', 'zeile ' + (s < 0 ? 'z-aus' : ['z-rot', 'z-gelb', 'z-gruen'][s]));
+      if (s >= 0) { z.type = 'button'; z.setAttribute('data-action', 'zeige'); z.setAttribute('data-i', String(i)); }
+      z.appendChild(el('span', 'punkt'));
+      z.appendChild(el('span', 'zname', b.name));
+      var balken = el('span', 'segmente');
+      for (var k = 0; k < 5; k++) balken.appendChild(el('span', k < jaZahl(i) && s >= 0 ? 'seg voll' : 'seg'));
+      balken.setAttribute('aria-hidden', 'true');
+      z.appendChild(balken);
+      z.appendChild(el('span', 'zwert', s < 0 ? T.ausgelassen : fill(T.von5, { n: jaZahl(i) }) + ', ' + T.ampel[s]));
+      li.appendChild(z);
+      liste.appendChild(li);
+    });
+
+    // Womit anfangen: schlechteste Stufe, bei Gleichstand nach Vorrang
+    var start = -1;
+    D.zuerst.forEach(function (z) {   // dringende Frage auf Nein: dieser Bereich zuerst, egal welche Farbe
+      if (start < 0 && !S.skip[z[0]] && S.a[z[0]][z[1]] === false) start = z[0];
+    });
+    [0, 1].forEach(function (ziel) {
+      if (start >= 0) return;
+      for (var v = 0; v < D.vorrang.length; v++) { var j = D.vorrang[v]; if (stufe(j) === ziel) { start = j; return; } }
+    });
+    var beantwortet = N - aus;
+    $('e-start').textContent = !beantwortet ? T.nichts
+      : (start < 0 ? T.alles_gruen : fill(T.anfangen_bereich, { b: B[start].name }));
+    $('e-regel').classList.toggle('hidden', start < 0);
+
+    // Karten: erst der Startbereich, dann die übrigen roten und gelben nach Vorrang, dann die grünen
+    var reihe = [];
+    if (start >= 0) reihe.push(start);
+    [0, 1, 2].forEach(function (ziel) {
+      D.vorrang.forEach(function (j) { if (stufe(j) === ziel && reihe.indexOf(j) < 0) reihe.push(j); });
+    });
+    var karten = $('e-karten');
+    karten.textContent = '';
+    reihe.forEach(function (i) {
+      var b = B[i], s = stufe(i), zu = s < 2 && i !== start;
+      var k = el(zu ? 'details' : 'section', 'card karte ' + ['k-rot', 'k-gelb', 'k-gruen'][s]);
+      k.id = 'k-' + i;
+      var kopf = el(zu ? 'summary' : 'h2', 'khead');
+      kopf.appendChild(el('span', 'punkt'));
+      kopf.appendChild(el('span', 'ktitel', b.name + ' · ' + fill(T.von5, { n: jaZahl(i) })));
+      k.appendChild(kopf);
+      if (s === 2) {
+        var p = el('p', 'gruen');
+        var a = el('a', null, b.gruen);
+        a.href = b.gruen_url;
+        p.appendChild(document.createTextNode(fill(T.schon_gruen, { t: '' })));
+        p.appendChild(a);
+        k.appendChild(p);
+      } else {
+        // Den ersten Schritt nur zeigen, wenn er noch etwas Offenes anpackt (sonst wirkt der feste Text wie eine falsche
+        // persönliche Auswertung). Darunter immer die Fragen, die noch mit Nein beantwortet sind.
+        var offenNr = [];
+        for (var q = 0; q < 5; q++) if (S.a[i][q] === false) offenNr.push(q);
+        if (b.schritt_fragen.some(function (q) { return S.a[i][q] === false; })) {
+          k.appendChild(el('h3', null, T.schritt_h));
+          k.appendChild(el('p', null, b.schritt));
+        }
+        k.appendChild(el('h3', null, T.offen_h));
+        var ol = el('ul', 'offenliste');
+        offenNr.forEach(function (q) { ol.appendChild(el('li', null, b.fragen[q])); });
+        k.appendChild(ol);
+        k.appendChild(el('h3', null, T.empf_h));
+        var box = el('div', 'empfliste');
+        b.empf.forEach(function (item) { box.appendChild(link(item)); });
+        k.appendChild(box);
+      }
+      karten.appendChild(k);
+    });
+
+    $('e-link-box').classList.add('hidden');
+    $('e-link-zeigen').classList.toggle('hidden', !beantwortet);
+    $('e-zusammen').focus({ preventScroll: true });
+  }
+
+  // ===== Ergebnis-Link =====
+  function kodieren() {
+    return B.map(function (b, i) {
+      if (S.skip[i]) return 'x';
+      var v = 0;
+      for (var k = 0; k < 5; k++) if (S.a[i][k] === true) v |= (1 << k);
+      return ZEICHEN.charAt(v);
+    }).join('');
+  }
+  function laden() {
+    var m = /^#r1=([0-9a-vx]{7})$/.exec(location.hash);
+    if (!m || N !== 7) return false;
+    var code = m[1];
+    for (var i = 0; i < N; i++) {
+      var c = code.charAt(i);
+      if (c === 'x') { S.skip[i] = true; continue; }
+      var v = ZEICHEN.indexOf(c);
+      if (v < 0) return false;
+      for (var k = 0; k < 5; k++) S.a[i][k] = (v & (1 << k)) !== 0;
+    }
+    S.geladen = true;
+    return true;
+  }
+  function linkZeigen() {
+    var url = location.origin + location.pathname + '#r1=' + kodieren();
+    $('e-link').value = url;
+    $('e-link-box').classList.remove('hidden');
+    $('e-kopieren').textContent = T.kopieren;
+    $('e-link').focus();
+    $('e-link').select();
+  }
+  function kopieren() {
+    var f = $('e-link'), b = $('e-kopieren');
+    function fertig() { b.textContent = T.kopiert; }
+    f.select();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(f.value).then(fertig, function () {});
+    }
+  }
+
+  function zeige(btn) {
+    var i = +btn.getAttribute('data-i'), k = $('k-' + i);
+    if (!(i >= 0 && i < N) || !k) return;
+    if (k.tagName === 'DETAILS') k.open = true;
+    k.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    var f = k.querySelector('summary, h2');
+    if (f) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); }
+  }
+
+  // Ein geladener Ergebnis-Link bleibt sonst in der Adresszeile: Neuladen oder Teilen gäbe die alten Antworten weiter.
+  function ohneHash() {
+    if (location.hash && window.history && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+  }
+  function starten() { sperren(); ohneHash(); S = neu(); view('bereich'); zeigeBereich(); }
+  function aendern() { sperren(); ohneHash(); S.geladen = false; S.i = 0; view('bereich'); zeigeBereich(); }
+  function abbrechen() { sperren(); ohneHash(); S = neu(); view('start'); }
+
+  function theme() {
+    var r = document.documentElement, soft = r.getAttribute('data-theme') === 'soft';
+    if (soft) r.removeAttribute('data-theme'); else r.setAttribute('data-theme', 'soft');
+    $('theme-btn').setAttribute('aria-pressed', soft ? 'false' : 'true');
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest('[data-action]');
+    if (!t || t.disabled) return;
+    var a = t.getAttribute('data-action');
+    if (a === 'start') starten();
+    else if (a === 'antwort') antwort(t);
+    else if (a === 'skip') skip();
+    else if (a === 'weiter') weiter();
+    else if (a === 'zurueck') zurueck();
+    else if (a === 'link') linkZeigen();
+    else if (a === 'kopieren') kopieren();
+    else if (a === 'aendern') aendern();
+    else if (a === 'neu') abbrechen();
+    else if (a === 'abbrechen') abbrechen();
+    else if (a === 'zeige') zeige(t);
+    else if (a === 'theme') theme();
+  });
+
+  document.documentElement.classList.remove('nojs');
+  // Anderen Ergebnis-Link in dieselbe Adresszeile eingefügt: Der Browser lädt nicht neu, also selbst neu laden.
+  window.addEventListener('hashchange', function () { location.reload(); });
+  if (laden()) ende();
+})();
+</script>
+</body>
+</html>
