@@ -315,7 +315,12 @@
         applies. The analyzer only shows an average from three fiscal years on (for P/CF with positive operating cash
         flow), for P/B only if book value is positive today, and none if today's share count differs from that of the last
         fiscal year by more than a factor of two (for example at Interactive Brokers, whose listed shares represent just over a quarter of the business). If in that case the latest balance sheet confirms the share count of the last
-        fiscal year, it divides book value for the current P/B by the share count of that balance sheet instead of today's. There is
+        fiscal year, it divides book value for the current P/B by the share count of that balance sheet instead of today's. If Yahoo
+        Finance provides neither today's share count nor the market value, the analyzer has since late December 2026 used the
+        share count of the latest balance sheet, provided it differs by no more than 10% from that of the last fiscal year.
+        Otherwise it shows no current P/B once there is a balance sheet newer than that of the last fiscal year. Before this change
+        it used the book value of the last fiscal year in these cases (Continental 4.0 instead of 3.4, as of 24 December
+        2026). There is
         no P/CF between a fiscal year with negative operating cash flow and the adjacent years. For all three ratios the
         average includes all positive monthly values. If the median is above 100, the analyzer shows none. For P/CF it
         also shows none for banks, since their operating cash flow moves with balance sheet items such as trading assets,
