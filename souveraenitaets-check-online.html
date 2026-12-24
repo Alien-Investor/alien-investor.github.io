@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- CSP: kein Netz, kein fremder Code. Stil und Skript nur per Hash (build_quiz.py), Schriften vom eigenen Server. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XNmM1H04/p7DRreOzsDego0PqjOfddHVvk7vYwdFlxk='; style-src 'self' 'sha256-97TXOgYFZArFkDMF7aA2VXqPZGnBY/1jdBXlbezC5/M='; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-S+qHJshiOzjlmlsZtMzrNPOPfV7x39Mp3khcHdeOzMY='; style-src 'self' 'sha256-jDGkykOSYCcx0sbdA+mBF17vxMhXQlse762h/HsrXPM='; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Souveränitäts-Check online: 35 Fragen, deine Ampel | Alien Investor</title>
 <meta name="description" content="Was gehört dir? Der Souveränitäts-Check im Browser: 35 Fragen in sieben Bereichen, eine Ampel je Bereich und der erste Schritt dazu. Läuft nur in deinem Browser.">
@@ -212,7 +212,7 @@ a:hover{text-shadow:0 0 8px var(--neon-mid);}
 
 /* ===== Auswertung ===== */
 .zusammen{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(1.1rem,5vw,1.6rem);color:var(--neon);text-shadow:0 0 16px rgba(0,255,204,.5);text-align:center;margin:4px 0 4px;letter-spacing:1px;}
-.zusammen:focus{outline:none;}
+.zusammen:focus,#e-geladen:focus{outline:none;}
 .aus-text{text-align:center;color:var(--text-mid);font-size:.82rem;}
 .ampel{list-style:none;display:grid;gap:8px;margin-top:14px;}
 .zeile{width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:4px 0;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"p n w" "p s s";align-items:center;gap:4px 10px;font-size:.9rem;}
@@ -288,7 +288,7 @@ details.karte[open]>summary{margin-bottom:4px;}
         <li>Betrifft dich ein Bereich nicht, etwa weil du keine Aktien oder keine Bitcoin besitzt, wähle „Betrifft mich nicht“.</li>
         <li>Am Ende bekommst du eine Ampel je Bereich: 5 Ja sind grün, 3 oder 4 gelb, 0 bis 2 rot. Dazu den ersten Schritt und passende Empfehlungen, darunter kostenlose Guides, Artikel und Werkzeuge.</li>
         </ol>
-        <p class="ok mt14"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 9.5-4-1.2-7-5-7-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg>Der Check läuft nur in deinem Browser. Er sendet deine Antworten nicht und speichert nichts.</p>
+        <p class="ok mt14"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 9.5-4-1.2-7-5-7-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg>Der Check läuft nur in deinem Browser. Er sendet und speichert deine Antworten nicht.</p>
       </div>
       <noscript><p class="warn">Der Online-Check braucht JavaScript. Ohne JavaScript nimm die PDF-Fassung zum Ausdrucken.</p></noscript>
       <div class="actions start-actions"><button class="btn needs-js" type="button" data-action="start">Check starten</button></div>
@@ -318,7 +318,7 @@ details.karte[open]>summary{margin-bottom:4px;}
     <section id="v-ende" class="hidden">
       <div class="card result">
         <h2>Dein Ergebnis</h2>
-        <p id="e-geladen" class="ok hidden">Dieses Ergebnis stammt aus einem Link. Mit „Antworten ändern“ siehst du die Antworten dahinter.</p>
+        <p id="e-geladen" class="ok hidden" tabindex="-1">Dieses Ergebnis beruht auf Antworten aus einem Link. Hat dir jemand den Link geschickt, starte den Check neu.</p>
         <p id="e-zusammen" class="zusammen" tabindex="-1"></p>
         <p id="e-aus" class="aus-text"></p>
         <ol id="e-ampel" class="ampel"></ol>
@@ -564,7 +564,7 @@ details.karte[open]>summary{margin-bottom:4px;}
 
     $('e-link-box').classList.add('hidden');
     $('e-link-zeigen').classList.toggle('hidden', !beantwortet);
-    $('e-zusammen').focus({ preventScroll: true });
+    $(S.geladen ? 'e-geladen' : 'e-zusammen').focus({ preventScroll: true });   // sonst überspringt ein Vorleseprogramm den Hinweis
   }
 
   // ===== Ergebnis-Link =====
@@ -617,11 +617,14 @@ details.karte[open]>summary{margin-bottom:4px;}
   }
 
   // Ein geladener Ergebnis-Link bleibt sonst in der Adresszeile: Neuladen oder Teilen gäbe die alten Antworten weiter.
+  // Auch das Linkfeld leeren. Volle Adresse statt pathname: „//seite.html“ wäre für replaceState ein fremder Host.
   function ohneHash() {
-    if (location.hash && window.history && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+    $('e-link').value = '';
+    if (location.hash && window.history && history.replaceState) history.replaceState(null, '', location.href.split('#')[0]);
   }
   function starten() { sperren(); ohneHash(); S = neu(); view('bereich'); zeigeBereich(); }
-  function aendern() { sperren(); ohneHash(); S.geladen = false; S.i = 0; view('bereich'); zeigeBereich(); }
+  // S.geladen bleibt: Die übernommenen Antworten stammen weiter aus dem Link, bis man neu startet
+  function aendern() { sperren(); ohneHash(); S.i = 0; view('bereich'); zeigeBereich(); }
   function abbrechen() { sperren(); ohneHash(); S = neu(); view('start'); }
 
   function theme() {
