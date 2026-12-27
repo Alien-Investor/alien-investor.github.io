@@ -190,6 +190,7 @@
       <p>If you have such an archive, look inside before you delete originals:</p>
       <pre><code>gpg --quiet --no-symkey-cache --decrypt ~/storage/downloads/Encrypted_dcim.tar.gz.gpg | tar -tzv</code></pre>
       <p>If you see only lines with an arrow (<code>dcim -&gt; ...</code>) and no files, encrypt the folder again with the new script and then delete the old archive. If you get an error message, for example after a wrong password, try again. Unpacking on the same phone does not help with checking, because the link leads to your originals there.</p>
+      <p>Addendum, December 27, 2026: if you copied <code>encrypt-folder.sh</code> from here between December 22 and 27, please get it again. If two runs for the same folder were going at the same time and the second one failed, it could delete the finished archive of the first. This is fixed. If you abort the script, an unfinished file ending in <code>.part</code> may be left behind, which you can delete. But if the script says "Archive already exists", the <code>.part</code> file is a complete archive. In that case, give it a new name ending in <code>.tar.gz.gpg</code>.</p>
       <p>To switch, delete the old files first, otherwise the old code stays in the file: <code>rm ~/Skripte/encrypt-folder.sh ~/Skripte/decrypt-folder.sh</code> (<code>~/Scripts</code> if you follow the book). Then create both again and make them executable, the command is below. Archives with your files stay readable.</p>
     </div>
 
@@ -320,6 +321,8 @@ if [ -e "$OUT_FILE" ]; then
   OUT_FILE="$OUT_DIR/Encrypted_${BASE_SAFE}_$(date +%Y-%m-%d_%H-%M-%S).tar.gz.gpg"
 fi
 
+PART="$OUT_FILE.$$.part"
+
 printf "📦 Packing &amp; encrypting (files: %s) → %s\n" "$N_FILES" "$OUT_FILE"
 
 # Archive + encrypt without plaintext intermediate file
@@ -332,8 +335,12 @@ tar -C "$(dirname "$SRC")" -cz -- "$BASE" \
       --s2k-digest-algo SHA512 \
       --s2k-count 65011712 \
       --no-symkey-cache \
-      -o "$OUT_FILE" \
-  || { rm -f -- "$OUT_FILE"; die "packing or encrypting failed"; }
+      -o "$PART" \
+  || { rm -f -- "$PART"; die "packing or encrypting failed"; }
+
+# Only the finished archive gets its final name
+mv -nT -- "$PART" "$OUT_FILE" || true
+[ ! -e "$PART" ] || die "Archive already exists, the new one is here: $PART"
 
 # Write checksum
 sha256sum "$OUT_FILE" &gt; "${OUT_FILE}.sha256"

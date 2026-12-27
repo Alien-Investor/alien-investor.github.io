@@ -196,6 +196,7 @@
       <p>Hast du so ein Archiv, sieh hinein, bevor du Originale löschst:</p>
       <pre><code>gpg --quiet --no-symkey-cache --decrypt ~/Verschlüsselt_Dokumente.tar.gz.gpg | tar -tzv</code></pre>
       <p>Stehen dort nur Zeilen mit einem Pfeil (<code>Dokumente -&gt; ...</code>) und keine Dateien, verschlüssele den Ordner mit dem neuen Skript noch einmal und lösche danach das alte Archiv. Bei einer Fehlermeldung, etwa nach einem falschen Passwort, versuch es noch einmal. Entpacken auf demselben Rechner hilft beim Prüfen nicht, die Verknüpfung führt dort zu deinen Originalen.</p>
+      <p>Nachtrag vom 27.12.2026: Hast du <code>encrypt-folder.sh</code> zwischen dem 22. und 27. Dezember von hier kopiert, hol es dir noch einmal neu. Liefen zwei Vorgänge für denselben Ordner gleichzeitig und scheiterte der zweite, konnte er das fertige Archiv des ersten löschen. Das ist behoben. Brichst du das Skript ab, bleibt eventuell eine unfertige Datei mit der Endung <code>.teil</code> liegen, die du löschen kannst. Meldet das Skript dagegen „Archiv gibt es schon“, ist die <code>.teil</code>-Datei ein vollständiges Archiv. Gib ihr dann einen neuen Namen, der auf <code>.tar.gz.gpg</code> endet.</p>
       <p>Zum Umsteigen lösche zuerst die alten Skripte, lege beide mit dem Code von dieser Seite neu an und mach sie ausführbar: <code>chmod +x encrypt-folder.sh decrypt-folder.sh</code>. Archive mit deinen Dateien bleiben lesbar.</p>
     </div>
 
@@ -283,6 +284,8 @@ if [ -f "$ZIEL" ]; then
   ZIEL="$OUTDIR/Verschlüsselt_${ORDNERNAME}_$(date +%F_%H%M%S).tar.gz.gpg"
 fi
 
+TEIL="$ZIEL.$$.teil"
+
 echo "📦 Packe &amp; verschlüssele $SRC (Dateien: $N_FILES) → $ZIEL"
 
 # Packen und verschlüsseln im Stream (kein Klartext-Zwischenschritt)
@@ -300,8 +303,12 @@ tar -C "$(dirname "$SRC")" -cf - -- "$(basename "$SRC")" \
       --s2k-count 65011712 \
       --compress-level 0 \
       --no-symkey-cache \
-      -o "$ZIEL" \
-  || { rm -f -- "$ZIEL"; echo "❌ Packen oder Verschlüsseln fehlgeschlagen."; exit 1; }
+      -o "$TEIL" \
+  || { rm -f -- "$TEIL"; echo "❌ Packen oder Verschlüsseln fehlgeschlagen."; exit 1; }
+
+# Erst das fertige Archiv bekommt den endgültigen Namen
+mv -nT -- "$TEIL" "$ZIEL" || true
+[ ! -e "$TEIL" ] || { echo "❌ Archiv gibt es schon, das neue liegt hier: $TEIL"; exit 1; }
 
 # Prüfsumme mit relativem Namen
 ( cd "$(dirname "$ZIEL")" && sha256sum "$(basename "$ZIEL")" > "$(basename "$ZIEL").sha256" )
