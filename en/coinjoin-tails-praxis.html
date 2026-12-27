@@ -268,11 +268,26 @@ gpg --verify "Wasabi-${VER}-linux-x64.tar.gz.asc" "Wasabi-${VER}-linux-x64.tar.g
       Tor-over-Tor), and it sets the coordinator right away:
     </p>
     <pre><code>#!/bin/bash
+mkdir -p ~/Persistent/.walletwasabi
 if [ ! -L ~/.walletwasabi ]; then
-    ln -s ~/Persistent/.walletwasabi ~/.walletwasabi
+    ln -sT ~/Persistent/.walletwasabi ~/.walletwasabi || exit 1
 fi
 COORDINATOR="https://coinjoin.kruw.io"
 ~/Persistent/Wasabi/wassabee --UseTor=EnabledOnlyRunning --CoordinatorUri="$COORDINATOR"</code></pre>
+    <p>
+      <strong>Wasabi does not start?</strong> Run the script once in the terminal. If it reports that
+      <code>~/.walletwasabi</code> already exists, there is a real folder outside the Persistent Storage,
+      usually because Wasabi was once started without the script. At shutdown it would be gone, wallet
+      included. Close Wasabi. If <code>~/Persistent/.walletwasabi/client/Wallets</code> already holds a file with the same
+      name, first rename the one in <code>~/.walletwasabi/client/Wallets</code>, or you will overwrite your old
+      wallet. Then copy the contents of <code>~/.walletwasabi</code> to <code>~/Persistent/.walletwasabi</code>, rename the
+      folder <code>~/.walletwasabi</code>, and start the script again. Before shutting down, check that all wallets
+      are there.
+    </p>
+    <p>
+      The script was improved on December 27, 2026: the earlier version did not stop in this case, and the
+      wallet file could be lost unnoticed. If you still use it, replace it with this one.
+    </p>
 
     <h2>The One Thing You Must Never Lose: Seed and Passphrase</h2>
     <p>
@@ -324,8 +339,8 @@ COORDINATOR="https://coinjoin.kruw.io"
       you choose a third-party provider.
     </p>
     <p>
-      I went with <strong>Kruw</strong> (<code>https://coinjoin.kruw.io</code>): 0% fees,
-      by far the largest volume and therefore the strongest anonymity set. I deliberately avoided
+      I went with <strong>Kruw</strong> (<code>https://coinjoin.kruw.io</code>): 0% fees
+      and by far the largest volume. I deliberately avoided
       coordinators that filter out "suspicious" coins via chain analysis — that is surveillance
       through the back door and undermines the very fungibility this is about.
     </p>
@@ -334,6 +349,14 @@ COORDINATOR="https://coinjoin.kruw.io"
       with many participants are currently running. On a CoinJoin explorer like
       <strong>wabisator.com</strong> I saw Kruw's 24h volume at nearly 1,000 BTC while
       alternatives were far lower. High volume = many participants = strong anonymity set. Green light.
+    </p>
+    <p>
+      <strong>Addendum, December 27, 2026:</strong> In late 2026 a considerable part of that volume came
+      from thefts: after the theft from the Binance exchange, which the FBI attributes to North Korea, the analytics
+      firm Elliptic had by mid-December traced loot worth at least 830 million US dollars into CoinJoin rounds,
+      almost all of them run by Kruw. So mixing can become a risk in itself: anyone who ends up in such rounds may
+      have to explain themselves, even though they had nothing to do with it. Whether the privacy is worth that to
+      you is your decision.
     </p>
 
     <h2>A Launch Button for the Future</h2>

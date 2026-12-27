@@ -286,7 +286,7 @@ rm -rf ~/Persistent/home</code></pre>
     </p>
 
     <pre><code>mkdir -p ~/Persistent/.walletwasabi
-ln -s ~/Persistent/.walletwasabi ~/.walletwasabi</code></pre>
+ln -sT ~/Persistent/.walletwasabi ~/.walletwasabi</code></pre>
 
     <p>
       This places wallet files, settings, and the blockchain sync cache permanently on the USB stick —
@@ -304,8 +304,9 @@ ln -s ~/Persistent/.walletwasabi ~/.walletwasabi</code></pre>
     <pre><code>#!/bin/bash
 # ~/Persistent/start-wasabi.sh
 
+mkdir -p ~/Persistent/.walletwasabi
 if [ ! -L ~/.walletwasabi ]; then
-    ln -s ~/Persistent/.walletwasabi ~/.walletwasabi
+    ln -sT ~/Persistent/.walletwasabi ~/.walletwasabi || exit 1
 fi
 
 COORDINATOR="https://coinjoin.kruw.io"
@@ -314,6 +315,21 @@ COORDINATOR="https://coinjoin.kruw.io"
     --CoordinatorUri="$COORDINATOR"</code></pre>
 
     <pre><code>chmod +x ~/Persistent/start-wasabi.sh</code></pre>
+
+    <p>
+      <strong>Wasabi does not start?</strong> Run the script once in the terminal. If it reports that
+      <code>~/.walletwasabi</code> already exists, there is a real folder outside the Persistent Storage,
+      usually because Wasabi was once started without the script. At shutdown it would be gone, wallet
+      included. Close Wasabi. If <code>~/Persistent/.walletwasabi/client/Wallets</code> already holds a file with the same
+      name, first rename the one in <code>~/.walletwasabi/client/Wallets</code>, or you will overwrite your old
+      wallet. Then copy the contents of <code>~/.walletwasabi</code> to <code>~/Persistent/.walletwasabi</code>, rename the
+      folder <code>~/.walletwasabi</code>, and start the script again. Before shutting down, check that all wallets
+      are there.
+    </p>
+    <p>
+      The script was improved on December 27, 2026: the earlier version did not stop in this case, and the
+      wallet file could be lost unnoticed. If you still use it, replace it with this one.
+    </p>
 
     <div class="box-warn">
       <h3>Why <code>--UseTor=EnabledOnlyRunning</code>?</h3>
@@ -358,7 +374,15 @@ EOF</code></pre>
     </p>
     <p>
       The startup script uses <strong>Kruw</strong> (<code>coinjoin.kruw.io</code>): 0% coordinator
-      fees, active rounds with high participant counts, well established in the community.
+      fees and by far the largest volume.
+    </p>
+    <p>
+      <strong>The downside:</strong> In late 2026 a considerable part of that volume came
+      from thefts: after the theft from the Binance exchange, which the FBI attributes to North Korea, the analytics
+      firm Elliptic had by mid-December traced loot worth at least 830 million US dollars into CoinJoin rounds,
+      almost all of them run by Kruw. So mixing can become a risk in itself: anyone who ends up in such rounds may
+      have to explain themselves, even though they had nothing to do with it. Whether the privacy is worth that to
+      you is your decision.
     </p>
     <p>
       Alternative: <strong>OpenCoordinator</strong> (<code>api.opencoordinator.org</code>) — both are
@@ -381,7 +405,7 @@ EOF</code></pre>
       Before mixing, check <a href="https://wabisator.com" target="_blank" rel="noopener">wabisator.com</a>:
       it shows active rounds, participant counts, and wait times for the coordinator.
       Low participant counts mean a weak anonymity set — if activity is low, wait it out
-      or mix during peak hours.
+      or mix during peak hours. Waiting also pays off when a lot of loot is running through the rounds.
     </p>
 
     <h2>5 — Creating a Wallet</h2>
@@ -426,7 +450,7 @@ EOF</code></pre>
       <strong style="color: #ffaa00;">Personal responsibility before you mix:</strong> Never mix your entire stack.
       KYC exchanges detect mixer origins and can reject deposits or freeze accounts.
       Authorities sometimes flag mixing as a money laundering indicator — even with legitimate coins.
-      CoinJoin requires judgment: think carefully about which amounts you mix, for what purpose, and whether that fits your situation. Thieves mix in the same rounds too: in 2026, attackers sent part of the loot from the Coldcard theft into CoinJoin rounds with Wasabi. So only mix a share whose purchase you can document.
+      CoinJoin requires judgment: think carefully about which amounts you mix, for what purpose, and whether that fits your situation. Thieves mix in the same rounds too: in 2026, attackers sent part of the loot from the Coldcard theft into CoinJoin rounds with Wasabi, later followed by loot from the Binance theft (section 4). So only mix a share whose purchase you can document.
     </div>
 
     <h3>Step-by-step process</h3>

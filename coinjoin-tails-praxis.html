@@ -285,11 +285,26 @@ gpg --verify "Wasabi-${VER}-linux-x64.tar.gz.asc" "Wasabi-${VER}-linux-x64.tar.g
       zu starten, was zu „Tor über Tor" führen würde), und es setzt gleich den Koordinator:
     </p>
     <pre><code>#!/bin/bash
+mkdir -p ~/Persistent/.walletwasabi
 if [ ! -L ~/.walletwasabi ]; then
-    ln -s ~/Persistent/.walletwasabi ~/.walletwasabi
+    ln -sT ~/Persistent/.walletwasabi ~/.walletwasabi || exit 1
 fi
 COORDINATOR="https://coinjoin.kruw.io"
 ~/Persistent/Wasabi/wassabee --UseTor=EnabledOnlyRunning --CoordinatorUri="$COORDINATOR"</code></pre>
+    <p>
+      <strong>Startet Wasabi nicht?</strong> Führe das Skript einmal im Terminal aus. Meldet es, dass
+      <code>~/.walletwasabi</code> schon existiert, liegt dort ein echter Ordner außerhalb des Persistent
+      Storage, meist weil Wasabi einmal ohne Skript lief. Beim Herunterfahren wäre er samt Wallet weg.
+      Schließe Wasabi. Liegt in <code>~/Persistent/.walletwasabi/client/Wallets</code> schon eine Datei gleichen
+      Namens, benenne zuerst die in <code>~/.walletwasabi/client/Wallets</code> um, sonst überschreibst du deine alte
+      Wallet. Kopiere dann den Inhalt von <code>~/.walletwasabi</code> nach <code>~/Persistent/.walletwasabi</code>, benenne den
+      Ordner <code>~/.walletwasabi</code> um und starte das Skript neu. Prüfe vor dem Herunterfahren, ob alle Wallets
+      da sind.
+    </p>
+    <p>
+      Das Skript wurde am 27.12.2026 verbessert: Die frühere Fassung brach in diesem Fall nicht ab, und die
+      Wallet-Datei konnte unbemerkt verloren gehen. Nutzt du sie noch, ersetze sie durch diese.
+    </p>
 
     <h2>Das eine, was du niemals verlieren darfst: Seed und Passphrase</h2>
     <p>
@@ -342,7 +357,7 @@ COORDINATOR="https://coinjoin.kruw.io"
     </p>
     <p>
       Ich habe mich für <strong>Kruw</strong> (<code>https://coinjoin.kruw.io</code>) entschieden:
-      0 % Gebühren, mit Abstand das größte Volumen und damit das stärkste Anonymitätsset. Bewusst
+      0 % Gebühren und mit Abstand das größte Volumen. Bewusst
       <strong>nicht</strong> genommen habe ich Koordinatoren, die über Blockchain-Analyse
       „verdächtige" Coins herausfiltern — das ist Überwachung durch die Hintertür und untergräbt
       genau die Fungibilität, um die es geht.
@@ -353,6 +368,14 @@ COORDINATOR="https://coinjoin.kruw.io"
       wie <strong>wabisator.com</strong> sah ich für Kruw ein 24h-Volumen von fast 1.000 BTC,
       während die Alternativen weit darunter lagen. Hohes Volumen = viele Teilnehmer = gutes
       Anonymitätsset. Grünes Licht.
+    </p>
+    <p>
+      <strong>Nachtrag vom 27.12.2026:</strong> Ende 2026 stammte ein erheblicher Teil dieses Volumens
+      aus Diebstählen: Nach dem Diebstahl bei der Börse Binance, den das FBI Nordkorea zuschreibt, verfolgte der
+      Analysedienst Elliptic bis Mitte Dezember Beute für mindestens 830 Millionen US-Dollar in CoinJoin-Runden,
+      fast alle liefen über Kruw. Mischen kann also selbst zum Risiko werden: Wer in solchen Runden landet, muss
+      sich womöglich erklären, obwohl er nichts damit zu tun hat. Ob dir die Privatsphäre das wert ist,
+      entscheidest du selbst.
     </p>
 
     <h2>Ein Knopf für die Zukunft</h2>

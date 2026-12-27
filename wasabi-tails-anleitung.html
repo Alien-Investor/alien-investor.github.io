@@ -287,7 +287,7 @@ rm -rf ~/Persistent/home</code></pre>
     </p>
 
     <pre><code>mkdir -p ~/Persistent/.walletwasabi
-ln -s ~/Persistent/.walletwasabi ~/.walletwasabi</code></pre>
+ln -sT ~/Persistent/.walletwasabi ~/.walletwasabi</code></pre>
 
     <p>
       Damit landen Wallet-Dateien, Einstellungen und der Blockchain-Sync-Cache dauerhaft auf dem
@@ -305,8 +305,9 @@ ln -s ~/Persistent/.walletwasabi ~/.walletwasabi</code></pre>
     <pre><code>#!/bin/bash
 # ~/Persistent/start-wasabi.sh
 
+mkdir -p ~/Persistent/.walletwasabi
 if [ ! -L ~/.walletwasabi ]; then
-    ln -s ~/Persistent/.walletwasabi ~/.walletwasabi
+    ln -sT ~/Persistent/.walletwasabi ~/.walletwasabi || exit 1
 fi
 
 COORDINATOR="https://coinjoin.kruw.io"
@@ -315,6 +316,21 @@ COORDINATOR="https://coinjoin.kruw.io"
     --CoordinatorUri="$COORDINATOR"</code></pre>
 
     <pre><code>chmod +x ~/Persistent/start-wasabi.sh</code></pre>
+
+    <p>
+      <strong>Startet Wasabi nicht?</strong> Führe das Skript einmal im Terminal aus. Meldet es, dass
+      <code>~/.walletwasabi</code> schon existiert, liegt dort ein echter Ordner außerhalb des Persistent
+      Storage, meist weil Wasabi einmal ohne Skript lief. Beim Herunterfahren wäre er samt Wallet weg.
+      Schließe Wasabi. Liegt in <code>~/Persistent/.walletwasabi/client/Wallets</code> schon eine Datei gleichen
+      Namens, benenne zuerst die in <code>~/.walletwasabi/client/Wallets</code> um, sonst überschreibst du deine alte
+      Wallet. Kopiere dann den Inhalt von <code>~/.walletwasabi</code> nach <code>~/Persistent/.walletwasabi</code>, benenne den
+      Ordner <code>~/.walletwasabi</code> um und starte das Skript neu. Prüfe vor dem Herunterfahren, ob alle Wallets
+      da sind.
+    </p>
+    <p>
+      Das Skript wurde am 27.12.2026 verbessert: Die frühere Fassung brach in diesem Fall nicht ab, und die
+      Wallet-Datei konnte unbemerkt verloren gehen. Nutzt du sie noch, ersetze sie durch diese.
+    </p>
 
     <div class="box-warn">
       <h3>Warum <code>--UseTor=EnabledOnlyRunning</code>?</h3>
@@ -358,8 +374,16 @@ EOF</code></pre>
       Sie koordinieren die Rounds, halten aber keine Coins.
     </p>
     <p>
-      Das Startskript verwendet <strong>Kruw</strong> (<code>coinjoin.kruw.io</code>): 0 % Koordinatorgebühren,
-      aktive Runden mit hoher Teilnehmerzahl, bewährt in der Community.
+      Das Startskript verwendet <strong>Kruw</strong> (<code>coinjoin.kruw.io</code>): 0 % Koordinatorgebühren
+      und mit Abstand das größte Volumen.
+    </p>
+    <p>
+      <strong>Die Kehrseite:</strong> Ende 2026 stammte ein erheblicher Teil dieses Volumens
+      aus Diebstählen: Nach dem Diebstahl bei der Börse Binance, den das FBI Nordkorea zuschreibt, verfolgte der
+      Analysedienst Elliptic bis Mitte Dezember Beute für mindestens 830 Millionen US-Dollar in CoinJoin-Runden,
+      fast alle liefen über Kruw. Mischen kann also selbst zum Risiko werden: Wer in solchen Runden landet, muss
+      sich womöglich erklären, obwohl er nichts damit zu tun hat. Ob dir die Privatsphäre das wert ist,
+      entscheidest du selbst.
     </p>
     <p>
       Alternative: <strong>OpenCoordinator</strong> (<code>api.opencoordinator.org</code>) — beide sind
@@ -382,7 +406,7 @@ EOF</code></pre>
       Vor dem Mix lohnt ein Blick auf <a href="https://wabisator.com" target="_blank" rel="noopener">wabisator.com</a>:
       Dort sind aktive Rounds, Teilnehmerzahlen und Wartezeiten des Koordinators einsehbar.
       Wenige Teilnehmer bedeuten ein schwaches Anonymitätsset — bei geringer Aktivität lieber
-      warten oder zu Stoßzeiten mixen.
+      warten oder zu Stoßzeiten mixen. Warten lohnt auch, wenn gerade viel Beute durch die Runden läuft.
     </p>
 
     <h2>5 — Wallet erstellen</h2>
@@ -430,8 +454,8 @@ EOF</code></pre>
       Behörden werten Mischen manchmal als Geldwäsche-Indikator — selbst bei legitimen Coins.
       CoinJoin ist ein Werkzeug, das Urteilsvermögen erfordert: Überleg dir vorher, welche Beträge
       du wofür mischst und ob das zu deiner Situation passt. In denselben Runden mischen auch Diebe:
-      2026 schickten Täter einen Teil der Beute aus dem Coldcard-Diebstahl mit Wasabi in CoinJoin-Runden.
-      Mische deshalb nur einen Teil, dessen Kauf du mit Belegen nachweisen kannst.
+      2026 schickten Täter einen Teil der Beute aus dem Coldcard-Diebstahl mit Wasabi in CoinJoin-Runden, später folgte Beute aus dem
+      Binance-Diebstahl (Abschnitt 4). Mische deshalb nur einen Teil, dessen Kauf du mit Belegen nachweisen kannst.
     </div>
 
     <h3>Ablauf Schritt für Schritt</h3>
