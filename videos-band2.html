@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Videos zum Buch, Band 2: Digitale Souveränität | Alien Investor</title>
+  <link rel="alternate" hreflang="de" href="/videos-band2.html">
+  <link rel="alternate" hreflang="en" href="/en/videos-band2.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Achtzehn Videos zum Buch „Digitale Souveränität: Das vollständige System“, geordnet nach Kapiteln: Cypherpunks, Linux, Handy, Messenger, Eigentum, Data Broker, lokale KI, Bitcoin, digitale ID und Passwörter.">
+  <link rel="canonical" href="/videos-band2.html">
+  <style>
+    body { background-color:#000; color:#fff; font-family:Arial,sans-serif; line-height:1.6; max-width:800px; margin:auto; padding:0 15px 20px 15px; }
+    h1,h2,h3 { color:#00ffcc; }
+    h1 { margin-top:40px; text-align:center; }
+    a { color:#00ffcc; text-decoration:none; transition:all 0.2s ease; }
+    a:hover { color:#fff; text-shadow:0 0 8px #00ffcc; }
+    code { background-color:#111; padding:0.2em 0.4em; border-radius:4px; color:#0f0; font-family:monospace; word-break:break-all; }
+    em { color:#ccc; }
+    .byline { margin-top:-0.8em; margin-bottom:2em; color:#ccc; font-style:italic; text-align:center; }
+    .top-nav { padding:10px 0; font-size:0.9em; }
+    .back-links { margin-top:40px; text-align:center; display:flex; flex-direction:column; gap:10px; }
+    footer { margin-top:60px; padding:20px; font-size:0.85em; color:#666; border-top:1px solid #222; text-align:center; }
+
+    .vliste { list-style:none; padding:0; margin:1em 0 2.5em; border:1px solid #00ffcc; border-radius:8px; background:#050505; }
+    .vliste li + li { border-top:1px solid #16332d; }
+    .vliste a { display:flex; align-items:baseline; gap:0.8em; padding:0.65em 1em; }
+    .vk { flex:0 0 6em; color:#888; font-size:0.9em; }
+    .vt { flex:1; }
+    .vd { color:#888; font-size:0.9em; white-space:nowrap; }
+    .vid { margin:0 0 2.2em; padding:1.2em 1.4em; border:1px solid rgba(0,255,204,0.25); border-radius:8px; background:#050505; scroll-margin-top:14px; }
+    .vid:target { border-color:#00ffcc; box-shadow:0 0 16px rgba(0,255,204,0.35); }
+    .vid h2 { margin:0 0 0.7em; font-size:1.3em; line-height:1.35; }
+    .vkap { margin:0 0 0.3em; color:#999; font-size:0.9em; }
+    .vbox { position:relative; padding-bottom:56.25%; height:0; border-radius:8px; overflow:hidden; border:1px solid rgba(0,255,204,0.25); background:#000; }
+    .vkorr { border-left:3px solid #ffb300; padding:0.2em 0 0.2em 0.9em; color:#ddd; font-size:0.95em; }
+    .vlinks { margin-bottom:0; display:flex; flex-wrap:wrap; gap:0.4em 1.6em; }
+    .buch { display:flex; gap:1.2em; align-items:center; border:1px solid #00ffcc; border-radius:8px; background:#050505; padding:1.2em 1.4em; margin:2.5em 0; }
+    .buch img { width:84px; height:auto; flex:none; border-radius:4px; }
+    .buch p { margin:0 0 0.6em; } .buch p:last-child { margin:0; }
+    @media (max-width: 480px) {
+      .vid { padding:1em 0.9em; }
+      .vliste a { flex-wrap:wrap; gap:0 0.8em; }
+      .vk { flex:1 1 auto; } .vliste .vd { order:2; } .vt { order:3; flex:1 0 100%; }
+    }
+
+    /* --- STERNENHIMMEL --- */
+    .stars-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(ellipse at top, #0a0f1e 0%, #000 60%);
+      z-index: -2;
+    }
+    .stars-bg::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-image:
+        radial-gradient(1px 1px at 10% 15%, #fff, transparent),
+        radial-gradient(1px 1px at 25% 40%, #fff, transparent),
+        radial-gradient(1px 1px at 40% 20%, #fff, transparent),
+        radial-gradient(2px 2px at 55% 60%, #00ffcc, transparent),
+        radial-gradient(1px 1px at 70% 35%, #fff, transparent),
+        radial-gradient(1px 1px at 85% 75%, #fff, transparent),
+        radial-gradient(1px 1px at 15% 80%, #fff, transparent),
+        radial-gradient(1px 1px at 35% 90%, #fff, transparent),
+        radial-gradient(1px 1px at 60% 10%, #fff, transparent),
+        radial-gradient(1px 1px at 90% 50%, #fff, transparent),
+        radial-gradient(1px 1px at 5% 55%, #fff, transparent),
+        radial-gradient(2px 2px at 75% 25%, #00ffcc, transparent);
+      animation: twinkle 6s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0.4; } 100% { opacity: 0.9; }
+    }
+
+    /* --- STERNENNEBEL --- */
+    .nebula {
+      position: fixed;
+      top: -10%; left: -10%;
+      width: 120%; height: 120%;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 900px 260px at 30% 35%, rgba(90, 30, 140, 0.22), transparent 60%),
+        radial-gradient(ellipse 1100px 200px at 70% 55%, rgba(0, 140, 180, 0.18), transparent 60%),
+        radial-gradient(ellipse 500px 180px at 50% 45%, rgba(180, 60, 140, 0.10), transparent 60%),
+        radial-gradient(circle 140px at 32% 36%, rgba(255, 255, 255, 0.10), transparent 70%),
+        radial-gradient(circle 120px at 68% 56%, rgba(0, 255, 204, 0.08), transparent 70%);
+      transform: rotate(-18deg);
+      filter: blur(30px);
+      opacity: 0.85;
+      animation: nebula-pulse 14s ease-in-out infinite alternate;
+      mix-blend-mode: screen;
+    }
+    @keyframes nebula-pulse {
+      0%   { opacity: 0.55; transform: rotate(-18deg) scale(1); }
+      50%  { opacity: 0.85; transform: rotate(-17deg) scale(1.04); }
+      100% { opacity: 0.65; transform: rotate(-19deg) scale(1.02); }
+    }
+
+    /* --- STERNSCHNUPPEN --- */
+    .shooting-star {
+      position: fixed;
+      width: 2px; height: 2px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.7);
+      z-index: -1;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .shooting-star::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 120px; height: 1px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.8), rgba(0,255,204,0.4), transparent);
+      transform: translateX(-120px);
+    }
+    .shooting-star.s1 { top: 12%; left: -5%; animation: shoot1 11s linear infinite; animation-delay: 3s; }
+    .shooting-star.s2 { top: 28%; left: -5%; animation: shoot2 17s linear infinite; animation-delay: 9s; }
+    .shooting-star.s3 { top: 50%; left: -5%; animation: shoot3 23s linear infinite; animation-delay: 15s; }
+    @keyframes shoot1 {
+      0%   { transform: translate(0, 0) rotate(15deg); opacity: 0; }
+      6%   { opacity: 1; }
+      16%  { transform: translate(110vw, 20vh) rotate(15deg); opacity: 0; }
+      100% { transform: translate(110vw, 20vh) rotate(15deg); opacity: 0; }
+    }
+    @keyframes shoot2 {
+      0%   { transform: translate(0, 0) rotate(22deg); opacity: 0; }
+      4%   { opacity: 1; }
+      14%  { transform: translate(115vw, 30vh) rotate(22deg); opacity: 0; }
+      100% { transform: translate(115vw, 30vh) rotate(22deg); opacity: 0; }
+    }
+    @keyframes shoot3 {
+      0%   { transform: translate(0, 0) rotate(10deg); opacity: 0; }
+      6%   { opacity: 1; }
+      18%  { transform: translate(115vw, 15vh) rotate(10deg); opacity: 0; }
+      100% { transform: translate(115vw, 15vh) rotate(10deg); opacity: 0; }
+    }
+
+    /* --- UFO --- */
+    .ufo {
+      position: fixed;
+      top: 38%;
+      right: -80px;
+      width: 72px; height: 36px;
+      z-index: -1;
+      filter: drop-shadow(0 0 8px rgba(0, 255, 204, 0.55));
+      animation: ufo-fly 55s linear infinite;
+      animation-delay: 25s;
+      pointer-events: none;
+      opacity: 0;
+    }
+    @keyframes ufo-fly {
+      0%   { transform: translate(0, 0);           opacity: 0; }
+      2%   {                                       opacity: 1; }
+      10%  { transform: translate(-30vw, -3vh); }
+      22%  { transform: translate(-70vw, 2vh); }
+      34%  { transform: translate(-110vw, -2vh);   opacity: 1; }
+      37%  { transform: translate(-120vw, -2vh);   opacity: 0; }
+      100% { transform: translate(-120vw, -2vh);   opacity: 0; }
+    }
+    .ufo-light { animation: ufo-blink 1.2s infinite; transform-origin: center; }
+    .ufo-light:nth-child(1) { animation-delay: 0.0s; }
+    .ufo-light:nth-child(2) { animation-delay: 0.15s; }
+    .ufo-light:nth-child(3) { animation-delay: 0.30s; }
+    .ufo-light:nth-child(4) { animation-delay: 0.45s; }
+    .ufo-light:nth-child(5) { animation-delay: 0.60s; }
+    .ufo-light:nth-child(6) { animation-delay: 0.75s; }
+    @keyframes ufo-blink {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.25; }
+    }
+    /* Wer am Gerät weniger Bewegung eingestellt hat, sieht die Seite still */
+    @media (prefers-reduced-motion: reduce) {
+      .stars-bg::before, .nebula, .shooting-star, .ufo, .ufo-light { animation: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="/yt-zwei-klick.css">
+  <link rel="stylesheet" href="/tank-knopf.css?v=5a7d9687">
+</head>
+<body>
+
+  <div class="stars-bg"></div>
+  <div class="nebula"></div>
+  <div class="shooting-star s1"></div>
+  <div class="shooting-star s2"></div>
+  <div class="shooting-star s3"></div>
+
+  <svg class="ufo" viewBox="0 0 72 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="ufo-dome" cx="50%" cy="80%" r="60%">
+        <stop offset="0%" stop-color="#5fffe0"/>
+        <stop offset="60%" stop-color="#1a3a38"/>
+        <stop offset="100%" stop-color="#0a1a1e"/>
+      </radialGradient>
+      <linearGradient id="ufo-body" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#4a5a5a"/>
+        <stop offset="50%" stop-color="#2a3638"/>
+        <stop offset="100%" stop-color="#101818"/>
+      </linearGradient>
+    </defs>
+    <path d="M 22 16 A 14 10 0 0 1 50 16 Z" fill="url(#ufo-dome)" stroke="#00ffcc" stroke-width="0.4" opacity="0.9"/>
+    <ellipse cx="36" cy="18" rx="34" ry="5" fill="url(#ufo-body)" stroke="#00ffcc" stroke-width="0.4"/>
+    <ellipse cx="36" cy="20.5" rx="26" ry="2.2" fill="#0c1416"/>
+    <ellipse cx="36" cy="22" rx="20" ry="3" fill="#1a2628" stroke="#00ffcc" stroke-width="0.3" opacity="0.8"/>
+    <circle class="ufo-light" cx="20" cy="20.5" r="1.3" fill="#fff"/>
+    <circle class="ufo-light" cx="27" cy="21.2" r="1.3" fill="#fff"/>
+    <circle class="ufo-light" cx="34" cy="21.6" r="1.3" fill="#fff"/>
+    <circle class="ufo-light" cx="41" cy="21.6" r="1.3" fill="#fff"/>
+    <circle class="ufo-light" cx="48" cy="21.2" r="1.3" fill="#fff"/>
+    <circle class="ufo-light" cx="55" cy="20.5" r="1.3" fill="#fff"/>
+  </svg>
+
+  <div class="top-nav">
+    <a href="/index.html"><svg class="ai-i ai-i-links" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Zurück zur Zentrale</a>
+  </div>
+
+  <h1>Videos zum Buch, Band 2</h1>
+  <p class="byline"><em>Achtzehn Videos zu „Digitale Souveränität: Das vollständige System“, geordnet nach Kapiteln.</em></p>
+
+  <article id="content">
+
+    <p>
+      Zu zwölf Kapiteln des Buches gibt es Videos, zu manchen mehrere. Jedes Video steht hier beim Kapitel, zu dem es gehört.
+      Drehen wir eines neu, tauschen wir es an dieser Stelle aus. Ist etwas in einem Video überholt, steht die Korrektur direkt darunter.
+    </p>
+    <p>
+      Die Seite lädt zuerst nur Vorschaubilder von dieser Website. YouTube kommt erst ins Spiel, wenn du auf ein Video klickst.
+    </p>
+
+    <!-- VIDEOS-ANFANG (videos-seite/bauen.py im Band-2-Repo, nicht von Hand ändern) -->
+    <h2 id="liste">Alle Videos auf einen Blick</h2>
+    <ol class="vliste">
+      <li><a href="#architektur-der-macht"><span class="vk">Kapitel 1</span> <span class="vt">Die Architektur der Macht</span> <span class="vd">12:37 Min.</span></a></li>
+      <li><a href="#cypherpunks"><span class="vk">Kapitel 1</span> <span class="vt">Cypherpunks</span> <span class="vd">6:33 Min.</span></a></li>
+      <li><a href="#snowden"><span class="vk">Kapitel 1</span> <span class="vt">Edward Snowden</span> <span class="vd">8:13 Min.</span></a></li>
+      <li><a href="#open-source"><span class="vk">Kapitel 2</span> <span class="vt">Open Source</span> <span class="vd">12:15 Min.</span></a></li>
+      <li><a href="#grapheneos"><span class="vk">Kapitel 3</span> <span class="vt">GrapheneOS</span> <span class="vd">12:48 Min.</span></a></li>
+      <li><a href="#mobilfunk"><span class="vk">Kapitel 7</span> <span class="vt">Handy orten ohne GPS</span> <span class="vd">12:04 Min.</span></a></li>
+      <li><a href="#white-noise"><span class="vk">Kapitel 7</span> <span class="vt">White Noise</span> <span class="vd">11:32 Min.</span></a></li>
+      <li><a href="#simplex-threema"><span class="vk">Kapitel 7</span> <span class="vt">SimpleX und Threema Libre</span> <span class="vd">11:59 Min.</span></a></li>
+      <li><a href="#eigentum"><span class="vk">Kapitel 10</span> <span class="vt">Anonym besitzen</span> <span class="vd">10:18 Min.</span></a></li>
+      <li><a href="#datenbanken"><span class="vk">Kapitel 11</span> <span class="vt">Lösch dich aus den Datenbanken</span> <span class="vd">10:00 Min.</span></a></li>
+      <li><a href="#eigene-ki"><span class="vk">Kapitel 12</span> <span class="vt">Lokale KI statt ChatGPT</span> <span class="vd">4:58 Min.</span></a></li>
+      <li><a href="#self-custody"><span class="vk">Kapitel 13</span> <span class="vt">Self Custody</span> <span class="vd">5:53 Min.</span></a></li>
+      <li><a href="#vererben"><span class="vk">Kapitel 13</span> <span class="vt">Bitcoin vererben</span> <span class="vd">14:05 Min.</span></a></li>
+      <li><a href="#ohne-kyc"><span class="vk">Kapitel 15</span> <span class="vt">Bitcoin ohne KYC</span> <span class="vd">10:22 Min.</span></a></li>
+      <li><a href="#kettenanalyse"><span class="vk">Kapitel 15</span> <span class="vt">Kettenanalyse und CoinJoin</span> <span class="vd">9:47 Min.</span></a></li>
+      <li><a href="#node"><span class="vk">Kapitel 16</span> <span class="vt">Eigener Node</span> <span class="vd">18:19 Min.</span></a></li>
+      <li><a href="#digitale-id"><span class="vk">Kapitel 17</span> <span class="vt">Digitale ID</span> <span class="vd">15:30 Min.</span></a></li>
+      <li><a href="#passwoerter"><span class="vk">Kapitel 18</span> <span class="vt">Passwörter und 2FA</span> <span class="vd">14:54 Min.</span></a></li>
+    </ol>
+
+    <section class="vid" id="architektur-der-macht">
+      <p class="vkap">Kapitel 1: Die Architektur der Kontrolle</p>
+      <h2>Die Architektur der Macht: Warum Kontinuität keine Verschwörung braucht</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="pR077JUbiD4" data-title="Die Architektur der Macht: Warum Kontinuität keine Verschwörung braucht">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=pR077JUbiD4" target="_blank" rel="noopener" aria-label="Video abspielen: Die Architektur der Macht: Warum Kontinuität keine Verschwörung braucht (lädt YouTube)"><img src="/video-vorschau/pR077JUbiD4.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>John J. McCloy war Wall-Street-Anwalt, US-Hochkommissar für Deutschland, Präsident der Weltbank und Mitglied der Warren-Kommission. Das Video legt die belegten Stationen nebeneinander und überlässt dir den Schluss. <span class="vd">12:37 Min.</span></p>
+      <p class="vlinks"><span><a href="https://www.youtube.com/watch?v=pR077JUbiD4" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+
+    <section class="vid" id="cypherpunks">
+      <p class="vkap">Kapitel 1: Die Architektur der Kontrolle</p>
+      <h2>Cypherpunks: Wie ein paar Sturköpfe unser Recht auf Verschlüsselung erkämpft haben</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="21GdUHih97Y" data-title="Cypherpunks: Wie ein paar Sturköpfe unser Recht auf Verschlüsselung erkämpft haben">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=21GdUHih97Y" target="_blank" rel="noopener" aria-label="Video abspielen: Cypherpunks: Wie ein paar Sturköpfe unser Recht auf Verschlüsselung erkämpft haben (lädt YouTube)"><img src="/video-vorschau/21GdUHih97Y.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Als starke Verschlüsselung in den USA rechtlich wie eine Waffe behandelt wurde: der Clipper-Chip, Phil Zimmermann und PGP, und warum Quellcode als gedrucktes Buch über die Grenze ging. <span class="vd">6:33 Min.</span></p>
+      <p class="vlinks"><span><a href="/cypherpunks-verschluesselung.html">Artikel zum Nachlesen</a></span><span><a href="https://www.youtube.com/watch?v=21GdUHih97Y" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+
+    <section class="vid" id="snowden">
+      <p class="vkap">Kapitel 1: Die Architektur der Kontrolle</p>
+      <h2>Edward Snowden: Verräter oder Held? Die Wahrheit über Überwachung und Freiheit</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="OdimyGz23VM" data-title="Edward Snowden: Verräter oder Held? Die Wahrheit über Überwachung und Freiheit">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=OdimyGz23VM" target="_blank" rel="noopener" aria-label="Video abspielen: Edward Snowden: Verräter oder Held? Die Wahrheit über Überwachung und Freiheit (lädt YouTube)"><img src="/video-vorschau/OdimyGz23VM.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Wer Edward Snowden ist, was seine Dokumente über PRISM und XKeyscore gezeigt haben, was ihm die USA vorwerfen und was er dafür aufgegeben hat. <span class="vd">8:13 Min.</span></p>
+      <p class="vlinks"><span><a href="https://www.youtube.com/watch?v=OdimyGz23VM" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+
+    <section class="vid" id="open-source">
+      <p class="vkap">Kapitel 2: Linux als Fundament</p>
+      <h2>Open Source erklärt: Wie ein kaputter Drucker zu Linux führte</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="ZmBbDDcgaWw" data-title="Open Source erklärt: Wie ein kaputter Drucker zu Linux führte">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=ZmBbDDcgaWw" target="_blank" rel="noopener" aria-label="Video abspielen: Open Source erklärt: Wie ein kaputter Drucker zu Linux führte (lädt YouTube)"><img src="/video-vorschau/ZmBbDDcgaWw.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Vom Papierstau am MIT über GNU und die GPL bis zu Linux. Dazu, was die Hintertür in xz über die vielen Augen verrät und wie du Linux ohne Installation ausprobierst. <span class="vd">12:15 Min.</span></p>
+      <p class="vlinks"><span><a href="https://www.youtube.com/watch?v=ZmBbDDcgaWw" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+
+    <section class="vid" id="grapheneos">
+      <p class="vkap">Kapitel 3: GrapheneOS – Das Smartphone entkoppeln</p>
+      <h2>GrapheneOS erklärt: Was es technisch anders macht als normales Android</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="0EZ9II1jlsA" data-title="GrapheneOS erklärt: Was es technisch anders macht als normales Android">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=0EZ9II1jlsA" target="_blank" rel="noopener" aria-label="Video abspielen: GrapheneOS erklärt: Was es technisch anders macht als normales Android (lädt YouTube)"><img src="/video-vorschau/0EZ9II1jlsA.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Was GrapheneOS weglässt, was es hinzufügt und wie das Handy bei jedem Start die ganze Kette prüft. Dazu die Schalter, mit denen du bestimmst, was eine App sieht. <span class="vd">12:48 Min.</span></p>
+      <p class="vlinks"><span><a href="/grapheneos-sicheres-android.html">Artikel zum Nachlesen</a></span><span><a href="https://www.youtube.com/watch?v=0EZ9II1jlsA" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+
+    <section class="vid" id="mobilfunk">
+      <p class="vkap">Kapitel 7: VoIP &amp; Kommunikation entkoppeln</p>
+      <h2>Handy orten ohne GPS: Was dein Mobilfunknetz über dich weiß</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="p9RIed1rEg0" data-title="Handy orten ohne GPS: Was dein Mobilfunknetz über dich weiß">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=p9RIed1rEg0" target="_blank" rel="noopener" aria-label="Video abspielen: Handy orten ohne GPS: Was dein Mobilfunknetz über dich weiß (lädt YouTube)"><img src="/video-vorschau/p9RIed1rEg0.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Warum das Netz ungefähr weiß, wo dein Handy ist, wie lange Anbieter in Deutschland und der Schweiz das speichern und was 2G-Abschaltung, LTE only und Flugmodus jeweils bringen. Stand Dezember 2026. <span class="vd">12:04 Min.</span></p>
+      <p class="vlinks"><span><a href="https://www.youtube.com/watch?v=p9RIed1rEg0" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+
+    <section class="vid" id="white-noise">
+      <p class="vkap">Kapitel 7: VoIP &amp; Kommunikation entkoppeln</p>
+      <h2>White Noise Messenger erklärt: Chatten ohne Telefonnummer</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="YB_j7L1W7iU" data-title="White Noise Messenger erklärt: Chatten ohne Telefonnummer">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=YB_j7L1W7iU" target="_blank" rel="noopener" aria-label="Video abspielen: White Noise Messenger erklärt: Chatten ohne Telefonnummer (lädt YouTube)"><img src="/video-vorschau/YB_j7L1W7iU.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Verschlüsselt chatten über viele Relays statt einer Zentrale: wie White Noise arbeitet, was die App kann und wo sie noch Grenzen hat. Stand November 2026. <span class="vd">11:32 Min.</span></p>
+      <p class="vlinks"><span><a href="/white-noise-messenger-warum-signal-nicht-reicht-und-nostr-die-zukunft-ist.html">Artikel zum Nachlesen</a></span><span><a href="https://www.youtube.com/watch?v=YB_j7L1W7iU" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+
+    <section class="vid" id="simplex-threema">
+      <p class="vkap">Kapitel 7: VoIP &amp; Kommunikation entkoppeln</p>
+      <h2>SimpleX und Threema Libre: Messenger ohne Google auf GrapheneOS</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="LAXxE0z5tX4" data-title="SimpleX und Threema Libre: Messenger ohne Google auf GrapheneOS">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=LAXxE0z5tX4" target="_blank" rel="noopener" aria-label="Video abspielen: SimpleX und Threema Libre: Messenger ohne Google auf GrapheneOS (lädt YouTube)"><img src="/video-vorschau/LAXxE0z5tX4.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Zwei Messenger ohne Telefonnummer: wie SimpleX ganz ohne Nutzerkennung auskommt, wie du beide ohne Play Store beziehst und wie du Threema Libre mit Bitcoin oder bar bezahlst. <span class="vd">11:59 Min.</span></p>
+      <p class="vlinks"><span><a href="https://www.youtube.com/watch?v=LAXxE0z5tX4" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+
+    <section class="vid" id="eigentum">
+      <p class="vkap">Kapitel 10: Anonymes Eigentum</p>
+      <h2>Anonym besitzen in Deutschland: Haus, Auto und Firma ohne deinen Namen</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="_ZkZwNynGlQ" data-title="Anonym besitzen in Deutschland: Haus, Auto und Firma ohne deinen Namen">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=_ZkZwNynGlQ" target="_blank" rel="noopener" aria-label="Video abspielen: Anonym besitzen in Deutschland: Haus, Auto und Firma ohne deinen Namen (lädt YouTube)"><img src="/video-vorschau/_ZkZwNynGlQ.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Welche Register dein Eigentum zeigen, warum die GbR beim Hauskauf seit 2024 nicht mehr schützt und wie im Grundbuch und im Fahrzeugregister eine GmbH oder UG an die Stelle deines Namens tritt. Im Handelsregister bleiben Geschäftsführer und Gesellschafter für jeden sichtbar. Vor Behörden schützt das nicht. <span class="vd">10:18 Min.</span></p>
+      <p class="vkorr"><strong>Korrektur zu Abschnitt 4 (ab 4:39):</strong> Im Video heißt es, der Geschäftsführer stehe im Transparenzregister nur mit der Geschäftsadresse. Das stimmt nicht. Gilt er als wirtschaftlich Berechtigter, werden auch von ihm Name, Geburtsdatum, Wohnort und Staatsangehörigkeit eingetragen (§ 19 GwG). Straße und Hausnummer gehören nicht dazu.</p>
+      <p class="vlinks"><span><a href="https://www.youtube.com/watch?v=_ZkZwNynGlQ" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+
+    <section class="vid" id="datenbanken">
+      <p class="vkap">Kapitel 11: Data Broker Removal</p>
+      <h2>Lösch dich aus den Datenbanken: deine DSGVO-Rechte gegen Data Broker</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="D635zZSNsh0" data-title="Lösch dich aus den Datenbanken: deine DSGVO-Rechte gegen Data Broker">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=D635zZSNsh0" target="_blank" rel="noopener" aria-label="Video abspielen: Lösch dich aus den Datenbanken: deine DSGVO-Rechte gegen Data Broker (lädt YouTube)"><img src="/video-vorschau/D635zZSNsh0.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Auskunft, Widerspruch und Löschung nach der DSGVO und welche Frist dabei gilt. Dazu, wie du der Weitergabe deiner Meldedaten und der elektronischen Patientenakte widersprichst. <span class="vd">10:00 Min.</span></p>
+      <p class="vkorr"><strong>Nachtrag zu Abschnitt 4 (ab 4:00):</strong> Die Weitergabe von Meldedaten an Adressbuchverlage wurde im Juli 2026 gestrichen. Ein Widerspruch dagegen ist nicht mehr nötig.</p>
+      <p class="vlinks"><span><a href="/werkstatt-band2.html">Musterbriefe zum Ausdrucken</a></span><span><a href="https://www.youtube.com/watch?v=D635zZSNsh0" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+
+    <section class="vid" id="eigene-ki">
+      <p class="vkap">Kapitel 12: Offline-KI und lokale Tools</p>
+      <h2>Warum ich ChatGPT meine Geheimnisse verweigere (und du das auch solltest)</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="IMjm6j68ZIM" data-title="Warum ich ChatGPT meine Geheimnisse verweigere (und du das auch solltest)">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=IMjm6j68ZIM" target="_blank" rel="noopener" aria-label="Video abspielen: Warum ich ChatGPT meine Geheimnisse verweigere (und du das auch solltest) (lädt YouTube)"><img src="/video-vorschau/IMjm6j68ZIM.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Cloud-KI für den Alltag, ein lokales Modell für alles Private: warum die Trennung sinnvoll ist und was eine eigene KI mit Ollama und Open WebUI auf deinem Rechner kann. <span class="vd">4:58 Min.</span></p>
+      <p class="vlinks"><span><a href="/local-ai.html">Artikel zum Nachlesen</a></span><span><a href="https://www.youtube.com/watch?v=IMjm6j68ZIM" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+
+    <section class="vid" id="self-custody">
+      <p class="vkap">Kapitel 13: Dead Man's Switch und Disaster Prep</p>
+      <h2>Self Custody: Warum Bitcoin ohne eigene Schlüssel seinen Sinn verliert</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="40IzW612FN4" data-title="Self Custody: Warum Bitcoin ohne eigene Schlüssel seinen Sinn verliert">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=40IzW612FN4" target="_blank" rel="noopener" aria-label="Video abspielen: Self Custody: Warum Bitcoin ohne eigene Schlüssel seinen Sinn verliert (lädt YouTube)"><img src="/video-vorschau/40IzW612FN4.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Warum du bei Bitcoin auf einer Börse darauf angewiesen bist, dass sie auszahlt, und wie du deine Coins in die eigene Verwahrung holst: Hardware-Wallet direkt vom Hersteller, kleiner Testbetrag, Wiederherstellung üben. <span class="vd">5:53 Min.</span></p>
+      <p class="vlinks"><span><a href="/self-custody.html">Artikel zum Nachlesen</a></span><span><a href="https://www.youtube.com/watch?v=40IzW612FN4" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+
+    <section class="vid" id="vererben">
+      <p class="vkap">Kapitel 13: Dead Man's Switch und Disaster Prep</p>
+      <h2>Bitcoin vererben ohne Anwalt: So gehen deine Coins nicht verloren</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="uQl99Xyqxx4" data-title="Bitcoin vererben ohne Anwalt: So gehen deine Coins nicht verloren">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=uQl99Xyqxx4" target="_blank" rel="noopener" aria-label="Video abspielen: Bitcoin vererben ohne Anwalt: So gehen deine Coins nicht verloren (lädt YouTube)"><img src="/video-vorschau/uQl99Xyqxx4.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Warum der Seed nicht ins Testament gehört, wie ein Totmannschalter aus Zeitschlössern funktioniert und was in das Paket für deine Erben gehört. Beim Testament selbst hilft weiterhin ein Anwalt oder Notar. <span class="vd">14:05 Min.</span></p>
+      <p class="vkorr"><strong>Korrektur zu Abschnitt 3 (ab 5:34):</strong> Im Video heißt es, jede Transaktion setze den Timer zurück und eine im Jahr genüge. Das stimmt so nicht. Der Timer läuft für jeden Coin einzeln, und eine Transaktion setzt nur die Timer der Coins zurück, die sie bewegt. Der jährliche Refresh muss deshalb alle Coins bewegen. Das Diagramm im Video zeigt denselben Fehler.</p>
+      <p class="vlinks"><span><a href="/Liana-Wallet.html">Artikel zum Nachlesen</a></span><span><a href="https://www.youtube.com/watch?v=uQl99Xyqxx4" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+
+    <section class="vid" id="ohne-kyc">
+      <p class="vkap">Kapitel 15: Bitcoin-Privatsphäre – CoinJoin und die Rückkehr zum Bargeld</p>
+      <h2>Bitcoin ohne KYC kaufen: Was die Börse über dich speichert und P2P nicht</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="BlZaB7bhQ4A" data-title="Bitcoin ohne KYC kaufen: Was die Börse über dich speichert und P2P nicht">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=BlZaB7bhQ4A" target="_blank" rel="noopener" aria-label="Video abspielen: Bitcoin ohne KYC kaufen: Was die Börse über dich speichert und P2P nicht (lädt YouTube)"><img src="/video-vorschau/BlZaB7bhQ4A.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Welcher Datensatz beim Kauf mit Ausweis entsteht, wie der Kauf von Mensch zu Mensch abgesichert wird und was er kostet. Dazu, warum du Coins mit und ohne Ausweis strikt trennst. <span class="vd">10:22 Min.</span></p>
+      <p class="vkorr"><strong>Nachtrag:</strong> Im Video fehlt ein Vorfall vom Mai 2026. Ein Angreifer nutzte eine Lücke im Handelsprotokoll von Bisq 1 aus und erbeutete rund 11,6 BTC bei Trades gegen andere Kryptowährungen. Fiat-Trades und Bisq Easy waren nicht betroffen. Nutze immer die aktuelle Version und lass in der Bisq-Wallet nur liegen, was du für laufende Trades brauchst. Und bei einer Überweisung sieht dein Handelspartner deine Bankverbindung.</p>
+      <p class="vlinks"><span><a href="/bisq-bitcoin-ohne-kyc.html">Artikel zum Nachlesen</a></span><span><a href="https://www.youtube.com/watch?v=BlZaB7bhQ4A" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+
+    <section class="vid" id="kettenanalyse">
+      <p class="vkap">Kapitel 15: Bitcoin-Privatsphäre – CoinJoin und die Rückkehr zum Bargeld</p>
+      <h2>Bitcoin ist nicht anonym: So liest die Kettenanalyse deine Zahlungen</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="-tmRdCg8yKQ" data-title="Bitcoin ist nicht anonym: So liest die Kettenanalyse deine Zahlungen">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=-tmRdCg8yKQ" target="_blank" rel="noopener" aria-label="Video abspielen: Bitcoin ist nicht anonym: So liest die Kettenanalyse deine Zahlungen (lädt YouTube)"><img src="/video-vorschau/-tmRdCg8yKQ.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Wie Analysefirmen Zahlungen über gemeinsame Eingänge und Wechselgeld zuordnen, was Coin Control bringt und was ein CoinJoin kann und was nicht. Die Kehrseite des Mischens steht in Kapitel 15 des Buches. <span class="vd">9:47 Min.</span></p>
+      <p class="vlinks"><span><a href="/coinjoin-fungibilitaet.html">Artikel zum Nachlesen</a></span><span><a href="https://www.youtube.com/watch?v=-tmRdCg8yKQ" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+
+    <section class="vid" id="node">
+      <p class="vkap">Kapitel 16: Monero – Privatsphäre als Voreinstellung</p>
+      <h2>Warum jeder Bitcoiner einen eigenen Node betreiben sollte</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="SeTxEhk7EPQ" data-title="Warum jeder Bitcoiner einen eigenen Node betreiben sollte">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=SeTxEhk7EPQ" target="_blank" rel="noopener" aria-label="Video abspielen: Warum jeder Bitcoiner einen eigenen Node betreiben sollte (lädt YouTube)"><img src="/video-vorschau/SeTxEhk7EPQ.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Gründe für den eigenen Node, von der Privatsphäre bis zur Prüfung der Regeln, dazu Hardware und Software. Das Prinzip gilt für Monero genauso. Zahlen und Preise im Video: Stand Februar 2026. <span class="vd">18:19 Min.</span></p>
+      <p class="vlinks"><span><a href="/bitcoin-full-node.html">Artikel zum Nachlesen</a></span><span><a href="https://www.youtube.com/watch?v=SeTxEhk7EPQ" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+
+    <section class="vid" id="digitale-id">
+      <p class="vkap">Kapitel 17: Der Ausweis fürs Internet – EU-Altersverifikation</p>
+      <h2>Warum digitale ID gefährlich ist</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="9_evjSovQCI" data-title="Warum digitale ID gefährlich ist">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=9_evjSovQCI" target="_blank" rel="noopener" aria-label="Video abspielen: Warum digitale ID gefährlich ist (lädt YouTube)"><img src="/video-vorschau/9_evjSovQCI.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Was an der EU-Altersprüfung datensparsam gebaut ist, warum davor dein Gerät geprüft wird und was das für GrapheneOS und Linux bedeutet. Aufgenommen im Juli 2026. <span class="vd">15:30 Min.</span></p>
+      <p class="vkorr"><strong>Genauer zu den Abschnitten 4 bis 6 (ab 4:54) und zum Fazit:</strong> Das Video stellt Googles Prüfung Play Integrity an mehreren Stellen als festen Teil der EU-App dar. Fest vorgeschrieben ist sie nicht. Welche Prüfung eine nationale App verlangt, entscheidet ihr Anbieter. Verlangt er Play Integrity, sperrt er GrapheneOS und andere freie Android-Systeme aus. Stand Dezember 2026.</p>
+      <p class="vkorr"><strong>Zu Abschnitt 7 (ab 9:56):</strong> Die Freischaltung am Schalter erspart nur den Ausweis-Scan, nicht die Prüfung von App und Gerät.</p>
+      <p class="vlinks"><span><a href="/eu-digital-id-bitcoin-grapheneos.html">Artikel zum Nachlesen</a></span><span><a href="https://www.youtube.com/watch?v=9_evjSovQCI" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+
+    <section class="vid" id="passwoerter">
+      <p class="vkap">Kapitel 18: Goldene Regeln – Sicherheitshygiene im Alltag</p>
+      <h2>Passwörter und 2FA: Wie ich mich selbst ausgesperrt habe</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="qYBMqE78c2M" data-title="Passwörter und 2FA: Wie ich mich selbst ausgesperrt habe">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=qYBMqE78c2M" target="_blank" rel="noopener" aria-label="Video abspielen: Passwörter und 2FA: Wie ich mich selbst ausgesperrt habe (lädt YouTube)"><img src="/video-vorschau/qYBMqE78c2M.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
+      </div>
+      </div>
+      <p>Warum Länge mehr zählt als Sonderzeichen, welcher zweite Faktor gegen Phishing schützt und warum Passwort und Code bei wichtigen Konten nicht in denselben Tresor gehören. <span class="vd">14:54 Min.</span></p>
+      <p class="vlinks"><span><a href="https://www.youtube.com/watch?v=qYBMqE78c2M" target="_blank" rel="noopener">Direkt auf YouTube</a></span><span><a href="#liste">Zur Liste</a></span></p>
+    </section>
+    <!-- VIDEOS-ENDE -->
+
+    <div class="buch">
+      <img src="/souveraenitaet-handbuch-cover.jpg" alt="Cover von „Digitale Souveränität: Das vollständige System“" width="84" height="110" loading="lazy">
+      <div>
+        <p>Das Buch dazu: <em>Digitale Souveränität: Das vollständige System</em>, Band 2 der Reihe. Bei Amazon oder direkt und DRM-frei, beides auf der <a href="/buecher.html#band2">Bücherseite</a>.</p>
+        <p>Auch zum Buch: <a href="/werkstatt-band2.html">Werkstatt-Blätter zum Ausdrucken</a> und <a href="/quiz-band2.html">das Quiz</a>.</p>
+      </div>
+    </div>
+
+  </article>
+
+  <div class="back-links">
+    <a href="/blog.html" style="font-size:1.1em;"><svg class="ai-i ai-i-links" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Zurück zur Blog-Übersicht</a>
+    <a href="/index.html" style="font-size:1.1em;"><svg class="ai-i ai-i-links" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Zurück zur Zentrale</a>
+  </div>
+
+  <hr style="border-color:#222; margin:3em 0;">
+
+  <div style="margin-top:40px; margin-bottom:40px; text-align:center;">
+    <h3 style="margin-bottom:15px;">
+      <svg style="width:0.7em;height:1em;vertical-align:-0.15em;filter:drop-shadow(0 0 3px #00ffcc88);" viewBox="0 0 24 36" xmlns="http://www.w3.org/2000/svg" aria-label="Energie" role="img"><polygon points="14,2 4,20 12,20 10,34 20,16 12,16" fill="#00ffcc" opacity="0.9" stroke="#00ffcc" stroke-width="0.5" stroke-linejoin="round"/></svg> Energie aufladen
+      <span style="font-size:0.6em; color:#888; font-weight:normal; vertical-align:middle;">(Spenden)</span>
+    </h3>
+    <a href="/spenden.html" class="tank-knopf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5.500A2.500 2.500 0 0 1 6.500 3H11.500A2.500 2.500 0 0 1 14 5.500V21M2.500 21H15.500M7 6.500H11V10.500H7Z"/><path d="M14 12.500H15.500A2 2 0 0 1 17.500 14.500V17A1.900 1.900 0 0 0 21.300 17V9L18 5.700M21.300 9.500H19.500A1.500 1.500 0 0 1 18 8V5.700"/></svg><span>Treibstoff für das Mutterschiff senden</span></a>
+  </div>
+
+  <footer>
+    <p><strong>Haftungsausschluss:</strong><br><br>
+      Dieser Artikel stellt keine Finanz-, Steuer- oder Rechtsberatung dar.<br>
+      Ich teile hier meine persönliche Alien-Meinung – unabhängig, rebellisch und frei.<br>
+      Investieren ist mit Risiken verbunden. Denke selbst, vertraue niemandem und handle auf eigene Verantwortung.
+    </p>
+    <p class="impressum-link" style="font-size:0.8em; margin-top:10px;"><a href="https://www.mein.online-impressum.de/alien-investor/" target="_blank" rel="noopener" style="color:#555; text-decoration:none;">Impressum</a> · <a href="/datenschutz.html" class="datenschutz-link" style="color:#555; text-decoration:none;">Datenschutz</a> · <a href="/lizenzen.html" class="lizenzen-link" style="color:#555; text-decoration:none;">Lizenzen</a></p>
+  </footer>
+
+  <script src="/lang-switcher.js"></script>
+  <script src="/yt-zwei-klick.js" defer></script>
+</body>
+</html>
