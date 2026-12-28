@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <title>Digital Sovereignty: Why You Need Your Own On-Board AI | Alien Investor</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Not your hardware, not your intelligence. Why cloud AI is watching you — and how to build your own censorship-free cockpit with Ollama and Open WebUI.">
+  <meta name="description" content="Not your hardware, not your intelligence. What cloud AI does with your texts and how to set up your own on-board AI for everything private with Ollama and Open WebUI.">
   <link rel="canonical" href="/en/local-ai.html">
   <link rel="alternate" hreflang="de" href="/local-ai.html">
   <link rel="alternate" hreflang="en" href="/en/local-ai.html">
@@ -36,6 +36,13 @@
     .top-nav { padding: 10px 0; font-size: 0.9em; }
     .back-links { margin-top: 40px; text-align: center; display: flex; flex-direction: column; gap: 10px; }
     footer { margin-top: 60px; padding: 20px; font-size: 0.85em; color: #666; border-top: 1px solid #222; text-align: center; }
+    .hinweis { border-left: 3px solid #ffaa00; background: #050505; padding: 0.6em 1em; color: #ddd; font-size: 0.95em; }
+    pre { background: #080808; border: 1px solid #1a3a33; border-left: 3px solid #00ffcc; border-radius: 6px; padding: 0.9em 1.1em; overflow-x: auto; font-size: 0.9em; line-height: 1.5; margin: 0.9em 0; }
+    pre code { background: none; padding: 0; overflow-wrap: normal; }
+    code { overflow-wrap: anywhere; }
+    .schritte > li { margin-bottom: 1.3em; }
+    .warnbox { border: 1px solid #ffaa00; background: #0a0700; padding: 0.4em 1.5em 0.8em; border-radius: 8px; margin: 2em 0; }
+    .warnbox h3 { color: #ffaa00; }
   </style>
   <link rel="stylesheet" href="/yt-zwei-klick.css">
   <link rel="stylesheet" href="/tank-knopf.css?v=5a7d9687">
@@ -43,124 +50,201 @@
 <body>
   <div class="top-nav"><a href="/en/index.html"><svg class="ai-i ai-i-links" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Back to HQ</a></div>
 
-  <h1>Digital Sovereignty: Why You Need Your Own On-Board AI (And How to Build It)</h1>
-  <p class="byline"><em>by Alien Investor</em></p>
+  <h1>Digital Sovereignty: Why You Need Your Own <span style="white-space:nowrap">On-Board AI</span> (And How to Build It)</h1>
+  <p class="byline"><em>by Alien Investor · revised in December 2026</em></p>
 
   <article id="content">
     <p>
-      <strong>"Not your keys, not your coins."</strong>
-      Every Bitcoiner has internalized this. We know that money sitting on an exchange doesn't belong to us. We know it can be frozen, censored, or confiscated. We don't trust middlemen — we trust math and our own hardware.
+      <strong>“Not your keys, not your coins.”</strong>
+      Every Bitcoiner has internalized this. Bitcoin on an exchange is a promise. The exchange can halt withdrawals or freeze your account. That is why we hold our keys ourselves.
     </p>
     <p>
-      But what about your thoughts? What about your source of information?
+      Your thoughts are in a similar position. Whatever you type into ChatGPT, Gemini or Copilot ends up on someone else's computers.
     </p>
     <p>
-      Anyone using ChatGPT, Gemini, or Copilot today is making the same mistake as someone leaving their Bitcoin on a centralized exchange. You're using an intelligence that doesn't belong to you. You're getting answers that are filtered, politically colored, and surveilled.
-    </p>
-    <p>
-      It's time for the next step in sovereignty. It's time for your own local on-board AI.
+      I use cloud AI anyway. For a recipe or a question about a public topic, it is strong. It does not get my secrets. You do not have to give anything up, just keep things apart: public things may go to the cloud, private things stay on your own computer. For that, you need your own on-board AI.
     </p>
 
     <div class="video-wrapper">
       <div class="video-container">
-        <div class="yt2" data-yt="IMjm6j68ZIM" data-title="Why I Refuse to Share My Secrets with ChatGPT (in German)">
-          <a class="yt2-start" href="https://www.youtube.com/watch?v=IMjm6j68ZIM" target="_blank" rel="noopener" aria-label="Play video: Why I Refuse to Share My Secrets with ChatGPT (in German) (loads YouTube)"><img src="/video-vorschau/IMjm6j68ZIM.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <div class="yt2" data-yt="IMjm6j68ZIM" data-title="Why I Refuse to Give ChatGPT My Secrets (and You Should Too) (in German, English subtitles)" data-params="cc_lang_pref=en&amp;cc_load_policy=1">
+          <a class="yt2-start" href="https://www.youtube.com/watch?v=IMjm6j68ZIM" target="_blank" rel="noopener" aria-label="Play video: Why I Refuse to Give ChatGPT My Secrets (and You Should Too) (in German, English subtitles) (loads YouTube)"><img src="/video-vorschau/IMjm6j68ZIM.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
           <p class="yt2-hinweis">By clicking you agree that YouTube (Google) loads the video, receives your IP address and stores data in your browser. <a href="/en/datenschutz.html#youtube">Privacy</a></p>
         </div>
       </div>
     </div>
     <p style="text-align: center; font-size: 0.9em; color: #bbb; margin-top: -1em;">
-      <em>In this video I explain why I refuse to share my secrets with ChatGPT — and why you should too.</em>
+      <em>In this video I explain why I refuse to give ChatGPT my secrets (and why you should too).</em>
     </p>
+    <p class="hinweis"><strong>Note on the video (January 2026):</strong> What it calls a “Modelfile” is now found in the Open WebUI workspace under “Models”. The steps are <a href="#modding">further down</a>. And the claim that nothing leaves your computer only holds without cloud models and without web search.</p>
 
     <h2>The Problem: Intelligence for Rent</h2>
     <p>
-      When you ask a cloud AI something, you don't get a neutral answer. You get an answer filtered through Silicon Valley's ideological lens.
+      A cloud AI runs on its provider's servers. The provider's rules apply there, not yours.
     </p>
     <ul>
-      <li>Ask about critical aspects of the fiat money system and you'll often get soothing boilerplate.</li>
-      <li>Upload private documents for analysis and you're potentially training the corporations' models.</li>
-      <li>Get too "uncomfortable" and your account can be suspended.</li>
+      <li><strong>Your texts are stored with the provider.</strong> In March 2023, a bug let some ChatGPT users see the titles of other people's chats.</li>
+      <li><strong>They can be used for training.</strong> In a personal ChatGPT account this is on by default, and you have to switch it off yourself.</li>
+      <li><strong>Authorities can request them.</strong> U.S. providers must hand over data in response to a lawful order, even if the server is in Europe (CLOUD Act).</li>
+      <li><strong>You do not control your access.</strong> The provider can suspend your account or retire a model you have been working with.</li>
     </ul>
     <p>
-      For anyone who values freedom and personal responsibility, that's unacceptable.
-      The solution: <strong>"Not your hardware, not your intelligence."</strong>
+      For anything private, that means: <strong>“Not your hardware, not your intelligence.”</strong> The <a href="/en/ki-check-online.html">AI Check</a> shows where you stand, with 35 questions, in your browser and without sign-up.
     </p>
 
     <h2>The Solution: Your Own Cockpit</h2>
     <p>
-      The good news is: we're living through a technological tipping point. Capable AI models (like Meta's Llama 3 or Mistral from France) have become so efficient that they no longer require a data center.
+      Useful AI models now run on a gaming PC. As of December 2026, two are a good start, also for languages other than English: <strong>Gemma 4</strong> with 12 billion parameters from Google and <strong>Ministral 3</strong> with 14 billion from Mistral in France. Both have open weights: you may download them and run them yourself. What they were trained on is disclosed only in rough terms at best. The selection changes almost monthly, so feel free to try both.
     </p>
     <p>
-      They run on your gaming PC. They run on your TUXEDO laptop. All you need is a reasonably modern graphics card (GPU).
+      What matters most is the memory of your graphics card, the VRAM. As a rule of thumb:
+    </p>
+    <ul>
+      <li><strong>8 billion parameters:</strong> about 6 to 8&nbsp;GB</li>
+      <li><strong>12 to 14 billion:</strong> from about 10&nbsp;GB, better 12&nbsp;GB</li>
+      <li><strong>24 billion:</strong> at least 16&nbsp;GB, better more</li>
+    </ul>
+    <p>
+      If the card is too small, part of the work runs in regular memory and the answer takes longer. It also works without any graphics card, but then you need patience. On Macs with an Apple chip, processor and graphics share one pool of memory, and that is the one that counts.
     </p>
 
     <h3>1. The Engine: Ollama</h3>
     <p>
-      Think of <strong>Ollama</strong> as the engine block. It's open-source software that runs in the background and powers the "brains" (the AI models). With a single command you download gigabytes of intelligence to your hard drive. From that moment, the model belongs to you. No one can take it away, no one can pull the plug. One caveat: Ollama now also offers cloud models that run on Ollama's servers and require you to sign in. If you want to be sure everything stays local, switch these cloud features off (environment variable <code>OLLAMA_NO_CLOUD=1</code>, then restart Ollama).
+      <strong>Ollama</strong> runs in the background, downloads the models and runs them. The program is open source. A downloaded model is a file on your drive, and nobody can switch it off remotely.
     </p>
 
     <h3>2. The Cockpit: Open WebUI</h3>
     <p>
-      Many people shy away from Linux or local applications because they fear the command line. That's where <strong>Open WebUI</strong> comes in.
-      It's your graphical interface — it looks almost identical to ChatGPT.
-    </p>
-    <ul>
-      <li>You get a clean chat window.</li>
-      <li>You get a history of your conversations.</li>
-      <li>You get sliders for settings.</li>
-    </ul>
-    <p>
-      The difference? Everything runs locally on your machine. Your browser doesn't connect to a server in California — it connects to your own computer (<code>localhost</code>).
+      <strong>Open WebUI</strong> is the interface for it: a chat window in your browser, much like the one you know from ChatGPT, with history and settings. The server behind it is not in California, it runs on your own computer (<code>localhost</code>).
     </p>
 
-    <h2><svg style="width:0.85em;height:1.1em;vertical-align:-0.2em;filter:drop-shadow(0 0 4px #00ffcc88);" viewBox="-4 -14 44 51" xmlns="http://www.w3.org/2000/svg" aria-label="Alien" role="img"><line x1="10.32" y1="2.98" x2="0.6" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="0.6" cy="-5.2" r="3" fill="#00ffcc"/><line x1="25.68" y1="2.98" x2="35.4" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="35.4" cy="-5.2" r="3" fill="#00ffcc"/><path fill="url(#ai-head-35a975)" stroke="#00ffcc" stroke-width="0.8" d="M1.64 16.04A16.36 16.04 0 0 1 34.36 16.04C34.36 22.24 23.25 36 18 36C12.75 36 1.64 22.24 1.64 16.04Z"/><path fill="#001a0e" stroke="#00ffcc" stroke-width="0.5" d="M5.41 15.84A6.55 3.52 32 0 0 9.1 22.29A6.55 3.52 32 0 0 16.51 22.78A6.55 3.52 32 0 0 12.83 16.33A6.55 3.52 32 0 0 5.41 15.84ZM19.49 22.78A6.55 3.52 -32 0 0 26.9 22.29A6.55 3.52 -32 0 0 30.59 15.84A6.55 3.52 -32 0 0 23.17 16.33A6.55 3.52 -32 0 0 19.49 22.78Z"/><circle cx="9.49" cy="17.35" r="0.9" fill="#00ffcc"/><circle cx="26.51" cy="17.35" r="0.9" fill="#00ffcc"/></svg> The "Modding": Create Your Ideal Partner</h2>
+    <h2 id="getting-started">How to Get Started</h2>
+    <ol class="schritte">
+      <li>
+        <strong>Install Ollama.</strong> Download it from <a href="https://ollama.com/download" target="_blank" rel="noopener">ollama.com</a>. It runs on Windows, macOS and Linux.
+      </li>
+      <li>
+        <strong>Switch off the cloud, raise the context.</strong> Ollama also offers models that run on Ollama's servers. To be sure everything stays local, switch them off. The context is the model's working memory, measured in tokens, which are pieces of words. On graphics cards with less than 24&nbsp;GB, the default is only about 4,000. That is often not enough for Open WebUI, because it sends the descriptions of its built-in tools along with every question. With 24&nbsp;GB or more, leave the context as it is.
+        <p>On Windows and macOS, open the settings of the Ollama app, switch off “Cloud” and set “Context length” to 16k.</p>
+        <p>On Linux, Ollama runs as a service. Open its settings with <code>sudo systemctl edit ollama.service</code> and enter this in the empty area at the top:</p>
+        <pre><code>[Service]
+Environment="OLLAMA_NO_CLOUD=1"
+Environment="OLLAMA_CONTEXT_LENGTH=16384"</code></pre>
+        Save, close the editor and restart Ollama with <code>sudo systemctl daemon-reload</code>, followed by <code>sudo systemctl restart ollama</code>.
+      </li>
+      <li>
+        <strong>Download a model.</strong> Enter this command in the terminal. The download is around 8&nbsp;GB, and after that you can ask your first question right there:
+        <pre><code>ollama run gemma4:12b</code></pre>
+        The other model is called <code>ministral-3:14b</code>. If your card has only 8&nbsp;GB, use <code>ministral-3:8b</code>.
+      </li>
+      <li>
+        <strong>Start Open WebUI, for your computer only.</strong> One way is the tool <a href="https://docs.astral.sh/uv/getting-started/installation/" target="_blank" rel="noopener">uv</a>. After installing it, open a new terminal. On Linux and macOS:
+        <pre><code>DATA_DIR=~/.open-webui uvx --python 3.12 open-webui@latest serve --host 127.0.0.1</code></pre>
+        On Windows, in PowerShell:
+        <pre><code>$env:DATA_DIR="C:\open-webui\data"; uvx --python 3.12 open-webui@latest serve --host 127.0.0.1</code></pre>
+        The first start downloads several gigabytes and takes a while. Then open <code>http://localhost:8080</code> in your browser. The first account you create there is the administrator account. Keep the terminal open while you use Open WebUI.
+      </li>
+      <li>
+        <strong>Test it.</strong> Leave Open WebUI running, disconnect the computer from the internet and ask a question. If you get an answer, your own machine is doing the work. To start Open WebUI without internet, write <code>uvx --offline</code> instead of <code>uvx</code> in the command.
+      </li>
+    </ol>
     <p>
-      In the cloud (at OpenAI & Co.) you're told how the AI has to behave. Locally, you decide that yourself. We call this "modding" (or technically: system prompting).
+      If you just want to try it out first, <a href="https://jan.ai" target="_blank" rel="noopener">Jan</a> is the easier start: a single program with no account. Choose a downloaded model there, because Jan can also connect to cloud providers. And switch off web search (the globe icon at the input field), which is on by default.
+    </p>
+
+    <div class="warnbox" id="not-exposed">
+      <h3><svg class="ai-i ai-i-warnung" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="#ffaa00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Warning"><path d="M12 3.5 21.5 20H2.5z"/><path d="M12 9.5v4.5M12 17v.1"/></svg> Never Expose Your AI to the Internet</h3>
+      <p>
+        <strong>Ollama does not ask for a password.</strong> By default it can only be reached from your own computer, and it should stay that way. If you set <code>OLLAMA_HOST</code> to <code>0.0.0.0</code>, anyone who can reach the computer over the network can run jobs on it and delete your models. So in the Ollama app, leave “Expose Ollama to the network” off. By January 2026, researchers had found around 175,000 exposed Ollama hosts on the internet.
+      </p>
+      <p>
+        <strong>By default, Open WebUI can be reached from your whole home network.</strong> It requires a login, but your own computer is all you need. In the command above, <code>--host 127.0.0.1</code> takes care of that. With Docker, it is <code>-p 127.0.0.1:3000:8080</code>.
+      </p>
+      <p>
+        <strong>Be careful with Docker instructions.</strong> If Open WebUI runs in a container on Linux, the instructions have Ollama listen on <code>0.0.0.0</code>. That leaves it open to your whole home network. Your firewall then has to block port 11434 for all other devices and let only the Docker network through. Do not set up port forwarding in your router for either program.
+      </p>
+    </div>
+
+    <h2 id="modding"><svg style="width:0.85em;height:1.1em;vertical-align:-0.2em;filter:drop-shadow(0 0 4px #00ffcc88);" viewBox="-4 -14 44 51" xmlns="http://www.w3.org/2000/svg" aria-label="Alien" role="img"><line x1="10.32" y1="2.98" x2="0.6" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="0.6" cy="-5.2" r="3" fill="#00ffcc"/><line x1="25.68" y1="2.98" x2="35.4" y2="-5.2" stroke="#00ffcc" stroke-width="1.5" stroke-linecap="round"/><circle cx="35.4" cy="-5.2" r="3" fill="#00ffcc"/><path fill="url(#ai-head-35a975)" stroke="#00ffcc" stroke-width="0.8" d="M1.64 16.04A16.36 16.04 0 0 1 34.36 16.04C34.36 22.24 23.25 36 18 36C12.75 36 1.64 22.24 1.64 16.04Z"/><path fill="#001a0e" stroke="#00ffcc" stroke-width="0.5" d="M5.41 15.84A6.55 3.52 32 0 0 9.1 22.29A6.55 3.52 32 0 0 16.51 22.78A6.55 3.52 32 0 0 12.83 16.33A6.55 3.52 32 0 0 5.41 15.84ZM19.49 22.78A6.55 3.52 -32 0 0 26.9 22.29A6.55 3.52 -32 0 0 30.59 15.84A6.55 3.52 -32 0 0 23.17 16.33A6.55 3.52 -32 0 0 19.49 22.78Z"/><circle cx="9.49" cy="17.35" r="0.9" fill="#00ffcc"/><circle cx="26.51" cy="17.35" r="0.9" fill="#00ffcc"/></svg> The “Modding”: Your Own Standing Orders</h2>
+    <p>
+      With a cloud AI you can store your own instructions, but the provider's rules rank above them. Locally, you write the standing orders yourself. The technical term is system prompt, and the model receives it before every conversation.
     </p>
     <p>
-      In Open WebUI you can create so-called "Modelfiles" — essentially character profiles you layer on top of the base model. My AI's "standing orders" read:
+      In Open WebUI you create your own model for this: open <strong>Workspace › Models</strong>, click the plus, enter a name, choose the base model and write your instructions in the “System Prompt” field. The base model stays unchanged, your profile just sits on top of it.
+    </p>
+    <p>
+      Two switches in the same window have proven useful for me. “Builtin Tools” is off, because the tool descriptions take up context with every question. “Preload files” is on, so that attached files still reach the model.
+    </p>
+    <p>
+      An earlier version of my AI's standing orders read:
     </p>
     <blockquote>
       <strong>Identity:</strong> You are a strategic analyst.<br>
       <strong>Values:</strong> Bitcoin is the signal, everything else is noise. Be skeptical of government institutions.<br>
-      <strong>Language:</strong> Plain text. No moralizing, no preaching.
+      <strong>Language:</strong> Plain language. No gender-neutral German, no preaching.
     </blockquote>
 
-    <h2>The Ultimate Test</h2>
+    <h2>The Test: Who Is Speaking?</h2>
     <p>
-      Recently I asked my on-board AI what it actually thinks about socialism. Any standard AI would give me a balanced, politically correct essay about "good intentions."
-    </p>
-    <p>
-      Not mine. Its answer came straight to the point:
+      I asked one of my first local models what it thinks of socialism. Its answer, translated from German:
     </p>
     <blockquote>
-      "I favor freedom over central planning. Socialism regularly leads to concentration of power, misaligned incentives, and expropriation risk. I prefer decentralized solutions, property rights, and competition. I scrutinize state structures critically rather than trusting them blindly."
+      “I favor freedom over central planning. Socialism regularly leads to concentration of power, misaligned incentives, and expropriation risk. I prefer decentralized solutions, property rights, and competition. I scrutinize state structures critically rather than trusting them blindly.”
+    </blockquote>
+    <p>
+      I like it, but it proves nothing. What speaks here is mostly my own standing orders. With different ones, the same model can argue the opposite with just as much conviction. So you decide the role and the tone. Whether the content is true is still yours to check.
+    </p>
+    <p>
+      Today I keep the instructions short, because every rule colors every answer. Instead of a role, the model gets a few house rules, for example:
+    </p>
+    <blockquote>
+      Answer clearly and directly, without filler.<br>
+      If you are not sure about something, say so instead of guessing.<br>
+      With documents, stick to the content and name the passage you rely on.
     </blockquote>
 
-    <h2>The Data Vault: Your Digital Second Brain</h2>
+    <h2 id="private-not-neutral">Local Means Private, Not Neutral</h2>
     <p>
-      Since everything runs locally, you could theoretically unplug the internet cable while using it. Your data never leaves your physical space. That's the ultimate privacy.
+      Every model carries what its maker trained into it, including the maker's point of view and limits. That applies to models from the United States and Europe too, not only to those from China. The topics and the degree differ. A model refuses some questions, dodges others or presents only one side. None of that changes when it runs on your computer.
+    </p>
+    <p>
+      There are also “uncensored” models. Their tendency to refuse was deliberately trained away or edited out. Such a model hardly ever says no, even where a no would be right. That does not make it neutral, because its knowledge and point of view still come mostly from the original training. These versions also often come from unknown people and not from the maker.
+    </p>
+    <p>
+      A second opinion works better: on disputed topics, ask another model of different origin. In Open WebUI, click the <strong>Compare</strong> icon in the model picker and select two models. Both answer your question side by side.
     </p>
 
-    <h2>More Than Just Text: A Swiss Army Knife</h2>
+    <h2>The Data Vault: What Stays With You</h2>
     <p>
-      Once you've had a taste, you'll find this environment is nearly infinitely extensible:
+      Contracts, medical reports, tax questions, your diary: this is what local AI is for. Question, document and answer stay on your computer as long as the cloud models are switched off. If you turn on web search in Open WebUI or add a cloud provider there, data leaves your computer again.
     </p>
     <ul>
-      <li><strong>Coding:</strong> The models speak fluent Python, Bash, and HTML.</li>
-      <li><strong>Image generation:</strong> You can connect tools to generate images directly in the chat.</li>
-      <li><strong>The Arena:</strong> Not sure which model is smarter? In "Arena Mode" you pit two AIs against each other.</li>
+      <li><strong>Encrypt your drive.</strong> Open WebUI stores your history there unencrypted.</li>
+      <li><strong>Give long documents room.</strong> If a text does not fit into the context, the model is missing part of it, and you will not always notice. For long texts, raise the value from step 2 to 32k (32768 on Linux). That takes up more memory, far more with Ministral 3 than with Gemma 4. If answers get too slow, go back to 16k.</li>
+      <li><strong>New topic, new chat.</strong> Otherwise the history and attachments go along with every question and take up context.</li>
+      <li><strong>Seed words and passwords do not belong in any AI,</strong> not even your own.</li>
     </ul>
 
-    <h2><svg style="width:1.6em;height:0.8em;vertical-align:-0.1em;filter:drop-shadow(0 0 4px #00ffcc88);" viewBox="0 0 72 36" xmlns="http://www.w3.org/2000/svg" aria-label="UFO" role="img"><path d="M 22 16 A 14 10 0 0 1 50 16 Z" fill="url(#ufo-dome-35a975)" stroke="#00ffcc" stroke-width="0.4" opacity="0.9"/><ellipse cx="36" cy="18" rx="34" ry="5" fill="url(#ufo-body-35a975)" stroke="#00ffcc" stroke-width="0.4"/><ellipse cx="36" cy="20.5" rx="26" ry="2.2" fill="#0c1416"/><ellipse cx="36" cy="22" rx="20" ry="3" fill="#1a2628" stroke="#00ffcc" stroke-width="0.3" opacity="0.8"/><circle cx="20" cy="20.5" r="1.3" fill="#fff"/><circle cx="27" cy="21.2" r="1.3" fill="#fff"/><circle cx="34" cy="21.6" r="1.3" fill="#fff"/><circle cx="41" cy="21.6" r="1.3" fill="#fff"/><circle cx="48" cy="21.2" r="1.3" fill="#fff"/><circle cx="55" cy="20.5" r="1.3" fill="#fff"/></svg> Conclusion: The Starting Shot for Independence</h2>
+    <h2>More Than Just Text</h2>
+    <ul>
+      <li><strong>Coding:</strong> The models help you with Python, Bash and HTML. Read the code before you run it.</li>
+      <li><strong>Your own documents:</strong> Open WebUI can search your files and answer from them. That works well for looking things up. With long files and collections, the model only sees the best-matching passages, so it rarely delivers complete lists. Scanned PDFs without a text layer arrive empty. Attach such a page as an image instead, Gemma 4 and Ministral 3 can read images.</li>
+      <li><strong>Image generation:</strong> With an additional program such as ComfyUI, you create images right in the chat, also locally.</li>
+    </ul>
+
+    <h2>Where the Limits Are</h2>
     <p>
-      This article is just the beginning. I simply want to show you today that an alternative exists — one that makes no compromises on intelligence but demands no compromises on your freedom. Stay critical, stay sovereign.
+      For many everyday tasks, a local model is enough. For hard tasks with many steps, the large cloud models are ahead. And every language model makes things up, locally as well as in the cloud. Check names, numbers and sources, especially on legal, tax and health questions.
+    </p>
+
+    <h2><svg style="width:1.6em;height:0.8em;vertical-align:-0.1em;filter:drop-shadow(0 0 4px #00ffcc88);" viewBox="0 0 72 36" xmlns="http://www.w3.org/2000/svg" aria-label="UFO" role="img"><path d="M 22 16 A 14 10 0 0 1 50 16 Z" fill="url(#ufo-dome-35a975)" stroke="#00ffcc" stroke-width="0.4" opacity="0.9"/><ellipse cx="36" cy="18" rx="34" ry="5" fill="url(#ufo-body-35a975)" stroke="#00ffcc" stroke-width="0.4"/><ellipse cx="36" cy="20.5" rx="26" ry="2.2" fill="#0c1416"/><ellipse cx="36" cy="22" rx="20" ry="3" fill="#1a2628" stroke="#00ffcc" stroke-width="0.3" opacity="0.8"/><circle cx="20" cy="20.5" r="1.3" fill="#fff"/><circle cx="27" cy="21.2" r="1.3" fill="#fff"/><circle cx="34" cy="21.6" r="1.3" fill="#fff"/><circle cx="41" cy="21.6" r="1.3" fill="#fff"/><circle cx="48" cy="21.2" r="1.3" fill="#fff"/><circle cx="55" cy="20.5" r="1.3" fill="#fff"/></svg> Conclusion: Two Tools, One Clear Separation</h2>
+    <p>
+      Your own on-board AI does not replace the large cloud models. It gives you a place for everything that is nobody else's business. Start with one model and ask it a question you would never ask ChatGPT. Stay critical, stay sovereign.
     </p>
 
     <div class="box">
       <h3>Tools for Real Owners</h3>
-      <p style="font-size:0.95em;">Tools I use myself — for Bitcoin self-custody and digital sovereignty:</p>
+      <p style="font-size:0.95em;">Tools I use myself, for Bitcoin self-custody and digital sovereignty:</p>
       <ul>
         <li><svg style="width:0.7em;height:1em;vertical-align:-0.15em;filter:drop-shadow(0 0 3px #00ffcc88);" viewBox="0 0 24 36" xmlns="http://www.w3.org/2000/svg" aria-label="Lightning bolt" role="img"><polygon points="14,2 4,20 12,20 10,34 20,16 12,16" fill="#00ffcc" opacity="0.9" stroke="#00ffcc" stroke-width="0.5" stroke-linejoin="round"/></svg> <strong>21bitcoin:</strong> Bitcoin-only app (use code <strong>ALIENINVESTOR</strong>). <svg style="width:0.8em;height:0.8em;vertical-align:-0.1em;filter:drop-shadow(0 0 3px #00ffcc88);" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10,2 L11.5,8.5 L18,10 L11.5,11.5 L10,18 L8.5,11.5 L2,10 L8.5,8.5 Z" fill="#00ffcc" opacity="0.85"/></svg> <a href="https://alien-investor.org/21bitcoin" target="_blank">https://alien-investor.org/21bitcoin</a><sup class="aff" title="Affiliate link (advertising)">*</sup></li>
         <li><svg class="ai-i ai-i-bitcoin" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em;color:#00ffcc;filter:drop-shadow(0 0 3px #00ffcc88)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h5.5a3.5 3.5 0 0 1 0 7H8zM8 12h6.5a3.5 3.5 0 0 1 0 7H8zM6 5h2M6 19h2M10 2.8V5M13 2.8V5M10 19v2.2M13 19v2.2"/></svg> <strong>BitBox:</strong> Hardware wallet for secure self-custody (use code <strong>ALIENINVESTOR</strong>). <svg style="width:0.8em;height:0.8em;vertical-align:-0.1em;filter:drop-shadow(0 0 3px #00ffcc88);" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10,2 L11.5,8.5 L18,10 L11.5,11.5 L10,18 L8.5,11.5 L2,10 L8.5,8.5 Z" fill="#00ffcc" opacity="0.85"/></svg> <a href="https://alien-investor.org/bitbox" target="_blank">https://alien-investor.org/bitbox</a><sup class="aff" title="Affiliate link (advertising)">*</sup></li>
@@ -177,7 +261,7 @@
   <div class="box" style="border-style: dashed; border-color: #333;">
     <h3>Resources &amp; Sources</h3>
     <p style="font-size:0.95em; color: #ccc;">
-      Based on the documentation of <a href="https://ollama.com" target="_blank">Ollama</a> and <a href="https://openwebui.com" target="_blank">Open WebUI</a>, as well as technical specifications for <a href="https://llama.meta.com" target="_blank">Llama 3</a>.
+      Ollama: <a href="https://docs.ollama.com/faq" target="_blank" rel="noopener">FAQ</a> and <a href="https://docs.ollama.com/context-length" target="_blank" rel="noopener">context length</a>. Open WebUI: <a href="https://docs.openwebui.com/getting-started/quick-start/" target="_blank" rel="noopener">quick start</a> and <a href="https://docs.openwebui.com/getting-started/advanced-topics/hardening" target="_blank" rel="noopener">hardening</a>. Models: <a href="https://ollama.com/library/gemma4" target="_blank" rel="noopener">Gemma 4</a> and <a href="https://ollama.com/library/ministral-3" target="_blank" rel="noopener">Ministral 3</a>. Makers' points of view: <a href="https://www.nature.com/articles/s44387-025-00048-0" target="_blank" rel="noopener">Buyl et al. 2026</a> and <a href="https://arxiv.org/abs/2504.03803" target="_blank" rel="noopener">Noels et al. 2025</a>. Exposed Ollama hosts: <a href="https://www.sentinelone.com/labs/silent-brothers-ollama-hosts-form-anonymous-ai-network-beyond-platform-guardrails/" target="_blank" rel="noopener">SentinelLABS</a>, January 2026. ChatGPT incident: <a href="https://openai.com/index/march-20-chatgpt-outage/" target="_blank" rel="noopener">OpenAI</a>, March 2023. CLOUD Act: <a href="https://www.law.cornell.edu/uscode/text/18/2713" target="_blank" rel="noopener">18 U.S.C. § 2713</a>. “Uncensored” models: <a href="https://arxiv.org/abs/2406.11717" target="_blank" rel="noopener">Arditi et al. 2024</a>. As of December 28, 2026.
     </p>
   </div>
 
