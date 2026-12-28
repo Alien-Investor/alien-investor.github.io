@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var wurzel = document.getElementById('kerstin-suche');
-  if (!wurzel || !window.fetch) return;
+  if (!wurzel || !window.fetch) { if (wurzel) wurzel.parentNode.removeChild(wurzel); return; }
   var EN = document.documentElement.lang === 'en', SPRACHE = EN ? 'en' : 'de', JE_SEITE = 8;
   var T = EN ? {
     feld: 'Search this website', platz: 'Ask Kerstin …', leeren: 'Clear the field', mehr: 'Show more', imText: 'Look also inside the texts',
@@ -24,7 +24,7 @@
     treffer: function (n, z) { return z + ' Treffer, Commander.' + (n > JE_SEITE ? ' Die besten acht zuerst.' : ''); }
   };
   var FUELL = {}, i;
-  ('aber alle als also am an auch auf aus bei bin bis bist da damit dann das dass dein deine deinen deiner dem den denn der des dich die dies diese dieser dir doch dort du durch ein eine einem einen einer eines er es etwas fuer gibt haben hat hier ich ihr im immer in ist ja kann kannst kein keine man mehr mein meine mich mir mit muss nach nicht noch nur ob oder ohne sein sich sie sind so soll ueber um und uns unter vom von vor war warum was wann wenn wer werden wie will wir wird wo zu zum zur a about all also am an and any are as at be been but by can do does for from get has have how i if in into is it its just me more my no not of on or our so that the their them then there these they this to use was we what when where which who why will with you your').split(' ').forEach(function (w) { FUELL[w] = 1; });
+  (EN ? 'a about all also am an and any are as at be been but by can do does for from get has have how i if in into is it its just me more my no not of on or our so that the their them then there these they this to use was we what when where which who why with without you your' : 'aber alle als also am an auch auf aus bei bin bis bist da damit dann das dass dein deine deinen deiner dem den denn der des dich die dies diese dieser dir doch dort du durch ein eine einem einen einer eines er es etwas fuer gibt haben hat hier ich ihr im immer in ist ja kann kannst kein keine man mehr mein meine mich mir mit muss nach nicht noch nur ob oder ohne sein sich sie sind so soll ueber um und uns unter vom von vor war warum was wann wenn wer werden wie will wir wird wo zu zum zur').split(' ').forEach(function (w) { FUELL[w] = 1; });
 
   /* ---------- Aufbau ---------- */
   function neu(tag, klasse, text) {
@@ -114,29 +114,35 @@
 
   /* ---------- Suchen ---------- */
   function falten(s) {
+    if (s.normalize) s = s.normalize('NFC');           /* aus PDFs kopiert steht ü oft als u plus Punkte */
     s = s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
     if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    /* bitcoin's wird bitcoin, don't wird dont, S&P wird sp, P/E wird pe */
+    s = s.replace(/['‘’]s(?![a-z0-9])/g, '').replace(/['‘’]/g, '').replace(/(^|[^a-z0-9])([a-z])[&\/.]([a-z])(?![a-z0-9])/g, '$1$2$3');
     return ' ' + s.replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
   }
-  /* 1 = ganzes Wort, .75 = Wortanfang, .45 = mitten im Wort (erst ab vier Buchstaben, sonst steckt „tor“ in „Investor“) */
-  function guete(text, wort) {
+  /* 1 = ganzes Wort, .75 = Wortanfang, .45 = mitten im Wort (erst ab vier Buchstaben, sonst steckt „tor“ in „Investor“).
+     Einzelne Buchstaben und Zahlen bis 99 zählen nur als ganzes Wort, zwei Buchstaben auch, wenn danach noch ein Wort kommt (P/E ratio) */
+  var NUR_GANZ = /^(.|\d\d)$/;
+  function guete(text, wort, genau) {
     if (text.indexOf(' ' + wort + ' ') >= 0) return 1;
+    if (genau || NUR_GANZ.test(wort)) return 0;
     if (text.indexOf(' ' + wort) >= 0) return .75;
     return wort.length > 3 && text.indexOf(wort) >= 0 ? .45 : 0;
   }
-  function kopfPunkte(s, wort) {
-    var p = Math.max(10 * guete(s.fTitel, wort), 9 * guete(s.fWort, wort), 3 * guete(s.fText, wort), wort.length > 6 && s.eng.indexOf(wort) >= 0 ? 5 : 0), k = 0, wo = -1, n = 0;
+  function kopfPunkte(s, wort, genau) {
+    var p = Math.max(10 * guete(s.fTitel, wort, genau), 9 * guete(s.fWort, wort, genau), 3 * guete(s.fText, wort, genau), wort.length > 6 && s.eng.indexOf(wort) >= 0 ? 5 : 0), k = 0, wo = -1, n = 0;
     s.fKoepfe.forEach(function (t, nr) {
-      var g = guete(t, wort);
+      var g = guete(t, wort, genau);
       if (g) n++;
       if (g > k) { k = g; wo = nr; }
     });
-    return { punkte: Math.max(p, 4 * k) + Math.min(n, 4) * .4, stelle: wo, imTitel: guete(s.fTitel, wort) > 0 };
+    return { punkte: Math.max(p, 4 * k) + Math.min(n, 4) * .4, stelle: wo, imTitel: guete(s.fTitel, wort, genau) > 0 };
   }
-  function textPunkte(wort) {
-    var aus = {};
+  function textPunkte(wort, genau) {
+    var aus = {}, ganz = genau || NUR_GANZ.test(wort);
     woerter.forEach(function (w) {
-      var g = w[0] === wort ? 1 : w[0].indexOf(wort) === 0 ? .75 : wort.length > 3 && w[0].indexOf(wort) > 0 ? .45 : 0, j, nr;
+      var g = w[0] === wort ? 1 : ganz ? 0 : w[0].indexOf(wort) === 0 ? .75 : wort.length > 3 && w[0].indexOf(wort) > 0 ? .45 : 0, j, nr;
       if (!g) return;
       for (j = 0; j < w[1].length; j += 2) { nr = parseInt(w[1].substr(j, 2), 36); aus[nr] = Math.max(aus[nr] || 0, 2 * g); }
       for (j = 0; j < w[2].length; j += 2) { nr = parseInt(w[2].substr(j, 2), 36); aus[nr] = Math.max(aus[nr] || 0, g); }
@@ -144,32 +150,41 @@
     return aus;
   }
   /* „graphene os“ oder „multi sig“: getrennt getippt, auf der Website ein Wort */
-  function verbinden(worte) {
+  function verbinden(worte, auchTexte) {
     var aus = [], n, eins;
+    function bekannt(w) {
+      return kopf.seiten.some(function (s) { return (s.fTitel + s.fWort + s.fKoepfe.join('')).indexOf(' ' + w + ' ') >= 0; }) || !!auchTexte && woerter.some(function (b) { return b[0] === w; });
+    }
     for (n = 0; n < worte.length; n++) {
       eins = worte[n] + (worte[n + 1] || '');
-      if (worte[n + 1] && eins.length > 5 && kopf.seiten.some(function (s) { return (s.fTitel + s.fWort + s.fKoepfe.join('')).indexOf(' ' + eins + ' ') >= 0; })) { aus.push(eins); n++; } else aus.push(worte[n]);
+      if (worte[n + 1] && eins.length > (auchTexte ? 3 : 5) && bekannt(eins)) { aus.push(eins); n++; } else aus.push(worte[n]);
     }
     return aus;
   }
   function zerlegen(frage) {
-    var alle = falten(frage).trim().split(' ').filter(Boolean), ohne = alle.filter(function (w) { return !FUELL[w]; });
+    var alle = falten(frage).trim().replace(/(^| )([a-z]) ([a-z])(?= |$)/g, '$1$2$3').split(' ').filter(Boolean), ohne = alle.filter(function (w) { return !FUELL[w]; });
     return (ohne.length ? ohne : alle).slice(0, 8);
   }
   function suche(worte, mitText) {
-    var phrase = ' ' + worte.join(' ') + ' ', texte = mitText ? worte.map(textPunkte) : null, treffer = [];
+    var phrase = ' ' + worte.join(' ') + ' ', kurz = worte.map(function (w, n) { return w.length < 3 && n < worte.length - 1; });
+    var texte = mitText ? worte.map(function (w, n) { return textPunkte(w, kurz[n]); }) : null, treffer = [];
     kopf.seiten.forEach(function (s) {
       var summe = 0, stelle = -1, nurText = true, alle = worte.every(function (w, n) {
-        var k = kopfPunkte(s, w), t = texte ? texte[n][s.nr] || 0 : 0;
+        var k = kopfPunkte(s, w, kurz[n]), t = texte ? texte[n][s.nr] || 0 : 0;
         if (k.punkte) { nurText = false; if (stelle < 0 && !k.imTitel) stelle = k.stelle; }
         summe += Math.max(k.punkte, t);
         return k.punkte || t;
       });
       if (!alle) return;
-      if (worte.length > 1 && s.fTitel.indexOf(phrase) >= 0) summe += 6;
+      if (worte.length > 1) summe += s.fTitel.indexOf(phrase) >= 0 ? 6 : (s.fWort + '|' + s.fKoepfe.join('|')).indexOf(phrase) >= 0 ? 3 : 0;
       treffer.push({ seite: s, punkte: summe, stelle: stelle, nurText: nurText });
     });
     return treffer.sort(function (a, b) { return b.punkte - a.punkte || a.seite.nr - b.seite.nr; });
+  }
+  /* Mit den Texten. „bip 39“ sucht dabei auch als „bip39“, es gilt, was mehr findet */
+  function tief(worte) {
+    var getrennt = suche(worte, true), eins = verbinden(worte, true), zusammen = eins.length < worte.length ? suche(eins, true) : [];
+    return zusammen.length > getrennt.length ? zusammen : getrennt;
   }
   /* Abstand zweier Wörter (vertauschte Nachbarn zählen als ein Fehler), bricht über max ab */
   function abstand(a, b, max) {
@@ -188,12 +203,13 @@
     }
     return alt[b.length];
   }
-  /* Tippfehler: für jedes unbekannte Wort das nächste bekannte. Wörter aus Titeln gehen vor Wörtern aus den Texten. */
+  /* Tippfehler: für jedes unbekannte Wort das nächste bekannte. Wörter aus Titeln gehen vor Wörtern aus den Texten.
+     Zahlen bleiben, wie sie sind: Wer 2023 sucht, meint nicht 2020. */
   function berichtigen(worte) {
     var kopfWorte = {}, geaendert = false;
     kopf.seiten.forEach(function (s) { (s.fTitel + s.fWort + s.fText + s.fKoepfe.join('')).split(' ').forEach(function (w) { if (w.length > 2) kopfWorte[w] = 1; }); });
     var bekannt = Object.keys(kopfWorte), aus = worte.map(function (w) {
-      if (w.length < 4 || bekannt.some(function (b) { return b.indexOf(w) >= 0; }) || woerter.some(function (b) { return b[0].indexOf(w) >= 0; })) return w;
+      if (w.length < 4 || /^\d+$/.test(w) || bekannt.some(function (b) { return b.indexOf(w) >= 0; }) || woerter.some(function (b) { return b[0].indexOf(w) >= 0; })) return w;
       var max = w.length < 8 ? 1 : 2, best = max + 1, wort = w;
       function pruefe(b) { var d = abstand(w, b, Math.min(max, best)); if (d < best) { best = d; wort = b; } }
       bekannt.forEach(pruefe);
@@ -205,7 +221,8 @@
   }
 
   /* ---------- Anzeigen ---------- */
-  var gezeigt = 0, aktuell = [], uhr = 0, mitTexten = false;
+  var gezeigt = 0, aktuell = [], uhr = 0, warte = 0, mitTexten = false;
+  var gezeigtZu = null, springen = false;      /* zu welcher Eingabe die Liste gehört; Enter gedrückt, bevor sie fertig war */
   function eintrag(t) {
     var li = neu('li'), a = neu('a'), s = t.seite;
     a.href = s.url;
@@ -223,36 +240,45 @@
     mehr.hidden = gezeigt >= aktuell.length;
     return liste.children[ab];
   }
-  function zeigen(treffer, satz, texteAnbieten) {
+  function zeigen(treffer, satz, texteAnbieten, vorlaeufig) {
+    var drin = liste.contains(document.activeElement);
     aktuell = treffer; gezeigt = 0;
     liste.textContent = '';
     weitere();
     liste.hidden = !treffer.length;
     imText.hidden = !texteAnbieten;
     kerstin(satz);
+    if (vorlaeufig) { if (drin) eingabe.focus(); return; }
+    if (springen || drin) (liste.querySelector('a') || eingabe).focus();
+    springen = false; gezeigtZu = eingabe.value;
     if (!treffer.length) reaktion('blinzel', 950);
   }
   function satzZu(n) { return n ? T.treffer(n, T.zahlen[n] || String(n)) : T.nichts; }
-  function leer() { aktuell = []; gezeigt = 0; liste.textContent = ''; liste.hidden = mehr.hidden = imText.hidden = true; kerstin(''); }
+  function leer() { aktuell = []; gezeigt = 0; gezeigtZu = null; springen = false; liste.textContent = ''; liste.hidden = mehr.hidden = imText.hidden = true; kerstin(''); }
   function suchen() {
     var frage = eingabe.value, worte = zerlegen(frage);
-    if (!worte.length || worte.join('').length < 2) { leer(); return; }
+    clearTimeout(warte);
+    if (!worte.length && frage.trim()) { zeigen([], T.nichts, false); return; }      /* nur Zeichen, die in keiner Liste stehen */
+    if (worte.join('').length < 2) { leer(); return; }
     if (!kopf) kerstin(T.laedt);
     function nochAktuell() { return eingabe.value === frage; }
     ladeKopf().then(function () {
       if (!nochAktuell()) return;
       worte = verbinden(worte);
-      var treffer = suche(worte, mitTexten && woerter);
-      if (woerter && treffer.length < 3) treffer = suche(worte, true);
-      else if (treffer.length >= 3) { zeigen(treffer, satzZu(treffer.length), !(mitTexten && woerter)); return; }
+      var ganz = mitTexten && woerter, treffer = ganz ? tief(worte) : suche(worte);
+      if (treffer.length >= 3) { zeigen(treffer, satzZu(treffer.length), !ganz); return; }
+      /* Dauert die zweite Liste, stehen solange die Treffer aus der ersten da, nicht die der vorigen Eingabe */
+      if (!woerter) warte = setTimeout(function () { if (nochAktuell()) zeigen(treffer, T.laedt, false, true); }, 150);
       return ladeWoerter().then(function () {
+        clearTimeout(warte);
         if (!nochAktuell()) return;
-        treffer = suche(worte, true);
+        treffer = tief(worte);
         var besser = treffer.length ? null : berichtigen(worte), aehnlich = besser ? suche(besser, true) : [];
         if (!treffer.length && !aehnlich.length && worte.length === 2 && (besser = berichtigen([worte.join('')]))) aehnlich = suche(besser, true);
         if (aehnlich.length) zeigen(aehnlich, T.aehnlich, false);
         else zeigen(treffer, satzZu(treffer.length), false);
       }, function (e) {
+        clearTimeout(warte);
         /* Wortliste fehlt: lieber die wenigen Treffer aus der ersten Liste als gar keine */
         if (!treffer.length) throw e;
         if (nochAktuell()) zeigen(treffer, satzZu(treffer.length), false);
@@ -276,7 +302,7 @@
     if (!miu || wachBis || ruhig) return;
     wachBis = Date.now() + 2600;
     klasse('wach', true);
-    if (!szene) setTimeout(function () { klasse('verschuettet', true); klasse('wach', false); }, 2600);
+    setTimeout(function () { klasse('verschuettet', true); klasse('wach', false); }, 2600);
   }
   /* Die Pfote tappt nach dem Cursor, solange er unter Miu liegt: Textbreite bis zum Cursor in Pixelkästchen zu je 3 px */
   function tappen() {
@@ -292,26 +318,28 @@
   eingabe.addEventListener('input', function () {
     var da = !!eingabe.value;
     leeren.hidden = !da; lupe.hidden = da;
-    mitTexten = false;
-    clearTimeout(uhr);
+    mitTexten = springen = false;
+    clearTimeout(uhr); clearTimeout(warte);
     if (!da) { leer(); return; }
     if (wachBis) { reaktion('zuck', 360); tappen(); } else aufwachen();
     ladeKopf().catch(function () {});
     uhr = setTimeout(suchen, 220);
   });
-  function leermachen() { eingabe.value = ''; leeren.hidden = true; lupe.hidden = false; clearTimeout(uhr); leer(); eingabe.focus(); }
+  function leermachen() { eingabe.value = ''; leeren.hidden = true; lupe.hidden = false; clearTimeout(uhr); clearTimeout(warte); leer(); eingabe.focus(); }
   leeren.addEventListener('click', leermachen);
   mehr.addEventListener('click', function () { var li = weitere(); if (li) li.firstChild.focus(); });
   imText.addEventListener('click', function () {
-    mitTexten = true;
-    ladeWoerter().then(suchen, function () { kerstin(T.fehler); });
+    mitTexten = true; imText.hidden = true;
+    if (!woerter) kerstin(T.laedt);
+    ladeWoerter().then(suchen, function () { imText.hidden = false; kerstin(T.fehler); });
     eingabe.focus();
   });
   wurzel.addEventListener('keydown', function (e) {
-    var links = liste.querySelectorAll('a'), nr = Array.prototype.indexOf.call(links, document.activeElement);
+    var links = liste.querySelectorAll('a'), nr = Array.prototype.indexOf.call(links, document.activeElement), los = document.activeElement === eingabe && (e.key === 'Enter' || e.key === 'ArrowDown');
     if (e.key === 'Escape' && eingabe.value) { e.preventDefault(); leermachen(); }
-    else if (e.key === 'ArrowDown' && (nr >= 0 || document.activeElement === eingabe) && links[nr + 1]) { e.preventDefault(); links[nr + 1].focus(); }
+    else if (los && eingabe.value && gezeigtZu !== eingabe.value) { e.preventDefault(); springen = true; clearTimeout(uhr); suchen(); }
+    else if (los && links[0]) { e.preventDefault(); links[0].focus(); }
+    else if (e.key === 'ArrowDown' && nr >= 0 && links[nr + 1]) { e.preventDefault(); links[nr + 1].focus(); }
     else if (e.key === 'ArrowUp' && nr >= 0) { e.preventDefault(); (nr ? links[nr - 1] : eingabe).focus(); }
-    else if (e.key === 'Enter' && document.activeElement === eingabe && links[0]) { e.preventDefault(); links[0].focus(); }
   });
 })();
