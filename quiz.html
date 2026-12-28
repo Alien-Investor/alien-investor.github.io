@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- CSP: kein Netz, kein fremder Code. Stil und Skript nur per Hash (build_quiz.py), Schriften vom eigenen Server. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self' 'sha256-ej0fyeS60DsniV82FyzFaaaA13tjrMB9hUb0ykpfsk4='; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self' 'sha256-1ktIKkkuY1OuCOyzJXNq00xQeEnRxrrwx/2VKvSuG34='; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Quiz zu den Büchern | Alien Investor</title>
 <meta name="description" content="Zu jedem Band der Reihe ein Quiz: Fragen mit Erklärung und Fundstelle im Buch. Kostenlos, ohne Anmeldung, die Seiten speichern nichts.">
@@ -107,6 +107,9 @@ a:hover{text-shadow:0 0 8px var(--neon-mid);}
 
 /* ===== Startseite: Runden ===== */
 .rounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 14px;}
+/* Ab vier Runden: höchstens zwei Spalten, „Alles“ darunter in voller Breite */
+.rounds.viele{grid-template-columns:repeat(auto-fit,minmax(max(210px,40%),1fr));}
+.rounds.viele .alle{grid-column:1/-1;}
 .round{display:flex;flex-direction:column;}
 .round .count{font-family:'Orbitron',sans-serif;font-size:1.6rem;font-weight:900;color:var(--neon);text-shadow:0 0 14px rgba(0,255,204,.5);line-height:1.1;}
 .round .count small{font-size:.7rem;letter-spacing:2px;color:var(--text-mid);font-weight:700;margin-left:6px;text-transform:uppercase;text-shadow:none;}
