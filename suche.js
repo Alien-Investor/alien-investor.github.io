@@ -24,28 +24,32 @@
     treffer: function (n, z) { return z + ' Treffer, Commander.' + (n > JE_SEITE ? ' Die besten acht zuerst.' : ''); }
   };
   /* Aktienseite (data-nur="analysen"): Es zählt nur, was dort in der Liste verlinkt ist. Eine neue Analyse ist damit von selbst dabei. */
-  var NUR = null, GENUG = 3, AKTIE = {};
+  var NUR = null, AKTIE = {};
   if (wurzel.getAttribute('data-nur') === 'analysen') {
-    NUR = {}; GENUG = 1;         /* bei einem Firmennamen reicht der eine Treffer, Erwähnungen in den anderen Texten zeigt der Knopf */
-    Array.prototype.forEach.call(document.querySelectorAll('.article-list a'), function (a) { NUR[a.pathname] = 1; });
+    NUR = {};
+    Array.prototype.forEach.call(document.querySelectorAll('.article-list a'), function (a, n) { NUR[a.pathname] = n + 1; });
     if (EN) {
       T.feld = 'Search the stock analyses'; T.platz = 'Company, ticker or topic …';
       T.ruhe = 'Kerstin searches the analyses. Behind it is no AI. It runs only in your browser.';
       T.nichts = 'I have no analysis about this, Commander. You can suggest one directly below.';
       T.nurErwaehnt = 'I have no own analysis about this, Commander. It is only mentioned here.';
       T.treffer = function (n, z) { return 'I have found ' + z + (n === 1 ? ' analysis' : ' analyses') + ', Commander.' + (n > JE_SEITE ? ' The best eight come first.' : ''); };
+      T.beides = function (z, n, zn) { return 'I have found ' + z + (z === 'one' ? ' analysis' : ' analyses') + ' and ' + zn + (n === 1 ? ' mention' : ' mentions') + ', Commander.'; };
+      T.alle = function (n) { return 'These are all ' + n + ' analyses, Commander.'; };
     } else {
       T.feld = 'Aktienanalysen durchsuchen'; T.platz = 'Firma, Kürzel oder Thema …';
       T.ruhe = 'Kerstin durchsucht die Analysen. Keine KI dahinter. Läuft nur in deinem Browser.';
       T.nichts = 'Dazu habe ich keine Analyse, Commander. Vorschlagen können Sie eine direkt hier drunter.';
       T.nurErwaehnt = 'Eine eigene Analyse habe ich dazu nicht, Commander. Erwähnt wird es nur hier.';
       T.treffer = function (n, z) { return (n === 1 ? 'Eine Analyse' : z + ' Analysen') + ', Commander.' + (n > JE_SEITE ? ' Die besten acht zuerst.' : ''); };
+      T.beides = function (z, n, zn) { return (z === 'Ein' ? 'Eine Analyse' : z + ' Analysen') + ' und ' + (n === 1 ? 'eine Erwähnung' : zn.toLowerCase() + ' Erwähnungen') + ', Commander.'; };
+      T.alle = function (n) { return 'Das sind alle ' + n + ' Analysen, Commander.'; };
     }
   }
   var FUELL = {};
   (EN ? 'a about all also am an and any are as at be been but by can do does for from get has have how i if in into is it its just me more my no not of on or our so that the their them then there these they this to use was we what when where which who why with without you your' : 'aber alle als also am an auch auf aus bei bin bis bist da damit dann das dass dein deine deinen deiner dem den denn der des dich die dies diese dieser dir doch dort du durch ein eine einem einen einer eines er es etwas fuer gibt haben hat hier ich ihr im immer in ist ja kann kannst kein keine man mehr mein meine mich mir mit muss nach nicht noch nur ob oder ohne sein sich sie sind so soll ueber um und uns unter vom von vor war warum was wann wenn wer werden wie will wir wird wo zu zum zur').split(' ').forEach(function (w) { FUELL[w] = 1; });
   /* „Roche Aktie“ meint auf der Aktienseite nur Roche, „Aktien“ allein meint alle */
-  if (NUR) (EN ? 'stock stocks share shares analysis analyses' : 'aktie aktien aktienanalyse aktienanalysen analyse analysen').split(' ').forEach(function (w) { FUELL[w] = AKTIE[w] = 1; });
+  if (NUR) (EN ? 'all stock stocks share shares analysis analyses' : 'alle aktie aktien aktienanalyse aktienanalysen analyse analysen').split(' ').forEach(function (w) { FUELL[w] = AKTIE[w] = 1; });
 
   /* ---------- Aufbau ---------- */
   function neu(tag, klasse, text) {
@@ -110,8 +114,9 @@
   function kopfFertig(d) {
     dabei = null;
     kopf = { stand: d.stand, seiten: d.seiten.map(function (s, n) {
+      var name = NUR ? falten(s[1]) + falten(s[4]) : '', firma = NUR ? falten(s[1].split(/ – |: /)[0]) : '';
       if (NUR && s[5]) s[4] += ' ' + s[5];      /* Land und Branche, stören in der Suche über die ganze Website */
-      return { nr: n, url: s[0], titel: s[1], text: s[2], koepfe: s[3], fTitel: falten(s[1]), fWort: falten(s[4]), fText: falten(s[2]), fKoepfe: s[3].map(falten),
+      return { nr: n, url: s[0], titel: s[1], text: s[2], koepfe: s[3], fTitel: falten(s[1]), fWort: falten(s[4]), fName: name, fFirma: firma, fText: falten(s[2]), fKoepfe: s[3].map(falten),
         eng: (falten(s[1]) + '|' + falten(s[4])).replace(/ /g, '') };
     }).filter(function (s) { return !NUR || NUR[s.url]; }) };
   }
@@ -192,10 +197,10 @@
   }
   function zerlegen(frage) {
     var alle = falten(frage).trim().replace(/(^| )([a-z]) ([a-z])(?= |$)/g, '$1$2$3').split(' ').filter(Boolean), ohne = alle.filter(function (w) { return !FUELL[w]; });
+    if (!ohne.length && alle.some(function (w) { return AKTIE[w]; })) return alle.filter(function (w) { return AKTIE[w]; });
     return (ohne.length ? ohne : alle).slice(0, 8);
   }
   function suche(worte, mitText) {
-    if (worte.every(function (w) { return AKTIE[w]; })) return kopf.seiten.map(function (s) { return { seite: s, punkte: 0, stelle: -1 }; });
     var phrase = ' ' + worte.join(' ') + ' ', kurz = worte.map(function (w, n) { return w.length < 3 && n < worte.length - 1; });
     var texte = mitText ? worte.map(function (w, n) { return textPunkte(w, kurz[n]); }) : null, treffer = [];
     kopf.seiten.forEach(function (s) {
@@ -215,6 +220,28 @@
   function tief(worte) {
     var getrennt = suche(worte, true), eins = verbinden(worte, true), zusammen = eins.length < worte.length ? suche(eins, true) : [];
     return zusammen.length > getrennt.length ? zusammen : getrennt;
+  }
+  /* Aktienseite: Was ist eine Analyse zu „X“, was nur eine Erwähnung? Eine Analyse ist es, wenn alle Wörter im Kopf der Seite stehen (Titel, Suchwörter,
+     Beschreibung, Überschriften) oder eins davon der Name ist („Roche Krebs“, „Krebs Roche“, „Google Cloud“). Land und Branche zählen nicht als Name
+     („Deutsche Bank“ ist nicht Munich Re), Allerweltswörter aus Firmennamen auch nicht („Main Street Capital“ ist nicht Ares Capital).
+     genau = nur ganze Wörter, sonst träfe „Intel“ die „Intelligenz“ */
+  var ALLGEMEIN = {};
+  'capital corp corporation company holding holdings inc international investment group service precious metals'.split(' ').forEach(function (w) { ALLGEMEIN[w] = 1; });
+  function analysen(worte, genau, mitText) {
+    var phrase = ' ' + worte.join(' ') + ' ', texte = mitText ? worte.map(function (w) { return textPunkte(w, genau); }) : null, treffer = [];
+    kopf.seiten.forEach(function (s) {
+      var summe = 0, stelle = -1, imKopf = true, name = false, alle = worte.every(function (w, n) {
+        var g = genau || w.length < 3 && n < worte.length - 1, k = kopfPunkte(s, w, g), t = texte ? texte[n][s.nr] || 0 : 0;
+        if (!k.punkte) imKopf = false; else if (stelle < 0 && !k.imTitel) stelle = k.stelle;
+        if (w.length > 2 && !ALLGEMEIN[w] && guete(n ? s.fFirma : s.fName, w, g)) name = true;
+        summe += Math.max(k.punkte, t);
+        return k.punkte || t;
+      });
+      if (!alle) return;
+      if (worte.length > 1 && s.fName.indexOf(phrase) >= 0) summe += 6;
+      treffer.push({ seite: s, punkte: summe, stelle: imKopf || name ? stelle : -1, nurText: !imKopf && !name });
+    });
+    return treffer.sort(function (a, b) { return a.nurText - b.nurText || b.punkte - a.punkte || NUR[a.seite.url] - NUR[b.seite.url]; });
   }
   /* Abstand zweier Wörter (vertauschte Nachbarn zählen als ein Fehler), bricht über max ab */
   function abstand(a, b, max) {
@@ -237,13 +264,14 @@
      Zahlen bleiben, wie sie sind: Wer 2023 sucht, meint nicht 2020. */
   function berichtigen(worte) {
     var kopfWorte = {}, geaendert = false;
-    kopf.seiten.forEach(function (s) { (s.fTitel + s.fWort + s.fText + s.fKoepfe.join('')).split(' ').forEach(function (w) { if (w.length > 2) kopfWorte[w] = 1; }); });
+    /* Aktienseite: nur Namen und Suchwörter, sonst würde aus „Visa“ ein „via“ */
+    kopf.seiten.forEach(function (s) { (NUR ? s.fName : s.fTitel + s.fWort + s.fText + s.fKoepfe.join('')).split(' ').forEach(function (w) { if (w.length > (NUR ? 3 : 2) && !(NUR && FUELL[w])) kopfWorte[w] = 1; }); });
     var bekannt = Object.keys(kopfWorte), aus = worte.map(function (w) {
       if (w.length < 4 || /^\d+$/.test(w) || bekannt.some(function (b) { return b.indexOf(w) >= 0; }) || woerter.some(function (b) { return b[0].indexOf(w) >= 0; })) return w;
       var max = w.length < 8 ? 1 : 2, best = max + 1, wort = w;
       function pruefe(b) { var d = abstand(w, b, Math.min(max, best)); if (d < best) { best = d; wort = b; } }
       bekannt.forEach(pruefe);
-      if (best > 1) woerter.forEach(function (b) { pruefe(b[0]); });
+      if (best > 1 && !NUR) woerter.forEach(function (b) { pruefe(b[0]); });
       if (wort !== w) geaendert = true;
       return wort;
     });
@@ -283,13 +311,8 @@
     springen = false; gezeigtZu = eingabe.value;
     if (!treffer.length) reaktion('blinzel', 950);
   }
-  function satzZu(treffer) {
-    var n = treffer.length;
-    if (!n) return T.nichts;
-    /* Aktienseite: „Tesla“ kommt nur im Text zu Alphabet vor, das ist keine Analyse zu Tesla */
-    if (T.nurErwaehnt && treffer.every(function (t) { return t.nurText; })) return T.nurErwaehnt;
-    return T.treffer(n, T.zahlen[n] || String(n));
-  }
+  function zahl(n) { return T.zahlen[n] || String(n); }
+  function satzZu(n) { return n ? T.treffer(n, zahl(n)) : T.nichts; }
   function leer() { aktuell = []; gezeigt = 0; gezeigtZu = null; springen = false; liste.textContent = ''; liste.hidden = mehr.hidden = imText.hidden = true; kerstin(''); }
   function suchen() {
     var frage = eingabe.value, worte = zerlegen(frage);
@@ -300,9 +323,10 @@
     function nochAktuell() { return eingabe.value === frage; }
     ladeKopf().then(function () {
       if (!nochAktuell()) return;
+      if (NUR) return suchenAnalysen(worte, nochAktuell);
       worte = verbinden(worte);
       var ganz = mitTexten && woerter, treffer = ganz ? tief(worte) : suche(worte);
-      if (treffer.length >= GENUG) { zeigen(treffer, satzZu(treffer), !ganz); return; }
+      if (treffer.length >= 3) { zeigen(treffer, satzZu(treffer.length), !ganz); return; }
       /* Dauert die zweite Liste, stehen solange die Treffer aus der ersten da, nicht die der vorigen Eingabe */
       if (!woerter) warte = setTimeout(function () { if (nochAktuell()) zeigen(treffer, T.laedt, false, true); }, 150);
       return ladeWoerter().then(function () {
@@ -312,14 +336,44 @@
         var besser = treffer.length ? null : berichtigen(worte), aehnlich = besser ? suche(besser, true) : [];
         if (!treffer.length && !aehnlich.length && worte.length === 2 && (besser = berichtigen([worte.join('')]))) aehnlich = suche(besser, true);
         if (aehnlich.length) zeigen(aehnlich, T.aehnlich, false);
-        else zeigen(treffer, satzZu(treffer), false);
+        else zeigen(treffer, satzZu(treffer.length), false);
       }, function (e) {
         clearTimeout(warte);
         /* Wortliste fehlt: lieber die wenigen Treffer aus der ersten Liste als gar keine */
         if (!treffer.length) throw e;
-        if (nochAktuell()) zeigen(treffer, satzZu(treffer), false);
+        if (nochAktuell()) zeigen(treffer, satzZu(treffer.length), false);
       });
     }).catch(function () { if (nochAktuell()) { leer(); kerstin(T.fehler); } });
+  }
+
+  /* Aktienseite: Eine Analyse zur Firma reicht, Erwähnungen in den anderen zeigt der Knopf. Steht nichts im Kopf der Seiten, entscheiden die Texte. */
+  function suchenAnalysen(worte, nochAktuell) {
+    function istEigene(t) { return !t.nurText; }
+    function zeige(treffer) {
+      var eigene = treffer.filter(istEigene), n = treffer.length - eigene.length;
+      if (eigene.length && !mitTexten) zeigen(eigene, satzZu(eigene.length), true);
+      else zeigen(treffer, !eigene.length ? n ? T.nurErwaehnt : T.nichts : n ? T.beides(zahl(eigene.length), n, zahl(n)) : satzZu(eigene.length), false);
+    }
+    if (worte.every(function (w) { return AKTIE[w]; })) {
+      var alle = kopf.seiten.map(function (s) { return { seite: s, stelle: -1 }; }).sort(function (a, b) { return NUR[a.seite.url] - NUR[b.seite.url]; });
+      zeigen(alle, T.alle(alle.length), false);
+      return;
+    }
+    var eins = verbinden(worte), treffer = analysen(eins, true);
+    if (treffer.length && !mitTexten) { zeige(treffer); return; }
+    treffer = analysen(eins, false);
+    if (!woerter) warte = setTimeout(function () { if (nochAktuell()) zeigen(treffer, T.laedt, false, true); }, 150);
+    return ladeWoerter().then(function () {
+      clearTimeout(warte);
+      if (!nochAktuell()) return;
+      [[worte, true], [verbinden(worte, true), true], [worte, false], [verbinden(worte, true), false]].some(function (v) { return (treffer = analysen(v[0], v[1], true)).length; });
+      var besser = treffer.length ? null : berichtigen(worte), aehnlich = besser ? analysen(besser, true, true).filter(istEigene) : [];
+      if (aehnlich.length) zeigen(aehnlich, T.aehnlich, false); else zeige(treffer);
+    }, function (e) {
+      clearTimeout(warte);
+      if (!treffer.length) throw e;
+      if (nochAktuell()) zeigen(treffer, satzZu(treffer.length), false);
+    });
   }
 
   /* ---------- Miu ---------- */
