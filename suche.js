@@ -23,8 +23,29 @@
     zahlen: ['', 'Ein', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs', 'Sieben', 'Acht', 'Neun', 'Zehn', 'Elf', 'Zwölf'],
     treffer: function (n, z) { return z + ' Treffer, Commander.' + (n > JE_SEITE ? ' Die besten acht zuerst.' : ''); }
   };
-  var FUELL = {}, i;
+  /* Aktienseite (data-nur="analysen"): Es zählt nur, was dort in der Liste verlinkt ist. Eine neue Analyse ist damit von selbst dabei. */
+  var NUR = null, GENUG = 3, AKTIE = {};
+  if (wurzel.getAttribute('data-nur') === 'analysen') {
+    NUR = {}; GENUG = 1;         /* bei einem Firmennamen reicht der eine Treffer, Erwähnungen in den anderen Texten zeigt der Knopf */
+    Array.prototype.forEach.call(document.querySelectorAll('.article-list a'), function (a) { NUR[a.pathname] = 1; });
+    if (EN) {
+      T.feld = 'Search the stock analyses'; T.platz = 'Company, ticker or topic …';
+      T.ruhe = 'Kerstin searches the analyses. Behind it is no AI. It runs only in your browser.';
+      T.nichts = 'I have no analysis about this, Commander. You can suggest one directly below.';
+      T.nurErwaehnt = 'I have no own analysis about this, Commander. It is only mentioned here.';
+      T.treffer = function (n, z) { return 'I have found ' + z + (n === 1 ? ' analysis' : ' analyses') + ', Commander.' + (n > JE_SEITE ? ' The best eight come first.' : ''); };
+    } else {
+      T.feld = 'Aktienanalysen durchsuchen'; T.platz = 'Firma, Kürzel oder Thema …';
+      T.ruhe = 'Kerstin durchsucht die Analysen. Keine KI dahinter. Läuft nur in deinem Browser.';
+      T.nichts = 'Dazu habe ich keine Analyse, Commander. Vorschlagen können Sie eine direkt hier drunter.';
+      T.nurErwaehnt = 'Eine eigene Analyse habe ich dazu nicht, Commander. Erwähnt wird es nur hier.';
+      T.treffer = function (n, z) { return (n === 1 ? 'Eine Analyse' : z + ' Analysen') + ', Commander.' + (n > JE_SEITE ? ' Die besten acht zuerst.' : ''); };
+    }
+  }
+  var FUELL = {};
   (EN ? 'a about all also am an and any are as at be been but by can do does for from get has have how i if in into is it its just me more my no not of on or our so that the their them then there these they this to use was we what when where which who why with without you your' : 'aber alle als also am an auch auf aus bei bin bis bist da damit dann das dass dein deine deinen deiner dem den denn der des dich die dies diese dieser dir doch dort du durch ein eine einem einen einer eines er es etwas fuer gibt haben hat hier ich ihr im immer in ist ja kann kannst kein keine man mehr mein meine mich mir mit muss nach nicht noch nur ob oder ohne sein sich sie sind so soll ueber um und uns unter vom von vor war warum was wann wenn wer werden wie will wir wird wo zu zum zur').split(' ').forEach(function (w) { FUELL[w] = 1; });
+  /* „Roche Aktie“ meint auf der Aktienseite nur Roche, „Aktien“ allein meint alle */
+  if (NUR) (EN ? 'stock stocks share shares analysis analyses' : 'aktie aktien aktienanalyse aktienanalysen analyse analysen').split(' ').forEach(function (w) { FUELL[w] = AKTIE[w] = 1; });
 
   /* ---------- Aufbau ---------- */
   function neu(tag, klasse, text) {
@@ -75,7 +96,7 @@
   wurzel.hidden = false;
 
   /* ---------- Listen laden ---------- */
-  var kopf = null, woerter = null, laden = {};
+  var kopf = null, woerter = null, laden = {}, dabei = null;
   function hole(datei, frisch) {
     return fetch('/suche/' + datei + '.json', { cache: frisch ? 'reload' : 'default', credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (r) {
       if (!r.ok) throw new Error('Status ' + r.status);
@@ -87,12 +108,20 @@
     return laden[name];
   }
   function kopfFertig(d) {
+    dabei = null;
     kopf = { stand: d.stand, seiten: d.seiten.map(function (s, n) {
+      if (NUR && s[5]) s[4] += ' ' + s[5];      /* Land und Branche, stören in der Suche über die ganze Website */
       return { nr: n, url: s[0], titel: s[1], text: s[2], koepfe: s[3], fTitel: falten(s[1]), fWort: falten(s[4]), fText: falten(s[2]), fKoepfe: s[3].map(falten),
         eng: (falten(s[1]) + '|' + falten(s[4])).replace(/ /g, '') };
-    }) };
+    }).filter(function (s) { return !NUR || NUR[s.url]; }) };
   }
   function ladeKopf() { return einmal('kopf', function () { return hole(SPRACHE).then(kopfFertig); }); }
+  /* Seitennummern (je zwei Zeichen) auf die Seiten kürzen, in denen gesucht wird */
+  function nurDabei(nummern) {
+    if (!NUR) return nummern;
+    if (!dabei) { dabei = {}; kopf.seiten.forEach(function (s) { dabei[s.nr] = 1; }); }
+    return (nummern.match(/../g) || []).filter(function (n) { return dabei[parseInt(n, 36)]; }).join('');
+  }
   function ladeWoerter() {
     return einmal('woerter', function () {
       return hole(SPRACHE + '-text').then(function (d) {
@@ -106,8 +135,8 @@
       }).then(function (d) {
         woerter = d.woerter.split('\n').map(function (z) {
           var t = z.split(' '), s = t[1].split('.');
-          return [t[0], s[0], s[1] || ''];
-        });
+          return [t[0], nurDabei(s[0]), nurDabei(s[1] || '')];
+        }).filter(function (w) { return w[1] || w[2]; });
       });
     });
   }
@@ -166,6 +195,7 @@
     return (ohne.length ? ohne : alle).slice(0, 8);
   }
   function suche(worte, mitText) {
+    if (worte.every(function (w) { return AKTIE[w]; })) return kopf.seiten.map(function (s) { return { seite: s, punkte: 0, stelle: -1 }; });
     var phrase = ' ' + worte.join(' ') + ' ', kurz = worte.map(function (w, n) { return w.length < 3 && n < worte.length - 1; });
     var texte = mitText ? worte.map(function (w, n) { return textPunkte(w, kurz[n]); }) : null, treffer = [];
     kopf.seiten.forEach(function (s) {
@@ -253,7 +283,13 @@
     springen = false; gezeigtZu = eingabe.value;
     if (!treffer.length) reaktion('blinzel', 950);
   }
-  function satzZu(n) { return n ? T.treffer(n, T.zahlen[n] || String(n)) : T.nichts; }
+  function satzZu(treffer) {
+    var n = treffer.length;
+    if (!n) return T.nichts;
+    /* Aktienseite: „Tesla“ kommt nur im Text zu Alphabet vor, das ist keine Analyse zu Tesla */
+    if (T.nurErwaehnt && treffer.every(function (t) { return t.nurText; })) return T.nurErwaehnt;
+    return T.treffer(n, T.zahlen[n] || String(n));
+  }
   function leer() { aktuell = []; gezeigt = 0; gezeigtZu = null; springen = false; liste.textContent = ''; liste.hidden = mehr.hidden = imText.hidden = true; kerstin(''); }
   function suchen() {
     var frage = eingabe.value, worte = zerlegen(frage);
@@ -266,7 +302,7 @@
       if (!nochAktuell()) return;
       worte = verbinden(worte);
       var ganz = mitTexten && woerter, treffer = ganz ? tief(worte) : suche(worte);
-      if (treffer.length >= 3) { zeigen(treffer, satzZu(treffer.length), !ganz); return; }
+      if (treffer.length >= GENUG) { zeigen(treffer, satzZu(treffer), !ganz); return; }
       /* Dauert die zweite Liste, stehen solange die Treffer aus der ersten da, nicht die der vorigen Eingabe */
       if (!woerter) warte = setTimeout(function () { if (nochAktuell()) zeigen(treffer, T.laedt, false, true); }, 150);
       return ladeWoerter().then(function () {
@@ -276,12 +312,12 @@
         var besser = treffer.length ? null : berichtigen(worte), aehnlich = besser ? suche(besser, true) : [];
         if (!treffer.length && !aehnlich.length && worte.length === 2 && (besser = berichtigen([worte.join('')]))) aehnlich = suche(besser, true);
         if (aehnlich.length) zeigen(aehnlich, T.aehnlich, false);
-        else zeigen(treffer, satzZu(treffer.length), false);
+        else zeigen(treffer, satzZu(treffer), false);
       }, function (e) {
         clearTimeout(warte);
         /* Wortliste fehlt: lieber die wenigen Treffer aus der ersten Liste als gar keine */
         if (!treffer.length) throw e;
-        if (nochAktuell()) zeigen(treffer, satzZu(treffer.length), false);
+        if (nochAktuell()) zeigen(treffer, satzZu(treffer), false);
       });
     }).catch(function () { if (nochAktuell()) { leer(); kerstin(T.fehler); } });
   }
