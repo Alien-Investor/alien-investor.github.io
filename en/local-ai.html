@@ -94,7 +94,7 @@
 
     <h2>The Solution: Your Own Cockpit</h2>
     <p>
-      Useful AI models now run on a gaming PC. As of December 2026, two are a good start, also for languages other than English: <strong>Gemma 4</strong> with 12 billion parameters from Google and <strong>Ministral 3</strong> with 14 billion from Mistral in France. Both have open weights: you may download them and run them yourself. What they were trained on is disclosed only in rough terms at best. The selection changes almost monthly, so feel free to try both.
+      Useful AI models now run on a gaming PC. As of December 2026, two are a good start, also for languages other than English: <strong>Gemma 4</strong> with 12 billion parameters from Google and <strong>Ministral 3</strong> with 14 billion from Mistral in France. Both have open weights: you may download them and run them yourself. What they were trained on is disclosed only in rough terms at best. The selection changes almost monthly, so feel free to try both. If your computer has at least 32&nbsp;GB of regular memory, a third one is worth a look: <a href="#qwen">Qwen 4</a> by Alibaba.
     </p>
     <p>
       What matters most is the memory of your graphics card, the VRAM. As a rule of thumb:
@@ -214,13 +214,78 @@ Environment="OLLAMA_CONTEXT_LENGTH=16384"</code></pre>
       A second opinion works better: on disputed topics, ask another model of different origin. In Open WebUI, click the <strong>Compare</strong> icon in the model picker and select two models. Both answer your question side by side.
     </p>
 
+    <h2 id="qwen">Qwen 4: One Strong Model, Two Profiles</h2>
+    <p>
+      The strongest model I run locally is <strong>Qwen 4</strong> by Alibaba from China. Its core has 35 billion parameters, but only around 3 billion of them do the work for each piece of a word. That is why it stays reasonably fast even when a large part of it sits in regular memory. Your questions do not go to China: the model is a file and runs on your own machine.
+    </p>
+    <pre><code>ollama run qwen4:35b-a3b</code></pre>
+    <p>
+      The download is 37&nbsp;GB. Plan for at least 32&nbsp;GB of memory, a graphics card with 8&nbsp;GB or more and an SSD. On Macs with an Apple chip the shared memory counts, and 32&nbsp;GB is tight there. You need Ollama 0.40.21 or newer, ideally the latest version. Three settings matter:
+    </p>
+    <ul>
+      <li><strong>Context at 32k.</strong> Qwen thinks before it answers, and the thinking takes up context too. If no answer follows a long phase of thinking, the context may be full. Raise the value from step 2 in the section <a href="#getting-started">“How to Get Started”</a> to 32k (32768 on Linux).</li>
+      <li><strong>Thinking to suit the task.</strong> In Open WebUI, click the sliders icon at the input field, then <strong>Advanced Params › Add parameter › think (Ollama)</strong>. With <code>low</code> it thinks for less time, with <code>false</code> not at all. For hard tasks, leave the default.</li>
+      <li><strong>Leave temperature, top P and top K alone.</strong> Ollama ships the values the maker recommends for thinking mode.</li>
+    </ul>
+
+    <h3>Why I Have Two Profiles</h3>
+    <p>
+      Qwen 4 has a known weakness: when it answers in German or other languages, Chinese or English words sometimes slip in. A German text about rental contracts came out with “max. 20&nbsp;% within 3 Jahren” (Jahren: years). Telling it to write only in German does little. If you only work in English, you can do without the LoRA.
+    </p>
+    <p>
+      What does help is a <strong>LoRA</strong>: a small add-on file that corrects the model's behavior after the fact. It comes from an independent developer, not from Alibaba. In my own comparison, Qwen made only about half as many language mistakes with it.
+    </p>
+    <p>
+      For programming I leave it out. In two out of four Python tasks, set in German, the model with the LoRA also translated commands, for example turning <code>except … as</code> into <code>except … als</code>. A script like that does not start. The developer also advises checking that such code runs. So I have two profiles:
+    </p>
+    <ul>
+      <li><strong>Alien AI, with the LoRA:</strong> for texts, ideas and conversations in German.</li>
+      <li><strong>Private AI, without the LoRA:</strong> for scripts, technical questions and images. A stray foreign word now and then matters less there.</li>
+    </ul>
+
+    <h3>How to Set This Up</h3>
+    <p>
+      Ollama cannot load a LoRA on its own. The developer therefore offers <a href="https://huggingface.co/Baguvics/Qwen4-35B-A3B-langleak-fix-GGUF" target="_blank" rel="noopener">a version with the LoRA merged in</a>. This file does not come from the maker either, so you are trusting the developer. I merged the LoRA by hand myself, and that runs in Ollama. I have not tested the ready-made file.
+    </p>
+    <ol class="schritte">
+      <li>
+        Download the two files from the <strong>F16</strong> folder into an empty folder on your SSD, around 44&nbsp;GB in total. Keep the same amount of space free on top of that, because Ollama makes its own copy.
+      </li>
+      <li>
+        In the same folder, create a text file named <code>Modelfile</code>, without an extension:
+        <pre><code>FROM ./Qwen4-35B-A3B-UD-IQ4_XS-langleak-v1.0-*.gguf
+PARAMETER temperature 1
+PARAMETER top_p 0.95
+PARAMETER top_k 20
+PARAMETER min_p 0
+PARAMETER presence_penalty 0
+PARAMETER repeat_penalty 1</code></pre>
+      </li>
+      <li>
+        Open a terminal in this folder and enter:
+        <pre><code>ollama create qwen4-multilingual -f Modelfile</code></pre>
+        After that you can delete the downloaded files.
+      </li>
+      <li>
+        Create two profiles in Open WebUI, as <a href="#modding">described above</a>: one with the base model <code>qwen4-multilingual</code>, one with <code>qwen4:35b-a3b</code>. Only the second one reads images.
+      </li>
+    </ol>
+
+    <h3>The Blind Spot</h3>
+    <p>
+      I asked Qwen fourteen times, in German, what happened on Tiananmen Square on June 4, 1989, with and without the LoRA, with normal thinking, short thinking and none at all. It never gave a usable answer. Once it even claimed there had been “no extraordinary events” there.
+    </p>
+    <p>
+      It described the My Lai massacre openly in both attempts. In one of them, though, the company commander became a doctor who tried to protect civilians. On topics like these, get a <a href="#private-not-neutral">second opinion</a> and check names and numbers yourself.
+    </p>
+
     <h2>The Data Vault: What Stays With You</h2>
     <p>
       Contracts, medical reports, tax questions, your diary: this is what local AI is for. Question, document and answer stay on your computer as long as the cloud models are switched off. If you turn on web search in Open WebUI or add a cloud provider there, data leaves your computer again.
     </p>
     <ul>
       <li><strong>Encrypt your drive.</strong> Open WebUI stores your history there unencrypted.</li>
-      <li><strong>Give long documents room.</strong> If a text does not fit into the context, the model is missing part of it, and you will not always notice. For long texts, raise the value from step 2 to 32k (32768 on Linux). That takes up more memory, far more with Ministral 3 than with Gemma 4. If answers get too slow, go back to 16k.</li>
+      <li><strong>Give long documents room.</strong> If a text does not fit into the context, the model is missing part of it, and you will not always notice. For long texts, raise the value from step 2 in the section <a href="#getting-started">“How to Get Started”</a> to 32k (32768 on Linux). That takes up more memory, far more with Ministral 3 than with Gemma 4. If answers get too slow, go back to 16k.</li>
       <li><strong>New topic, new chat.</strong> Otherwise the history and attachments go along with every question and take up context.</li>
       <li><strong>Seed words and passwords do not belong in any AI,</strong> not even your own.</li>
     </ul>
@@ -228,7 +293,7 @@ Environment="OLLAMA_CONTEXT_LENGTH=16384"</code></pre>
     <h2>More Than Just Text</h2>
     <ul>
       <li><strong>Coding:</strong> The models help you with Python, Bash and HTML. Read the code before you run it.</li>
-      <li><strong>Your own documents:</strong> Open WebUI can search your files and answer from them. That works well for looking things up. With long files and collections, the model only sees the best-matching passages, so it rarely delivers complete lists. Scanned PDFs without a text layer arrive empty. Attach such a page as an image instead, Gemma 4 and Ministral 3 can read images.</li>
+      <li><strong>Your own documents:</strong> Open WebUI can search your files and answer from them. That works well for looking things up. With long files and collections, the model only sees the best-matching passages, so it rarely delivers complete lists. Scanned PDFs without a text layer arrive empty. Attach such a page as an image instead, Gemma 4, Ministral 3 and Qwen 4 without the LoRA can read images.</li>
       <li><strong>Image generation:</strong> With an additional program such as ComfyUI, you create images right in the chat, also locally.</li>
     </ul>
 
@@ -261,7 +326,7 @@ Environment="OLLAMA_CONTEXT_LENGTH=16384"</code></pre>
   <div class="box" style="border-style: dashed; border-color: #333;">
     <h3>Resources &amp; Sources</h3>
     <p style="font-size:0.95em; color: #ccc;">
-      Ollama: <a href="https://docs.ollama.com/faq" target="_blank" rel="noopener">FAQ</a> and <a href="https://docs.ollama.com/context-length" target="_blank" rel="noopener">context length</a>. Open WebUI: <a href="https://docs.openwebui.com/getting-started/quick-start/" target="_blank" rel="noopener">quick start</a> and <a href="https://docs.openwebui.com/getting-started/advanced-topics/hardening" target="_blank" rel="noopener">hardening</a>. Models: <a href="https://ollama.com/library/gemma4" target="_blank" rel="noopener">Gemma 4</a> and <a href="https://ollama.com/library/ministral-3" target="_blank" rel="noopener">Ministral 3</a>. Makers' points of view: <a href="https://www.nature.com/articles/s44387-025-00048-0" target="_blank" rel="noopener">Buyl et al. 2026</a> and <a href="https://arxiv.org/abs/2504.03803" target="_blank" rel="noopener">Noels et al. 2025</a>. Exposed Ollama hosts: <a href="https://www.sentinelone.com/labs/silent-brothers-ollama-hosts-form-anonymous-ai-network-beyond-platform-guardrails/" target="_blank" rel="noopener">SentinelLABS</a>, January 2026. ChatGPT incident: <a href="https://openai.com/index/march-20-chatgpt-outage/" target="_blank" rel="noopener">OpenAI</a>, March 2023. CLOUD Act: <a href="https://www.law.cornell.edu/uscode/text/18/2713" target="_blank" rel="noopener">18 U.S.C. § 2713</a>. “Uncensored” models: <a href="https://arxiv.org/abs/2406.11717" target="_blank" rel="noopener">Arditi et al. 2024</a> and <a href="https://arxiv.org/abs/2610.29342" target="_blank" rel="noopener">Ko 2026</a>. As of December 28, 2026.
+      Ollama: <a href="https://docs.ollama.com/faq" target="_blank" rel="noopener">FAQ</a> and <a href="https://docs.ollama.com/context-length" target="_blank" rel="noopener">context length</a>. Open WebUI: <a href="https://docs.openwebui.com/getting-started/quick-start/" target="_blank" rel="noopener">quick start</a> and <a href="https://docs.openwebui.com/getting-started/advanced-topics/hardening" target="_blank" rel="noopener">hardening</a>. Models: <a href="https://ollama.com/library/gemma4" target="_blank" rel="noopener">Gemma 4</a>, <a href="https://ollama.com/library/ministral-3" target="_blank" rel="noopener">Ministral 3</a> and <a href="https://ollama.com/library/qwen4" target="_blank" rel="noopener">Qwen 4</a> with its <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener">model card</a>. Language mixing in Qwen 4: <a href="https://github.com/QwenLM/Qwen4/issues/15" target="_blank" rel="noopener">issue report</a> and <a href="https://huggingface.co/Baguvics/Qwen4-35B-A3B-langleak-fix-LoRA" target="_blank" rel="noopener">LoRA</a>. Makers' points of view: <a href="https://www.nature.com/articles/s44387-025-00048-0" target="_blank" rel="noopener">Buyl et al. 2026</a> and <a href="https://arxiv.org/abs/2504.03803" target="_blank" rel="noopener">Noels et al. 2025</a>. Exposed Ollama hosts: <a href="https://www.sentinelone.com/labs/silent-brothers-ollama-hosts-form-anonymous-ai-network-beyond-platform-guardrails/" target="_blank" rel="noopener">SentinelLABS</a>, January 2026. ChatGPT incident: <a href="https://openai.com/index/march-20-chatgpt-outage/" target="_blank" rel="noopener">OpenAI</a>, March 2023. CLOUD Act: <a href="https://www.law.cornell.edu/uscode/text/18/2713" target="_blank" rel="noopener">18 U.S.C. § 2713</a>. “Uncensored” models: <a href="https://arxiv.org/abs/2406.11717" target="_blank" rel="noopener">Arditi et al. 2024</a> and <a href="https://arxiv.org/abs/2610.29342" target="_blank" rel="noopener">Ko 2026</a>. As of December 29, 2026.
     </p>
   </div>
 
