@@ -220,12 +220,18 @@ Environment="OLLAMA_CONTEXT_LENGTH=16384"</code></pre>
     </p>
     <pre><code>ollama run qwen4:35b-a3b</code></pre>
     <p>
-      Der Download ist 37&nbsp;GB groß. Rechne mit mindestens 32&nbsp;GB Arbeitsspeicher, einer Grafikkarte ab 8&nbsp;GB und einer SSD. Bei Macs mit Apple-Chip zählt der gemeinsame Speicher, 32&nbsp;GB sind dort knapp. Ollama muss mindestens Version 0.40.21 sein, am besten nimmst du die neueste. Drei Einstellungen sind wichtig:
+      Zum Ausprobieren ist diese offizielle Fassung der einfachste Weg. Der Download ist 37&nbsp;GB groß. Rechne mit mindestens 32&nbsp;GB Arbeitsspeicher, einer Grafikkarte ab 8&nbsp;GB und einer SSD. Bei Macs mit Apple-Chip zählt der gemeinsame Speicher, 32&nbsp;GB sind dort knapp. Ollama muss mindestens Version 0.40.21 sein, am besten nimmst du die neueste.
+    </p>
+    <p>
+      Auf Dauer nutze ich eine etwas kleinere Fassung: <strong>UD-IQ4_XS</strong> von Unsloth, rund 33&nbsp;GB groß. Sie ist stärker komprimiert, braucht weniger Speicher und schrieb in meinem Vergleich bei kurzen Fragen schneller. Direkt von Hugging Face lädt Ollama sie nicht, weil sie aus zwei Teilen besteht. Du richtest sie von Hand ein. Wie das geht, steht unten unter <a href="#nachbauen">„So baust du das nach“</a>.
+    </p>
+    <p>
+      Drei Einstellungen sind bei beiden Fassungen wichtig:
     </p>
     <ul>
       <li><strong>Kontext auf 64k.</strong> Qwen denkt vor der Antwort nach, und auch das Nachdenken belegt Kontext. Ist er voll, kann die Antwort ausbleiben. Bei mir laufen beide Profile mit 64k, und kurze Fragen beantwortet Qwen damit genauso schnell wie mit 32k. Stell den Wert aus Schritt 2 im Abschnitt <a href="#einstieg">„So fängst du an“</a> auf 64k (unter Linux 65536). Er gilt für alle Modelle, Gemma 4 und Ministral 3 brauchen dann ebenfalls mehr Speicher. Wird es zu langsam, geh auf 32k zurück.</li>
       <li><strong>Nachdenken nach Aufgabe.</strong> Klick in Open WebUI auf das Regler-Symbol am Eingabefeld, dann auf <strong>Erweiterte Parameter › Parameter hinzufügen › think (Ollama)</strong>. Mit <code>low</code> denkt es kürzer, mit <code>false</code> gar nicht. Für schwere Aufgaben lässt du es bei der Voreinstellung.</li>
-      <li><strong>Temperatur, Top P und Top K so lassen.</strong> Ollama bringt die Werte mit, die der Hersteller fürs Nachdenken empfiehlt.</li>
+      <li><strong>Temperatur, Top P und Top K so lassen.</strong> Die offizielle Fassung bringt die Werte mit, die der Hersteller fürs Nachdenken empfiehlt. In den Anleitungen unten stehen dieselben.</li>
     </ul>
 
     <h3>Warum ich zwei Profile habe</h3>
@@ -243,17 +249,18 @@ Environment="OLLAMA_CONTEXT_LENGTH=16384"</code></pre>
       <li><strong>Private AI, ohne LoRA:</strong> für Skripte, Technik und Bilder. Ein fremdes Wort ab und zu stört dort weniger.</li>
     </ul>
 
-    <h3>So baust du das nach</h3>
+    <h3 id="nachbauen">So baust du das nach</h3>
     <p>
-      Ollama kann eine LoRA nicht einzeln laden. Der Entwickler bietet deshalb <a href="https://huggingface.co/Baguvics/Qwen4-35B-A3B-langleak-fix-GGUF" target="_blank" rel="noopener">eine Fassung mit eingerechneter LoRA</a> an. Auch diese Datei kommt nicht vom Hersteller, du vertraust hier dem Entwickler. Ich selbst habe die LoRA von Hand eingerechnet, und das läuft in Ollama. Die fertige Datei habe ich nicht getestet.
+      <strong>Zuerst die Fassung ohne LoRA.</strong> Ich nutze UD-IQ4_XS von <a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF" target="_blank" rel="noopener">Unsloth auf Hugging Face</a>. Willst du bei der offiziellen Fassung bleiben, überspring diese drei Schritte und nimm unten <code>qwen4:35b-a3b</code> statt <code>qwen4-basis</code>.
     </p>
     <ol class="schritte">
       <li>
-        Lade die beiden Dateien aus dem Ordner <strong>F16</strong> in einen leeren Ordner auf deiner SSD, zusammen rund 44&nbsp;GB. Halte noch einmal so viel Platz frei, denn Ollama legt eine eigene Kopie an.
+        Lade drei Dateien in einen leeren Ordner auf deiner SSD: die beiden aus dem Ordner <strong>UD-IQ4_XS</strong> und dazu <strong>mmproj-F16.gguf</strong>, die eine Ebene höher liegt, damit das Modell Bilder lesen kann. Zusammen sind das rund 33&nbsp;GB. Halte noch einmal so viel Platz frei, denn Ollama legt eine eigene Kopie an.
       </li>
       <li>
         Leg im selben Ordner eine Textdatei mit dem Namen <code>Modelfile</code> an, ohne Endung:
-        <pre><code>FROM ./Qwen4-35B-A3B-UD-IQ4_XS-langleak-v1.0-*.gguf
+        <pre><code>FROM ./Qwen4-35B-A3B-UD-IQ4_XS-*.gguf
+FROM ./mmproj-F16.gguf
 PARAMETER temperature 1
 PARAMETER top_p 0.95
 PARAMETER top_k 20
@@ -263,11 +270,34 @@ PARAMETER repeat_penalty 1</code></pre>
       </li>
       <li>
         Öffne in diesem Ordner ein Terminal und gib ein:
-        <pre><code>ollama create qwen4-deutsch -f Modelfile</code></pre>
+        <pre><code>ollama create qwen4-basis -f Modelfile</code></pre>
         Danach kannst du die geladenen Dateien löschen.
       </li>
+    </ol>
+    <p>
+      <strong>Dann die Fassung mit LoRA.</strong> Ollama kann eine LoRA nicht einzeln laden. Der Entwickler bietet deshalb <a href="https://huggingface.co/Baguvics/Qwen4-35B-A3B-langleak-fix-GGUF" target="_blank" rel="noopener">eine Fassung mit eingerechneter LoRA</a> an. Auch diese Datei kommt nicht vom Hersteller, du vertraust hier dem Entwickler. Ich selbst habe die LoRA von Hand eingerechnet, und das läuft in Ollama. Die fertige Datei habe ich nicht getestet, und auch der Entwickler hat sie nicht in Ollama getestet. Rechne damit, dass sie etwas langsamer schreibt als die Fassung ohne LoRA.
+    </p>
+    <ol class="schritte">
       <li>
-        Leg in Open WebUI zwei Profile an, wie <a href="#modding">oben beschrieben</a>: eines mit dem Basismodell <code>qwen4-deutsch</code>, eines mit <code>qwen4:35b-a3b</code>. Bilder liest nur das zweite.
+        Lade die beiden Dateien aus dem Ordner <strong>F16</strong> in einen zweiten leeren Ordner, zusammen rund 44&nbsp;GB. Auch hier brauchst du den Platz doppelt.
+      </li>
+      <li>
+        Leg dort wieder ein <code>Modelfile</code> an:
+        <pre><code>FROM ./Qwen4-35B-A3B-UD-IQ4_XS-langleak-v1.0-*.gguf
+PARAMETER temperature 1
+PARAMETER top_p 0.95
+PARAMETER top_k 20
+PARAMETER min_p 0
+PARAMETER presence_penalty 0
+PARAMETER repeat_penalty 1</code></pre>
+      </li>
+      <li>
+        Gib in diesem Ordner im Terminal ein:
+        <pre><code>ollama create qwen4-deutsch -f Modelfile</code></pre>
+        Auch hier kannst du die geladenen Dateien danach löschen.
+      </li>
+      <li>
+        Leg in Open WebUI zwei Profile an, wie <a href="#modding">oben beschrieben</a>: eines mit dem Basismodell <code>qwen4-deutsch</code>, eines mit <code>qwen4-basis</code>. Bilder liest nur das zweite.
       </li>
     </ol>
 
