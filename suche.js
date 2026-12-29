@@ -102,7 +102,7 @@
   wurzel.hidden = false;
 
   /* ---------- Listen laden ---------- */
-  var kopf = null, woerter = null, laden = {}, dabei = null;
+  var kopf = null, woerter = null, laden = {}, dabei = null, nameWorte = {};
   function hole(datei, frisch) {
     return fetch('/suche/' + datei + '.json', { cache: frisch ? 'reload' : 'default', credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (r) {
       if (!r.ok) throw new Error('Status ' + r.status);
@@ -121,8 +121,14 @@
       return { nr: n, url: s[0], titel: s[1], text: s[2], koepfe: s[3], fTitel: falten(s[1]), fWort: falten(s[4]), fText: falten(s[2]), fKoepfe: s[3].map(falten),
         namen: namen ? namen.split('|').map(function (f) { return f.split(',').map(falten); }) : [], eng: (falten(s[1]) + '|' + falten(s[4])).replace(/ /g, '') };
     }).filter(function (s) { return !NUR || NUR[s.url]; }) };
+    nameWorte = {};
+    kopf.seiten.forEach(function (s) { s.namen.join(' ').split(/[ ,]+/).forEach(function (w) { nameWorte[w] = 1; }); });
   }
-  function ladeKopf() { return einmal('kopf', function () { return hole(SPRACHE).then(kopfFertig); }); }
+  function ladeKopf() {
+    return einmal('kopf', function () {
+      return hole(SPRACHE).then(function (d) { return NUR && !d.seiten.some(function (s) { return s[6]; }) ? hole(SPRACHE, true) : d; }).then(kopfFertig);      /* alte Liste ohne Namen im Zwischenspeicher */
+    });
+  }
   /* Seitennummern (je zwei Zeichen) auf die Seiten kürzen, in denen gesucht wird */
   function nurDabei(nummern) {
     if (!NUR) return nummern;
@@ -226,10 +232,7 @@
   /* ---------- Aktienseite ----------
      Eine eigene Analyse ist es, wenn die Frage einen eingetragenen Namen der Seite enthält („Dividende Google“) oder alle Wörter im Kopf der Seite stehen
      (Titel, Suchwörter, Beschreibung, Überschriften). Alles andere ist eine Erwähnung: „Deutsche Bank“ ist nicht Munich Re, „Intel“ nicht „Intelligenz“. */
-  function nameDabei(name, worte) {
-    if ((' ' + worte.join(' ') + ' ').indexOf(name) >= 0) return true;
-    return worte.some(function (w, n) { var rest = worte.slice(n).join(' '); return rest.length > 2 && name.indexOf(' ' + rest) === 0; });      /* noch beim Tippen: „Berksh“ */
-  }
+  function firmen(s, passt) { return s.namen.filter(function (firma) { return firma.some(passt); }).length; }
   /* Mine und Minen, Phosphate und Phosphat, commodity und commodities */
   function formen(w) {
     var aus = [w];
@@ -244,9 +247,10 @@
   }
   function themaPunkte(s, w) {
     var best = { punkte: 0, stelle: -1, imTitel: false };
-    function ende(t) { return w.length > 4 && t.indexOf(w + ' ') >= 0; }      /* „Chemie“ findet „Bauchemie“ */
+    /* „Chemie“ findet „Bauchemie“, aber „Eaton“ nicht „Wheaton“ */
+    function ende(t) { return w.length > 4 && t.indexOf(w + ' ') >= 0 && t.split(' ').some(function (x) { return x.length > w.length && x.slice(-w.length) === w && !nameWorte[x]; }); }
     formen(w).forEach(function (f) { var k = kopfPunkte(s, f, true); if (k.punkte > best.punkte) best = k; });
-    if (!best.punkte && ende(s.fTitel + s.fWort + s.fText)) best = { punkte: 4, stelle: -1, imTitel: true };
+    if (!best.punkte && (ende(s.fTitel + s.fWort) || ende(s.fText))) best = { punkte: ende(s.fTitel + s.fWort) ? 4 : 2, stelle: -1, imTitel: true };
     if (!best.punkte) s.fKoepfe.forEach(function (t, nr) { if (!best.punkte && ende(t)) best = { punkte: 2, stelle: nr, imTitel: false }; });
     return best;
   }
@@ -259,40 +263,61 @@
     kopf.seiten.forEach(function (s) {
       var best = null;
       schreibweisen(worte).forEach(function (v) {
-        var summe = 0, stelle = -1;
-        if (!v.every(function (w, n) { var k = punkte(s, w, n, v); if (stelle < 0 && !k.imTitel) stelle = k.stelle; summe += k.punkte; return k.punkte; })) return;
+        var summe = 0, stelle = -1, text = true;
+        if (!v.every(function (w, n) { var k = punkte(s, w, n, v); if (!k.text) text = false; if (stelle < 0 && !k.imTitel) stelle = k.stelle; summe += k.punkte; return k.punkte; })) return;
         if (v.length > 1 && (s.fTitel + '|' + s.fWort + '|' + s.fKoepfe.join('|')).indexOf(' ' + v.join(' ') + ' ') >= 0) summe += 6;
-        if (!best || summe > best.punkte) best = { seite: s, punkte: summe, stelle: nurText ? -1 : stelle, nurText: nurText };
+        if (!best || summe > best.punkte) best = { seite: s, punkte: summe, stelle: nurText ? -1 : stelle, nurText: nurText || text };
       });
       if (best) aus.push(best);
     });
     return ordnen(aus);
   }
   function eigeneAnalysen(worte) {
-    var aus = [];
+    var aus = [], frage = ' ' + worte.join(' ') + ' ';
     kopf.seiten.forEach(function (s) {
-      var n = s.namen.filter(function (firma) { return firma.some(function (name) { return nameDabei(name, worte); }); }).length;
+      var n = firmen(s, function (name) { return frage.indexOf(name) >= 0; }), stelle = -1, summe = 0;
       /* mehr genannte Firmen zuerst, bei einer Firma die Einzelanalyse vor dem Vergleich */
-      if (n) aus.push({ seite: s, stelle: -1, nurText: false, punkte: 1000 * n - 100 * s.namen.length + worte.reduce(function (p, w) { return p + themaPunkte(s, w).punkte; }, 0) });
+      if (!n) return;
+      worte.forEach(function (w) { var k = themaPunkte(s, w); summe += k.punkte; if (stelle < 0 && !k.imTitel) stelle = k.stelle; });
+      aus.push({ seite: s, stelle: stelle, nurText: false, punkte: 1000 * n - 100 * s.namen.length + summe });
     });
     return aus.length ? ordnen(aus) : sammeln(worte, themaPunkte, false);
   }
-  function erwaehnungen(worte, eigene) {
-    var schon = {}, texte = {};
-    eigene.forEach(function (t) { schon[t.seite.nr] = 1; });
-    function imText(w, nr) {
-      if (!texte[w]) { texte[w] = {}; formen(w).forEach(function (f) { var p = textPunkte(f, true); Object.keys(p).forEach(function (k) { texte[w][k] = Math.max(texte[w][k] || 0, p[k]); }); }); }
-      return texte[w][nr] || 0;
-    }
-    return sammeln(worte, function (s, w) { return { punkte: Math.max(themaPunkte(s, w).punkte, imText(w, s.nr)), stelle: -1, imTitel: true }; }, true).filter(function (t) { return !schon[t.seite.nr]; });
+  /* Seitennummern mit Punkten für ein Wort in den Texten, anfang = auch als Wortanfang */
+  function textFinder(anfang) {
+    var merker = {};
+    return function (s, w) {
+      if (!woerter) return 0;
+      if (!merker[w]) {
+        merker[w] = {};
+        formen(w).forEach(function (f) { var p = textPunkte(f, true); Object.keys(p).forEach(function (nr) { merker[w][nr] = Math.max(merker[w][nr] || 0, p[nr]); }); });
+        if (anfang && w.length > 5) woerter.forEach(function (b) { if (b[0].indexOf(w) === 0) ((b[1] + b[2]).match(/../g) || []).forEach(function (nr) { nr = parseInt(nr, 36); merker[w][nr] = merker[w][nr] || .5; }); });
+      }
+      return merker[w][s.nr] || 0;
+    };
   }
-  /* Das letzte Wort ist noch nicht fertig getippt: „Versich“ */
+  function erwaehnungen(worte, eigene) {
+    var schon = {}, imText = textFinder(false);
+    eigene.forEach(function (t) { schon[t.seite.nr] = 1; });
+    return sammeln(worte, function (s, w) { return { punkte: Math.max(themaPunkte(s, w).punkte, imText(s, w)), stelle: -1, imTitel: true }; }, true).filter(function (t) { return !schon[t.seite.nr]; });
+  }
+  /* Noch nicht fertig getippt oder nur der Anfang eines längeren Wortes: „Versich“, „Atomkraft“. Das könnte passen, mehr behauptet Kerstin nicht.
+     Beginnt ein Firmenname so („Berksh“), geht der vor. */
+  function nameBeginnt(worte) {
+    var frage = ' ' + worte.join(' ');
+    return frage.length < 4 ? [] : ordnen(kopf.seiten.filter(function (s) { return firmen(s, function (name) { return name.indexOf(frage) === 0; }); }).map(function (s) {
+      return { seite: s, stelle: -1, nurText: false, punkte: -s.namen.length };
+    }));
+  }
   function angefangen(worte) {
-    return sammeln(worte, function (s, w, n, v) {
-      var k = themaPunkte(s, w);
-      return k.punkte || n < v.length - 1 || w.length < 3 ? k : [s.fTitel + s.fWort + s.fText].concat(s.fKoepfe).reduce(function (b, t, nr) {
-        return b.punkte || guete(t, w) < .75 ? b : { punkte: nr ? 1 : 3, stelle: nr - 1, imTitel: !nr };
-      }, k);
+    var namen = nameBeginnt(worte), imText = textFinder(true);
+    return namen.length ? namen : sammeln(worte, function (s, w, n, v) {
+      var k = themaPunkte(s, w), t;
+      if (!k.punkte && w.length > (n < v.length - 1 ? 3 : 2)) [s.fTitel + s.fWort + s.fText].concat(s.fKoepfe).forEach(function (kopfText, nr) {
+        if (!k.punkte && guete(kopfText, w) >= .75) k = { punkte: nr ? 1 : 3, stelle: nr - 1, imTitel: !nr };
+      });
+      if (!k.punkte && (t = imText(s, w))) k = { punkte: t, stelle: -1, imTitel: true, text: true };
+      return k;
     }, false);
   }
   /* Abstand zweier Wörter (vertauschte Nachbarn zählen als ein Fehler), bricht über max ab */
@@ -402,17 +427,19 @@
   /* Aktienseite: Eine eigene Analyse reicht, Erwähnungen in den anderen zeigt der Knopf. Sonst entscheiden die Texte. */
   function suchenAnalysen(worte, nochAktuell) {
     function nurAktie(liste) { return liste.every(function (w) { return AKTIE[w]; }); }
-    function alle() { zeigen(ordnen(kopf.seiten.map(function (s) { return { seite: s, stelle: -1, punkte: 0 }; })), T.alle(kopf.seiten.length), false); }
+    function alle(satz) { zeigen(ordnen(kopf.seiten.map(function (s) { return { seite: s, stelle: -1, punkte: 0 }; })), satz, false); }
     function aehnliche(besser) {
       if (!besser) return [];
       besser = besser.filter(function (w) { return !AKTIE[w]; });
       var treffer = eigeneAnalysen(besser);
       return treffer.length ? treffer : angefangen(besser);
     }
-    if (nurAktie(worte)) { alle(); return; }
+    if (nurAktie(worte)) { alle(T.alle(kopf.seiten.length)); return; }
     var eigene = eigeneAnalysen(worte), halb;
     if (eigene.length && !mitTexten) { zeigen(eigene, satzZu(eigene.length), true); return; }
-    halb = eigene.length ? eigene : angefangen(worte);
+    halb = eigene.length ? eigene : nameBeginnt(worte);
+    if (halb.length && !mitTexten) { zeigen(halb, T.vielleicht, true); return; }
+    if (!halb.length) halb = angefangen(worte);
     if (!woerter) warte = setTimeout(function () { if (nochAktuell()) zeigen(halb, T.laedt, false, true); }, 150);
     return ladeWoerter().then(function () {
       clearTimeout(warte);
@@ -420,11 +447,12 @@
       eigene = eigeneAnalysen(worte);
       var nur = erwaehnungen(worte, eigene), z = zahl(eigene.length), besser;
       if (eigene.length) { zeigen(eigene.concat(nur), nur.length ? T.beides(z, nur.length, zahl(nur.length)) : satzZu(eigene.length), false); return; }
-      if (nur.length) { zeigen(nur, T.nurErwaehnt, false); return; }
-      halb = angefangen(worte);
+      halb = nameBeginnt(worte);
+      if (nur.length) { nur = erwaehnungen(worte, halb); zeigen(halb.concat(nur), halb.length ? T.vielleicht : T.nurErwaehnt, false); return; }
+      if (!halb.length) halb = angefangen(worte);
       if (halb.length) { zeigen(halb, T.vielleicht, false); return; }
       besser = berichtigen(worte);
-      if (besser && nurAktie(besser)) { alle(); return; }
+      if (besser && nurAktie(besser)) { alle(T.aehnlich); return; }
       halb = aehnliche(besser);
       if (!halb.length && worte.length === 2) halb = aehnliche(berichtigen([worte.join('')]));
       zeigen(halb, halb.length ? T.aehnlich : T.nichts, false);
