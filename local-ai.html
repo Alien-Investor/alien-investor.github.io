@@ -223,7 +223,7 @@ Environment="OLLAMA_CONTEXT_LENGTH=16384"</code></pre>
       Der Download ist 37&nbsp;GB groß. Rechne mit mindestens 32&nbsp;GB Arbeitsspeicher, einer Grafikkarte ab 8&nbsp;GB und einer SSD. Bei Macs mit Apple-Chip zählt der gemeinsame Speicher, 32&nbsp;GB sind dort knapp. Ollama muss mindestens Version 0.40.21 sein, am besten nimmst du die neueste. Drei Einstellungen sind wichtig:
     </p>
     <ul>
-      <li><strong>Kontext auf 32k.</strong> Qwen denkt vor der Antwort nach, und auch das Nachdenken belegt Kontext. Kommt nach langem Nachdenken keine Antwort, kann er voll sein. Stell den Wert aus Schritt 2 im Abschnitt <a href="#einstieg">„So fängst du an“</a> auf 32k (unter Linux 32768).</li>
+      <li><strong>Kontext auf 64k.</strong> Qwen denkt vor der Antwort nach, und auch das Nachdenken belegt Kontext. Ist er voll, kann die Antwort ausbleiben. Bei mir laufen beide Profile mit 64k, und kurze Fragen beantwortet Qwen damit genauso schnell wie mit 32k. Stell den Wert aus Schritt 2 im Abschnitt <a href="#einstieg">„So fängst du an“</a> auf 64k (unter Linux 65536). Er gilt für alle Modelle, Gemma 4 und Ministral 3 brauchen dann ebenfalls mehr Speicher. Wird es zu langsam, geh auf 32k zurück.</li>
       <li><strong>Nachdenken nach Aufgabe.</strong> Klick in Open WebUI auf das Regler-Symbol am Eingabefeld, dann auf <strong>Erweiterte Parameter › Parameter hinzufügen › think (Ollama)</strong>. Mit <code>low</code> denkt es kürzer, mit <code>false</code> gar nicht. Für schwere Aufgaben lässt du es bei der Voreinstellung.</li>
       <li><strong>Temperatur, Top P und Top K so lassen.</strong> Ollama bringt die Werte mit, die der Hersteller fürs Nachdenken empfiehlt.</li>
     </ul>
@@ -285,7 +285,7 @@ PARAMETER repeat_penalty 1</code></pre>
     </p>
     <ul>
       <li><strong>Verschlüssle die Festplatte.</strong> Open WebUI speichert deinen Verlauf dort unverschlüsselt.</li>
-      <li><strong>Gib langen Dokumenten Platz.</strong> Passt ein Text nicht in den Kontext, fehlt dem Modell ein Teil, und das merkst du nicht immer. Für lange Texte stell den Wert aus Schritt 2 im Abschnitt <a href="#einstieg">„So fängst du an“</a> auf 32k (unter Linux 32768). Das belegt mehr Speicher, bei Ministral 3 deutlich mehr als bei Gemma 4. Wird die Antwort zu langsam, geh zurück auf 16k.</li>
+      <li><strong>Gib langen Dokumenten Platz.</strong> Passt ein Text nicht in den Kontext, fehlt dem Modell ein Teil, und das merkst du nicht immer. Für lange Texte stell den Wert aus Schritt 2 im Abschnitt <a href="#einstieg">„So fängst du an“</a> auf 32k (unter Linux 32768), mit Qwen 4 auf 64k. Das belegt mehr Speicher, bei Ministral 3 deutlich mehr als bei Gemma 4. Wird die Antwort zu langsam, geh zurück auf 16k.</li>
       <li><strong>Neues Thema, neuer Chat.</strong> Verlauf und Anhänge gehen sonst bei jeder Frage mit und belegen Kontext.</li>
       <li><strong>Seed-Wörter und Passwörter gehören in keine KI,</strong> auch nicht in die eigene.</li>
     </ul>

@@ -223,7 +223,7 @@ Environment="OLLAMA_CONTEXT_LENGTH=16384"</code></pre>
       The download is 37&nbsp;GB. Plan for at least 32&nbsp;GB of memory, a graphics card with 8&nbsp;GB or more and an SSD. On Macs with an Apple chip the shared memory counts, and 32&nbsp;GB is tight there. You need Ollama 0.40.21 or newer, ideally the latest version. Three settings matter:
     </p>
     <ul>
-      <li><strong>Context at 32k.</strong> Qwen thinks before it answers, and the thinking takes up context too. If no answer follows a long phase of thinking, the context may be full. Raise the value from step 2 in the section <a href="#getting-started">“How to Get Started”</a> to 32k (32768 on Linux).</li>
+      <li><strong>Context at 64k.</strong> Qwen thinks before it answers, and the thinking takes up context too. If the context is full, the answer may never come. I run both profiles at 64k, and Qwen answers short questions just as fast as at 32k. Raise the value from step 2 in the section <a href="#getting-started">“How to Get Started”</a> to 64k (65536 on Linux). It applies to all models, so Gemma 4 and Ministral 3 will take up more memory as well. If it gets too slow, go back to 32k.</li>
       <li><strong>Thinking to suit the task.</strong> In Open WebUI, click the sliders icon at the input field, then <strong>Advanced Params › Add parameter › think (Ollama)</strong>. With <code>low</code> it thinks for less time, with <code>false</code> not at all. For hard tasks, leave the default.</li>
       <li><strong>Leave temperature, top P and top K alone.</strong> Ollama ships the values the maker recommends for thinking mode.</li>
     </ul>
@@ -285,7 +285,7 @@ PARAMETER repeat_penalty 1</code></pre>
     </p>
     <ul>
       <li><strong>Encrypt your drive.</strong> Open WebUI stores your history there unencrypted.</li>
-      <li><strong>Give long documents room.</strong> If a text does not fit into the context, the model is missing part of it, and you will not always notice. For long texts, raise the value from step 2 in the section <a href="#getting-started">“How to Get Started”</a> to 32k (32768 on Linux). That takes up more memory, far more with Ministral 3 than with Gemma 4. If answers get too slow, go back to 16k.</li>
+      <li><strong>Give long documents room.</strong> If a text does not fit into the context, the model is missing part of it, and you will not always notice. For long texts, raise the value from step 2 in the section <a href="#getting-started">“How to Get Started”</a> to 32k (32768 on Linux), with Qwen 4 to 64k. That takes up more memory, far more with Ministral 3 than with Gemma 4. If answers get too slow, go back to 16k.</li>
       <li><strong>New topic, new chat.</strong> Otherwise the history and attachments go along with every question and take up context.</li>
       <li><strong>Seed words and passwords do not belong in any AI,</strong> not even your own.</li>
     </ul>
