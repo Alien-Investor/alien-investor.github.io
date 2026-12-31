@@ -43,6 +43,98 @@
     .schritte > li { margin-bottom: 1.3em; }
     .warnbox { border: 1px solid #ffaa00; background: #0a0700; padding: 0.4em 1.5em 0.8em; border-radius: 8px; margin: 2em 0; }
     .warnbox h3 { color: #ffaa00; }
+    /* LOKALE-KI-GRAFIK-CSS-ANFANG (erzeugt von ~/Skripte/website-grafik, nicht von Hand ändern) */
+    .lki-hero { display:block; width:100%; max-width:640px; height:auto; margin:0 auto 1.6em; overflow:visible; }
+    .lki-linien { filter:drop-shadow(0 0 3px rgba(0,255,204,0.4)); }
+    .lki-linien path { fill:none; stroke:#00ffcc; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .lki-linien .lki-voll { fill:#04110f; }
+    .lki-ufo { filter:drop-shadow(0 0 7px rgba(0,255,204,0.55)); }
+    .lki-linien path { stroke-width:5; }
+    .lki-linien .lki-kabel, .lki-linien .lki-wolke { stroke:#5c7772; }
+    .lki-netz { transform:translateX(52px); }
+    .lki-linien .lki-antwort { stroke-width:9; }
+    .lki-antwort0 { fill:none; stroke:#5c7772; stroke-width:9; stroke-linecap:round; opacity:0; }
+    .lki-funke { fill:none; stroke:#ff6b6b; stroke-width:5; stroke-linecap:round; opacity:0; }
+    .lki-auge { opacity:0; }
+    .lki-auge path { fill:#1a0707; stroke:#ff6b6b; stroke-width:5; stroke-linejoin:round; }
+    .lki-iris circle { fill:none; stroke:#ff6b6b; stroke-width:5; }
+    .lki-iris .lki-pupille { fill:#ff6b6b; stroke:none; }
+    .lki-lid { fill:none; stroke:#5c7772; stroke-width:5; stroke-linecap:round; }
+    .lki-blick { fill:#ff6b6b; opacity:0; }
+    .lki-frage { opacity:0; }
+    .lki-frage path { fill:#04110f; stroke:#00ffcc; stroke-width:5; stroke-linejoin:round; stroke-linecap:round; }
+    .lki-frage .lki-zeichen { fill:none; stroke:#fff; stroke-width:6; }
+    .lki-frage circle { fill:#fff; }
+    .lki-frage1 { transform:translate(1118px,281px) scale(.76); opacity:.6; }
+    .lki-frage1 path, .lki-frage1 .lki-zeichen { stroke:#5c7772; }
+    .lki-frage1 circle { fill:#5c7772; }
+    .lki-wuerfel { transform:translate(515px,268px); filter:drop-shadow(0 0 9px rgba(0,255,204,.55)); }
+    .lki-huelle { fill:#062a25; }
+    .lki-felder { fill:#0e5146; }
+    .lki-kante { fill:none; stroke:#00ffcc; stroke-width:4; stroke-linejoin:round; }
+    .lki-licht { fill:#f4fffc; filter:drop-shadow(0 0 5px #fff); }
+    .lki-strahl { fill:#00ffcc; opacity:0; }
+    .lki-ufo-flug { transform:translate(515px,78px) scale(1.4); }
+    @media (prefers-reduced-motion: no-preference) {
+      .lki-linien path[pathLength] { stroke-dasharray:1 2; animation:lki-zeichnen 1s ease-out both; }
+      @keyframes lki-zeichnen { 0% { stroke-dashoffset:1.02; opacity:0; } 8% { opacity:1; } 100% { stroke-dashoffset:0; opacity:1; } }
+      @keyframes lki-ein { from { opacity:0; } to { opacity:1; } }
+      @keyframes lki-aus { from { opacity:1; } to { opacity:0; } }
+      @keyframes lki-flirren { 0% { opacity:0; } 20% { opacity:.9; } 40% { opacity:.25; } 60% { opacity:1; } 80% { opacity:.45; } 100% { opacity:.8; } }
+      .lki-lichter circle { animation:lki-blink 1.2s ease-in-out 6; }
+      .lki-lichter circle:nth-child(2) { animation-delay:0.15s; }
+      .lki-lichter circle:nth-child(3) { animation-delay:0.30s; }
+      .lki-lichter circle:nth-child(4) { animation-delay:0.45s; }
+      .lki-lichter circle:nth-child(5) { animation-delay:0.60s; }
+      .lki-lichter circle:nth-child(6) { animation-delay:0.75s; }
+      .lki-lichter circle:nth-child(7) { animation-delay:0.90s; }
+      @keyframes lki-blink { 50% { opacity:.2; } }
+      .lki-linien path:nth-child(n+3) { animation-delay:.25s; }
+      .lki-linien path[pathLength].lki-kabel, .lki-linien path[pathLength].lki-wolke {
+        animation:lki-zeichnen .9s ease-out .4s both, lki-grau .6s ease-out 8.85s both; }
+      .lki-linien path[pathLength].lki-antwort { animation:lki-zeichnen .45s ease-out 12.50s both; }
+      .lki-linien path[pathLength].lki-antwort:nth-last-child(4) { animation-delay:12.50s; }
+      .lki-linien path[pathLength].lki-antwort:nth-last-child(3) { animation-delay:12.82s; }
+      .lki-linien path[pathLength].lki-antwort:nth-last-child(2) { animation-delay:13.14s; }
+      .lki-linien path[pathLength].lki-antwort:nth-last-child(1) { animation-delay:13.46s; }
+      .lki-antwort0 { stroke-dasharray:1 2; animation:lki-zeichnen .4s ease-out 4.00s both, lki-aus .4s ease-in 8.70s forwards; }
+      .lki-netz { animation:lki-ziehen .5s cubic-bezier(.5,-.5,.4,1.2) 8.60s both; }
+      .lki-funke { animation:lki-funke .45s ease-out 8.78s both; }
+      .lki-auge { animation:lki-ein .5s ease-out 1.0s both, lki-zu .5s ease-in 9.15s forwards; }
+      .lki-iris { animation:lki-schauen 2.20s ease-in-out 2.90s both; }
+      .lki-lid { animation:lki-ein .25s ease-out 9.55s both; }
+      .lki-blick { animation:lki-blick 2.20s ease-in-out 3.25s both; }
+      .lki-frage1 { animation:lki-weg1 2.30s linear 1.10s both, lki-ein .2s linear 1.10s backwards, lki-liegt .6s ease-out 8.85s both; }
+      .lki-frage1 path { animation:lki-grau .6s ease-out 8.85s both; }
+      .lki-frage1 .lki-zeichen { animation:lki-grau-weiss .6s ease-out 8.85s both; }
+      .lki-frage1 circle { animation:lki-grau-punkt .6s ease-out 8.85s both; }
+      .lki-frage2 { animation:lki-weg2 1.50s linear 10.10s both, lki-da 1.50s linear 10.10s both; }
+      .lki-wuerfel { animation:lki-wuerfel-bahn 2.70s linear 5.40s both, lki-ein .3s linear 5.40s backwards; }
+      .lki-strahl { animation:lki-strahl 1.5s ease-in-out 6.80s both; }
+      .lki-ufo-flug { animation:lki-ufo-bahn 1.50s linear 5.40s both, lki-ein .3s linear 5.40s backwards; }
+      .lki-licht { animation:lki-ein .3s ease-out 11.60s both; }
+      .lki-licht:nth-of-type(3) { animation-delay:11.60s; }
+      .lki-licht:nth-of-type(4) { animation-delay:11.80s; }
+      .lki-licht:nth-of-type(5) { animation-delay:12.00s; }
+      .lki-licht:nth-of-type(6) { animation-delay:12.20s; }
+      @keyframes lki-weg1 { 0.0%{transform:translate(225.0px,288.0px) rotate(0.0deg) scale(0.30)}2.6%{transform:translate(225.0px,288.0px) rotate(0.0deg) scale(0.34)}5.3%{transform:translate(225.0px,288.0px) rotate(-0.0deg) scale(0.45)}7.9%{transform:translate(225.0px,288.0px) rotate(0.0deg) scale(0.60)}10.5%{transform:translate(225.0px,288.0px) rotate(0.0deg) scale(0.76)}13.2%{transform:translate(225.0px,288.0px) rotate(0.0deg) scale(0.90)}15.8%{transform:translate(225.0px,288.0px) rotate(-0.0deg) scale(0.98)}18.4%{transform:translate(225.0px,288.0px) rotate(0.0deg) scale(1.00)}21.1%{transform:translate(225.0px,288.0px) rotate(0.0deg) scale(1.00)}23.7%{transform:translate(225.0px,288.0px) rotate(0.0deg) scale(1.00)}26.3%{transform:translate(225.0px,288.0px) rotate(0.0deg) scale(1.00)}28.9%{transform:translate(225.0px,288.0px) rotate(0.0deg) scale(1.00)}31.6%{transform:translate(226.8px,288.8px) rotate(0.0deg) scale(1.00)}34.2%{transform:translate(243.1px,295.8px) rotate(0.0deg) scale(0.96)}36.8%{transform:translate(273.6px,308.5px) rotate(0.0deg) scale(0.89)}39.5%{transform:translate(314.7px,324.8px) rotate(0.0deg) scale(0.80)}42.1%{transform:translate(363.0px,342.7px) rotate(0.0deg) scale(0.71)}44.7%{transform:translate(414.8px,360.2px) rotate(0.0deg) scale(0.63)}47.4%{transform:translate(466.7px,375.3px) rotate(0.0deg) scale(0.57)}50.0%{transform:translate(515.0px,386.0px) rotate(0.0deg) scale(0.55)}52.6%{transform:translate(562.1px,392.8px) rotate(0.0deg) scale(0.55)}55.3%{transform:translate(612.2px,397.6px) rotate(0.0deg) scale(0.55)}57.9%{transform:translate(664.4px,400.9px) rotate(0.0deg) scale(0.55)}60.5%{transform:translate(717.9px,402.9px) rotate(0.0deg) scale(0.55)}63.2%{transform:translate(771.8px,403.8px) rotate(0.0deg) scale(0.55)}65.8%{transform:translate(825.4px,404.2px) rotate(0.0deg) scale(0.55)}68.4%{transform:translate(877.8px,404.1px) rotate(0.0deg) scale(0.55)}71.1%{transform:translate(930.0px,403.7px) rotate(0.0deg) scale(0.55)}73.7%{transform:translate(986.8px,402.0px) rotate(0.0deg) scale(0.56)}76.3%{transform:translate(1041.0px,397.9px) rotate(0.0deg) scale(0.57)}78.9%{transform:translate(1083.9px,390.2px) rotate(0.0deg) scale(0.59)}81.6%{transform:translate(1108.5px,377.7px) rotate(0.0deg) scale(0.61)}84.2%{transform:translate(1120.6px,358.1px) rotate(0.0deg) scale(0.64)}86.8%{transform:translate(1124.8px,334.5px) rotate(0.0deg) scale(0.68)}89.5%{transform:translate(1124.0px,311.1px) rotate(-0.0deg) scale(0.71)}92.1%{transform:translate(1120.8px,292.2px) rotate(-0.0deg) scale(0.74)}94.7%{transform:translate(1118.2px,281.8px) rotate(-0.0deg) scale(0.76)}97.4%{transform:translate(1118.0px,281.0px) rotate(-0.0deg) scale(0.76)}100.0%{transform:translate(1118.0px,281.0px) rotate(0.0deg) scale(0.76)} }
+      @keyframes lki-weg2 { 0.0%{transform:translate(225.0px,288.0px) rotate(0.0deg) scale(0.30)}4.0%{transform:translate(225.0px,288.0px) rotate(0.0deg) scale(0.34)}8.0%{transform:translate(225.0px,288.0px) rotate(0.0deg) scale(0.45)}12.0%{transform:translate(225.0px,288.0px) rotate(0.0deg) scale(0.60)}16.0%{transform:translate(225.0px,288.0px) rotate(0.0deg) scale(0.75)}20.0%{transform:translate(225.0px,288.0px) rotate(0.0deg) scale(0.89)}24.0%{transform:translate(225.0px,288.0px) rotate(0.0deg) scale(0.98)}28.0%{transform:translate(225.0px,288.0px) rotate(0.0deg) scale(1.00)}32.0%{transform:translate(225.0px,288.0px) rotate(0.0deg) scale(1.00)}36.0%{transform:translate(225.0px,288.0px) rotate(0.0deg) scale(1.00)}40.0%{transform:translate(225.0px,288.0px) rotate(0.0deg) scale(1.00)}44.0%{transform:translate(225.0px,288.0px) rotate(0.0deg) scale(1.00)}48.0%{transform:translate(225.7px,288.0px) rotate(0.0deg) scale(1.00)}52.0%{transform:translate(235.5px,287.3px) rotate(0.0deg) scale(0.98)}56.0%{transform:translate(255.2px,285.9px) rotate(0.0deg) scale(0.94)}60.0%{transform:translate(282.5px,284.0px) rotate(0.0deg) scale(0.89)}64.0%{transform:translate(315.3px,281.8px) rotate(0.0deg) scale(0.83)}68.0%{transform:translate(351.4px,279.3px) rotate(0.0deg) scale(0.76)}72.0%{transform:translate(388.6px,276.7px) rotate(0.0deg) scale(0.69)}76.0%{transform:translate(424.7px,274.2px) rotate(0.0deg) scale(0.62)}80.0%{transform:translate(457.5px,272.0px) rotate(0.0deg) scale(0.56)}84.0%{transform:translate(484.8px,270.1px) rotate(0.0deg) scale(0.51)}88.0%{transform:translate(504.5px,268.7px) rotate(0.0deg) scale(0.47)}92.0%{transform:translate(514.3px,268.0px) rotate(0.0deg) scale(0.45)}96.0%{transform:translate(515.0px,268.0px) rotate(0.0deg) scale(0.45)}100.0%{transform:translate(515.0px,268.0px) rotate(0.0deg) scale(0.45)} }
+      @keyframes lki-ufo-bahn { 0.0%{transform:translate(850.0px,60.0px) rotate(0.0deg) scale(0.40)}5.3%{transform:translate(846.9px,60.2px) rotate(-9.1deg) scale(0.41)}10.5%{transform:translate(838.2px,60.6px) rotate(-14.0deg) scale(0.44)}15.8%{transform:translate(824.5px,61.4px) rotate(-14.0deg) scale(0.48)}21.1%{transform:translate(806.6px,62.3px) rotate(-14.0deg) scale(0.53)}26.3%{transform:translate(785.1px,63.5px) rotate(-14.0deg) scale(0.59)}31.6%{transform:translate(760.9px,64.8px) rotate(-14.0deg) scale(0.67)}36.8%{transform:translate(734.6px,66.2px) rotate(-14.0deg) scale(0.74)}42.1%{transform:translate(707.0px,67.7px) rotate(-14.0deg) scale(0.83)}47.4%{transform:translate(678.7px,69.2px) rotate(-14.0deg) scale(0.91)}52.6%{transform:translate(650.6px,70.7px) rotate(-14.0deg) scale(1.00)}57.9%{transform:translate(623.2px,72.2px) rotate(-14.0deg) scale(1.08)}63.2%{transform:translate(597.4px,73.6px) rotate(-14.0deg) scale(1.15)}68.4%{transform:translate(573.9px,74.8px) rotate(-14.0deg) scale(1.22)}73.7%{transform:translate(553.3px,75.9px) rotate(-14.0deg) scale(1.29)}78.9%{transform:translate(536.4px,76.8px) rotate(-14.0deg) scale(1.34)}84.2%{transform:translate(524.0px,77.5px) rotate(-14.0deg) scale(1.37)}89.5%{transform:translate(516.7px,77.9px) rotate(-6.8deg) scale(1.40)}94.7%{transform:translate(515.0px,78.0px) rotate(-0.5deg) scale(1.40)}100.0%{transform:translate(515.0px,78.0px) rotate(0.0deg) scale(1.40)} }
+      @keyframes lki-wuerfel-bahn { 0.0%{transform:translate(850.0px,92.0px) rotate(0.0deg) scale(0.25)}2.9%{transform:translate(846.9px,92.7px) rotate(-0.0deg) scale(0.25)}5.9%{transform:translate(838.0px,94.6px) rotate(-0.0deg) scale(0.27)}8.8%{transform:translate(824.2px,97.7px) rotate(-0.0deg) scale(0.28)}11.8%{transform:translate(806.1px,101.7px) rotate(-0.0deg) scale(0.31)}14.7%{transform:translate(784.4px,106.5px) rotate(-0.0deg) scale(0.34)}17.6%{transform:translate(760.0px,111.9px) rotate(-0.0deg) scale(0.37)}20.6%{transform:translate(733.5px,117.7px) rotate(-0.0deg) scale(0.41)}23.5%{transform:translate(705.7px,123.9px) rotate(-0.0deg) scale(0.44)}26.5%{transform:translate(677.2px,130.2px) rotate(-0.0deg) scale(0.48)}29.4%{transform:translate(648.9px,136.4px) rotate(-0.0deg) scale(0.52)}32.4%{transform:translate(621.5px,142.5px) rotate(-0.0deg) scale(0.56)}35.3%{transform:translate(595.7px,148.2px) rotate(-0.0deg) scale(0.59)}38.2%{transform:translate(572.2px,153.4px) rotate(-0.0deg) scale(0.62)}41.2%{transform:translate(551.8px,157.9px) rotate(-0.0deg) scale(0.65)}44.1%{transform:translate(535.1px,161.6px) rotate(-0.0deg) scale(0.67)}47.1%{transform:translate(523.1px,164.2px) rotate(-0.0deg) scale(0.69)}50.0%{transform:translate(516.3px,165.7px) rotate(-0.0deg) scale(0.70)}52.9%{transform:translate(515.0px,166.0px) rotate(-0.0deg) scale(0.70)}55.9%{transform:translate(515.0px,166.0px) rotate(0.0deg) scale(0.70)}58.8%{transform:translate(515.0px,166.0px) rotate(0.0deg) scale(0.70)}61.8%{transform:translate(515.0px,166.0px) rotate(0.0deg) scale(0.70)}64.7%{transform:translate(515.0px,166.8px) rotate(0.0deg) scale(0.70)}67.6%{transform:translate(515.0px,171.5px) rotate(0.0deg) scale(0.72)}70.6%{transform:translate(515.0px,179.6px) rotate(0.0deg) scale(0.74)}73.5%{transform:translate(515.0px,190.3px) rotate(0.0deg) scale(0.77)}76.5%{transform:translate(515.0px,202.7px) rotate(0.0deg) scale(0.81)}79.4%{transform:translate(515.0px,216.0px) rotate(0.0deg) scale(0.85)}82.4%{transform:translate(515.0px,229.4px) rotate(0.0deg) scale(0.89)}85.3%{transform:translate(515.0px,242.0px) rotate(0.0deg) scale(0.92)}88.2%{transform:translate(515.0px,253.0px) rotate(0.0deg) scale(0.96)}91.2%{transform:translate(515.0px,261.5px) rotate(0.0deg) scale(0.98)}94.1%{transform:translate(515.0px,266.7px) rotate(0.0deg) scale(1.00)}97.1%{transform:translate(515.0px,268.0px) rotate(0.0deg) scale(1.00)}100.0%{transform:translate(515.0px,268.0px) rotate(0.0deg) scale(1.00)} }
+      @keyframes lki-grau { from { stroke:#00ffcc; } to { stroke:#5c7772; } }
+      @keyframes lki-grau-weiss { from { stroke:#fff; } to { stroke:#5c7772; } }
+      @keyframes lki-grau-punkt { from { fill:#fff; } to { fill:#5c7772; } }
+      @keyframes lki-liegt { from { opacity:1; } to { opacity:.6; } }
+      @keyframes lki-ziehen { from { transform:translateX(0); } to { transform:translateX(52px); } }
+      @keyframes lki-funke { 0% { opacity:0; } 30% { opacity:1; } 100% { opacity:0; } }
+      @keyframes lki-zu { 0% { opacity:1; transform:scaleY(1); } 85% { opacity:1; transform:scaleY(.08); } 100% { opacity:0; transform:scaleY(.08); } }
+      @keyframes lki-schauen { 0% { transform:translate(-20px,4px); } 18%, 34% { transform:translate(-13px,9px); } 50% { transform:translate(13px,9px); }
+        66% { transform:translate(-13px,9px); } 84% { transform:translate(13px,9px); } 100% { transform:translate(0,0); } }
+      @keyframes lki-blick { 0% { opacity:0; } 15%, 85% { opacity:.24; } 50% { opacity:.12; } 100% { opacity:0; } }
+      @keyframes lki-da { 0% { opacity:0; } 7%, 92% { opacity:1; } 100% { opacity:0; } }
+      @keyframes lki-strahl { 0%, 100% { opacity:0; } 20%, 75% { opacity:.2; } }
+    }
+    /* LOKALE-KI-GRAFIK-CSS-ENDE */
   </style>
   <link rel="stylesheet" href="/yt-zwei-klick.css">
   <link rel="stylesheet" href="/tank-knopf.css?v=5a7d9687">
@@ -52,6 +144,16 @@
 
   <h1>Digitale Souveränität: Warum du eine eigene <span style="white-space:nowrap">Bord-KI</span> brauchst (und wie du sie baust)</h1>
   <p class="byline"><em>von Alien Investor · überarbeitet im Dezember 2026</em></p>
+  <!-- LOKALE-KI-GRAFIK-ANFANG -->
+  <svg class="lki-hero" viewBox="10 10 1310 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animierte Grafik: Eine Frage fliegt vom Rechner in eine Wolke, dort kann ein Auge mitlesen. Ein UFO bringt einen Würfel, das KI-Modell, und setzt ihn im Rechner ab. Der Stecker zur Wolke wird gezogen, das Auge schläft ein, die erste Frage bleibt in der Wolke liegen. Die nächste Frage bleibt im Rechner, im Würfel leuchten wenige Felder auf und die Antwort erscheint auf dem Bildschirm.">
+  <defs><radialGradient id="lki-haut" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#3db86a"/><stop offset=".7" stop-color="#1a6635"/><stop offset="1" stop-color="#0a2016"/></radialGradient><linearGradient id="lki-rumpf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7474"/><stop offset=".5" stop-color="#2a3a3c"/><stop offset="1" stop-color="#0d1616"/></linearGradient><radialGradient id="lki-glas" cx="50%" cy="85%" r="80%"><stop offset="0" stop-color="#5fffe0" stop-opacity=".5"/><stop offset=".6" stop-color="#14413c" stop-opacity=".75"/><stop offset="1" stop-color="#0a1a1e" stop-opacity=".85"/></radialGradient></defs>
+  <g class="lki-linien"><path class="lki-voll" pathLength="1" d="M76 186H374A16 16 0 0 1 390 202V376A16 16 0 0 1 374 392H76A16 16 0 0 1 60 376V202A16 16 0 0 1 76 186Z"/><path pathLength="1" d="M205 392V436M245 392V436M160 438H290"/><path class="lki-voll" pathLength="1" d="M444 170H586A14 14 0 0 1 600 184V424A14 14 0 0 1 586 438H444A14 14 0 0 1 430 424V184A14 14 0 0 1 444 170Z"/><path pathLength="1" d="M458 202H572A10 10 0 0 1 582 212V324A10 10 0 0 1 572 334H458A10 10 0 0 1 448 324V212A10 10 0 0 1 458 202Z"/><path pathLength="1" d="M456 368H520M456 388H520M20 440H640"/><g class="lki-netz"><path class="lki-kabel" pathLength="1" d="M662 408H1010C1090 408 1130 408 1130 330V300"/><path class="lki-kabel" pathLength="1" d="M616 397h-16M616 419h-16"/><path class="lki-voll lki-kabel" pathLength="1" d="M625 387H653A9 9 0 0 1 662 396V420A9 9 0 0 1 653 429H625A9 9 0 0 1 616 420V396A9 9 0 0 1 625 387Z"/></g><path class="lki-voll" pathLength="1" d="M593 387H603A7 7 0 0 1 610 394V422A7 7 0 0 1 603 429H593A7 7 0 0 1 586 422V394A7 7 0 0 1 593 387Z"/><path class="lki-voll lki-wolke" pathLength="1" d="M1028.5 335.0A60.9 60.9 0 0 1 1037.2 213.2A89.9 89.9 0 0 1 1208.3 190.0A72.5 72.5 0 0 1 1231.5 335.0Z"/><path class="lki-antwort" pathLength="1" d="M100 238H330"/><path class="lki-antwort" pathLength="1" d="M100 270H300"/><path class="lki-antwort" pathLength="1" d="M100 302H342"/><path class="lki-antwort" pathLength="1" d="M100 334H230"/></g>
+  <path class="lki-antwort0" pathLength="1" d="M100 238H310"/><path class="lki-antwort0" pathLength="1" d="M100 270H330"/><path class="lki-antwort0" pathLength="1" d="M100 302H214"/><path class="lki-funke" d="M622 374l10-22M646 378l18-16M622 438l10 14"/><path class="lki-blick" d="M1108 220H1128L1164 296H1072Z"/><g transform="translate(1118 196)"><g class="lki-auge"><path d="M-62 0Q0-58 62 0Q0 58-62 0Z"/><g class="lki-iris"><circle r="22"/><circle class="lki-pupille" r="9"/></g></g><path class="lki-lid" d="M-56-2Q0 40 56-2M-36 18L-46 32M-12 26L-15 42M12 26L15 42M36 18L46 32"/></g>
+  <path class="lki-strahl" d="M489 96H541L577 330H453Z"/><g class="lki-wuerfel"><path class="lki-huelle" d="M0 -54L46.8 -27.0V27.0L0 54L-46.8 27.0V-27.0Z"/><path class="lki-felder" d="M0.0 -1.9L-12.3 -9.0L0.0 -16.1L12.3 -9.0ZM15.6 -10.9L3.3 -18.0L15.6 -25.1L27.9 -18.0ZM31.2 -19.9L18.9 -27.0L31.2 -34.1L43.5 -27.0ZM-15.6 -10.9L-27.9 -18.0L-15.6 -25.1L-3.3 -18.0ZM0.0 -19.9L-12.3 -27.0L0.0 -34.1L12.3 -27.0ZM15.6 -28.9L3.3 -36.0L15.6 -43.1L27.9 -36.0ZM-31.2 -19.9L-43.5 -27.0L-31.2 -34.1L-18.9 -27.0ZM-15.6 -28.9L-27.9 -36.0L-15.6 -43.1L-3.3 -36.0ZM0.0 -37.9L-12.3 -45.0L0.0 -52.1L12.3 -45.0ZM-1.6 0.9L-14.0 -6.2L-14.0 8.1L-1.6 15.2ZM-1.6 18.9L-14.0 11.8L-14.0 26.1L-1.6 33.2ZM-1.6 36.9L-14.0 29.8L-14.0 44.1L-1.6 51.2ZM-17.2 -8.1L-29.5 -15.2L-29.5 -0.9L-17.2 6.2ZM-17.2 9.9L-29.5 2.8L-29.5 17.1L-17.2 24.2ZM-17.2 27.9L-29.5 20.8L-29.5 35.1L-17.2 42.2ZM-32.8 -17.1L-45.1 -24.2L-45.1 -9.9L-32.8 -2.8ZM-32.8 0.9L-45.1 -6.2L-45.1 8.1L-32.8 15.2ZM-32.8 18.9L-45.1 11.8L-45.1 26.1L-32.8 33.2ZM1.6 0.9L14.0 -6.2L14.0 8.1L1.6 15.2ZM1.6 18.9L14.0 11.8L14.0 26.1L1.6 33.2ZM1.6 36.9L14.0 29.8L14.0 44.1L1.6 51.2ZM17.2 -8.1L29.5 -15.2L29.5 -0.9L17.2 6.2ZM17.2 9.9L29.5 2.8L29.5 17.1L17.2 24.2ZM17.2 27.9L29.5 20.8L29.5 35.1L17.2 42.2ZM32.8 -17.1L45.1 -24.2L45.1 -9.9L32.8 -2.8ZM32.8 0.9L45.1 -6.2L45.1 8.1L32.8 15.2ZM32.8 18.9L45.1 11.8L45.1 26.1L32.8 33.2Z"/><path class="lki-licht" d="M0.0 -19.9L-12.3 -27.0L0.0 -34.1L12.3 -27.0Z"/><path class="lki-licht" d="M-1.6 36.9L-14.0 29.8L-14.0 44.1L-1.6 51.2Z"/><path class="lki-licht" d="M1.6 18.9L14.0 11.8L14.0 26.1L1.6 33.2Z"/><path class="lki-licht" d="M32.8 -17.1L45.1 -24.2L45.1 -9.9L32.8 -2.8Z"/><path class="lki-kante" d="M0 0V54M0 0L46.8 -27.0M0 0L-46.8 -27.0M0 -54L46.8 -27.0V27.0L0 54L-46.8 27.0V-27.0Z"/></g>
+  <g class="lki-frage1 lki-frage"><path d="M-44-40H44A14 14 0 0 1 58-26V20A14 14 0 0 1 44 34H-14L-36 54V34H-44A14 14 0 0 1-58 20V-26A14 14 0 0 1-44-40Z"/><path class="lki-zeichen" d="M-13-14A13 13 0 1 1 5-2Q0 0 0 8"/><circle cx="0" cy="20" r="3.600"/></g><g class="lki-frage2 lki-frage"><path d="M-44-40H44A14 14 0 0 1 58-26V20A14 14 0 0 1 44 34H-14L-36 54V34H-44A14 14 0 0 1-58 20V-26A14 14 0 0 1-44-40Z"/><path class="lki-zeichen" d="M-13-14A13 13 0 1 1 5-2Q0 0 0 8"/><circle cx="0" cy="20" r="3.600"/></g>
+  <g class="lki-ufo-flug"><g class="lki-ufo"><path d="M-27-2A27 37 0 0 1 27-2Z" fill="url(#lki-glas)"/><g transform="translate(-13-27.500) scale(.72)"><g stroke="#00ffcc" stroke-linecap="round" fill="none"><path d="M10.320 2.980L.6-5.200M25.680 2.980L35.400-5.200" stroke-width="1.5"/><circle cx=".6" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/><circle cx="35.400" cy="-5.200" r="3" fill="#00ffcc" stroke="none"/><path fill="url(#lki-haut)" stroke-width=".9" d="M1.640 16.040A16.360 16.040 0 0 1 34.360 16.040C34.360 22.240 23.250 36 18 36C12.750 36 1.640 22.240 1.640 16.040Z"/><path fill="#001a0e" stroke-width=".6" d="M5.410 15.840A6.550 3.520 32 0 0 9.100 22.290A6.550 3.520 32 0 0 16.510 22.780A6.550 3.520 32 0 0 12.830 16.330A6.550 3.520 32 0 0 5.410 15.840ZM19.490 22.780A6.550 3.520-32 0 0 26.900 22.290A6.550 3.520-32 0 0 30.590 15.840A6.550 3.520-32 0 0 23.170 16.330A6.550 3.520-32 0 0 19.490 22.780Z"/><circle cx="9.490" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/><circle cx="26.510" cy="17.350" r=".9" fill="#00ffcc" stroke="none"/></g></g><path d="M-27-2A27 37 0 0 1 27-2" fill="none" stroke="#00ffcc" stroke-width="1.400"/><path d="M-19-14Q-16-26-7-31" fill="none" stroke="#d8fff6" stroke-width="1.600" stroke-linecap="round" opacity=".55"/><ellipse cy="10" rx="34" ry="6" fill="#16221f" stroke="#00ffcc" stroke-width=".8"/><ellipse cy="2" rx="62" ry="9.500" fill="url(#lki-rumpf)" stroke="#00ffcc" stroke-width="1.300"/><path d="M-50-1Q0-8 50-1" fill="none" stroke="#d8fff6" stroke-width=".8" opacity=".35"/><g class="lki-lichter" fill="#fff"><circle cx="-45" cy="4.2" r="2.1"/><circle cx="-30" cy="6.4" r="2.1"/><circle cx="-15" cy="7.6" r="2.1"/><circle cx="0" cy="8" r="2.1"/><circle cx="15" cy="7.6" r="2.1"/><circle cx="30" cy="6.4" r="2.1"/><circle cx="45" cy="4.2" r="2.1"/></g></g></g>
+</svg>
+  <!-- LOKALE-KI-GRAFIK-ENDE -->
 
   <article id="content">
     <p>
@@ -67,16 +169,15 @@
 
     <div class="video-wrapper">
       <div class="video-container">
-        <div class="yt2" data-yt="IMjm6j68ZIM" data-title="Warum ich ChatGPT meine Geheimnisse verweigere">
-          <a class="yt2-start" href="https://www.youtube.com/watch?v=IMjm6j68ZIM" target="_blank" rel="noopener" aria-label="Video abspielen: Warum ich ChatGPT meine Geheimnisse verweigere (lädt YouTube)"><img src="/video-vorschau/IMjm6j68ZIM.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <div class="yt2" data-yt="mUy2ziAPs-I" data-title="Lokale KI statt ChatGPT: Wer bei deinen Fragen mitliest">
+          <a class="yt2-start" href="https://www.youtube.com/watch?v=mUy2ziAPs-I" target="_blank" rel="noopener" aria-label="Video abspielen: Lokale KI statt ChatGPT: Wer bei deinen Fragen mitliest (lädt YouTube)"><img src="/video-vorschau/mUy2ziAPs-I.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
           <p class="yt2-hinweis">Mit dem Klick willigst du ein, dass YouTube (Google) das Video lädt, deine IP-Adresse erhält und Daten in deinem Browser speichert. <a href="/datenschutz.html#youtube">Datenschutz</a></p>
         </div>
       </div>
     </div>
     <p style="text-align: center; font-size: 0.9em; color: #bbb; margin-top: -1em;">
-      <em>In diesem Video zeige ich dir, warum ich ChatGPT meine Geheimnisse verweigere (und du das auch solltest).</em>
+      <em>Das Video zum Artikel: Wer bei deinen Fragen mitlesen kann und was eine eigene KI auf deinem Rechner leistet (11 Minuten).</em>
     </p>
-    <p class="hinweis"><strong>Hinweis zum Video (Januar 2026):</strong> Was dort „Modelfile“ heißt, findest du in Open WebUI heute im Arbeitsbereich unter „Modelle“. Der Weg dorthin steht <a href="#modding">weiter unten</a>. Und dass nichts deinen Rechner verlässt, gilt nur ohne Cloud-Modelle und ohne Websuche.</p>
 
     <h2>Das Problem: Intelligenz zur Miete</h2>
     <p>
