@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Videos for the Book, Book 3: The Decentralized System | Alien Investor</title>
+  <link rel="alternate" hreflang="de" href="/videos-band3.html">
+  <link rel="alternate" hreflang="en" href="/en/videos-band3.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Twenty-two videos for the book “The Decentralized System”, sorted by chapter: money, Bitcoin, your own node, Lightning, inheritance, stocks, ETFs, registered shares, precious metals and taxes. In German with English subtitles.">
+  <link rel="canonical" href="/en/videos-band3.html">
+  <style>
+    body { background-color:#000; color:#fff; font-family:Arial,sans-serif; line-height:1.6; max-width:800px; margin:auto; padding:0 15px 20px 15px; }
+    h1,h2,h3 { color:#00ffcc; }
+    h1 { margin-top:40px; text-align:center; }
+    a { color:#00ffcc; text-decoration:none; transition:all 0.2s ease; }
+    a:hover { color:#fff; text-shadow:0 0 8px #00ffcc; }
+    code { background-color:#111; padding:0.2em 0.4em; border-radius:4px; color:#0f0; font-family:monospace; word-break:break-all; }
+    em { color:#ccc; }
+    .byline { margin-top:-0.8em; margin-bottom:2em; color:#ccc; font-style:italic; text-align:center; }
+    .top-nav { padding:10px 0; font-size:0.9em; }
+    .back-links { margin-top:40px; text-align:center; display:flex; flex-direction:column; gap:10px; }
+    footer { margin-top:60px; padding:20px; font-size:0.85em; color:#666; border-top:1px solid #222; text-align:center; }
+
+    .vliste { list-style:none; padding:0; margin:1em 0 2.5em; border:1px solid #00ffcc; border-radius:8px; background:#050505; }
+    .vliste li + li { border-top:1px solid #16332d; }
+    .vliste a { display:flex; align-items:baseline; gap:0.8em; padding:0.65em 1em; }
+    .vk { flex:0 0 6em; color:#888; font-size:0.9em; }
+    .vt { flex:1; }
+    .vd { color:#888; font-size:0.9em; white-space:nowrap; }
+    .vid { margin:0 0 2.2em; padding:1.2em 1.4em; border:1px solid rgba(0,255,204,0.25); border-radius:8px; background:#050505; scroll-margin-top:14px; }
+    .vid:target { border-color:#00ffcc; box-shadow:0 0 16px rgba(0,255,204,0.35); }
+    .vid h2 { margin:0 0 0.7em; font-size:1.3em; line-height:1.35; }
+    .vkap { margin:0 0 0.3em; color:#999; font-size:0.9em; }
+    .vbox { position:relative; padding-bottom:56.25%; height:0; border-radius:8px; overflow:hidden; border:1px solid rgba(0,255,204,0.25); background:#000; }
+    .vkorr { border-left:3px solid #ffb300; padding:0.2em 0 0.2em 0.9em; color:#ddd; font-size:0.95em; }
+    .vlinks { margin-bottom:0; display:flex; flex-wrap:wrap; gap:0.4em 1.6em; }
+    .buch { display:flex; gap:1.2em; align-items:center; border:1px solid #00ffcc; border-radius:8px; background:#050505; padding:1.2em 1.4em; margin:2.5em 0; }
+    .buch img { width:84px; height:auto; flex:none; border-radius:4px; }
+    .buch p { margin:0 0 0.6em; } .buch p:last-child { margin:0; }
+    @media (max-width: 480px) {
+      .vid { padding:1em 0.9em; }
+      .vliste a { flex-wrap:wrap; gap:0 0.8em; }
+      .vk { flex:1 1 auto; } .vliste .vd { order:2; } .vt { order:3; flex:1 0 100%; }
+    }
+
+    /* --- STERNENHIMMEL --- */
+    .stars-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(ellipse at top, #0a0f1e 0%, #000 60%);
+      z-index: -2;
+    }
+    .stars-bg::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-image:
+        radial-gradient(1px 1px at 10% 15%, #fff, transparent),
+        radial-gradient(1px 1px at 25% 40%, #fff, transparent),
+        radial-gradient(1px 1px at 40% 20%, #fff, transparent),
+        radial-gradient(2px 2px at 55% 60%, #00ffcc, transparent),
+        radial-gradient(1px 1px at 70% 35%, #fff, transparent),
+        radial-gradient(1px 1px at 85% 75%, #fff, transparent),
+        radial-gradient(1px 1px at 15% 80%, #fff, transparent),
+        radial-gradient(1px 1px at 35% 90%, #fff, transparent),
+        radial-gradient(1px 1px at 60% 10%, #fff, transparent),
+        radial-gradient(1px 1px at 90% 50%, #fff, transparent),
+        radial-gradient(1px 1px at 5% 55%, #fff, transparent),
+        radial-gradient(2px 2px at 75% 25%, #00ffcc, transparent);
+      animation: twinkle 6s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0.4; } 100% { opacity: 0.9; }
+    }
+
+    /* --- STERNENNEBEL --- */
+    .nebula {
+      position: fixed;
+      top: -10%; left: -10%;
+      width: 120%; height: 120%;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 900px 260px at 30% 35%, rgba(90, 30, 140, 0.22), transparent 60%),
+        radial-gradient(ellipse 1100px 200px at 70% 55%, rgba(0, 140, 180, 0.18), transparent 60%),
+        radial-gradient(ellipse 500px 180px at 50% 45%, rgba(180, 60, 140, 0.10), transparent 60%),
+        radial-gradient(circle 140px at 32% 36%, rgba(255, 255, 255, 0.10), transparent 70%),
+        radial-gradient(circle 120px at 68% 56%, rgba(0, 255, 204, 0.08), transparent 70%);
+      transform: rotate(-18deg);
+      filter: blur(30px);
+      opacity: 0.85;
+      animation: nebula-pulse 14s ease-in-out infinite alternate;
+      mix-blend-mode: screen;
+    }
+    @keyframes nebula-pulse {
+      0%   { opacity: 0.55; transform: rotate(-18deg) scale(1); }
+      50%  { opacity: 0.85; transform: rotate(-17deg) scale(1.04); }
+      100% { opacity: 0.65; transform: rotate(-19deg) scale(1.02); }
+    }
+
+    /* --- STERNSCHNUPPEN --- */
+    .shooting-star {
+      position: fixed;
+      width: 2px; height: 2px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.7);
+      z-index: -1;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .shooting-star::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 120px; height: 1px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.8), rgba(0,255,204,0.4), transparent);
+      transform: translateX(-120px);
+    }
+    .shooting-star.s1 { top: 12%; left: -5%; animation: shoot1 11s linear infinite; animation-delay: 3s; }
+    .shooting-star.s2 { top: 28%; left: -5%; animation: shoot2 17s linear infinite; animation-delay: 9s; }
+    .shooting-star.s3 { top: 50%; left: -5%; animation: shoot3 23s linear infinite; animation-delay: 15s; }
+    @keyframes shoot1 {
+      0%   { transform: translate(0, 0) rotate(15deg); opacity: 0; }
+      6%   { opacity: 1; }
+      16%  { transform: translate(110vw, 20vh) rotate(15deg); opacity: 0; }
+      100% { transform: translate(110vw, 20vh) rotate(15deg); opacity: 0; }
+    }
+    @keyframes shoot2 {
+      0%   { transform: translate(0, 0) rotate(22deg); opacity: 0; }
+      4%   { opacity: 1; }
+      14%  { transform: translate(115vw, 30vh) rotate(22deg); opacity: 0; }
+      100% { transform: translate(115vw, 30vh) rotate(22deg); opacity: 0; }
+    }
+    @keyframes shoot3 {
+      0%   { transform: translate(0, 0) rotate(10deg); opacity: 0; }
+      6%   { opacity: 1; }
+      18%  { transform: translate(115vw, 15vh) rotate(10deg); opacity: 0; }
+      100% { transform: translate(115vw, 15vh) rotate(10deg); opacity: 0; }
+    }
+
+    /* --- UFO --- */
+    .ufo {
+      position: fixed;
+      top: 38%;
+      right: -80px;
+      width: 72px; height: 36px;
+      z-index: -1;
+      filter: drop-shadow(0 0 8px rgba(0, 255, 204, 0.55));
+      animation: ufo-fly 55s linear infinite;
+      animation-delay: 25s;
+      pointer-events: none;
+      opacity: 0;
+    }
+    @keyframes ufo-fly {
+      0%   { transform: translate(0, 0);           opacity: 0; }
+      2%   {                                       opacity: 1; }
+      10%  { transform: translate(-30vw, -3vh); }
+      22%  { transform: translate(-70vw, 2vh); }
+      34%  { transform: translate(-110vw, -2vh);   opacity: 1; }
+      37%  { transform: translate(-120vw, -2vh);   opacity: 0; }
+      100% { transform: translate(-120vw, -2vh);   opacity: 0; }
+    }
+    .ufo-light { animation: ufo-blink 1.2s infinite; transform-origin: center; }
+    .ufo-light:nth-child(1) { animation-delay: 0.0s; }
+    .ufo-light:nth-child(2) { animation-delay: 0.15s; }
+    .ufo-light:nth-child(3) { animation-delay: 0.30s; }
+    .ufo-light:nth-child(4) { animation-delay: 0.45s; }
+    .ufo-light:nth-child(5) { animation-delay: 0.60s; }
+    .ufo-light:nth-child(6) { animation-delay: 0.75s; }
+    @keyframes ufo-blink {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.25; }
+    }
+    /* Visitors who prefer reduced motion see a still page */
+    @media (prefers-reduced-motion: reduce) {
+      .stars-bg::before, .nebula, .shooting-star, .ufo, .ufo-light { animation: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="/yt-zwei-klick.css">
+  <link rel="stylesheet" href="/tank-knopf.css?v=5a7d9687">
+</head>
+<body>
+
+  <div class="stars-bg"></div>
+  <div class="nebula"></div>
+  <div class="shooting-star s1"></div>
+  <div class="shooting-star s2"></div>
+  <div class="shooting-star s3"></div>
+
+  <svg class="ufo" viewBox="0 0 72 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="ufo-dome" cx="50%" cy="80%" r="60%">
+        <stop offset="0%" stop-color="#5fffe0"/>
+        <stop offset="60%" stop-color="#1a3a38"/>
+        <stop offset="100%" stop-color="#0a1a1e"/>
+      </radialGradient>
+      <linearGradient id="ufo-body" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#4a5a5a"/>
+        <stop offset="50%" stop-color="#2a3638"/>
+        <stop offset="100%" stop-color="#101818"/>
+      </linearGradient>
+    </defs>
+    <path d="M 22 16 A 14 10 0 0 1 50 16 Z" fill="url(#ufo-dome)" stroke="#00ffcc" stroke-width="0.4" opacity="0.9"/>
+    <ellipse cx="36" cy="18" rx="34" ry="5" fill="url(#ufo-body)" stroke="#00ffcc" stroke-width="0.4"/>
+    <ellipse cx="36" cy="20.5" rx="26" ry="2.2" fill="#0c1416"/>
+    <ellipse cx="36" cy="22" rx="20" ry="3" fill="#1a2628" stroke="#00ffcc" stroke-width="0.3" opacity="0.8"/>
+    <circle class="ufo-light" cx="20" cy="20.5" r="1.3" fill="#fff"/>
+    <circle class="ufo-light" cx="27" cy="21.2" r="1.3" fill="#fff"/>
+    <circle class="ufo-light" cx="34" cy="21.6" r="1.3" fill="#fff"/>
+    <circle class="ufo-light" cx="41" cy="21.6" r="1.3" fill="#fff"/>
+    <circle class="ufo-light" cx="48" cy="21.2" r="1.3" fill="#fff"/>
+    <circle class="ufo-light" cx="55" cy="20.5" r="1.3" fill="#fff"/>
+  </svg>
+
+  <div class="top-nav">
+    <a href="/en/index.html"><svg class="ai-i ai-i-links" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Back to base</a>
+  </div>
+
+  <h1>Videos for Book 3</h1>
+  <p class="byline"><em>Twenty-two videos for “The Decentralized System”, sorted by chapter.</em></p>
+
+  <article id="content">
+
+    <p>
+      Sixteen chapters of the book have videos, some of them several. Each video is listed under the chapter it belongs to.
+      When we reshoot one, we swap it right here. If something in a video is outdated, the correction is right below it.
+    </p>
+    <p>
+      <strong>All videos are in German with English subtitles.</strong> The subtitles normally come on by themselves when you play a video on this page.
+      If they do not, turn them on in the player with the CC button.
+    </p>
+    <p>
+      At first the page only loads preview images from our own website. YouTube only comes into play when you click a video.
+    </p>
+
+    <!-- VIDEOS-ANFANG (videos-seite/bauen.py im Band-3-Repo, nicht von Hand ändern) -->
+    <h2 id="liste">All videos at a glance</h2>
+    <ol class="vliste">
+      <li><a href="#fed"><span class="vk">Chapter 1</span> <span class="vt">The birth of the Fed</span> <span class="vd">3:24 min</span></a></li>
+      <li><a href="#geld"><span class="vk">Chapter 1</span> <span class="vt">What is money?</span> <span class="vd">2:01 min</span></a></li>
+      <li><a href="#bank-pleite"><span class="vk">Chapter 1</span> <span class="vt">Bank failed or hacked</span> <span class="vd">13:13 min</span></a></li>
+      <li><a href="#cypherpunks"><span class="vk">Chapter 2</span> <span class="vt">The Cypherpunk Manifesto</span> <span class="vd">5:20 min</span></a></li>
+      <li><a href="#bitcoin"><span class="vk">Chapter 3</span> <span class="vt">Bitcoin in one sentence</span> <span class="vd">2:10 min</span></a></li>
+      <li><a href="#quanten-panik"><span class="vk">Chapter 3</span> <span class="vt">Did AI crack Bitcoin?</span> <span class="vd">17:15 min</span></a></li>
+      <li><a href="#quanten-fahrplan"><span class="vk">Chapter 3</span> <span class="vt">Making Bitcoin quantum-safe</span> <span class="vd">14:00 min</span></a></li>
+      <li><a href="#ohne-kyc"><span class="vk">Chapter 5</span> <span class="vt">Bitcoin without KYC</span> <span class="vd">10:22 min</span></a></li>
+      <li><a href="#seed"><span class="vk">Chapter 6</span> <span class="vt">The Coldcard hack explained</span> <span class="vd">12:42 min</span></a></li>
+      <li><a href="#node"><span class="vk">Chapter 7</span> <span class="vt">Your own node</span> <span class="vd">18:19 min</span></a></li>
+      <li><a href="#kettenanalyse"><span class="vk">Chapter 8</span> <span class="vt">Chain analysis and CoinJoin</span> <span class="vd">9:47 min</span></a></li>
+      <li><a href="#lightning"><span class="vk">Chapter 9</span> <span class="vt">Lightning</span> <span class="vd">10:35 min</span></a></li>
+      <li><a href="#vererben"><span class="vk">Chapter 11</span> <span class="vt">Passing on bitcoin</span> <span class="vd">14:05 min</span></a></li>
+      <li><a href="#aktienanalyse"><span class="vk">Chapter 12</span> <span class="vt">Stock analysis in 6 steps</span> <span class="vd">11:56 min</span></a></li>
+      <li><a href="#alien-analyzer"><span class="vk">Chapter 12</span> <span class="vt">Alien Analyzer</span> <span class="vd">8:14 min</span></a></li>
+      <li><a href="#etf"><span class="vk">Chapter 13</span> <span class="vt">The ETF trap</span> <span class="vd">11:15 min</span></a></li>
+      <li><a href="#us-aktien"><span class="vk">Chapter 14</span> <span class="vt">U.S. stocks via DRS</span> <span class="vd">1:38 min</span></a></li>
+      <li><a href="#namensaktien"><span class="vk">Chapter 15</span> <span class="vt">Swiss registered shares</span> <span class="vd">10:00 min</span></a></li>
+      <li><a href="#zahlungsfaehig"><span class="vk">Chapter 16</span> <span class="vt">Card payments down</span> <span class="vd">8:12 min</span></a></li>
+      <li><a href="#superzyklus"><span class="vk">Chapter 17</span> <span class="vt">Commodity supercycle</span> <span class="vd">12:55 min</span></a></li>
+      <li><a href="#tafelgeschaeft"><span class="vk">Chapter 17</span> <span class="vt">Buying gold anonymously</span> <span class="vd">10:20 min</span></a></li>
+      <li><a href="#steuertool"><span class="vk">Chapter 18</span> <span class="vt">BTC tax tool</span> <span class="vd">9:49 min</span></a></li>
+    </ol>
+
+    <section class="vid" id="fed">
+      <p class="vkap">Chapter 1: Paper Ownership: What Really Belongs to You</p>
+      <h2>The Secret Birth of the Fed: How Bankers Took Over the Monetary System</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="8_9ydVujDFs" data-title="The Secret Birth of the Fed: How Bankers Took Over the Monetary System (in German, English subtitles)" data-params="cc_lang_pref=en&amp;cc_load_policy=1">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=8_9ydVujDFs" target="_blank" rel="noopener" aria-label="Play video: The Secret Birth of the Fed: How Bankers Took Over the Monetary System (in German, English subtitles) (loads YouTube)"><img src="/video-vorschau/8_9ydVujDFs.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">By clicking you agree that YouTube (Google) loads the video, receives your IP address and stores data in your browser. <a href="/en/datenschutz.html#youtube">Privacy</a></p>
+      </div>
+      </div>
+      <p>The banking panic of 1907, the meeting on Jekyll Island in 1910 and the Federal Reserve Act of December 23, 1913. <span class="vd">3:24 min</span></p>
+      <p class="vkorr"><strong>Correction:</strong> The video calls the Fed a private central bank and says it is not a government institution. That is not correct. The Board of Governors in Washington is a federal agency, and its members are appointed by the president with the consent of the Senate. Only the shares in the twelve regional banks are privately held: they belong to the member banks, cannot be sold freely and pay a dividend capped by law.</p>
+      <p class="vlinks"><span><a href="/en/fed-bankenmacht.html">Read the article</a></span><span><a href="https://www.youtube.com/watch?v=8_9ydVujDFs" target="_blank" rel="noopener">Watch on YouTube</a></span><span><a href="#liste">Back to the list</a></span></p>
+    </section>
+
+    <section class="vid" id="geld">
+      <p class="vkap">Chapter 1: Paper Ownership: What Really Belongs to You</p>
+      <h2>What Is Money? And Why It Steals Your Lifetime</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="03iYrmRTqI0" data-title="What Is Money? And Why It Steals Your Lifetime (in German, English subtitles)" data-params="cc_lang_pref=en&amp;cc_load_policy=1">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=03iYrmRTqI0" target="_blank" rel="noopener" aria-label="Play video: What Is Money? And Why It Steals Your Lifetime (in German, English subtitles) (loads YouTube)"><img src="/video-vorschau/03iYrmRTqI0.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">By clicking you agree that YouTube (Google) loads the video, receives your IP address and stores data in your browser. <a href="/en/datenschutz.html#youtube">Privacy</a></p>
+      </div>
+      </div>
+      <p>Money as stored lifetime: which properties good money needs and who benefits first from newly created money. <span class="vd">2:01 min</span></p>
+      <p class="vlinks"><span><a href="/en/geld.html">Read the article</a></span><span><a href="https://www.youtube.com/watch?v=03iYrmRTqI0" target="_blank" rel="noopener">Watch on YouTube</a></span><span><a href="#liste">Back to the list</a></span></p>
+    </section>
+
+    <section class="vid" id="bank-pleite">
+      <p class="vkap">Chapter 1: Paper Ownership: What Really Belongs to You</p>
+      <h2>Bank Failed or Hacked: What Happens to Your Money?</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="Tx0doHe69Zk" data-title="Bank Failed or Hacked: What Happens to Your Money? (in German, English subtitles)" data-params="cc_lang_pref=en&amp;cc_load_policy=1">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=Tx0doHe69Zk" target="_blank" rel="noopener" aria-label="Play video: Bank Failed or Hacked: What Happens to Your Money? (in German, English subtitles) (loads YouTube)"><img src="/video-vorschau/Tx0doHe69Zk.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">By clicking you agree that YouTube (Google) loads the video, receives your IP address and stores data in your browser. <a href="/en/datenschutz.html#youtube">Privacy</a></p>
+      </div>
+      </div>
+      <p>A bank failure in Paraguay, an outage in Japan and an attack in France: what deposit insurance in Germany covers and what it does not. Plus where Bitcoin helps and where it does not. As of November 2026. <span class="vd">13:13 min</span></p>
+      <p class="vlinks"><span><a href="https://www.youtube.com/watch?v=Tx0doHe69Zk" target="_blank" rel="noopener">Watch on YouTube</a></span><span><a href="#liste">Back to the list</a></span></p>
+    </section>
+
+    <section class="vid" id="cypherpunks">
+      <p class="vkap">Chapter 2: The Decentralized System: The Architecture</p>
+      <h2>The Cypherpunk Manifesto: Why Bitcoin Is More Than Money</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="gNCdb6g6asE" data-title="The Cypherpunk Manifesto: Why Bitcoin Is More Than Money (in German, English subtitles)" data-params="cc_lang_pref=en&amp;cc_load_policy=1">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=gNCdb6g6asE" target="_blank" rel="noopener" aria-label="Play video: The Cypherpunk Manifesto: Why Bitcoin Is More Than Money (in German, English subtitles) (loads YouTube)"><img src="/video-vorschau/gNCdb6g6asE.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">By clicking you agree that YouTube (Google) loads the video, receives your IP address and stores data in your browser. <a href="/en/datenschutz.html#youtube">Privacy</a></p>
+      </div>
+      </div>
+      <p>Where the idea behind Bitcoin comes from and why it is about privacy and self-determination, not about the price. <span class="vd">5:20 min</span></p>
+      <p class="vlinks"><span><a href="/en/cypherpunks-manifest.html">Read the article</a></span><span><a href="https://www.youtube.com/watch?v=gNCdb6g6asE" target="_blank" rel="noopener">Watch on YouTube</a></span><span><a href="#liste">Back to the list</a></span></p>
+    </section>
+
+    <section class="vid" id="bitcoin">
+      <p class="vkap">Chapter 3: Understanding Bitcoin: Digital Ownership</p>
+      <h2>Bitcoin in One Sentence: Ownership or Illusion?</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="ij8Qa2k5nYY" data-title="Bitcoin in One Sentence: Ownership or Illusion? (in German, English subtitles)" data-params="cc_lang_pref=en&amp;cc_load_policy=1">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=ij8Qa2k5nYY" target="_blank" rel="noopener" aria-label="Play video: Bitcoin in One Sentence: Ownership or Illusion? (in German, English subtitles) (loads YouTube)"><img src="/video-vorschau/ij8Qa2k5nYY.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">By clicking you agree that YouTube (Google) loads the video, receives your IP address and stores data in your browser. <a href="/en/datenschutz.html#youtube">Privacy</a></p>
+      </div>
+      </div>
+      <p>The key properties of Bitcoin in two minutes: limited supply, divisibility, no central authority, your own keys. <span class="vd">2:10 min</span></p>
+      <p class="vkorr"><strong>Clarification:</strong> “Every satoshi is equal” is true for the protocol. In practice, some services reject coins because of their history, more on that in chapter 8. And “no inflation” refers to the cap of 21 million: until then, new bitcoin are still being issued, with the amount per block halving about every four years. And do not rely on your memory for the seed: write it down, ideally in steel, more on that in chapter 6.</p>
+      <p class="vlinks"><span><a href="/en/bitcoin.html">Read the article</a></span><span><a href="https://www.youtube.com/watch?v=ij8Qa2k5nYY" target="_blank" rel="noopener">Watch on YouTube</a></span><span><a href="#liste">Back to the list</a></span></p>
+    </section>
+
+    <section class="vid" id="quanten-panik">
+      <p class="vkap">Chapter 3: Understanding Bitcoin: Digital Ownership</p>
+      <h2>Did AI Crack Bitcoin? The Facts About the Quantum Panic</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="kWN_SJNgR1Y" data-title="Did AI Crack Bitcoin? The Facts About the Quantum Panic (in German, English subtitles)" data-params="cc_lang_pref=en&amp;cc_load_policy=1">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=kWN_SJNgR1Y" target="_blank" rel="noopener" aria-label="Play video: Did AI Crack Bitcoin? The Facts About the Quantum Panic (in German, English subtitles) (loads YouTube)"><img src="/video-vorschau/kWN_SJNgR1Y.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">By clicking you agree that YouTube (Google) loads the video, receives your IP address and stores data in your browser. <a href="/en/datenschutz.html#youtube">Privacy</a></p>
+      </div>
+      </div>
+      <p>What is known about the NSA warning and the price crash in early December 2026, which bitcoin could be attacked at all and what you can check in your own custody. As of December 5, 2026. I hold bitcoin. <span class="vd">17:15 min</span></p>
+      <p class="vkorr"><strong>Addendum:</strong> On December 30, 2026, the U.S. agency NIST classified elliptic curves below 384 bits as deprecated. It recommends moving to algorithms designed to withstand quantum computers as well. NIST does not mention Bitcoin, but Bitcoin's curve is also below 384 bits, at 256. No successful attack on Bitcoin's curve is known so far.</p>
+      <p class="vlinks"><span><a href="https://www.youtube.com/watch?v=kWN_SJNgR1Y" target="_blank" rel="noopener">Watch on YouTube</a></span><span><a href="#liste">Back to the list</a></span></p>
+    </section>
+
+    <section class="vid" id="quanten-fahrplan">
+      <p class="vkap">Chapter 3: Understanding Bitcoin: Digital Ownership</p>
+      <h2>Making Bitcoin Quantum-Safe: The Roadmap After the Panic</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="jcrwww84-OY" data-title="Making Bitcoin Quantum-Safe: The Roadmap After the Panic (in German, English subtitles)" data-params="cc_lang_pref=en&amp;cc_load_policy=1">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=jcrwww84-OY" target="_blank" rel="noopener" aria-label="Play video: Making Bitcoin Quantum-Safe: The Roadmap After the Panic (in German, English subtitles) (loads YouTube)"><img src="/video-vorschau/jcrwww84-OY.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">By clicking you agree that YouTube (Google) loads the video, receives your IP address and stores data in your browser. <a href="/en/datenschutz.html#youtube">Privacy</a></p>
+      </div>
+      </div>
+      <p>A new address type, new signatures and the dispute over Satoshi's coins: what needs to be built, who decides and how long it may take. As of December 6, 2026. I hold bitcoin. <span class="vd">14:00 min</span></p>
+      <p class="vlinks"><span><a href="https://www.youtube.com/watch?v=jcrwww84-OY" target="_blank" rel="noopener">Watch on YouTube</a></span><span><a href="#liste">Back to the list</a></span></p>
+    </section>
+
+    <section class="vid" id="ohne-kyc">
+      <p class="vkap">Chapter 5: Buying Bitcoin Without KYC: Bisq &amp; P2P</p>
+      <h2>Buying Bitcoin Without KYC: What the Exchange Stores About You and P2P Does Not</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="BlZaB7bhQ4A" data-title="Buying Bitcoin Without KYC: What the Exchange Stores About You and P2P Does Not (in German, English subtitles)" data-params="cc_lang_pref=en&amp;cc_load_policy=1">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=BlZaB7bhQ4A" target="_blank" rel="noopener" aria-label="Play video: Buying Bitcoin Without KYC: What the Exchange Stores About You and P2P Does Not (in German, English subtitles) (loads YouTube)"><img src="/video-vorschau/BlZaB7bhQ4A.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">By clicking you agree that YouTube (Google) loads the video, receives your IP address and stores data in your browser. <a href="/en/datenschutz.html#youtube">Privacy</a></p>
+      </div>
+      </div>
+      <p>What record a purchase with ID creates, how a person-to-person purchase is secured and what it costs. Plus why you keep coins bought with and without ID strictly apart. <span class="vd">10:22 min</span></p>
+      <p class="vkorr"><strong>Addendum:</strong> The video does not mention an incident from May 2026. An attacker exploited a flaw in the trade protocol of Bisq 1 and took around 11.6 BTC from trades against other cryptocurrencies. Fiat trades and Bisq Easy were not affected. Always use the current version and leave only what you need for open trades in the Bisq wallet. And with a bank transfer, your trading partner sees your bank details.</p>
+      <p class="vkorr"><strong>Clarification on 1:57:</strong> Crypto service providers in the EU have been recording their customers' transactions since January 1, 2026. They report them for the first time in 2027.</p>
+      <p class="vlinks"><span><a href="/en/bisq-bitcoin-ohne-kyc.html">Read the article</a></span><span><a href="https://www.youtube.com/watch?v=BlZaB7bhQ4A" target="_blank" rel="noopener">Watch on YouTube</a></span><span><a href="#liste">Back to the list</a></span></p>
+    </section>
+
+    <section class="vid" id="seed">
+      <p class="vkap">Chapter 6: Self-Custody: The BitBox02 and Seed Security</p>
+      <h2>The Coldcard Hack Explained: The Seed Is Your Wealth, Not the Device</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="ldNGsTh3xL8" data-title="The Coldcard Hack Explained: The Seed Is Your Wealth, Not the Device (in German, English subtitles)" data-params="cc_lang_pref=en&amp;cc_load_policy=1">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=ldNGsTh3xL8" target="_blank" rel="noopener" aria-label="Play video: The Coldcard Hack Explained: The Seed Is Your Wealth, Not the Device (in German, English subtitles) (loads YouTube)"><img src="/video-vorschau/ldNGsTh3xL8.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">By clicking you agree that YouTube (Google) loads the video, receives your IP address and stores data in your browser. <a href="/en/datenschutz.html#youtube">Privacy</a></p>
+      </div>
+      </div>
+      <p>On July 30, 2026, around 1,200 Bitcoin addresses were drained within 41 minutes because a bug in the Coldcard firmware had produced weak seeds. Further waves followed. Who was not affected and why a new device does not rescue a weak seed. <span class="vd">12:42 min</span></p>
+      <p class="vlinks"><span><a href="https://www.youtube.com/watch?v=ldNGsTh3xL8" target="_blank" rel="noopener">Watch on YouTube</a></span><span><a href="#liste">Back to the list</a></span></p>
+    </section>
+
+    <section class="vid" id="node">
+      <p class="vkap">Chapter 7: Running Your Own Node: Don't Trust, Verify</p>
+      <h2>Why Every Bitcoiner Should Run Their Own Node</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="SeTxEhk7EPQ" data-title="Why Every Bitcoiner Should Run Their Own Node (in German, English subtitles)" data-params="cc_lang_pref=en&amp;cc_load_policy=1">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=SeTxEhk7EPQ" target="_blank" rel="noopener" aria-label="Play video: Why Every Bitcoiner Should Run Their Own Node (in German, English subtitles) (loads YouTube)"><img src="/video-vorschau/SeTxEhk7EPQ.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">By clicking you agree that YouTube (Google) loads the video, receives your IP address and stores data in your browser. <a href="/en/datenschutz.html#youtube">Privacy</a></p>
+      </div>
+      </div>
+      <p>Reasons for running your own node, from privacy to checking the rules yourself, plus hardware and software. Figures, prices and software versions in the video are as of February 2026. For a new device, the book now recommends a mini PC with an Intel N100. <span class="vd">18:19 min</span></p>
+      <p class="vkorr"><strong>Clarification on reason 8:</strong> “Perfect camouflage” goes too far. Someone who runs many nodes on the network can still estimate where a transaction first came from. You are better protected if your node broadcasts over Tor.</p>
+      <p class="vlinks"><span><a href="/en/bitcoin-full-node.html">Read the article</a></span><span><a href="https://www.youtube.com/watch?v=SeTxEhk7EPQ" target="_blank" rel="noopener">Watch on YouTube</a></span><span><a href="#liste">Back to the list</a></span></p>
+    </section>
+
+    <section class="vid" id="kettenanalyse">
+      <p class="vkap">Chapter 8: Bitcoin Privacy: UTXOs, Coin Control and CoinJoin</p>
+      <h2>Bitcoin Is Not Anonymous: How Chain Analysis Reads Your Payments</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="-tmRdCg8yKQ" data-title="Bitcoin Is Not Anonymous: How Chain Analysis Reads Your Payments (in German, English subtitles)" data-params="cc_lang_pref=en&amp;cc_load_policy=1">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=-tmRdCg8yKQ" target="_blank" rel="noopener" aria-label="Play video: Bitcoin Is Not Anonymous: How Chain Analysis Reads Your Payments (in German, English subtitles) (loads YouTube)"><img src="/video-vorschau/-tmRdCg8yKQ.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">By clicking you agree that YouTube (Google) loads the video, receives your IP address and stores data in your browser. <a href="/en/datenschutz.html#youtube">Privacy</a></p>
+      </div>
+      </div>
+      <p>How analysis firms link payments through common inputs and change, what coin control does for you and what a CoinJoin can and cannot do. <span class="vd">9:47 min</span></p>
+      <p class="vkorr"><strong>Addendum:</strong> Thieves use CoinJoin rounds too. In 2026, loot from the Coldcard and Binance thefts passed through such rounds. Never mix your entire holdings, and only mix coins whose origin you can prove.</p>
+      <p class="vlinks"><span><a href="/en/coinjoin-fungibility.html">Read the article</a></span><span><a href="https://www.youtube.com/watch?v=-tmRdCg8yKQ" target="_blank" rel="noopener">Watch on YouTube</a></span><span><a href="#liste">Back to the list</a></span></p>
+    </section>
+
+    <section class="vid" id="lightning">
+      <p class="vkap">Chapter 9: Lightning: Paying with Bitcoin</p>
+      <h2>The Lightning Network Explained: Paying With Bitcoin in Seconds</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="g8Bx_AAsfJE" data-title="The Lightning Network Explained: Paying With Bitcoin in Seconds (in German, English subtitles)" data-params="cc_lang_pref=en&amp;cc_load_policy=1">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=g8Bx_AAsfJE" target="_blank" rel="noopener" aria-label="Play video: The Lightning Network Explained: Paying With Bitcoin in Seconds (in German, English subtitles) (loads YouTube)"><img src="/video-vorschau/g8Bx_AAsfJE.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">By clicking you agree that YouTube (Google) loads the video, receives your IP address and stores data in your browser. <a href="/en/datenschutz.html#youtube">Privacy</a></p>
+      </div>
+      </div>
+      <p>How a payment channel works, why a full channel cannot receive anything and what changes when you hold the keys yourself. <span class="vd">10:35 min</span></p>
+      <p class="vkorr"><strong>Clarification on 5:02:</strong> “The turn of the year 2026” means the change from 2025 to 2026.</p>
+      <p class="vkorr"><strong>Clarification on 7:10:</strong> No card network collects your purchase profile, but you are not completely invisible. With the Phoenix wallet, the provider ACINQ sees the destination and amount of ordinary invoices. More on that in chapter 9.</p>
+      <p class="vlinks"><span><a href="/en/lightning-network-zahlungssouveraenitaet.html">Read the article</a></span><span><a href="https://www.youtube.com/watch?v=g8Bx_AAsfJE" target="_blank" rel="noopener">Watch on YouTube</a></span><span><a href="#liste">Back to the list</a></span></p>
+    </section>
+
+    <section class="vid" id="vererben">
+      <p class="vkap">Chapter 11: Passing Bitcoin On</p>
+      <h2>Passing On Bitcoin Without a Lawyer: How to Keep Your Coins From Getting Lost</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="uQl99Xyqxx4" data-title="Passing On Bitcoin Without a Lawyer: How to Keep Your Coins From Getting Lost (in German, English subtitles)" data-params="cc_lang_pref=en&amp;cc_load_policy=1">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=uQl99Xyqxx4" target="_blank" rel="noopener" aria-label="Play video: Passing On Bitcoin Without a Lawyer: How to Keep Your Coins From Getting Lost (in German, English subtitles) (loads YouTube)"><img src="/video-vorschau/uQl99Xyqxx4.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">By clicking you agree that YouTube (Google) loads the video, receives your IP address and stores data in your browser. <a href="/en/datenschutz.html#youtube">Privacy</a></p>
+      </div>
+      </div>
+      <p>Why the seed does not belong in your will, how a dead man's switch made of timelocks works and what belongs in the package for your heirs. For the will itself, a lawyer or notary still helps. <span class="vd">14:05 min</span></p>
+      <p class="vkorr"><strong>Correction to section 3 (from 5:34):</strong> The video says that every transaction resets the timer and that one a year is enough. That is not correct. The timer runs separately for each coin, and a transaction only resets the timers of the coins it moves. The yearly refresh therefore has to move all coins. The diagram in the video shows the same error.</p>
+      <p class="vlinks"><span><a href="/en/Liana-Wallet.html">Read the article</a></span><span><a href="https://www.youtube.com/watch?v=uQl99Xyqxx4" target="_blank" rel="noopener">Watch on YouTube</a></span><span><a href="#liste">Back to the list</a></span></p>
+    </section>
+
+    <section class="vid" id="aktienanalyse">
+      <p class="vkap">Chapter 12: Why Stocks Alongside Bitcoin</p>
+      <h2>Stock Analysis for Beginners: Checking a Company in 6 Steps</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="Z4wFtsH9m4o" data-title="Stock Analysis for Beginners: Checking a Company in 6 Steps (in German, English subtitles)" data-params="cc_lang_pref=en&amp;cc_load_policy=1">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=Z4wFtsH9m4o" target="_blank" rel="noopener" aria-label="Play video: Stock Analysis for Beginners: Checking a Company in 6 Steps (in German, English subtitles) (loads YouTube)"><img src="/video-vorschau/Z4wFtsH9m4o.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">By clicking you agree that YouTube (Google) loads the video, receives your IP address and stores data in your browser. <a href="/en/datenschutz.html#youtube">Privacy</a></p>
+      </div>
+      </div>
+      <p>Business model, history, balance sheet, moat, price and risks: the framework from the book, plus two typical valuation traps. <span class="vd">11:56 min</span></p>
+      <p class="vkorr"><strong>Outdated:</strong> At the end, the video offers analyses on request at a fixed price. That offer no longer exists. You can suggest a stock free of charge, the page with the analyses explains how.</p>
+      <p class="vkorr"><strong>Disclosure, as of December 2026:</strong> Of the companies shown, I hold shares in Schindler, Service Corporation International and Berkshire Hathaway, and none directly in Wheaton Precious Metals and Mosaic. Not a recommendation to buy.</p>
+      <p class="vkorr"><strong>Context:</strong> In the video I say that overall I have made clearly more gains than losses. That is my personal experience and says nothing about future results.</p>
+      <p class="vlinks"><span><a href="/en/aktien-analysen.html">All analyses</a></span><span><a href="https://www.youtube.com/watch?v=Z4wFtsH9m4o" target="_blank" rel="noopener">Watch on YouTube</a></span><span><a href="#liste">Back to the list</a></span></p>
+    </section>
+
+    <section class="vid" id="alien-analyzer">
+      <p class="vkap">Chapter 12: Why Stocks Alongside Bitcoin</p>
+      <h2>Free Stock Analysis: Fair Value and P/E in 4 Tabs Explained</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="RcJHQuzCoiw" data-title="Free Stock Analysis: Fair Value and P/E in 4 Tabs Explained (in German, English subtitles)" data-params="cc_lang_pref=en&amp;cc_load_policy=1">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=RcJHQuzCoiw" target="_blank" rel="noopener" aria-label="Play video: Free Stock Analysis: Fair Value and P/E in 4 Tabs Explained (in German, English subtitles) (loads YouTube)"><img src="/video-vorschau/RcJHQuzCoiw.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">By clicking you agree that YouTube (Google) loads the video, receives your IP address and stores data in your browser. <a href="/en/datenschutz.html#youtube">Privacy</a></p>
+      </div>
+      </div>
+      <p>The Alien Analyzer tab by tab: what it shows, how it calculates and where its limits are. SAP, ExxonMobil and Realty Income are examples of how to use the tool, not recommendations. I hold no shares in them directly. <span class="vd">8:14 min</span></p>
+      <p class="vlinks"><span><a href="/en/alien-analyzer-v2-guide.html">Read the guide</a></span><span><a href="https://www.youtube.com/watch?v=RcJHQuzCoiw" target="_blank" rel="noopener">Watch on YouTube</a></span><span><a href="#liste">Back to the list</a></span></p>
+    </section>
+
+    <section class="vid" id="etf">
+      <p class="vkap">Chapter 13: ETFs: What You Get and What You Give Up</p>
+      <h2>The Truth About ETFs: Who Owns Your Stocks?</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="yHBAZBwKCDA" data-title="The Truth About ETFs: Who Owns Your Stocks? (in German, English subtitles)" data-params="cc_lang_pref=en&amp;cc_load_policy=1">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=yHBAZBwKCDA" target="_blank" rel="noopener" aria-label="Play video: The Truth About ETFs: Who Owns Your Stocks? (in German, English subtitles) (loads YouTube)"><img src="/video-vorschau/yHBAZBwKCDA.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">By clicking you agree that YouTube (Google) loads the video, receives your IP address and stores data in your browser. <a href="/en/datenschutz.html#youtube">Privacy</a></p>
+      </div>
+      </div>
+      <p>What segregated fund assets protect and what you give up for it: direct ownership of the shares, control over securities lending and your vote. I hold ETFs myself. <span class="vd">11:15 min</span></p>
+      <p class="vlinks"><span><a href="https://www.youtube.com/watch?v=yHBAZBwKCDA" target="_blank" rel="noopener">Watch on YouTube</a></span><span><a href="#liste">Back to the list</a></span></p>
+    </section>
+
+    <section class="vid" id="us-aktien">
+      <p class="vkap">Chapter 14: DRS: Truly Owning U.S. Stocks</p>
+      <h2>Truly Owning U.S. Stocks: Getting Into the U.S. Register via DRS</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="QPjhWKFiRy4" data-title="Truly Owning U.S. Stocks: Getting Into the U.S. Register via DRS (in German, English subtitles)" data-params="cc_lang_pref=en&amp;cc_load_policy=1">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=QPjhWKFiRy4" target="_blank" rel="noopener" aria-label="Play video: Truly Owning U.S. Stocks: Getting Into the U.S. Register via DRS (in German, English subtitles) (loads YouTube)"><img src="/video-vorschau/QPjhWKFiRy4.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">By clicking you agree that YouTube (Google) loads the video, receives your IP address and stores data in your browser. <a href="/en/datenschutz.html#youtube">Privacy</a></p>
+      </div>
+      </div>
+      <p>The transfer at Interactive Brokers, clicked through once. <span class="vd">1:38 min</span></p>
+      <p class="vkorr"><strong>Clarification:</strong> The video is from September 2025, so menus and the fee may look different today. You are not registered immediately, the transfer usually takes a few business days. The video leaves out the downsides: dividends often arrive as a check at first, and everyday handling is more cumbersome than with a brokerage account. Chapter 14 covers both.</p>
+      <p class="vlinks"><span><a href="/en/direct-registration-us-aktien.html">Read the article</a></span><span><a href="https://www.youtube.com/watch?v=QPjhWKFiRy4" target="_blank" rel="noopener">Watch on YouTube</a></span><span><a href="#liste">Back to the list</a></span></p>
+    </section>
+
+    <section class="vid" id="namensaktien">
+      <p class="vkap">Chapter 15: Swiss Registered Shares: In the Share Register Instead of the Pooled Custody</p>
+      <h2>Swiss Registered Shares: The Second Leg for Your Wealth</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="R9RaTDk6Wl4" data-title="Swiss Registered Shares: The Second Leg for Your Wealth (in German, English subtitles)" data-params="cc_lang_pref=en&amp;cc_load_policy=1">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=R9RaTDk6Wl4" target="_blank" rel="noopener" aria-label="Play video: Swiss Registered Shares: The Second Leg for Your Wealth (in German, English subtitles) (loads YouTube)"><img src="/video-vorschau/R9RaTDk6Wl4.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">By clicking you agree that YouTube (Google) loads the video, receives your IP address and stores data in your browser. <a href="/en/datenschutz.html#youtube">Privacy</a></p>
+      </div>
+      </div>
+      <p>Why betting everything on one country is risky, what Switzerland does differently and what the Credit Suisse case says against it. <span class="vd">10:00 min</span></p>
+      <p class="vkorr"><strong>As of July 2026:</strong> The exchange rate and debt ratios in the video date from then. The proceedings over the written-off Credit Suisse bonds (from 5:56) may have moved on since.</p>
+      <p class="vlinks"><span><a href="/en/namensaktien.html">Read the article</a></span><span><a href="https://www.youtube.com/watch?v=R9RaTDk6Wl4" target="_blank" rel="noopener">Watch on YouTube</a></span><span><a href="#liste">Back to the list</a></span></p>
+    </section>
+
+    <section class="vid" id="zahlungsfaehig">
+      <p class="vkap">Chapter 16: Foreign Brokers and Country Diversification</p>
+      <h2>Card Payments Down: The 3-2-1 Rule for Your Money</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="im5Aq1Iq8u8" data-title="Card Payments Down: The 3-2-1 Rule for Your Money (in German, English subtitles)" data-params="cc_lang_pref=en&amp;cc_load_policy=1">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=im5Aq1Iq8u8" target="_blank" rel="noopener" aria-label="Play video: Card Payments Down: The 3-2-1 Rule for Your Money (in German, English subtitles) (loads YouTube)"><img src="/video-vorschau/im5Aq1Iq8u8.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">By clicking you agree that YouTube (Google) loads the video, receives your IP address and stores data in your browser. <a href="/en/datenschutz.html#youtube">Privacy</a></p>
+      </div>
+      </div>
+      <p>How to stay able to pay when a system fails: several accounts and cards, cash and precious metal, Bitcoin with Lightning. And why you should rehearse an outage once. <span class="vd">8:12 min</span></p>
+      <p class="vlinks"><span><a href="https://www.youtube.com/watch?v=im5Aq1Iq8u8" target="_blank" rel="noopener">Watch on YouTube</a></span><span><a href="#liste">Back to the list</a></span></p>
+    </section>
+
+    <section class="vid" id="superzyklus">
+      <p class="vkap">Chapter 17: Precious Metals and Tangible Assets: The Analog Layer</p>
+      <h2>The Commodity Supercycle Explained: Why Commodities Move in Waves</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="eumjKi4yuKQ" data-title="The Commodity Supercycle Explained: Why Commodities Move in Waves (in German, English subtitles)" data-params="cc_lang_pref=en&amp;cc_load_policy=1">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=eumjKi4yuKQ" target="_blank" rel="noopener" aria-label="Play video: The Commodity Supercycle Explained: Why Commodities Move in Waves (in German, English subtitles) (loads YouTube)"><img src="/video-vorschau/eumjKi4yuKQ.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">By clicking you agree that YouTube (Google) loads the video, receives your IP address and stores data in your browser. <a href="/en/datenschutz.html#youtube">Privacy</a></p>
+      </div>
+      </div>
+      <p>From the hog cycle to the mine: why supply lags demand by years, what speaks for a new supercycle and what speaks against it. Not a recommendation to buy, I hold commodity ETFs myself. <span class="vd">12:55 min</span></p>
+      <p class="vlinks"><span><a href="/en/rohstoff-superzyklus-analyse.html">Read the article</a></span><span><a href="https://www.youtube.com/watch?v=eumjKi4yuKQ" target="_blank" rel="noopener">Watch on YouTube</a></span><span><a href="#liste">Back to the list</a></span></p>
+    </section>
+
+    <section class="vid" id="tafelgeschaeft">
+      <p class="vkap">Chapter 17: Precious Metals and Tangible Assets: The Analog Layer</p>
+      <h2>Buying Gold Anonymously: Why Over-the-Counter Cash Purchases Change in 2027</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="FJhmyAksifM" data-title="Buying Gold Anonymously: Why Over-the-Counter Cash Purchases Change in 2027 (in German, English subtitles)" data-params="cc_lang_pref=en&amp;cc_load_policy=1">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=FJhmyAksifM" target="_blank" rel="noopener" aria-label="Play video: Buying Gold Anonymously: Why Over-the-Counter Cash Purchases Change in 2027 (in German, English subtitles) (loads YouTube)"><img src="/video-vorschau/FJhmyAksifM.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">By clicking you agree that YouTube (Google) loads the video, receives your IP address and stores data in your browser. <a href="/en/datenschutz.html#youtube">Privacy</a></p>
+      </div>
+      </div>
+      <p>Why central banks are buying so much gold, how the limit for anonymous purchases in Germany fell to just under 2,000 euros and which pitfalls come with small denominations. <span class="vd">10:20 min</span></p>
+      <p class="vkorr"><strong>Clarification on section 4 (from 3:57):</strong> The new EU rules apply from July 10, 2027. Dealers may then accept no more than 10,000 euros in cash. The EU regulation requires ID for cash purchases of 3,000 euros or more. In Germany, this threshold is 2,000 euros today. Whether it stays is undecided. As of December 2026.</p>
+      <p class="vlinks"><span><a href="https://www.youtube.com/watch?v=FJhmyAksifM" target="_blank" rel="noopener">Watch on YouTube</a></span><span><a href="#liste">Back to the list</a></span></p>
+    </section>
+
+    <section class="vid" id="steuertool">
+      <p class="vkap">Chapter 18: Taxes and Reporting Obligations: Running the System Clean</p>
+      <h2>Calculating Bitcoin Taxes for Free: The BTC Tax Tool in 6 Steps</h2>
+      <div class="vbox">
+          <div class="yt2" data-yt="QhgFL80ktZI" data-title="Calculating Bitcoin Taxes for Free: The BTC Tax Tool in 6 Steps (in German, English subtitles)" data-params="cc_lang_pref=en&amp;cc_load_policy=1">
+        <a class="yt2-start" href="https://www.youtube.com/watch?v=QhgFL80ktZI" target="_blank" rel="noopener" aria-label="Play video: Calculating Bitcoin Taxes for Free: The BTC Tax Tool in 6 Steps (in German, English subtitles) (loads YouTube)"><img src="/video-vorschau/QhgFL80ktZI.webp" alt="" width="960" height="540" loading="lazy"><span class="yt2-play" aria-hidden="true"></span></a>
+        <p class="yt2-hinweis">By clicking you agree that YouTube (Google) loads the video, receives your IP address and stores data in your browser. <a href="/en/datenschutz.html#youtube">Privacy</a></p>
+      </div>
+      </div>
+      <p>Turns the exports from your brokers and wallets into a tax report for Germany. The calculation runs on your device. Not tax advice. <span class="vd">9:49 min</span></p>
+      <p class="vkorr"><strong>As of December 2026:</strong> The video shows the one-year holding period currently in force. A draft by the German finance ministry of September 30, 2026 would abolish it for bitcoin bought from 2027 onward. This has not been adopted. More on that in chapter 18.</p>
+      <p class="vlinks"><span><a href="/en/steuertool-guide.html">Read the guide</a></span><span><a href="https://www.youtube.com/watch?v=QhgFL80ktZI" target="_blank" rel="noopener">Watch on YouTube</a></span><span><a href="#liste">Back to the list</a></span></p>
+    </section>
+    <!-- VIDEOS-ENDE -->
+
+    <div class="buch">
+      <img src="/dezentrales-system-handbuch-cover-en.jpg" alt="Cover of “The Decentralized System”" width="84" height="110" loading="lazy">
+      <div>
+        <p>The book: <em>The Decentralized System: Bitcoin. Stocks. True Ownership.</em>, Book 3 of the series. On Amazon or directly and DRM-free, both on the <a href="/en/buecher.html#band3-en">books page</a>.</p>
+        <p>More for the book: <a href="/en/werkstatt-band3.html">workshop sheets to print</a> and <a href="/en/quiz-band3.html">the quiz</a>.</p>
+      </div>
+    </div>
+
+  </article>
+
+  <div class="back-links">
+    <a href="/en/blog.html" style="font-size:1.1em;"><svg class="ai-i ai-i-links" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Back to the blog</a>
+    <a href="/en/index.html" style="font-size:1.1em;"><svg class="ai-i ai-i-links" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Back to base</a>
+  </div>
+
+  <hr style="border-color:#222; margin:3em 0;">
+
+  <div style="margin-top:40px; margin-bottom:40px; text-align:center;">
+    <h3 style="margin-bottom:15px;">
+      <svg style="width:0.7em;height:1em;vertical-align:-0.15em;filter:drop-shadow(0 0 3px #00ffcc88);" viewBox="0 0 24 36" xmlns="http://www.w3.org/2000/svg" aria-label="Energy" role="img"><polygon points="14,2 4,20 12,20 10,34 20,16 12,16" fill="#00ffcc" opacity="0.9" stroke="#00ffcc" stroke-width="0.5" stroke-linejoin="round"/></svg> Charge energy
+      <span style="font-size:0.6em; color:#888; font-weight:normal; vertical-align:middle;">(Donate)</span>
+    </h3>
+    <a href="/en/spenden.html" class="tank-knopf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5.500A2.500 2.500 0 0 1 6.500 3H11.500A2.500 2.500 0 0 1 14 5.500V21M2.500 21H15.500M7 6.500H11V10.500H7Z"/><path d="M14 12.500H15.500A2 2 0 0 1 17.500 14.500V17A1.900 1.900 0 0 0 21.300 17V9L18 5.700M21.300 9.500H19.500A1.500 1.500 0 0 1 18 8V5.700"/></svg><span>Send fuel to the mothership</span></a>
+  </div>
+
+  <footer>
+    <p><strong>Disclaimer:</strong><br><br>
+      This article is not financial, tax or legal advice.<br>
+      I share my personal alien opinion here – independent, rebellious and free.<br>
+      Investing carries risk. Think for yourself, trust no one, and act on your own responsibility.
+    </p>
+    <p class="impressum-link" style="font-size:0.8em; margin-top:10px;"><a href="https://www.mein.online-impressum.de/alien-investor/" target="_blank" rel="noopener" style="color:#555; text-decoration:none;">Legal Notice</a> · <a href="/en/datenschutz.html" class="datenschutz-link" style="color:#555; text-decoration:none;">Privacy</a> · <a href="/en/lizenzen.html" class="lizenzen-link" style="color:#555; text-decoration:none;">Licenses</a></p>
+  </footer>
+
+  <script src="/lang-switcher.js"></script>
+  <script src="/yt-zwei-klick.js" defer></script>
+</body>
+</html>
