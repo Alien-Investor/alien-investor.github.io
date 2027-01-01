@@ -1133,18 +1133,19 @@
           <li>FiFo per wallet (German Federal Ministry of Finance circular of 6 March 2025, para. 62), every exchange account counting as a wallet of its own – on transfers between your own wallets, purchase date and cost travel along (a reading disclosed in the evidence document); one-year holding period counted by calendar date (§§ 187, 188 BGB) and the exemption limit (600 EUR up to 2023, 1,000 EUR from 2024)</li>
           <li>BitBox, Sparrow, Electrum, Trezor Suite, Ledger Wallet (since v1.4, not yet confirmed against real exports), 21bitcoin, Bison, Swissquote, Strike, Pocket, Bisq 1 (German or English interface) plus manual buys and sells; other exchanges via a CoinTracking or Blockpit export (format not yet confirmed against real exports, the report warns) – brokers are detected from the file contents, ZIPs are unpacked; unknown files block the calculation instead of silently missing</li>
           <li>Fees paid in bitcoin (network, withdrawal, Bisq trading fee) treated as a disposal of the fee amount, gifts and donations as a reduction of holdings</li>
-          <li>noKYC kept strictly apart: its own FiFo pool and its own internal report, never part of the documents for the tax office</li>
+          <li>noKYC kept strictly apart: its own FiFo pool and its own internal report, not included in the tax evidence or the tax report; it also tells you whether gains from it belong in your tax return</li>
           <li>Tax report, formal tax evidence, buys and sells as CSV – saved through the save dialog</li>
           <li>ECB exchange rates and BTC daily closing prices built in – the app downloads nothing after installation</li>
           <li>Android: no internet permission, screenshots blocked (FLAG_SECURE), no backup of app data</li>
           <li>Also for the <strong>Linux desktop</strong> – as a Flatpak without network permission and without file access, with a GPG-signed checksum</li>
-          <li>In-app guide (German/English); internal security audit before the release, all findings fixed (no independent audit)</li>
+          <li>In-app guide (German/English); internal security audit before the release, all findings of medium severity or higher fixed (no independent audit)</li>
         </ul>
 
         <details class="more">
           <summary>New in recent versions</summary>
           <ul>
-            <li>Since v1.6: rate tables up to 6 November 2026 (BTC/EUR for fees paid in BTC, ECB rates for USD and CHF), the tables up to the end of the year follow in January; the bug report dialog scrolls on small phones; stricter checks of the finished app before publishing</li>
+            <li>Since v1.7: rate tables up to 31 December 2026; the tax evidence contains only what concerns the tax year, the overview of all KYC transactions is in the tax report; total for line 49 of Anlage SO 2026; "noKYC internal" checks the exemption limit across KYC and noKYC together; Pocket purchases and sales in CHF or USD at the ECB rate of the German calendar day; in-app guide revised</li>
+            <li>Since v1.6: rate tables up to 6 November 2026 (BTC/EUR for fees paid in BTC, ECB rates for USD and CHF); the bug report dialog scrolls on small phones; stricter checks of the finished app before publishing</li>
             <li>Since v1.5: desktop on Electron 44.7.2; Android shows the system scrollbar in menus and dialogs; version number at the bottom of the app; the release script only uploads APK and Flatpak if their sources match the published Git tag</li>
             <li>Since v1.4: wallet exports from Sparrow, Electrum, Trezor Suite and Ledger Wallet; error messages get through again (since v1.2 every abort showed only "Files or classification changed during the calculation"); stricter noKYC separation; diagnosis for bug reports without file names, amounts or wallet names</li>
             <li>Since v1.3: every file is checked for its required columns before reading – a renamed column stops the run with file, line and column instead of silently dropping data; a byte-order mark (e.g. after saving in Excel as "CSV UTF-8") is now read correctly</li>

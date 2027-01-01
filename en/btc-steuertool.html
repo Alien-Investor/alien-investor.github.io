@@ -291,12 +291,12 @@ mkdir Broker</pre>
         <tr>
           <td>BitBox (hardware wallet)</td>
           <td><code>bitbox/</code></td>
-          <td>any name, all <code>*.csv</code> files are loaded</td>
+          <td>any name, all <code>*.csv</code> files are loaded; if the name says noKYC, the file belongs in the <code>nokyc/</code> subfolder, otherwise the calculation stops</td>
         </tr>
         <tr>
           <td>Sparrow, Electrum, Trezor Suite, Ledger Wallet (since v1.4)</td>
           <td><code>wallets/</code> (noKYC: <code>wallets/nokyc/</code>)</td>
-          <td>any name, the program is detected from the contents; the file name becomes the wallet's name (for Ledger the account names count, every account is a wallet of its own). Format derived from the programs' source code, not yet confirmed against real exports – the report warns</td>
+          <td>any name, the program is detected from the contents; the file name becomes the wallet's name (for Ledger the account names count, every account is a wallet of its own). If the name says noKYC, the file belongs in the <code>nokyc/</code> subfolder, otherwise the calculation stops. Format derived from the programs' source code, not yet confirmed against real exports – the report warns</td>
         </tr>
         <tr>
           <td>21bitcoin</td>
@@ -331,7 +331,7 @@ mkdir Broker</pre>
         <tr>
           <td>CoinTracking / Blockpit (aggregate import)</td>
           <td><code>Broker/</code></td>
-          <td>must start with <code>cointracking</code>, <code>blockpit</code> or <code>sammelimport</code>; with <code>nokyc</code> in the file name everything in it counts as noKYC. Every account in the file becomes a wallet of its own, and the account name appears as the source in the tax evidence – so name it neutrally. Format derived from the documentation, not yet confirmed against real exports – the report warns, please check amounts, fees and time zone</td>
+          <td>must start with <code>cointracking</code>, <code>blockpit</code> or <code>sammelimport</code>; with <code>nokyc</code> in the file name everything in it counts as noKYC. Every account in the file becomes a wallet of its own. Names of KYC accounts appear as the source in the tax report and tax evidence. Accounts whose name says "noKYC" or mentions e.g. Bisq, RoboSats or Hodl Hodl count as noKYC – do not give those a neutral name. Format derived from the documentation, not yet confirmed against real exports – the report warns, please check amounts, fees and time zone</td>
         </tr>
         <tr>
           <td>noKYC purchases without CSV (Robosats, P2P, cash)</td>
@@ -368,23 +368,38 @@ mkdir Broker</pre>
 2024-12-01,0.00200000,190.00,Coinbase purchase (broker without parser),ja</pre>
     <p>
       The <code>kyc</code> column is optional. Empty means noKYC (default). With <code>ja</code> you mark a purchase
-      from a broker that has no import of its own yet: it then counts towards the KYC holdings and appears in the report for the tax office.
+      from a broker that has no import of its own yet: it then counts towards the KYC holdings and appears in the tax report.
     </p>
     <p>
       Same principle for private sales without a broker: <code>manual_sales.csv</code> with the same first four columns. The optional fifth column is called <code>no_kyc</code> there and works the other way round: <code>ja</code> = sale from the noKYC holdings, internal report only. Empty = normal sale, appears in the report for the tax office.
       The tool reads both files automatically and processes them like any other purchase or sale.
     </p>
     <p>
-      <strong>On the legal situation:</strong> A tax report with correct acquisition costs is usually enough.
+      <strong>On the legal situation:</strong> A consistent report with correct acquisition costs can be sufficient for the tax office (para. 90).
       You do not have to hand over wallet addresses unprompted. In individual cases, however, the tax office can request
       addresses, transaction hashes and holdings (BMF letter of 06.03.2025, para. 101, 104). So keep your
       records, including for P2P purchases.
     </p>
 
     <div class="box" style="border-color: #ffaa00; background: #0a0800;">
+      <h3 style="color: #ffaa00; margin-top: 0;"><svg class="ai-i ai-i-blitz" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em;color:#00ffcc;filter:drop-shadow(0 0 3px #00ffcc88)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2.5 5 13.5h6.5l-1 8 8.5-11H12.5z"/></svg> Update January 2027 (v1.7): rate tables up to year end, leaner tax evidence, combined exemption limit</h3>
+      <ul>
+        <li><strong>Rate tables up to 31 December 2026:</strong> BTC/EUR daily closing prices (Bitstamp) for fees paid in BTC and ECB reference rates for USD and CHF, both previously up to 6 November 2026. They now cover the whole 2026 tax year.</li>
+        <li><strong>Leaner tax evidence (Steuernachweis):</strong> it now contains only what concerns the tax year: all disposals (tax-free ones too), fees paid in bitcoin, gifts and the transfers through which the bitcoin given up in them reached the wallet they left from, including transfers from earlier years, with the amount given up instead of the whole transfer. All KYC purchases of the year, the other transfers and the holdings are in the tax report (Steuerreport), in case the tax office requests documents.</li>
+        <li><strong>Anlage SO 2026, line 49:</strong> the tax report and the tax evidence now state the total sale prices of bitcoin held for more than one year, "noKYC internal" the total across KYC and noKYC. More in the section <a href="#finanzamt">What You Submit to the Tax Office</a>.</li>
+        <li><strong>Exemption limit including noKYC gains:</strong> if you had noKYC sales or noKYC fees paid in bitcoin that year, the internal file "noKYC internal" now adds up the taxable gain from KYC and noKYC, checks it against the exemption limit and tells you whether the gain belongs in Anlage SO. The tax report still checks the limit for KYC transactions only, so it can say "not reached" although both together exceed it. In that case the figure in "noKYC internal" is the one that counts. Taxable gains from noKYC sales still belong in your tax return.</li>
+        <li><strong>Pocket:</strong> purchases and sales in CHF or USD are converted at the ECB rate of the German calendar day. Previously the UTC date applied: a transaction between midnight and 1 a.m. German time (2 a.m. in summer) got the previous day's rate.</li>
+        <li><strong>CoinTracking/Blockpit:</strong> if the file name contains "nokyc", the web version and the apps now classify the file as noKYC, like the CLI. Spellings such as "no-kyc" or "without KYC" count too.</li>
+        <li><strong>In-app guide revised</strong> (German and English): what you give the tax office on your own initiative and what only on request, why the exports must be complete from your first purchase, and how to enter private sales and payments in bitcoin.</li>
+        <li><strong>Interface:</strong> arrows, check marks and warning signs are now custom graphics; older Samsung devices showed them as coloured emoji. On the desktop the guide now has only one scrollbar.</li>
+        <li><strong>Android app:</strong> the encrypted list of program libraries that Google's build tools place in the signing block by default, readable only by Google, is switched off. Before publishing, the whole app file is now checked against fixed reference values; afterwards the public files are downloaded again and compared.</li>
+      </ul>
+    </div>
+
+    <div class="box" style="border-color: #ffaa00; background: #0a0800;">
       <h3 style="color: #ffaa00; margin-top: 0;"><svg class="ai-i ai-i-blitz" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em;color:#00ffcc;filter:drop-shadow(0 0 3px #00ffcc88)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2.5 5 13.5h6.5l-1 8 8.5-11H12.5z"/></svg> Update November 2026 (v1.6): rate tables and maintenance</h3>
       <ul>
-        <li><strong>Rate tables up to 6 November 2026:</strong> BTC/EUR daily closing prices (Bitstamp) for fees paid in BTC, previously up to 14 August 2026, and ECB reference rates for USD and CHF, previously up to 1 October 2026. Fees paid in BTC from 15 August to 6 November 2026 are now valued instead of being reported as “not determined”. Purchases and sales in USD or CHF from 2 October to 6 November 2026 (e.g. Swissquote, Pocket) are now converted; previously the calculation stopped there with a notice. The tables up to the end of the year follow in January.</li>
+        <li><strong>Rate tables up to 6 November 2026:</strong> BTC/EUR daily closing prices (Bitstamp) for fees paid in BTC, previously up to 14 August 2026, and ECB reference rates for USD and CHF, previously up to 1 October 2026. Fees paid in BTC from 15 August to 6 November 2026 are now valued instead of being reported as “not determined”. Purchases and sales in USD or CHF from 2 October to 6 November 2026 (e.g. Swissquote, Pocket) are now converted; previously the calculation stopped there with a notice.</li>
         <li><strong>Bug report on small phones:</strong> the dialog now scrolls. On small screens (e.g. Galaxy A5) the title, the close button and the “Send” button were previously cut off and could not be reached.</li>
         <li><strong>Custom bug icon</strong> in front of “Report a bug” instead of the system emoji, so it looks the same on every device.</li>
         <li><strong>Stricter checks before publishing:</strong> the app's own Android code in the finished app is compared instruction by instruction with the reviewed state (screen protection, save dialog, link lock); the link list and the configuration without debug access are also checked separately. The builds stop if a source file is not under version control or an aborted run has left leftovers behind.</li>
@@ -422,17 +437,17 @@ mkdir Broker</pre>
         <li><strong>Aggregate import from CoinTracking/Blockpit:</strong> if you already keep your exchanges there, load an export; every account in it becomes a wallet of its own. The formats come from the documentation and published sample files, not from real exports – the report shows a warning. Swaps into other cryptocurrencies, inflows (mining, rewards, staking) and payments are only taken over with a euro value from the export; if it is missing, the tool reports them instead of estimating. Gifted coins are always reported, because the donor's acquisition data applies to them.</li>
         <li><strong>Byte-identical:</strong> the CSV files from the app and the web version are now identical to those of the command line.</li>
       </ul>
-      <p style="color:#aaa; font-size:0.9em;">Your broker is missing? Send the header line of the export plus one row of made-up values to <a href="mailto:kontakt@alien-investor.org">kontakt@alien-investor.org</a> – a real export is the release criterion for every new parser.</p>
+      <p style="color:#aaa; font-size:0.9em;">Your broker is missing? Send the CSV header line without real data to <a href="mailto:kontakt@alien-investor.org">kontakt@alien-investor.org</a>. New parsers arrive with an update.</p>
     </div>
 
     <div class="box" style="border-color: #ffaa00; background: #0a0800;">
       <h3 style="color: #ffaa00; margin-top: 0;"><svg class="ai-i ai-i-blitz" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em;color:#00ffcc;filter:drop-shadow(0 0 3px #00ffcc88)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2.5 5 13.5h6.5l-1 8 8.5-11H12.5z"/></svg> Update October 2026: FiFo per Wallet — as the BMF Circular Requires</h3>
-      <p>The German Federal Ministry of Finance circular of 6 March 2025 states in para. 62: a wallet-based view applies. So FiFo does not run across all holdings together, but per wallet. Until now the tool calculated one pooled holding across all sources. Since version 1.2 every BitBox wallet is a FiFo holding of its own, and the tool treats every broker account as a wallet of its own as well (paras. 20 and 90 name the trading platform as a separate unit) — the only method used in the official documents, no toggle.</p>
+      <p>The German Federal Ministry of Finance circular of 6 March 2025 states in para. 62: a wallet-based view applies. So FiFo does not run across all holdings together, but per wallet. Until now the tool calculated one pooled holding across all sources. Since version 1.2 every BitBox wallet is a FiFo holding of its own, and the tool treats every broker account as a wallet of its own as well (this is an interpretation) — the only method used in the official documents, no toggle.</p>
       <ul>
         <li><strong>Transfers carry their history:</strong> on a transfer between your own wallets, the sending wallet gives up its oldest units; purchase date and cost travel into the receiving wallet and are sorted in there by purchase date. The transfer itself remains a non-disposal.</li>
-        <li><strong>Automatic matching:</strong> outgoing and incoming transfers are linked by transaction ID, otherwise by amount (with or without fee) and time within 48 hours. Ambiguous cases are not linked but reported; special cases such as pooled withdrawals are solved with the optional file <code>transfer_zuordnung.csv</code>.</li>
+        <li><strong>Automatic matching:</strong> outgoing and incoming transfers are linked by transaction ID, otherwise by amount (with or without fee) and time within 48 hours, or up to 30 days for delivery after a purchase via Pocket, Bisq or <code>manual_buys.csv</code>. Ambiguous cases are not linked but reported; special cases such as pooled withdrawals are solved with the optional file <code>transfer_zuordnung.csv</code>.</li>
         <li><strong>Nothing silently becomes a sale:</strong> an outgoing transfer without a matching incoming one counts as a transfer to one of your wallets that was not loaded, and is reported. So: load the exports of all your wallets.</li>
-        <li><strong>The reports explain the method:</strong> tax report and tax evidence state the method as FiFo per wallet under paras. 61 f. and list the transfers between your own wallets; the tax report additionally shows the holdings per wallet at year end. Your BitBox wallets appear there only as "BitBox-Wallet", with several wallets "BitBox-Wallet 1", "BitBox-Wallet 2" … — file names and real labels appear solely in the new internal file <code>wallet_abgleich_intern_YEAR.txt</code>, together with the comparison to the former pooled calculation.</li>
+        <li><strong>The reports explain the method:</strong> tax report and tax evidence state the method as FiFo per wallet under paras. 61 f. and list the transfers between your own wallets (since v1.7 the tax evidence only those of the bitcoin given up); the tax report additionally shows the holdings per wallet at year end. Your BitBox wallets appear there only as "BitBox-Wallet", with several wallets "BitBox-Wallet 1", "BitBox-Wallet 2" … — file names and real labels appear only in the internal files and in the log. The new internal file <code>wallet_abgleich_intern_YEAR.txt</code> shows them together with the comparison to the former pooled calculation.</li>
         <li><strong>What may change:</strong> depending on which units sat in which wallet, a sale may now be matched to a different purchase than before — with a different holding period and gain. With my own data the differences were single-digit euro amounts per year; yours may look different. The internal comparison file shows the difference per year.</li>
       </ul>
       <p style="color:#aaa; font-size:0.9em;">How acquisition data travels on a transfer is not spelled out in the BMF circular. The tool chooses the obvious reading — the sending wallet gives up units by FiFo, purchase date and cost are preserved — and discloses it in the evidence document. No tax advice.</p>
@@ -485,15 +500,27 @@ mkdir Broker</pre>
 
     <h2 id="finanzamt">6. What You Submit to the Tax Office (Web, App &amp; CLI)</h2>
     <p>
-      The proof alone is not enough. The tax office wants to know that the purchase data is genuine.
-      So always submit two parts:
+      The tax evidence shows the calculation. The original CSVs from your brokers serve as evidence of the purchases.
+      This is how it splits up:
     </p>
     <ul>
-      <li><strong>The tax proof</strong> — what the tool generates (<code>steuernachweis_YEAR.txt</code>).</li>
-      <li><strong>The original broker CSVs</strong> — as evidence that the purchases actually took place.</li>
+      <li><strong>With your tax return</strong>, if you enter sales in Anlage SO: <strong>the tax evidence</strong> (<code>steuernachweis_YEAR.txt</code>) as your itemised statement. Taxable noKYC sales are not in it; they need a separate statement.</li>
+      <li><strong>Keep: all original exports from your brokers and wallets</strong>, including years without a sale. The ones listed under "Datenquellen" (data sources) matter most as evidence for this year. You do not have to send them on your own initiative, but the tax office can request them.</li>
+      <li><strong>Only on request: the tax report</strong> (<code>steuerreport_YEAR.txt</code>) with all KYC purchases, the transfers and the holdings on 31 December.</li>
     </ul>
     <p>
-      The tool shows in the proof under "Source" exactly which broker provided which lot —
+      If the tax office asks, you must answer completely and truthfully, noKYC holdings included.
+      Taxable gains from noKYC sales belong in your tax return even though they do not appear in the tax evidence or the
+      tax report. The internal file <code>nokyc_intern_YEAR.txt</code> tells you whether the gain has to be entered.
+    </p>
+    <p>
+      <strong>New from tax year 2026:</strong> line 49 of Anlage SO also asks for the sale prices of crypto assets you held for more than one
+      year. Sales after more than one year remain tax-free. The form says "only if there are entries in lines 44 to 48", while the ELSTER help
+      asks for the total without this condition. The tax evidence states the total, for KYC bitcoin only. If you sold noKYC bitcoin too, use the
+      total in <code>nokyc_intern_YEAR.txt</code>. You have to add other crypto assets yourself.
+    </p>
+    <p>
+      The tax evidence shows under "Quelle" (source) exactly which broker provided which lot —
       so you can trace every single sale without gaps.
     </p>
 
@@ -567,7 +594,7 @@ mkdir Broker</pre>
     </p>
     <p><strong>Requirement:</strong> Flatpak with the Flathub remote (for the runtime <code>org.freedesktop.Platform</code> 25.08, which Flatpak fetches during installation):</p>
     <pre><code>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo</code></pre>
-    <p><strong>1. Download three files:</strong> <code>btc-steuertool-1.6-linux-x86_64.flatpak</code>, <code>SHA256SUMS</code>, <code>SHA256SUMS.asc</code>.</p>
+    <p><strong>1. Download three files:</strong> <code>btc-steuertool-1.7-linux-x86_64.flatpak</code>, <code>SHA256SUMS</code>, <code>SHA256SUMS.asc</code>.</p>
     <p><strong>2. Check the signature.</strong> The checksum file is signed with the Alien Investor GPG release key — the same key as for Alien Pass, Sachwert-Tresor and Alien Notes:
       <a href="../alien-investor-release-key.asc">alien-investor-release-key.asc</a>. Compare the fingerprint through a second channel:</p>
     <p><code style="display:block; margin:0.35em 0; padding:0.5em 0.6em; font-size:0.8em;">100F 9E25 BFAE A807 DBC3  57D7 50C0 D785 83BF CB81</code></p>
@@ -575,7 +602,7 @@ mkdir Broker</pre>
 gpg --verify SHA256SUMS.asc SHA256SUMS      # "Good signature from "Alien Investor (Release-Signatur) …""
 sha256sum -c SHA256SUMS                     # "…flatpak: OK"</code></pre>
     <p><strong>3. Install and start:</strong></p>
-    <pre><code>flatpak install --user btc-steuertool-1.6-linux-x86_64.flatpak
+    <pre><code>flatpak install --user btc-steuertool-1.7-linux-x86_64.flatpak
 flatpak run org.alieninvestor.steuertool</code></pre>
     <p><strong>Update:</strong> a new bundle cannot be installed over the existing one (Flatpak 1.14). Download and check the new version, then
       <code>flatpak uninstall --user org.alieninvestor.steuertool</code> and install again. The app stores no tax data, only language and theme.</p>
@@ -591,9 +618,9 @@ devices=dri;</code></pre>
     <div class="box">
       <h3 style="margin-top:0;">Limits, stated honestly</h3>
       <ul>
-        <li><strong>Internal review, not an independent audit.</strong> Before the release an internal security audit covered the app shells and the latest changes to the calculation core; all findings were fixed before publication.</li>
+        <li><strong>Internal review, not an independent audit.</strong> Before the release an internal security audit covered the app shells and the latest changes to the calculation core; all findings of medium severity or higher were fixed before publication.</li>
         <li><strong>No screenshot protection on the desktop</strong> — only the Android app blocks screenshots.</li>
-        <li><strong>Rate tables have a cut-off date.</strong> If a purchase or sale in USD/CHF lies after the end of the built-in ECB table, the calculation stops with an explanation instead of using an old rate. For fees paid in bitcoin after the end of the BTC price table (as of v1.6: 6 November 2026) the report marks the gain as “not determined” and warns. New rates come with an app update, at the latest in January for the past year.</li>
+        <li><strong>Rate tables have a cut-off date.</strong> If a purchase or sale in USD/CHF lies after the end of the built-in ECB table, the calculation stops with an explanation instead of using an old rate. For fees paid in bitcoin after the end of the BTC price table (as of v1.7: 31 December 2026) the report marks the gain as “not determined” and warns. New rates come with an app update, at the latest in January for the past year.</li>
         <li><strong>No tax advice.</strong> The app calculates; responsibility for the tax return stays with you.</li>
       </ul>
     </div>

@@ -298,12 +298,12 @@ mkdir Broker</pre>
         <tr>
           <td>BitBox (Hardware-Wallet)</td>
           <td><code>bitbox/</code></td>
-          <td>beliebig, alle <code>*.csv</code> werden geladen</td>
+          <td>beliebig, alle <code>*.csv</code> werden geladen; sagt der Name noKYC, gehört die Datei in den Unterordner <code>nokyc/</code>, sonst bricht die Berechnung ab</td>
         </tr>
         <tr>
           <td>Sparrow, Electrum, Trezor Suite, Ledger Wallet (seit v1.4)</td>
           <td><code>wallets/</code> (noKYC: <code>wallets/nokyc/</code>)</td>
-          <td>beliebig, das Programm wird am Inhalt erkannt; der Dateiname wird zum Namen der Wallet (bei Ledger zählen die Kontonamen, jedes Konto ist eine eigene Wallet). Format aus dem Quellcode der Programme abgeleitet, noch nicht an echten Exporten bestätigt – der Report warnt</td>
+          <td>beliebig, das Programm wird am Inhalt erkannt; der Dateiname wird zum Namen der Wallet (bei Ledger zählen die Kontonamen, jedes Konto ist eine eigene Wallet). Sagt der Name noKYC, gehört die Datei in den Unterordner <code>nokyc/</code>, sonst bricht die Berechnung ab. Format aus dem Quellcode der Programme abgeleitet, noch nicht an echten Exporten bestätigt – der Report warnt</td>
         </tr>
         <tr>
           <td>21bitcoin</td>
@@ -338,7 +338,7 @@ mkdir Broker</pre>
         <tr>
           <td>CoinTracking / Blockpit (Sammelimport)</td>
           <td><code>Broker/</code></td>
-          <td>muss mit <code>cointracking</code>, <code>blockpit</code> oder <code>sammelimport</code> beginnen; mit <code>nokyc</code> im Dateinamen gilt alles darin als noKYC. Jedes Konto in der Datei wird eine eigene Wallet, der Kontoname erscheint als Quelle im Steuernachweis – also neutral benennen. Format aus der Dokumentation abgeleitet, noch nicht an echten Exporten bestätigt – der Report warnt, bitte Beträge, Gebühren und Zeitzone prüfen</td>
+          <td>muss mit <code>cointracking</code>, <code>blockpit</code> oder <code>sammelimport</code> beginnen; mit <code>nokyc</code> im Dateinamen gilt alles darin als noKYC. Jedes Konto in der Datei wird eine eigene Wallet. Namen von KYC-Konten erscheinen als Quelle in Steuerreport und Steuernachweis. Konten, deren Name „noKYC“ sagt oder z. B. Bisq, RoboSats oder Hodl Hodl nennt, zählen als noKYC – solche Konten nicht neutral umbenennen. Format aus der Dokumentation abgeleitet, noch nicht an echten Exporten bestätigt – der Report warnt, bitte Beträge, Gebühren und Zeitzone prüfen</td>
         </tr>
         <tr>
           <td>noKYC-Käufe ohne CSV (Robosats, P2P, Bargeld)</td>
@@ -375,23 +375,38 @@ mkdir Broker</pre>
 2024-12-01,0.00200000,190.00,Coinbase Kauf (Broker ohne Parser),ja</pre>
     <p>
       Die Spalte <code>kyc</code> ist optional. Leer bedeutet noKYC (Standard). Mit <code>ja</code> markierst du einen
-      Kauf bei einem Broker, für den es noch keinen eigenen Import gibt: Er zählt dann zum KYC-Bestand und erscheint im Report fürs Finanzamt.
+      Kauf bei einem Broker, für den es noch keinen eigenen Import gibt: Er zählt dann zum KYC-Bestand und erscheint im Steuerreport.
     </p>
     <p>
       Gleiches Prinzip für private Verkäufe ohne Broker: <code>manual_sales.csv</code> mit denselben ersten vier Spalten. Die optionale fünfte Spalte heißt dort <code>no_kyc</code> und wirkt umgekehrt: <code>ja</code> = Verkauf aus dem noKYC-Bestand, nur im internen Report. Leer = normaler Verkauf, erscheint im Report fürs Finanzamt.
       Das Tool liest beide Dateien automatisch ein und verarbeitet sie wie jeden anderen Kauf oder Verkauf.
     </p>
     <p>
-      <strong>Zur Rechtslage:</strong> Ein Steuerreport mit korrekten Anschaffungskosten reicht in der Regel.
+      <strong>Zur Rechtslage:</strong> Ein schlüssiger Nachweis mit korrekten Anschaffungskosten kann dem Finanzamt genügen (Rn. 90).
       Unaufgefordert musst du keine Wallet-Adressen liefern. Im Einzelfall kann das Finanzamt aber Adressen,
       Transaktions-Hashes und Bestände anfordern (BMF-Schreiben vom 06.03.2025, Rn. 101, 104). Bewahre deine
       Belege deshalb auf, auch für P2P-Käufe.
     </p>
 
     <div class="box" style="border-color: #ffaa00; background: #0a0800;">
+      <h3 style="color: #ffaa00; margin-top: 0;"><svg class="ai-i ai-i-blitz" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em;color:#00ffcc;filter:drop-shadow(0 0 3px #00ffcc88)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2.5 5 13.5h6.5l-1 8 8.5-11H12.5z"/></svg> Update Januar 2027 (v1.7): Kurstabellen bis Jahresende, schlanker Steuernachweis, gemeinsame Freigrenze</h3>
+      <ul>
+        <li><strong>Kurstabellen bis 31.12.2026:</strong> BTC/EUR-Tagesschlusskurse (Bitstamp) für in BTC bezahlte Gebühren und EZB-Referenzkurse für USD und CHF, beide vorher bis 06.11.2026. Damit decken sie das ganze Steuerjahr 2026 ab.</li>
+        <li><strong>Schlankerer Steuernachweis:</strong> Er enthält nur noch, was das Steuerjahr betrifft: alle Veräußerungen (auch steuerfreie), Gebühren in Bitcoin, Schenkungen und die Umbuchungen, über die die dabei abgegebenen Bitcoin in die abgebende Wallet kamen, auch aus Vorjahren und mit der abgegebenen Menge statt des ganzen Übertrags. Alle KYC-Käufe des Jahres, die übrigen Umbuchungen und die Bestände stehen im Steuerreport, für den Fall, dass das Finanzamt Unterlagen anfordert.</li>
+        <li><strong>Anlage SO 2026, Zeile 49:</strong> Steuerreport und Steuernachweis nennen jetzt die Summe der Veräußerungspreise außerhalb der Jahresfrist, „noKYC intern“ die Summe aus KYC und noKYC. Mehr dazu im Abschnitt <a href="#finanzamt">Was du dem Finanzamt gibst</a>.</li>
+        <li><strong>Freigrenze mit noKYC-Gewinnen:</strong> Gab es im Jahr noKYC-Verkäufe oder noKYC-Gebühren in Bitcoin, rechnet die interne Datei „noKYC intern“ jetzt den steuerpflichtigen Gewinn aus KYC und noKYC zusammen, prüft ihn gegen die Freigrenze und sagt, ob der Gewinn in die Anlage SO gehört. Der Steuerreport prüft die Freigrenze weiterhin nur für KYC-Vorgänge und kann deshalb „nicht erreicht“ zeigen, obwohl beide zusammen darüber liegen. Dann zählt die Rechnung in „noKYC intern“. Steuerpflichtige Gewinne aus noKYC-Verkäufen gehören trotzdem in die Steuererklärung.</li>
+        <li><strong>Pocket:</strong> Käufe und Verkäufe in CHF oder USD rechnet das Tool mit dem EZB-Kurs des deutschen Kalendertags um. Vorher galt das UTC-Datum: Ein Vorgang zwischen Mitternacht und 1 Uhr deutscher Zeit (Sommerzeit: 2 Uhr) bekam den Kurs des Vortags.</li>
+        <li><strong>CoinTracking/Blockpit:</strong> Steht „nokyc“ im Dateinamen, stufen Web-Version und Apps die Datei jetzt als noKYC ein, wie das CLI. Auch Schreibweisen wie „no-kyc“ oder „ohne KYC“ zählen.</li>
+        <li><strong>Handbuch überarbeitet</strong> (Deutsch und Englisch): was du dem Finanzamt von dir aus gibst und was nur auf Anforderung, warum die Exporte lückenlos ab dem ersten Kauf vorliegen müssen, und wie du private Verkäufe und Zahlungen mit Bitcoin einträgst.</li>
+        <li><strong>Oberfläche:</strong> Pfeile, Haken und Warnzeichen sind jetzt eigene Grafiken, ältere Samsung-Geräte zeigten sie als bunte Emoji. Am Desktop hat das Handbuch nur noch einen Scrollbalken.</li>
+        <li><strong>Android-App:</strong> Die verschlüsselte Liste der Programmbibliotheken, die Googles Bauwerkzeuge ab Werk in den Signaturbereich legen und die nur Google lesen kann, ist abgeschaltet. Vor dem Veröffentlichen wird jetzt die ganze App-Datei gegen feste Sollwerte geprüft, danach werden die öffentlichen Dateien noch einmal geladen und verglichen.</li>
+      </ul>
+    </div>
+
+    <div class="box" style="border-color: #ffaa00; background: #0a0800;">
       <h3 style="color: #ffaa00; margin-top: 0;"><svg class="ai-i ai-i-blitz" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em;color:#00ffcc;filter:drop-shadow(0 0 3px #00ffcc88)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2.5 5 13.5h6.5l-1 8 8.5-11H12.5z"/></svg> Update November 2026 (v1.6): Kurstabellen und Pflege</h3>
       <ul>
-        <li><strong>Kurstabellen bis 06.11.2026:</strong> BTC/EUR-Tagesschlusskurse (Bitstamp) für in BTC bezahlte Gebühren, vorher bis 14.08.2026, und EZB-Referenzkurse für USD und CHF, vorher bis 01.10.2026. In BTC bezahlte Gebühren vom 15.08. bis 06.11.2026 werden jetzt bewertet statt als „nicht ermittelt“ gemeldet. Käufe und Verkäufe in USD oder CHF vom 02.10. bis 06.11.2026 (z.&nbsp;B. Swissquote, Pocket) werden jetzt umgerechnet; vorher brach die Berechnung dort mit einem Hinweis ab. Die Tabellen bis zum Jahresende folgen im Januar.</li>
+        <li><strong>Kurstabellen bis 06.11.2026:</strong> BTC/EUR-Tagesschlusskurse (Bitstamp) für in BTC bezahlte Gebühren, vorher bis 14.08.2026, und EZB-Referenzkurse für USD und CHF, vorher bis 01.10.2026. In BTC bezahlte Gebühren vom 15.08. bis 06.11.2026 werden jetzt bewertet statt als „nicht ermittelt“ gemeldet. Käufe und Verkäufe in USD oder CHF vom 02.10. bis 06.11.2026 (z.&nbsp;B. Swissquote, Pocket) werden jetzt umgerechnet; vorher brach die Berechnung dort mit einem Hinweis ab.</li>
         <li><strong>Bug-Report auf kleinen Handys:</strong> Der Dialog lässt sich jetzt scrollen. Auf kleinen Bildschirmen (z.&nbsp;B. Galaxy A5) waren Titel, Schließen-Kreuz und der Knopf „Senden“ vorher abgeschnitten und nicht erreichbar.</li>
         <li><strong>Eigenes Käfer-Symbol</strong> vor „Bug melden“ statt des System-Emojis, damit es auf jedem Gerät gleich aussieht.</li>
         <li><strong>Strengere Kontrollen vor dem Veröffentlichen:</strong> Der eigene Android-Code der fertigen App wird Befehl für Befehl mit dem geprüften Stand verglichen (Bildschirmschutz, Speichern-Dialog, Link-Sperre); die Link-Liste und die Konfiguration ohne Debug-Zugang werden zusätzlich einzeln geprüft. Die Builds brechen ab, wenn unter den Quellen eine nicht versionierte Datei liegt oder ein abgebrochener Lauf Reste hinterlassen hat.</li>
@@ -429,17 +444,17 @@ mkdir Broker</pre>
         <li><strong>Sammelimport CoinTracking/Blockpit:</strong> Wer seine Börsen schon dort pflegt, lädt einen Export; jedes Konto darin wird eine eigene Wallet. Die Formate stammen aus der Dokumentation und veröffentlichten Beispieldateien, nicht aus echten Exporten – der Report zeigt dazu eine Warnung. Tausch gegen andere Kryptowährungen, Zuflüsse (Mining, Rewards, Staking) und Bezahlungen werden nur mit Euro-Wert aus dem Export übernommen; fehlt er, meldet das Tool sie, statt zu schätzen. Geschenkte Coins meldet es immer, denn für sie gelten die Anschaffungsdaten des Schenkers.</li>
         <li><strong>Byte-gleich:</strong> Die CSV-Dateien aus App und Web-Version sind jetzt identisch mit denen der Kommandozeile.</li>
       </ul>
-      <p style="color:#aaa; font-size:0.9em;">Dein Broker fehlt? Die Kopfzeile des Exports mit einer Zeile Fantasiewerten an <a href="mailto:kontakt@alien-investor.org">kontakt@alien-investor.org</a> – ein echter Export ist das Freigabe-Kriterium für jeden neuen Parser.</p>
+      <p style="color:#aaa; font-size:0.9em;">Dein Broker fehlt? Schick die CSV-Kopfzeile ohne echte Daten an <a href="mailto:kontakt@alien-investor.org">kontakt@alien-investor.org</a>. Neue Parser kommen mit einem Update.</p>
     </div>
 
     <div class="box" style="border-color: #ffaa00; background: #0a0800;">
       <h3 style="color: #ffaa00; margin-top: 0;"><svg class="ai-i ai-i-blitz" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-.125em;color:#00ffcc;filter:drop-shadow(0 0 3px #00ffcc88)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2.5 5 13.5h6.5l-1 8 8.5-11H12.5z"/></svg> Update Oktober 2026: FiFo walletbezogen — so, wie das BMF-Schreiben es vorgibt</h3>
-      <p>Das BMF-Schreiben vom 06.03.2025 sagt in Rn. 62: „Es gilt eine walletbezogene Betrachtung.“ FiFo läuft also nicht über alle Bestände zusammen, sondern je Wallet. Bisher rechnete das Tool einen gemeinsamen Bestand über alle Quellen. Seit Version 1.2 ist jede BitBox-Wallet ein eigener FiFo-Bestand, und jedes Broker-Konto behandelt das Tool ebenfalls als eigene Wallet (Rn. 20, 90 nennen die Handelsplattform als eigene Einheit) — als einzige Methode der offiziellen Dokumente, ohne Umschalter.</p>
+      <p>Das BMF-Schreiben vom 06.03.2025 sagt in Rn. 62: „Es gilt eine walletbezogene Betrachtung.“ FiFo läuft also nicht über alle Bestände zusammen, sondern je Wallet. Bisher rechnete das Tool einen gemeinsamen Bestand über alle Quellen. Seit Version 1.2 ist jede BitBox-Wallet ein eigener FiFo-Bestand, und jedes Broker-Konto behandelt das Tool ebenfalls als eigene Wallet (das ist Auslegung) — als einzige Methode der offiziellen Dokumente, ohne Umschalter.</p>
       <ul>
         <li><strong>Überträge wandern mit Historie:</strong> Bei einem Übertrag zwischen eigenen Wallets gibt die abgebende Wallet ihre ältesten Einheiten ab; Anschaffungsdatum und -kosten gehen mit in die empfangende Wallet und werden dort nach dem Anschaffungsdatum einsortiert. Der Übertrag selbst bleibt keine Veräußerung.</li>
-        <li><strong>Automatische Zuordnung:</strong> Abgang und Eingang werden über die Transaktions-ID verbunden, sonst über Betrag (mit oder ohne Gebühr) und Zeit innerhalb von 48 Stunden. Mehrdeutige Fälle verbindet das Tool nicht, sondern warnt; Sonderfälle wie Sammelauszahlungen löst die optionale Datei <code>transfer_zuordnung.csv</code>.</li>
+        <li><strong>Automatische Zuordnung:</strong> Abgang und Eingang werden über die Transaktions-ID verbunden, sonst über Betrag (mit oder ohne Gebühr) und Zeit innerhalb von 48 Stunden, bei der Lieferung nach einem Kauf über Pocket, Bisq oder <code>manual_buys.csv</code> bis zu 30 Tage. Mehrdeutige Fälle verbindet das Tool nicht, sondern warnt; Sonderfälle wie Sammelauszahlungen löst die optionale Datei <code>transfer_zuordnung.csv</code>.</li>
         <li><strong>Nichts wird still zum Verkauf:</strong> Ein Abgang ohne passenden Eingang gilt als Übertrag in eine nicht eingelesene eigene Wallet und wird gemeldet. Deshalb: Exporte aller Wallets laden.</li>
-        <li><strong>Reports erklären die Methode:</strong> Steuerreport und Steuernachweis weisen die Methode als FiFo, walletbezogen nach Rn. 61 f. aus und listen die Umbuchungen zwischen eigenen Wallets; der Steuerreport zeigt zusätzlich den Bestand je Wallet zum Jahresende. Deine BitBox-Wallets heißen dort nur „BitBox-Wallet“, bei mehreren „BitBox-Wallet 1“, „BitBox-Wallet 2“ … — Dateinamen und echte Bezeichnungen stehen allein in der neuen internen Datei <code>wallet_abgleich_intern_JAHR.txt</code>, zusammen mit dem Vergleich zur bisherigen gemeinsamen Rechnung.</li>
+        <li><strong>Reports erklären die Methode:</strong> Steuerreport und Steuernachweis weisen die Methode als FiFo, walletbezogen nach Rn. 61 f. aus und listen die Umbuchungen zwischen eigenen Wallets (der Steuernachweis seit v1.7 nur die der abgegebenen Bitcoin); der Steuerreport zeigt zusätzlich den Bestand je Wallet zum Jahresende. Deine BitBox-Wallets heißen dort nur „BitBox-Wallet“, bei mehreren „BitBox-Wallet 1“, „BitBox-Wallet 2“ … — Dateinamen und echte Bezeichnungen stehen nur in den internen Dateien und im Log. Die neue interne Datei <code>wallet_abgleich_intern_JAHR.txt</code> zeigt sie zusammen mit dem Vergleich zur bisherigen gemeinsamen Rechnung.</li>
         <li><strong>Was sich ändern kann:</strong> Je nachdem, welche Einheiten in welcher Wallet lagen, ist ein Verkauf jetzt eventuell einem anderen Kauf zugeordnet als bisher — mit anderer Haltefrist und anderem Gewinn. Bei meinen eigenen Daten waren das je Jahr einstellige Euro-Beträge; bei dir kann es anders aussehen. Die interne Vergleichsdatei zeigt die Differenz je Jahr.</li>
       </ul>
       <p style="color:#aaa; font-size:0.9em;">Wie Anschaffungsdaten beim Übertrag genau wandern, regelt das BMF-Schreiben nicht ausdrücklich. Das Tool wählt die naheliegende Auslegung — die abgebende Wallet gibt nach FiFo ab, Anschaffungsdatum und -kosten bleiben erhalten — und legt sie im Nachweis offen. Keine Steuerberatung.</p>
@@ -492,15 +507,27 @@ mkdir Broker</pre>
 
     <h2 id="finanzamt">6. Was du dem Finanzamt gibst (Web, App &amp; CLI)</h2>
     <p>
-      Der Nachweis allein reicht nicht. Das Finanzamt will wissen, dass die Kaufdaten echt sind.
-      Deshalb immer zwei Teile einreichen:
+      Der Steuernachweis zeigt die Rechnung. Als Beleg für die Käufe dienen die Original-CSVs der Broker.
+      So teilt es sich auf:
     </p>
     <ul>
-      <li><strong>Den Steuernachweis</strong> — was das Tool erzeugt (<code>steuernachweis_JAHR.txt</code>).</li>
-      <li><strong>Die Original-CSVs der Broker</strong> — als Beleg dass die Käufe wirklich stattgefunden haben.</li>
+      <li><strong>Mit der Steuererklärung</strong>, wenn du Verkäufe in die Anlage SO einträgst: <strong>der Steuernachweis</strong> (<code>steuernachweis_JAHR.txt</code>) als Aufstellung. Steuerpflichtige noKYC-Verkäufe stehen nicht darin, für sie brauchst du eine eigene Aufstellung.</li>
+      <li><strong>Aufbewahren: alle Original-Exporte deiner Broker und Wallets</strong>, auch aus Jahren ohne Verkauf. Als Beleg für dieses Jahr zählen vor allem die unter „Datenquellen“ genannten. Du musst sie nicht von dir aus mitschicken, das Finanzamt kann sie aber anfordern.</li>
+      <li><strong>Nur auf Anforderung: der Steuerreport</strong> (<code>steuerreport_JAHR.txt</code>) mit allen KYC-Käufen, den Umbuchungen und den Beständen zum 31.12.</li>
     </ul>
     <p>
-      Das Tool zeigt im Nachweis unter "Quelle" genau welcher Broker welches Lot geliefert hat —
+      Fragt das Finanzamt nach, musst du vollständig und wahrheitsgemäß antworten, auch zu noKYC-Beständen.
+      Steuerpflichtige Gewinne aus noKYC-Verkäufen gehören in die Steuererklärung, auch wenn sie in Steuernachweis und
+      Steuerreport nicht stehen. Ob der Gewinn einzutragen ist, sagt dir die interne Datei <code>nokyc_intern_JAHR.txt</code>.
+    </p>
+    <p>
+      <strong>Neu ab dem Steuerjahr 2026:</strong> Die Anlage SO fragt in Zeile 49 auch nach den Verkaufspreisen der Kryptowerte, die du
+      länger als ein Jahr gehalten hast. Verkäufe nach mehr als einem Jahr bleiben trotzdem steuerfrei. Im Vordruck steht dazu „Nur bei
+      Eintragungen in den Zeilen 44 bis 48“, die ELSTER-Hilfe bittet ohne diese Bedingung darum. Die Summe steht im Steuernachweis, nur für
+      KYC-Bitcoin. Hast du auch noKYC-Bitcoin verkauft, zählt die Summe in <code>nokyc_intern_JAHR.txt</code>. Andere Kryptowerte musst du dazurechnen.
+    </p>
+    <p>
+      Das Tool zeigt im Nachweis unter „Quelle“ genau, welcher Broker welches Lot geliefert hat —
       damit kannst du jeden einzelnen Verkauf lückenlos zurückverfolgen.
     </p>
 
@@ -574,7 +601,7 @@ mkdir Broker</pre>
     </p>
     <p><strong>Voraussetzung:</strong> Flatpak mit dem Flathub-Remote (für die Laufzeit <code>org.freedesktop.Platform</code> 25.08, die Flatpak beim Installieren nachlädt):</p>
     <pre><code>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo</code></pre>
-    <p><strong>1. Drei Dateien laden:</strong> <code>btc-steuertool-1.6-linux-x86_64.flatpak</code>, <code>SHA256SUMS</code>, <code>SHA256SUMS.asc</code>.</p>
+    <p><strong>1. Drei Dateien laden:</strong> <code>btc-steuertool-1.7-linux-x86_64.flatpak</code>, <code>SHA256SUMS</code>, <code>SHA256SUMS.asc</code>.</p>
     <p><strong>2. Signatur prüfen.</strong> Die Prüfsumme ist mit dem GPG-Release-Schlüssel von Alien Investor signiert — derselbe Schlüssel wie bei Alien Pass, Sachwert-Tresor und Alien Notes:
       <a href="alien-investor-release-key.asc">alien-investor-release-key.asc</a>. Den Fingerabdruck über einen zweiten Weg vergleichen:</p>
     <p><code style="display:block; margin:0.35em 0; padding:0.5em 0.6em; font-size:0.8em;">100F 9E25 BFAE A807 DBC3  57D7 50C0 D785 83BF CB81</code></p>
@@ -582,7 +609,7 @@ mkdir Broker</pre>
 gpg --verify SHA256SUMS.asc SHA256SUMS      # „Korrekte Signatur von "Alien Investor (Release-Signatur) …"“
 sha256sum -c SHA256SUMS                     # „…flatpak: OK“</code></pre>
     <p><strong>3. Installieren und starten:</strong></p>
-    <pre><code>flatpak install --user btc-steuertool-1.6-linux-x86_64.flatpak
+    <pre><code>flatpak install --user btc-steuertool-1.7-linux-x86_64.flatpak
 flatpak run org.alieninvestor.steuertool</code></pre>
     <p><strong>Update:</strong> Eine neue Bündel-Datei lässt sich (Flatpak 1.14) nicht über die installierte legen. Neue Version laden und prüfen, dann
       <code>flatpak uninstall --user org.alieninvestor.steuertool</code> und neu installieren. Die App speichert keine Steuerdaten, nur Sprache und Darstellung.</p>
@@ -598,9 +625,9 @@ devices=dri;</code></pre>
     <div class="box">
       <h3 style="margin-top:0;">Grenzen, ehrlich benannt</h3>
       <ul>
-        <li><strong>Interne Prüfung, kein unabhängiges Audit.</strong> Vor dem Release lief ein interner Security-Audit über die App-Hüllen und die jüngsten Änderungen am Rechenkern; alle Funde wurden vor der Veröffentlichung behoben.</li>
+        <li><strong>Interne Prüfung, kein unabhängiges Audit.</strong> Vor dem Release lief ein interner Security-Audit über die App-Hüllen und die jüngsten Änderungen am Rechenkern; alle Funde ab mittlerer Schwere wurden vor der Veröffentlichung behoben.</li>
         <li><strong>Am Desktop kein Schutz vor Bildschirmfotos</strong> — nur die Android-App sperrt Screenshots.</li>
-        <li><strong>Kurstabellen haben einen Datenstand.</strong> Liegt ein Kauf oder Verkauf in USD/CHF nach dem Ende der eingebauten EZB-Tabelle, bricht die Berechnung mit einer Erklärung ab, statt einen alten Kurs zu nehmen. Für in Bitcoin gezahlte Gebühren nach dem Ende der BTC-Kurstabelle (Stand v1.6: 06.11.2026) weist der Report den Gewinn als „nicht ermittelt“ aus und warnt. Neue Kurse kommen mit einem App-Update, spätestens im Januar für das abgelaufene Jahr.</li>
+        <li><strong>Kurstabellen haben einen Datenstand.</strong> Liegt ein Kauf oder Verkauf in USD/CHF nach dem Ende der eingebauten EZB-Tabelle, bricht die Berechnung mit einer Erklärung ab, statt einen alten Kurs zu nehmen. Für in Bitcoin gezahlte Gebühren nach dem Ende der BTC-Kurstabelle (Stand v1.7: 31.12.2026) weist der Report den Gewinn als „nicht ermittelt“ aus und warnt. Neue Kurse kommen mit einem App-Update, spätestens im Januar für das abgelaufene Jahr.</li>
         <li><strong>Keine Steuerberatung.</strong> Die App rechnet, die Verantwortung für die Erklärung bleibt bei dir.</li>
       </ul>
     </div>
@@ -638,7 +665,7 @@ devices=dri;</code></pre>
       <p style="margin:0; color:#ddd;">
         <strong style="color:#ffaa00;">Klartext:</strong> Das Tool ist eine reine Berechnungshilfe —
         keine Steuerberatung. Mein Support hilft dir bei Technik und Dateiformaten
-        (fehlt dein Broker? Schick mir die CSV-Kopfzeile!), beantwortet aber keine individuellen
+        (fehlt dein Broker? Schick mir die CSV-Kopfzeile ohne echte Daten), beantwortet aber keine individuellen
         Steuerfragen — das darf nur ein Steuerberater. Für die Richtigkeit deiner Steuererklärung
         bist du selbst verantwortlich.
       </p>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>🧾 BTC Tax Tool – Video Guide: Bitcoin Tax Report in 6 Steps | Alien Investor</title>
+  <title>BTC Tax Tool – Video Guide: Bitcoin Tax Report in 6 Steps | Alien Investor</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Video guide to the BTC Tax Tool: load CSV exports, mark noKYC wallets, compute the German tax report and save it. Entirely local, in the browser or as an app for Linux and Android.">
   <link rel="canonical" href="/en/steuertool-guide.html">
@@ -63,7 +63,7 @@
       </div>
     </div>
   </div>
-  <p class="screenshot-caption">The video shows version 1.6 (November 2026) with fictitious sample data and the German interface.</p>
+  <p class="screenshot-caption">The video shows version 1.6 (November 2026) with fictitious sample data and the German interface. Since v1.7 the Steuernachweis contains only what concerns the tax year.</p>
 
   <div class="cta-box">
     <p style="margin:0 0 0.8em 0;">Want to dive right in?</p>
@@ -85,14 +85,17 @@
       The order does not matter; the app detects every broker from the file contents.</li>
     <li><strong>Check detection.</strong> The table shows each file with its detected type. Entries marked orange count as noKYC
       or may contain noKYC purchases. Switch a dedicated noKYC wallet to "… (noKYC)" in the dropdown; a wallet export cannot reveal
-      that. An unrecognized file locks the calculation until you pick its type or ignore it.</li>
+      that. An unrecognized file locks the calculation until you pick its type or ignore it. If the name of a broker export
+      says noKYC, the app asks.</li>
     <li><strong>Compute the report.</strong> One click on "Calculate report". On start the app loads its calculation core, after
       that it is fast. The system log shows how many transactions were read from each source, and all warnings.</li>
-    <li><strong>The results.</strong> For each tax year the Steuerreport and the formal Steuernachweis (both for the tax office),
+    <li><strong>The results.</strong> For each tax year the formal Steuernachweis (for the tax office) and the Steuerreport (the overview of all KYC transactions, in case
+      the tax office requests documents),
       purchases and sales as CSV, and internal files with a warning sign for your own bookkeeping: the wallet check with the
       real names of your wallets and, if you have noKYC transactions, "noKYC intern".</li>
     <li><strong>Save.</strong> One document on its own or all of them as a ZIP. The internal files sit in the ZIP folder
-      <code>INTERN-NICHT-WEITERGEBEN</code> ("internal, do not pass on"). Your brokers' original exports serve as evidence.</li>
+      <code>INTERN-NICHT-WEITERGEBEN</code> ("internal, do not pass on"). Your brokers' original exports serve as evidence:
+      keep them, you do not have to send them on your own initiative.</li>
   </ol>
 
   <div class="box">
@@ -110,7 +113,7 @@
     app therefore applies FiFo separately for each wallet. It also keeps every exchange account as a holding of its own; that is a
     decision of the tool. On a
     transfer between your wallets, the sending wallet gives up its oldest units; purchase date and cost travel with them. The app
-    matches transfers by transaction ID, otherwise by amount and time (48 hours). An outgoing transfer without a matching incoming
+    matches transfers by transaction ID, otherwise by amount and time (48 hours, or up to 30 days for delivery after a purchase via Pocket, Bisq or <code>manual_buys.csv</code>). An outgoing transfer without a matching incoming
     one counts as a transfer to one of your wallets that was not loaded and is reported in the log. If it was a payment or a sale,
     it belongs in <code>manual_sales.csv</code>. In the documents for the tax office your wallets are only named by
     their kind, such as "BitBox-Wallet" or, with several, "BitBox-Wallet 1", "BitBox-Wallet 2" (likewise "Sparrow-Wallet" etc.).
@@ -135,8 +138,9 @@
   <p>
     The same tax rules as for all sales apply, and their gains belong in your tax return as well. The internal file
     "noKYC intern" shows the FiFo matching, the holding period and the gains for them. The Steuerreport and the Steuernachweis
-    do not include these gains, not even in the exemption-limit check, although the limit applies to all private disposals of
-    the year together. The separation serves your privacy and clean bookkeeping, not concealment.
+    do not include these gains. The exemption limit, however, applies to all private disposals of the year together, and the
+    Steuerreport checks it for KYC transactions only. Since v1.7 the combined check is in "noKYC intern", including whether the gain
+    belongs in Anlage SO. The separation serves your privacy and clean bookkeeping, not concealment.
   </p>
   <h3>Purchases in CHF or USD (Swissquote, Pocket)?</h3>
   <p>

@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <title>🧾 BTC Steuertool – Video-Anleitung: Bitcoin-Steuerreport in 6 Schritten | Alien Investor</title>
+  <title>BTC Steuertool – Video-Anleitung: Bitcoin-Steuerreport in 6 Schritten | Alien Investor</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Video-Anleitung zum BTC Steuertool: CSV-Exporte laden, noKYC-Wallets markieren, Steuerreport berechnen und speichern. Komplett lokal, im Browser oder als App für Linux und Android.">
   <style>
@@ -54,7 +54,7 @@
       </div>
     </div>
   </div>
-  <p class="screenshot-caption">Das Video zeigt die Version 1.6 (November 2026) mit fiktiven Beispieldaten.</p>
+  <p class="screenshot-caption">Das Video zeigt die Version 1.6 (November 2026) mit fiktiven Beispieldaten. Seit v1.7 enthält der Steuernachweis nur noch, was das Steuerjahr betrifft.</p>
 
   <div class="cta-box">
     <p style="margin:0 0 0.8em 0;">Du willst direkt loslegen?</p>
@@ -76,14 +76,17 @@
       Die Reihenfolge ist egal, jeden Broker erkennt die App am Inhalt der Datei.</li>
     <li><strong>Erkennung prüfen.</strong> Die Tabelle zeigt jede Datei mit dem erkannten Typ. Orange markiert sind Einträge, die als
       noKYC gelten oder noKYC-Käufe enthalten können. Eine eigene noKYC-Wallet stellst du im Auswahlfeld auf „… (noKYC)“, das kann ein
-      Wallet-Export nicht verraten. Eine nicht erkannte Datei sperrt die Berechnung, bis du ihren Typ wählst oder sie ignorierst.</li>
+      Wallet-Export nicht verraten. Eine nicht erkannte Datei sperrt die Berechnung, bis du ihren Typ wählst oder sie ignorierst. Sagt der Name eines
+      Broker-Exports noKYC, fragt die App nach.</li>
     <li><strong>Report berechnen.</strong> Ein Klick auf „Report berechnen“. Beim Start lädt die App ihren Rechenkern, danach geht
       es schnell. Das System-Log zeigt, wie viele Transaktionen aus jeder Quelle gelesen wurden, und alle Warnungen.</li>
-    <li><strong>Die Ergebnisse.</strong> Je Steuerjahr der Steuerreport und der formale Steuernachweis (beide für das Finanzamt),
+    <li><strong>Die Ergebnisse.</strong> Je Steuerjahr der formale Steuernachweis (für das Finanzamt) und der Steuerreport (die Übersicht aller KYC-Vorgänge, falls
+      das Finanzamt Unterlagen anfordert),
       Käufe und Verkäufe als CSV und interne Dateien mit Warnzeichen für deine eigene Buchführung: der Wallet-Abgleich mit den
       echten Namen deiner Wallets und, wenn du noKYC-Vorgänge hast, „noKYC intern“.</li>
     <li><strong>Speichern.</strong> Ein Dokument einzeln oder alle als ZIP. Die internen Dateien liegen im ZIP im Ordner
-      <code>INTERN-NICHT-WEITERGEBEN</code>. Als Beleg dienen die Original-Exporte deiner Broker.</li>
+      <code>INTERN-NICHT-WEITERGEBEN</code>. Als Beleg dienen die Original-Exporte deiner Broker:
+      Bewahre sie auf, mitschicken musst du sie nicht von dir aus.</li>
   </ol>
 
   <div class="box">
@@ -100,7 +103,7 @@
     Nach dem BMF-Schreiben vom 06.03.2025 (Rn. 62) gilt eine walletbezogene Betrachtung. Die App rechnet FiFo deshalb getrennt
     je Wallet. Auch jedes Börsenkonto führt sie als eigenen Bestand, das ist eine Entscheidung des Tools. Bei einem Übertrag zwischen deinen Wallets gibt die
     abgebende Wallet ihre ältesten Einheiten ab, Kaufdatum und Einstand wandern mit. Überträge erkennt die App an der
-    Transaktions-ID, sonst an Betrag und Zeitpunkt (48 Stunden). Ein Abgang ohne passenden Eingang gilt als Übertrag in eine
+    Transaktions-ID, sonst an Betrag und Zeitpunkt (48 Stunden, bei der Lieferung nach einem Kauf über Pocket, Bisq oder <code>manual_buys.csv</code> bis zu 30 Tage). Ein Abgang ohne passenden Eingang gilt als Übertrag in eine
     nicht geladene eigene Wallet und wird im Log gemeldet. War er eine Zahlung oder ein Verkauf, gehört er in die
     <code>manual_sales.csv</code>. In den Dokumenten für das Finanzamt heißen deine Wallets nur nach ihrer Art, etwa
     „BitBox-Wallet“, bei mehreren „BitBox-Wallet 1“, „BitBox-Wallet 2“ (ebenso „Sparrow-Wallet“ usw.). Konten aus CoinTracking oder
@@ -123,7 +126,9 @@
   <p>
     Dieselben Steuerregeln wie für alle Verkäufe, ihre Gewinne gehören ebenso in die Steuererklärung. Die interne Datei
     „noKYC intern“ zeigt dafür die Zuordnung nach FiFo, die Haltefrist und die Gewinne. Steuerreport und Steuernachweis rechnen
-    diese Gewinne nicht mit, auch nicht bei der Freigrenze, die für alle privaten Veräußerungsgeschäfte des Jahres zusammen gilt.
+    diese Gewinne nicht mit. Die Freigrenze gilt aber für alle privaten Veräußerungsgeschäfte des Jahres zusammen, der Steuerreport
+    prüft sie nur für KYC-Vorgänge. Seit v1.7 steht die gemeinsame Rechnung in „noKYC intern“, samt der Aussage, ob der Gewinn in die
+    Anlage SO gehört.
     Die Trennung dient deiner Privatsphäre und einer sauberen Buchführung, nicht dem Verschweigen.
   </p>
   <h3>Käufe in CHF oder USD (Swissquote, Pocket)?</h3>
